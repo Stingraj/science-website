@@ -1,4 +1,4 @@
-import { parse, derivative, simplify, type MathNode } from 'mathjs'
+import { parse, derivative, simplify, complex, type MathNode } from 'mathjs'
 /** Expressions are parsed by mathjs into a syntax tree and compiled to closures or GLSL. No text is ever evaluated as JavaScript. */
 export type Fn = (v: Record<string, number>) => number
 const own = <T extends object>(o: T): T => Object.assign(Object.create(null), o)
@@ -46,3 +46,15 @@ export function toComplexGLSL(src: string) {
     case 'FunctionNode': { const f = u[n.fn.name]; if (!f) throw new Error(`Unknown complex function ${n.fn.name}()`); return `${f}(${g(n.args[0])})` } } throw new Error('Unsupported expression') }
   return g(parse(tidy(src)))
 }
+
+/** Rewrite a formula as SymPy source. Only names and functions on the list get through, so text from a link or file can never run as code. */
+export function toSymPy(src: string, rename: Record<string, string> = {}): { code: string; symbols: string[] } {
+  const f: Record<string, string> = own({ sin: 'sin', cos: 'cos', tan: 'tan', asin: 'asin', acos: 'acos', atan: 'atan', arcsin: 'asin', arccos: 'acos', arctan: 'atan', sinh: 'sinh', cosh: 'cosh', tanh: 'tanh', sec: 'sec', csc: 'csc', cot: 'cot', exp: 'exp', ln: 'log', log: 'log', sqrt: 'sqrt', cbrt: 'cbrt', abs: 'Abs', erf: 'erf', gamma: 'gamma', factorial: 'factorial', sign: 'sign', floor: 'floor', ceil: 'ceiling' } as Record<string, string>), sy = new Set<string>(), k: Record<string, string> = own({ pi: 'sp.pi', e: 'sp.E', i: 'sp.I', oo: 'sp.oo', inf: 'sp.oo', Infinity: 'sp.oo' } as Record<string, string>)
+  const g = (n: N): string => { switch (n.type) { case 'ConstantNode': { const t = String(n.value); if (!/^\d*\.?\d+(e[-+]?\d+)?$/i.test(t)) throw new Error('Only numbers and formulas can be used here'); return /^\d+$/.test(t) ? `sp.Integer(${t})` : `sp.Rational('${t}')` } case 'ParenthesisNode': return `(${g(n.content)})`
+    case 'SymbolNode': if (Object.hasOwn(rename, n.name)) return rename[n.name]; if (k[n.name]) return k[n.name]; if (!/^[A-Za-z][A-Za-z0-9]{0,11}$/.test(n.name)) throw new Error(`${n.name} cannot be used as a name`); sy.add(n.name); return `S['${n.name}']`
+    case 'OperatorNode': { const a = n.args.map(g); if (a.length === 1) { if (n.op === '-') return `(-${a[0]})`; if (n.op === '+') return a[0]; if (n.op === '!') return `sp.factorial(${a[0]})` } const o = own({ '+': '+', '-': '-', '*': '*', '/': '/', '^': '**' } as Record<string, string>)[n.op as string]; if (!o || a.length !== 2) throw new Error(`The sign ${n.op} is not supported here`); return `(${a[0]}${o}${a[1]})` }
+    case 'FunctionNode': { const h = f[n.fn.name]; if (!h || n.args.length !== 1) throw new Error(n.fn.name === 'log10' ? 'Write log10(x) as ln(x)/ln(10)' : `${n.fn.name}() is not available here`); return `sp.${h}(${g(n.args[0])})` } } throw new Error('This formula could not be read') }
+  return { code: g(parse(tidy(src))), symbols: [...sy].sort() }
+}
+/** Evaluate a formula of one complex variable z with constants c and t. */
+export function complexFn(src: string) { toComplexGLSL(src); const c = parse(tidy(src).replace(/\bln\(/g, 'log(')).compile(); return (z: { re: number; im: number }, k = { re: 0, im: 0 }, t = 0): { re: number; im: number } => { const v = c.evaluate({ z: complex(z.re, z.im), c: complex(k.re, k.im), t }) as any; return typeof v === 'number' ? { re: v, im: 0 } : { re: v.re, im: v.im } } }

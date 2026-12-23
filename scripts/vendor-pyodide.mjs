@@ -6,10 +6,13 @@ import os from 'node:os'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-const want = ['numpy', 'scipy', 'sympy', 'mpmath', 'matplotlib', 'contourpy', 'cycler', 'fonttools', 'kiwisolver', 'packaging', 'pillow', 'pyparsing', 'python-dateutil', 'pytz', 'six', 'pandas', 'tzdata', 'libopenblas']
+const want = ['numpy', 'scipy', 'sympy', 'matplotlib', 'pandas']
 const { version } = JSON.parse(fs.readFileSync('node_modules/pyodide/package.json', 'utf8'))
 const lock = JSON.parse(fs.readFileSync('node_modules/pyodide/pyodide-lock.json', 'utf8'))
-const files = Object.values(lock.packages).filter(p => want.includes(p.name)).map(p => ({ file: p.file_name, sha: p.sha256 }))
+// Follow dependencies through the lock file's own keys, so nothing a package needs can be missed.
+const all = new Set(), add = k => { if (all.has(k)) return; if (!lock.packages[k]) throw new Error(`${k} is not in pyodide-lock.json`); all.add(k); lock.packages[k].depends.forEach(add) }
+want.forEach(add)
+const files = [...all].map(k => ({ file: lock.packages[k].file_name, sha: lock.packages[k].sha256 }))
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pyodide-'))
 let tar = process.argv[2]
 if (!tar) {
