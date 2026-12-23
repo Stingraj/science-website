@@ -7,7 +7,7 @@ State on 23 December 2026. Three words are used strictly: **works** means a test
 | Suite | Result | Where |
 | --- | --- | --- |
 | Calculations | 339 of 339 pass | `tests/unit`, `npm test` |
-| Finished site in a browser | 331 of 331 pass, in one run | `tests/e2e`, `npm run test:e2e` |
+| Finished site in a browser | 371 of 371 pass, in one run | `tests/e2e`, `npm run test:e2e` |
 | Clean clone: install, build, unit tests | Pass | Done by hand |
 | Known vulnerabilities in what ships | None | `npm audit --omit=dev` |
 
