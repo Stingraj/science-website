@@ -187,7 +187,7 @@ Not checked: real voices, real phones, Safari and Firefox.
 
 ## Test address
 
-A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. It serves commit `4a42faa`, the reviewed version with the theory. On 23 December 2026, 62 of its files, picked at random and including 25 chapters and 10 pages of the atlas, were compared with the build made here from the same commit and were identical. The map of the theory, four chapters, the Bell test laboratory and the page of TRAPPIST-1 e ran there in Chromium without errors.
+A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. It serves commit `4a42faa`, the reviewed version with the theory. On 23 December 2026, 62 of its files, picked at random and including 25 chapters and 10 pages of the atlas, were compared with the build made here from the same commit and were identical. Two chapters and the Bell test laboratory ran there in Chromium without errors. The map of the theory, two more chapters and the page of TRAPPIST-1 e started and no request was refused; script errors were not recorded for these.
 
 **One open question.** Within about half a minute of that version going live, the address refused its main script twice (status 403) to the test browser. Those two pages showed their text, but no film and no menu. All later visits, more than ten, went through. The cause is not known: the records that would show it are not part of the present Vercel plan.
 
