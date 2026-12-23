@@ -28,7 +28,7 @@ export default {
     { name: 'Travelling ripple', set: { mode: 'z', f: 'a sin(sqrt(x^2 + y^2) − b t) / sqrt(0.6 + 0.1(x^2 + y^2))', a: 1, b: 2, R: 8 } },
     { name: 'Monkey saddle', set: { mode: 'z', f: 'a (x^3 − 3 x y^2) / 8', a: 1, R: 2.5 } },
     { name: 'Gaussian peaks', set: { mode: 'z', f: '3(1−x)^2 exp(−x^2 − (y+1)^2) − 10(x/5 − x^3 − y^5) exp(−x^2−y^2) − exp(−(x+1)^2 − y^2)/3', R: 3 } },
-    { name: 'Möbius strip', set: { mode: 'param', X: '(2 + (v − pi) / 4 cos(u / 2)) cos(u)', Y: '(2 + (v − pi) / 4 cos(u / 2)) sin(u)', Z: '(v − pi) / 4 sin(u / 2)', u1: 2, v1: 2 } },
+    { name: 'Möbius strip', set: { mode: 'param', X: '(2 + (v − pi) cos(u / 2) / 4) cos(u)', Y: '(2 + (v − pi) cos(u / 2) / 4) sin(u)', Z: '(v − pi) sin(u / 2) / 4', u1: 2, v1: 2 } },
     { name: 'Klein bottle', set: { mode: 'param', X: '(2 + cos(u/2) sin(v) − sin(u/2) sin(2v)) cos(u)', Y: '(2 + cos(u/2) sin(v) − sin(u/2) sin(2v)) sin(u)', Z: 'sin(u/2) sin(v) + cos(u/2) sin(2v)', u1: 2, v1: 2 } },
     { name: 'Sea shell', set: { mode: 'param', X: 'exp(0.09u) cos(u) (1 + cos(v)) / 5', Y: 'exp(0.09u) sin(u) (1 + cos(v)) / 5', Z: '−exp(0.09u) (2.1 − sin(v)) / 5', u1: 8, v1: 2 } },
     { name: 'Trefoil knot', set: { mode: 'curve', X: 'sin(t) + 2 sin(2t)', Y: 'cos(t) − 2 cos(2t)', Z: '−sin(3t)', u1: 2 } },

@@ -24,7 +24,7 @@ export interface FilmHandle { jump: (i: number) => void }
 export function Film({ topic, entry, start = 0, handle, onShot, onEnd, after }: { topic: Topic; entry: LabEntry; start?: number; handle?: React.RefObject<FilmHandle | null>; onShot?: (i: number) => void; onEnd?: () => void; after?: ReactNode }) {
   const host = useRef<HTMLDivElement>(null), box = useRef<HTMLElement>(null), bar = useRef<HTMLOListElement>(null), toast = useWorkspace(s => s.toast), phone = useMedia('(max-width: 719px)')
   const [exp, setExp] = useState<Experiment | null>(null), [busy, setBusy] = useState<string | null>('Setting the scene'), [ahead, setAhead] = useState(false), [fail, setFail] = useState<string | null>(null), [i, setI] = useState(start), [run, setRun] = useState(false), [free, setFree] = useState(false), [done, setDone] = useState(false), [reads, setReads] = useState<Readout[]>([]), [params, setParams] = useState<Params>({}), [voice, setVoice] = useState(false), [pace, setPace] = useState(1), [rec, setRec] = useState(false), [heard, setHeard] = useState('')
-  const S = useRef({ p: {} as Params, base: {} as Params, i: -1, t: 0, run: false, busy: true, done: false, pace: 1, voice: false, talking: false, last: 0, inset: [0, 0], e: null as UniverseEngine | null, lab: null as LabInstance | null, d: null as Director | null, job: 0, seed: 1, rec: null as { stop: () => Promise<Blob> } | null })
+  const S = useRef({ p: {} as Params, base: {} as Params, i: -1, t: 0, run: false, busy: true, load: false, done: false, pace: 1, voice: false, talking: false, last: 0, inset: [0, 0], e: null as UniverseEngine | null, lab: null as LabInstance | null, d: null as Director | null, job: 0, seed: 1, rec: null as { stop: () => Promise<Blob> } | null })
   const shot: Shot = topic.shots[i], total = useMemo(() => topic.shots.reduce((a, s) => a + lasts(s), 0), [topic])
   const R = useCallback((): Reads => Object.fromEntries((S.current.lab?.readouts?.() ?? []).map(q => [q.key, q.value])), [])
   const poll = useCallback(() => { const s = S.current; if (!s.lab) return; try { setReads(s.lab.readouts?.() ?? []) } catch { /* a reading can be missing for one frame while the model rebuilds */ } }, [])
@@ -37,7 +37,9 @@ export function Film({ topic, entry, start = 0, handle, onShot, onEnd, after }: 
   const skip = useCallback(async (secs: number, rate: number, job: number) => { const s = S.current; let left = Math.min(secs, 60); const t0 = performance.now(), dt = 1 / 60; const slow = setTimeout(() => setAhead(true), 260); try { while (left > 1e-6 && job === s.job && performance.now() - t0 < 14000) { const a = performance.now(); while (left > 1e-6 && performance.now() - a < 26) { s.lab!.update?.(dt * rate); left -= dt } await new Promise(r => setTimeout(r)) } } finally { clearTimeout(slow); setAhead(false) } }, [])
   const enter = useCallback(async (k: number, how: 'next' | 'jump' = 'jump') => {
     const s = S.current, job = ++s.job, q = topic.shots[k]; if (!s.lab || !s.d) return; hush(); s.busy = true; s.t = 0; s.done = false; setDone(false); if (!s.d.on) { s.d.take(); setFree(false) }
-    const again = apply(settings(topic, s.base, k)); if (how === 'jump' || q.reset) { if (!again) s.lab.reset?.() }
+    const want = settings(topic, s.base, k), again = apply(want); if (how === 'jump' || q.reset) { if (!again) s.lab.reset?.() }
+    /* A restart may put a slider back to its start, and new settings may need files or a long calculation. */
+    apply(want); while (s.load && job === s.job) await new Promise(r => setTimeout(r, 40)); if (job !== s.job || !s.lab) return
     let pre = q.skip ?? 0; if (how === 'jump' && !q.reset && !q.skip) { for (let j = k - 1; j >= 0; j--) { const w = topic.shots[j]; pre += (w.play === false ? 0 : Math.min(8, lasts(w)) * (w.speed ?? 1)) + (w.skip ?? 0); if (w.reset || w.skip) break } }
     if (pre && s.lab.update) await skip(pre, 1, job); if (job !== s.job || !s.lab) return
     s.i = k; setI(k); s.d.rate = s.pace; s.d.shot(q.cam ?? {}, lasts(q), q.tags); s.busy = false; poll(); setHeard(`${q.title}. ${spoken(q.say, R(), s.p)}`); onShot?.(k); if (s.run) { s.e!.running = true; s.d.paused = false } else s.d.paused = true; s.e!.wake(5000); talk()
@@ -55,12 +57,12 @@ export function Film({ topic, entry, start = 0, handle, onShot, onEnd, after }: 
       const pre = topic.preset ? x.presets?.find(q => slug(q.name) === topic.preset)?.set : undefined; s.base = { ...defaults(x), ...pre }; s.p = settings(topic, s.base, Math.min(start, topic.shots.length - 1)); setExp(x); setParams({ ...s.p })
       e = new UniverseEngine(host.current, (localStorage.getItem('science.quality') as Quality) ?? 'auto'); s.e = e; e.setInsets(0, 0, phone ? 0 : 34, phone ? 0 : 150)
       const set = (k: string, v: Value) => { if (s.p[k] === v) return; if (s.d?.on && !s.done) { s.p[k] = v; return } apply({ [k]: v }) }
-      lab = await x.create({ engine: e, params: s.p, seed: s.seed, select: () => {}, setParam: set, notify: () => {}, busy: m => { if (!off) setBusy(m) }, setPlaying: () => {} }); if (off) { lab.dispose?.(); e.dispose(); return }
+      lab = await x.create({ engine: e, params: s.p, seed: s.seed, select: () => {}, setParam: set, notify: () => {}, busy: m => { s.load = !!m; if (!off) setBusy(m) }, setPlaying: () => {} }); if (off) { lab.dispose?.(); e.dispose(); return }
       s.lab = lab; e.controls.enableZoom = matchMedia('(pointer: fine)').matches; const d = new Director(e, n => lab!.spot?.(n) ?? null); s.d = d; d.take()
       e.tick = dt => {
         const q = topic.shots[s.i]; if (!q && !s.done) return; const wide = !phone, w = [wide && !s.done && (q?.show || q?.chart || q?.eq) ? 250 : 0]; if (Math.abs(w[0] - s.inset[0]) > 1) { s.inset[0] += (w[0] - s.inset[0]) * Math.min(1, dt * 4); e!.setInsets(0, s.inset[0], wide ? 34 : 0, wide ? 150 : 0) }
         if (s.done) { lab!.update?.(dt); lab!.frame?.(dt); return }
-        if (!s.run || s.busy) { s.last = performance.now(); return }
+        if (!s.run || s.busy || s.load) { s.last = performance.now(); return }
         const L = lasts(q), now = performance.now(); s.t += Math.min(0.25, Math.max(0, (now - s.last) / 1000)) * s.pace; s.last = now
         for (const [k, [a, b]] of Object.entries(q.ramp ?? {})) { const f = Math.min(1, Math.max(0, (s.t / L - 0.12) / 0.7)), v = +(a + (b - a) * f).toPrecision(5); if (s.p[k] !== v) { s.p[k] = v; if (!lab!.param || lab!.param(k, v, s.p) === 'reset') lab!.reset?.() } }
         if (q.play !== false) lab!.update?.(dt * (q.speed ?? 1) * s.pace); lab!.frame?.(dt)

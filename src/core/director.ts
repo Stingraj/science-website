@@ -46,7 +46,7 @@ export class Director {
   }
   /** Begin a shot. */
   shot(cam: Cam, secs: number, tags: [string, NonNullable<Cam['at']>][] = []) {
-    this.relearn(); this.from = { ...this.now, t: this.now.t.clone() }; this.cam = cam; this.secs = secs; this.t = 0; this.aim = null
+    this.follow(); this.relearn(); this.from = { ...this.now, t: this.now.t.clone() }; this.cam = cam; this.secs = secs; this.t = 0; this.aim = null
     this.tags.forEach(q => q.l.remove()); this.tags = tags.map(([text, at]) => { const w = this.where(at); return { at, l: this.e.label(text, w?.at ?? new THREE.Vector3(1e9, 0, 0), { cls: 'callout', priority: 20 }) } })
     if (cam.cut || still()) this.from = this.want()
   }
@@ -55,12 +55,16 @@ export class Director {
   /** Give the camera back. */
   release() { this.e.director = null; this.e.controls.update() }
   /** Carry on with the present shot from where the camera is now. */
-  resume() { const t = this.t; this.take(); this.t = 0; void t }
+  resume() { this.take(); this.t = 0 }
+  /** When the laboratory has moved its own framing since the last frame, go along with it. */
+  private follow() {
+    const T = this.e.controls.target, P = this.e.camera.position, s = T.clone().sub(this.lt), eps = this.now.r * 1e-6
+    if (s.length() > eps || P.distanceTo(this.lp) > eps) { if (P.clone().sub(this.lp).distanceTo(s) > eps * 10) this.home = poseOf(P, T); else this.home.t.add(s); for (const q of [this.from, this.now]) q.t.add(s); this.aim?.add(s) }
+    this.lt.copy(T); this.lp.copy(P)
+  }
   paused = false
   step(dt: number) {
-    const e = this.e, T = e.controls.target, P = e.camera.position, s = T.clone().sub(this.lt), eps = this.now.r * 1e-6
-    // The laboratory moved its own framing since the last frame: go along with it.
-    if (s.length() > eps || P.distanceTo(this.lp) > eps) { if (P.clone().sub(this.lp).distanceTo(s) > eps * 10) this.home = poseOf(P, T); else this.home.t.add(s); for (const q of [this.from, this.now]) q.t.add(s); this.aim?.add(s) }
+    const e = this.e, T = e.controls.target, P = e.camera.position; this.follow()
     this.relearn(); if (!this.paused) this.t += dt
     const w = this.where(this.cam.at); if (w && this.aim) this.aim.lerp(w.at, 1 - Math.exp(-dt * 9)); for (const q of this.tags) { const f = this.where(q.at); if (f && q.l.at instanceof THREE.Vector3) q.l.at.copy(f.at) }
     const goal = this.want(), m = this.cam.cut || still() ? 0 : (this.cam.move ?? 3.2), x = m ? ease(this.t / m) : 1
