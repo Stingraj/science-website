@@ -7,7 +7,7 @@
  *   const { readouts } = await lab.get()
  *   const glb = await lab.animation({ frames: 120, fps: 30 })   // a Blob: animated glTF
  *
- * The full protocol is in docs/INTEGRATION_ARCHITECTURE.md.
+ * The full protocol is in INTEGRATION_ARCHITECTURE.md.
  */
 const home = new URL('.', import.meta.url).href
 export function embed(target, { lab, preset, state, base = home, caption = true, play = true, timeout = 60000 } = {}) {

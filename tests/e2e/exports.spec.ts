@@ -1,0 +1,36 @@
+import { NodeIO } from '@gltf-transform/core'
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { strToU8, zipSync } from 'fflate'
+import { expect, got, ready, test } from './help'
+
+/** Every file a laboratory offers has to be a real file of the kind its label says. */
+const looks: Record<string, (t: string, b: Buffer) => void> = {
+  CSV: t => { const r = t.trim().split(/\r?\n/).filter(q => !q.startsWith('#')); expect(r.length).toBeGreaterThan(1); expect(r[0]).toContain(','); expect(r[1].split(',').some(v => Number.isFinite(parseFloat(v)))).toBe(true); expect(t).not.toMatch(/undefined|\[object/) },
+  JSON: t => { expect(Object.keys(JSON.parse(t)).length).toBeGreaterThan(0) },
+  FASTA: t => { expect(t).toMatch(/^>.+\r?\n[A-Z*-]+/) },
+  DXF: t => { expect(t).toContain('ENTITIES'); expect(t.trimEnd()).toMatch(/EOF$/) },
+  SDF: t => { expect(t).toMatch(/V2000|V3000/); expect(t.trimEnd()).toMatch(/\$\$\$\$$/) },
+  XYZ: t => { const r = t.trim().split(/\r?\n/); expect(r).toHaveLength(+r[0] + 2); expect(r[2].trim().split(/\s+/).slice(1, 4).every(v => Number.isFinite(+v))).toBe(true) },
+  PNG: (_, b) => { expect(b.subarray(1, 4).toString()).toBe('PNG') }, SVG: t => { expect(t).toMatch(/<svg[\s\S]+<\/svg>/); expect(t).not.toContain('NaN') },
+}
+for (const l of ['bridge', 'circuits', 'collision', 'data', 'dna', 'elements', 'exoplanets', 'fluid', 'gears', 'genes', 'genetics', 'graph', 'gravity', 'matter', 'ml', 'molecule', 'planets', 'projectile', 'protein', 'reactions', 'solar', 'transfer']) test(`files from ${l}`, async ({ page }) => {
+  test.slow(); await page.goto(`/#/lab/${l}`); await ready(page); await page.waitForTimeout(2500); const open = () => page.getByRole('button', { name: 'Export', exact: true }).click(); await open(); const names = (await page.locator('.menu-items button').allTextContents()).filter(n => /\((CSV|JSON|FASTA|DXF|SDF|XYZ|PNG|SVG)\)$/.test(n)); await page.keyboard.press('Escape'); expect(names.length).toBeGreaterThan(0)
+  for (const n of names) { await open(); const f = await got(page, () => page.locator('.menu-items').getByRole('button', { name: n, exact: true }).click()); looks[/\((\w+)\)$/.exec(n)![1]](f.data.toString(), f.data) }
+})
+for (const l of ['anatomy', 'molecule', 'gears', 'planets', 'surface', 'cell']) test(`3D model from ${l}`, async ({ page }) => {
+  test.slow(); await page.goto(`/#/lab/${l}`); await ready(page); await page.waitForTimeout(3000); const open = () => page.getByRole('button', { name: 'Export', exact: true }).click(); await open(); const g = await got(page, () => page.getByRole('button', { name: '3D model (GLB)' }).click()), d = await new NodeIO().registerExtensions(ALL_EXTENSIONS).readBinary(new Uint8Array(g.data)); let tri = 0
+  for (const m of d.getRoot().listMeshes()) for (const q of m.listPrimitives()) { const a = q.getAttribute('POSITION')!; expect(a.getMin([]).concat(a.getMax([])).every(Number.isFinite)).toBe(true); if (q.getMode() === 4) tri += (q.getIndices()?.getCount() ?? a.getCount()) / 3 }
+  expect(tri).toBeGreaterThan(100); await open(); const s = (await got(page, () => page.getByRole('button', { name: '3D model for printing (STL)' }).click())).data; expect(s.length).toBe(84 + 50 * s.readUInt32LE(80)); expect(s.readUInt32LE(80)).toBeGreaterThan(100)
+})
+test('charts save as SVG and CSV', async ({ page }) => { await page.goto('/#/lab/projectile'); await ready(page); await page.waitForTimeout(1500); const c = page.locator('.plot').first(); await expect(c).toBeVisible(); const f = await got(page, () => c.getByRole('button', { name: 'Save chart as SVG' }).click()); looks.SVG(f.data.toString(), f.data); const v = await got(page, () => c.getByRole('button', { name: /CSV/ }).click()); looks.CSV(v.data.toString(), v.data) })
+test('a notebook saves as .ipynb and opens again', async ({ page }) => {
+  await page.goto('/#/lab/notebook'); await ready(page); await page.getByRole('button', { name: 'Export', exact: true }).click(); const f = await got(page, () => page.locator('.menu-items').getByRole('button', { name: /ipynb/i }).click()), nb = JSON.parse(f.data.toString()); expect(nb.nbformat).toBe(4); const n = await page.locator('.cell').count(); expect(nb.cells).toHaveLength(n)
+  nb.cells[0].source = ['# Opened from a file']; await page.getByRole('button', { name: 'Open', exact: true }).click(); await page.locator('input[type=file]').first().setInputFiles({ name: 'mine.ipynb', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(nb)) }); await expect(page.locator('.page-body')).toContainText('Opened from a file'); await expect(page.locator('.cell')).toHaveCount(n)
+})
+test('an Excel workbook opens, and the format from before 2007 is refused with advice', async ({ page }) => {
+  const x = (s: string) => strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>${s}`), M = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', P = 'http://schemas.openxmlformats.org/package/2006', rows = [['depth', 'pressure'], [0, 101.3], [10, 199.4], [20, 297.5]]
+  const cell = (v: string | number, r: number, c: number) => { const at = `${'AB'[c]}${r + 1}`; return typeof v === 'number' ? `<c r="${at}"><v>${v}</v></c>` : `<c r="${at}" t="inlineStr"><is><t>${v}</t></is></c>` }
+  const book = Buffer.from(zipSync({ '[Content_Types].xml': x(`<Types xmlns="${P}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`), '_rels/.rels': x(`<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`), 'xl/workbook.xml': x(`<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="Dive" sheetId="1" r:id="rId1"/></sheets></workbook>`), 'xl/_rels/workbook.xml.rels': x(`<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`), 'xl/worksheets/sheet1.xml': x(`<worksheet xmlns="${M}"><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, c) => cell(v, i, c)).join('')}</row>`).join('')}</sheetData></worksheet>`) }))
+  await page.goto('/#/lab/data'); await ready(page); const file = page.locator('input[type=file]').first(); await file.setInputFiles({ name: 'dive.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: book }); await page.getByRole('tab', { name: 'Table' }).click(); const t = page.getByLabel('Data table'); await expect(t.locator('tbody tr')).toHaveCount(3); await expect(t).toContainText('297.5')
+  await file.setInputFiles({ name: 'old.xls', mimeType: 'application/vnd.ms-excel', buffer: Buffer.from([0xd0, 0xcf, 0x11, 0xe0]) }); await expect(page.locator('.toast.error')).toContainText('before 2007'); await expect(t.locator('tbody tr')).toHaveCount(3)
+})

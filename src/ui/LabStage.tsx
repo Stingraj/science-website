@@ -120,7 +120,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
         {lab?.reset && <Btn icon="reset" aria-label="Reset" onClick={reset} />}
         {lab?.update && exp?.plays !== false && speeds.length > 1 && <label className="speed"><span className="sr">Playback speed</span><select value={speed} onChange={e => setSpeed(+e.target.value)}>{speeds.map(v => <option key={v} value={v}>{v}×</option>)}</select></label>}
         {lab?.time && <output className="clock" data-beat={beat}>{lab.time()}</output>}
-        {entry.scale !== null && !phone && <ScaleRuler at={viewScale() ?? entry.scale} />}
+        {/* Only where the view has a real size. A chart of temperature against brightness has none. */}{!phone && viewScale() !== null && <ScaleRuler at={viewScale()!} />}
         {!phone && <Menu label={stats ? `${Math.round(stats.fps)} fps` : 'Graphics'}><fieldset className="quality"><legend>Graphics quality</legend>{(['auto', 'high', 'medium', 'low'] as Quality[]).map(q => <label key={q}><input type="radio" name="quality" checked={quality === q} onChange={() => { setQuality(q); localStorage.setItem('science.quality', q); eng?.setQuality(q) }} />{q[0].toUpperCase() + q.slice(1)}</label>)}{stats && <dl><div><dt>Frame time</dt><dd>{stats.ms.toFixed(1)} ms</dd></div><div><dt>Draw calls</dt><dd>{stats.calls}</dd></div><div><dt>Triangles</dt><dd>{fmt(stats.triangles)}</dd></div><div><dt>Pixel ratio</dt><dd>{stats.dpr.toFixed(2)}</dd></div></dl>}</fieldset></Menu>}
         <Btn icon="full" aria-label={full ? 'Leave full screen' : 'Full screen'} onClick={() => attempt(() => (document.fullscreenElement ? document.exitFullscreen() : frame.current!.requestFullscreen()))} />
       </footer>

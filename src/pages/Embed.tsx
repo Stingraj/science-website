@@ -9,7 +9,7 @@ import { EvidenceTag, Loading } from '@/ui/kit'
 export const PROTOCOL = 1
 /**
  * One laboratory without the surrounding interface, for other products to place in a page and drive with messages.
- * The protocol is documented in docs/INTEGRATION_ARCHITECTURE.md. It never reads the visitor's projects.
+ * The protocol is documented in INTEGRATION_ARCHITECTURE.md. It never reads the visitor's projects.
  */
 export default function Embed({ entry }: { entry: LabEntry }) {
   const host = useRef<HTMLDivElement>(null), r = useRoute(), [busy, setBusy] = useState<string | null>('Preparing the laboratory'), [fail, setFail] = useState(''), [link, setLink] = useState(`#/lab/${entry.id}`), bare = r.query.get('bare') === '1'
