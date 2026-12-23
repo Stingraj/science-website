@@ -6,7 +6,7 @@ import { fmt } from '@/core/units'
 import { getRun, saveRun, useWorkspace, type SavedSeries } from '@/workspace/store'
 import { DEPARTMENTS, type LabEntry } from '@/catalog'
 import { useMedia, useRoute } from '@/router'
-import { Btn, EvidenceTag, Icon, Loading, Menu, ParamPanel, ScaleRuler, Tabs } from './kit'
+import { Btn, EvidenceTag, Icon, Loading, Menu, ParamPanel, ScaleRuler, Sub, Tabs } from './kit'
 import { Plot } from './Plot'
 import { MethodPanel } from './Method'
 
@@ -81,7 +81,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
   </div>
   const readings = <div className="dock-body">
     {info && <section className="picked"><header><h3>{info.title}</h3><Btn icon="close" small aria-label="Clear selection" onClick={() => setInfo(null)} /></header>{info.subtitle && <p className="sub">{info.subtitle}</p>}{info.text && <p>{info.text}</p>}{info.rows && <dl>{info.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}{info.link && <a href={info.link.url} target="_blank" rel="noreferrer">{info.link.text}</a>}</section>}
-    {reads.length > 0 && <dl className="reads">{reads.map(r => <div key={r.key}><dt>{r.label}{r.symbol && <em className="sym">{r.symbol}</em>}</dt><dd>{typeof r.value === 'number' ? fmt(r.value, r.digits ?? 4) : r.value}{r.unit && <span>{r.unit}</span>}</dd></div>)}</dl>}
+    {reads.length > 0 && <dl className="reads">{reads.map(r => <div key={r.key}><dt>{r.label}{r.symbol && <em className="sym"><Sub>{r.symbol}</Sub></em>}</dt><dd>{typeof r.value === 'number' ? fmt(r.value, r.digits ?? 4) : r.value}{r.unit && <span>{r.unit}</span>}</dd></div>)}</dl>}
     {charts.map((c, i) => <Plot key={c.id} compact title={c.title} x={c.x} y={c.y} series={chartSeries[i] ?? []} height={186} xLog={c.xLog} yLog={c.yLog} yMin={c.yMin} yMax={c.yMax} xMin={c.xMin} xMax={c.xMax} mark={c.mark?.()} note={c.note} />)}
     {charts.length > 0 && <div className="actions"><Btn small onClick={pin}>Keep these graphs to compare</Btn>{Object.keys(pins).length > 0 && <Btn small tone="ghost" onClick={() => setPins({})}>Clear kept graphs</Btn>}</div>}
     {!info && !reads.length && !charts.length && <p className="hint">Select something in the view to read about it.</p>}
@@ -99,7 +99,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
       <div className="lab-tools">{!busy && !fail && <>
         <Btn icon="save" tone="primary" disabled={saving} onClick={record}>Record run</Btn>
         <Menu label={rec ? 'Recording' : 'Capture'} icon={rec ? 'record' : 'camera'}><button onClick={() => png()}>Image (PNG)</button><button onClick={() => png(3840)}>Image, 3840 px wide (PNG)</button><button onClick={video}>{rec ? 'Stop and save video' : 'Record video of the view'}</button></Menu>
-        <Menu label="Export" icon="export">{charts.length > 0 && <button onClick={csv}>Graph data (CSV)</button>}<button onClick={json}>Run with method (JSON)</button>{lab?.downloads?.map(d => <button key={d.label} onClick={() => attempt(async () => save(d.name, await d.make(), d.type))}>{d.label}</button>)}<button onClick={() => attempt(async () => save(`${slug(entry.title)}.glb`, await toGLB(lab?.exportRoot?.() ?? eng!.root)))}>3D model (GLB)</button><button onClick={() => attempt(async () => save(`${slug(entry.title)}.stl`, await toSTL(lab?.exportRoot?.() ?? eng!.root)))}>3D model for printing (STL)</button></Menu>
+        <Menu label="Export" icon="export">{charts.length > 0 && <button onClick={csv}>Graph data (CSV)</button>}<button onClick={json}>Run with method (JSON)</button>{lab?.downloads?.map(d => <button key={d.label} onClick={() => attempt(async () => save(d.name, await d.make(), d.type))}>{d.label}</button>)}<button onClick={() => attempt(async () => save(`${slug(entry.title)}.glb`, await toGLB(lab?.exportRoot?.('glb') ?? eng!.root)))}>3D model (GLB)</button><button onClick={() => attempt(async () => save(`${slug(entry.title)}.stl`, await toSTL(lab?.exportRoot?.('stl') ?? eng!.root)))}>3D model for printing (STL)</button></Menu>
         <Btn icon="share" onClick={share}>Share</Btn></>}</div>
     </header>
     <div className="lab-main">

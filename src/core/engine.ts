@@ -102,9 +102,9 @@ export class UniverseEngine {
   /** Studio lighting: soft image-based light plus a key and a cool rim. */
   studio(env = 0.55, key = 1.6) {
     const p = new THREE.PMREMGenerator(this.renderer), s = new THREE.Scene(), box = (w: number, h: number, c: number, i: number, x: number, y: number, z: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m) }
-    s.background = new THREE.Color(0x0a1020); box(9, 5, 0xeaf2ff, 6, 0, 9, 3); box(4, 8, 0x6fd6ff, 3.2, -10, 2, -2); box(4, 8, 0x8a7bff, 2.6, 10, 1, -4); box(12, 2, 0xffffff, 1.6, 0, -6, 8)
+    s.background = new THREE.Color(0x24345c); box(9, 5, 0xeaf2ff, 6.5, 0, 9, 3); box(7, 5, 0xffffff, 2.4, 3, 2, 10); box(4, 8, 0x6fd6ff, 3.2, -10, 2, -2); box(4, 8, 0x8a7bff, 2.6, 10, 1, -4); box(12, 2, 0xffffff, 1.6, 0, -6, 8)
     this.scene.environment = p.fromScene(s, 0.03).texture; this.scene.environmentIntensity = env; p.dispose()
-    const k = new THREE.DirectionalLight(0xffffff, key); k.position.set(4, 7, 6); const r = new THREE.DirectionalLight(0x6fbaff, key * 0.45); r.position.set(-6, 2, -5); this.camera.add(k); this.scene.add(this.camera, r)
+    const k = new THREE.DirectionalLight(0xffffff, key * 1.2); k.position.set(4, 7, 6); const r = new THREE.DirectionalLight(0x6fbaff, key * 0.45); r.position.set(-6, 2, -5); this.camera.add(k); this.scene.add(this.camera, r)
     return { key: k, rim: r }
   }
 
@@ -132,6 +132,14 @@ export class UniverseEngine {
     }
   }
 
+  /** Let the user drag objects across a plane. Camera control pauses while an object is held. */
+  drag(objs: () => THREE.Object3D[], move: (o: THREE.Object3D, p: THREE.Vector3) => void, o: { plane?: THREE.Plane; end?: (o: THREE.Object3D) => void } = {}) {
+    let held: THREE.Object3D | null = null; const plane = o.plane ?? new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3(), aim = (e: PointerEvent) => { const b = this.canvas.getBoundingClientRect(); this.ray.setFromCamera(new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2), this.camera) }
+    const down = (e: PointerEvent) => { if (e.button) return; aim(e); const h = this.ray.intersectObjects(objs(), true)[0]; if (!h) return; let q: THREE.Object3D | null = h.object; const L = objs(); while (q && !L.includes(q)) q = q.parent; if (!q) return; held = q; this.controls.enabled = false; this.canvas.style.cursor = 'grabbing' }
+    const mv = (e: PointerEvent) => { if (!held) { if (e.buttons) return; aim(e); this.canvas.style.cursor = this.ray.intersectObjects(objs(), true).length ? 'grab' : ''; return } aim(e); if (this.ray.ray.intersectPlane(plane, hit)) { move(held, hit); this.wake() } }
+    const up = () => { if (held) { o.end?.(held); held = null; this.controls.enabled = true; this.canvas.style.cursor = '' } }
+    this.canvas.addEventListener('pointerdown', down, true); this.canvas.addEventListener('pointermove', mv); this.canvas.addEventListener('pointerup', up); this.canvas.addEventListener('pointercancel', up)
+  }
   private pointer() {
     let x = 0, y = 0, down = false
     this.canvas.addEventListener('pointerdown', e => { x = e.clientX; y = e.clientY; down = true; this.wake() })

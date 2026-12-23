@@ -56,7 +56,7 @@ export interface LabInstance {
   time?(): string
   Panel?: ComponentType
   /** Object tree offered for GLB and STL export. Defaults to everything in the scene. */
-  exportRoot?: () => import('three').Object3D
+  exportRoot?: (format: 'glb' | 'stl') => import('three').Object3D
   dispose?(): void
 }
 export interface Experiment {

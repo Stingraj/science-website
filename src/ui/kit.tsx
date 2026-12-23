@@ -14,6 +14,8 @@ const I: Record<string, string> = {
 export const Icon = ({ name, size = 18 }: { name: string; size?: number }) => <svg viewBox="0 0 24 24" width={size} height={size} fill={name === 'play' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={name === 'pause' ? 2.6 : 1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={I[name] ?? ''} /></svg>
 export function Btn({ icon, children, tone, small, active, ...p }: { icon?: string; tone?: 'primary' | 'ghost' | 'danger'; small?: boolean; active?: boolean } & ButtonHTMLAttributes<HTMLButtonElement>) { return <button type="button" {...p} aria-pressed={active} className={`btn ${tone ?? ''} ${small ? 'small' : ''} ${!children ? 'icon' : ''} ${p.className ?? ''}`}>{icon && <Icon name={icon} size={small ? 16 : 18} />}{children && <span>{children}</span>}</button> }
 
+/** Plain text with subscripts written as x_a or x_{ab}. */
+export function Sub({ children, svg }: { children: string; svg?: boolean }) { return <>{children.split(/_(\{[^}]*\}|[A-Za-z0-9])/).map((t, i) => (i % 2 ? (svg ? [<tspan key={i} dy="3" fontSize="0.8em">{t.replace(/[{}]/g, '')}</tspan>, <tspan key={i + 'b'} dy="-3">{'\u200b'}</tspan>] : <sub key={i} className="s">{t.replace(/[{}]/g, '')}</sub>) : t))}</> }
 export function Tex({ children, block }: { children: string; block?: boolean }) { const h = useMemo(() => katex.renderToString(children, { throwOnError: false, displayMode: block, output: 'htmlAndMathml', trust: false }), [children, block]); return <span className={block ? 'tex block' : 'tex'} dangerouslySetInnerHTML={{ __html: h }} /> }
 /** Markdown with $…$ and $$…$$ mathematics. Sanitised before it reaches the page. */
 export function Md({ children }: { children: string }) {
@@ -26,7 +28,7 @@ export const EvidenceTag = ({ kind }: { kind: Evidence }) => <span className={`e
 
 export function Field({ d, value, onChange, disabled }: { d: ParamDef; value: any; onChange: (v: Value) => void; disabled?: boolean }) {
   const id = useId(), [text, setText] = useState<string | null>(null)
-  const label = <label htmlFor={id}>{d.label}{d.symbol && <em className="sym">{d.symbol}</em>}</label>
+  const label = <label htmlFor={id}>{d.label}{d.symbol && <em className="sym"><Sub>{d.symbol}</Sub></em>}</label>
   if (d.type === 'toggle') return <div className="field toggle"><button id={id} type="button" role="switch" aria-checked={!!value} disabled={disabled} onClick={() => onChange(!value)} className="switch"><i /></button>{label}{d.help && <small>{d.help}</small>}</div>
   if (d.type === 'select') return <div className="field">{label}<select id={id} value={String(value)} disabled={disabled} onChange={e => onChange(e.target.value)}>{d.options!.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select>{d.help && <small>{d.help}</small>}</div>
   if (d.type === 'text') return <div className="field">{label}<input id={id} type="text" spellCheck={false} placeholder={d.placeholder} value={text ?? String(value)} disabled={disabled} onChange={e => setText(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { onChange((e.target as HTMLInputElement).value); setText(null) } }} onBlur={() => { if (text !== null && text !== value) onChange(text); setText(null) }} />{d.help && <small>{d.help}</small>}</div>

@@ -45,3 +45,11 @@ describe('SPH', () => {
     const fr = s.front(), v = (fr - 0.4) / 0.35; console.log('dam front speed', v.toFixed(2), 'limit', (2 * Math.sqrt(9.81 * H)).toFixed(2)); expect(v).toBeGreaterThan(1); expect(v).toBeLessThan(2 * Math.sqrt(9.81 * H)); expect(s.x.every(Number.isFinite)).toBe(true); expect(s.kinetic() + s.potential()).toBeLessThan(s.n * s.mass * 9.81 * H * 0.7)
   })
 })
+import { Circuit, type Part } from '@/science/circuit'
+describe('Circuit solver', () => {
+  const P = (kind: Part['kind'], a: [number, number], b: [number, number], value = 0, x: Partial<Part> = {}): Part => ({ id: kind + a + b, kind, a, b, value, ...x })
+  it('charges a capacitor with the RC time constant', () => { const c = P('capacitor', [1, 0], [0, 0], 1e-3), s = new Circuit([P('battery', [0, 0], [0, 1], 9), P('resistor', [0, 1], [1, 0], 100), c]); for (let i = 0; i < 1000; i++) s.step(1e-4); expect(c.v! / 9).toBeCloseTo(1 - Math.exp(-0.1 / (100.05 * 1e-3)), 3) })
+  it('rings an LC circuit at 1/(2π√LC)', () => { const c = P('capacitor', [0, 0], [1, 0], 1e-3, { v: 5 }), s = new Circuit([c, P('inductor', [1, 0], [0, 0], 0.1)]); const up: number[] = []; let last = 5; for (let i = 0; i < 40000; i++) { s.step(1e-5); if (last < 0 && c.v! >= 0) up.push(s.t); last = c.v! } const f = (up.length - 1) / (up.at(-1)! - up[0]); expect(f).toBeCloseTo(1 / (2 * Math.PI * Math.sqrt(1e-4)), 1) })
+  it('divides voltage and obeys Kirchhoff’s current law', () => { const a = P('resistor', [0, 1], [1, 1], 200), b = P('resistor', [1, 1], [0, 0], 100), c = P('resistor', [1, 1], [0, 0], 100), s = new Circuit([P('battery', [0, 0], [0, 1], 10), a, b, c]); s.step(1e-3); expect(b.v!).toBeCloseTo(10 * 50 / 250.05, 6); expect(a.i!).toBeCloseTo(b.i! + c.i!, 6) })
+  it('rectifies with a diode', () => { const r = P('resistor', [1, 1], [0, 0], 1000), s = new Circuit([P('ac', [0, 0], [0, 1], 9, { freq: 50 }), P('diode', [0, 1], [1, 1]), r]); let lo = 1, hi = 0; for (let i = 0; i < 800; i++) { s.step(5e-5); lo = Math.min(lo, r.v!); hi = Math.max(hi, r.v!) } expect(lo).toBeGreaterThan(-1e-3); expect(hi).toBeGreaterThan(8.2); expect(hi).toBeLessThan(8.6) })
+})
