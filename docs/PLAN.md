@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | 1 Foundation | Done | |
 | 2 Visual exploration | Done: all five showcases, and [one hundred films](TOPICS.md) | |
+| 2b Atlas | Done: 15,174 real objects, each with a page and a flight | More kinds, see below |
 | 3 Scientific laboratories | Done for a first version: 68 laboratories | Listed gaps below |
 | 4 Computational science | Done in the browser | Heavier jobs need hosted computing |
 | 5 Research workspace | Done on one device | Accounts, online storage, working together |
@@ -20,6 +21,13 @@
 4. **Accounts and shared projects**, using the present project file as the payload.
 5. **Hosted computing** with a queue, containers and limits. First candidates: LAMMPS and OpenFOAM as separate programs.
 6. **AI Research Studio**, once there is a server to hold a key and enforce limits.
+
+## Four stages of growth
+
+1. **Atlas: wide.** Done. Every real object the open tables hold gets a page. Next candidates, each with an open licence: earthquakes and volcanoes (USGS), minerals, living species, Moon and Mars places with a name (IAU gazetteer), comets without a permanent number.
+2. **Depth.** Five levels in every laboratory: see, measure, calculate, derive, research. Exercises that check the answer.
+3. **Great journeys.** One hundred new films written by hand that connect subjects, each checked twice.
+4. **Together.** Accounts, classes, shared projects, hosted computing and an assistant. This needs a server with running costs and a separate decision.
 
 ## Ideas for more films
 

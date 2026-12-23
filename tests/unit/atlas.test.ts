@@ -21,7 +21,7 @@ describe('atlas: every page', () => {
   it('has more than 10 000 real objects, each with an address of its own', () => {
     const n = [...all.values()].reduce((a, L) => a + L.length, 0); expect(n).toBeGreaterThan(10000); expect(pages.size).toBe(n)
     expect(bad(t => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id) && 'address')).toEqual([])
-    expect(Object.fromEntries([...all].map(([k, L]) => [k, L.length]))).toEqual({ planet: 8, moon: 460, asteroid: 5314, comet: 506, exoplanet: 5288, star: 427, constellation: 88, mission: 15, element: 118, nucleus: 2938, molecule: 12 })
+    expect(Object.fromEntries([...all].map(([k, L]) => [k, L.length]))).toEqual({ planet: 8, moon: 460, asteroid: 5314, comet: 506, exoplanet: 5288, star: 427, constellation: 88, mission: 15, element: 118, nucleus: 3338, molecule: 12 })
   })
   it('contains no gap, no leftover of code and no broken sentence', () => {
     expect(bad((_t, p) => words(p).find(w => /undefined|NaN|\bnull\b|\bn\/a\b|Infinity|∞|\[object|\$\{|`/.test(w)))).toEqual([])
@@ -64,7 +64,7 @@ describe('atlas: worked out again by hand', () => {
   })
   it('constellations stand highest in the evening in the right month', () => { for (const [id, month] of Object.entries(signs)) expect(pages.get(`constellation/${id}`)!.about.join(' '), id).toContain(`in the evening in ${month}`) })
   it('atomic nuclei', () => {
-    says('nucleus', 'iron-56', '91.8% of the iron', '8.79 MeV'); says('nucleus', 'nickel-62', 'the most tightly bound of all 2938 nuclei here'); says('nucleus', 'carbon-14', '5700 years', 'becomes nitrogen-14', '0.156 MeV'); says('nucleus', 'uranium-238', '4.47 billion years', 'becomes thorium-234', '4.27 MeV'); says('nucleus', 'lead-208', 'both magic numbers')
+    says('nucleus', 'iron-56', '91.8% of the iron', '8.79 MeV'); says('nucleus', 'nickel-62', 'the most tightly bound of all 3338 nuclei here'); says('nucleus', 'carbon-14', '5700 years', 'becomes nitrogen-14', '0.156 MeV'); says('nucleus', 'uranium-238', '4.46 billion years', 'becomes thorium-234', '4.27 MeV'); says('nucleus', 'lead-208', 'both magic numbers')
     // One gram of radium-226 defined the curie: 3.66e10 decays a second with today's half-life of 1600 years.
     says('nucleus', 'radium-226', /3\.[67] × 10¹⁰ nuclei decay every second/); says('nucleus', 'hydrogen-2', '2.225 MeV'); says('nucleus', 'oganesson-294', 'heaviest nucleus ever made')
     expect(find('nucleus', 'helium-4').t.row.B).toBeCloseTo(28.296, 2); expect(find('nucleus', 'iron-56').t.row.mass).toBeCloseTo(55.93494, 4)
@@ -73,6 +73,27 @@ describe('atlas: worked out again by hand', () => {
     says('element', 'iron', 'four shells: 2, 8, 14 and 2', '1538 °C', 'four kinds of atoms'); says('element', 'mercury', 'it is liquid'); says('element', 'tin', '232 °C'); says('element', 'sulfur', '115 °C'); says('element', 'selenium', '221 °C'); says('element', 'bromine', 'it is liquid'); says('element', 'osmium', /densest/); says('element', 'tungsten', '3414 °C'); says('element', 'gold', 'one kind of atom, gold-197', '1064 °C'); says('element', 'helium', 'never freezes')
     for (const t of all.get('element')!) expect((t.row.sh as number[]).reduce((a, b) => a + b, 0), t.name).toBe(t.row.z)
     const liquid = all.get('element')!.filter(t => pages.get(key(t))!.about.some(a => a.startsWith('In a normal room it is liquid'))).map(t => t.name); expect(liquid.sort()).toEqual(['Bromine', 'Mercury'])
+  })
+  it('repaired facts about nuclei', () => {
+    const not = (k: string, id: string, q: RegExp) => expect(words(find(k, id).p).join('\n'), id).not.toMatch(q)
+    says('nucleus', 'tellurium-128', /longest/i); for (const id of ['lead-204', 'tungsten-186']) says('nucleus', id, /stable|never been seen to decay/i); says('nucleus', 'californium-254', /split/i); says('nucleus', 'beryllium-6', /two protons/i); says('nucleus', 'xenon-136', /two (electrons|neutrons)|double/i); says('nucleus', 'curium-247', /helium|alpha/i)
+    not('nucleus', 'uranium-238', /half of it splits/i)
+  })
+  it('repaired facts about planets of other stars', () => {
+    const not = (id: string, q: RegExp) => expect(words(find('exoplanet', id).p).join('\n'), id).not.toMatch(q)
+    says('exoplanet', 'toi-3540-b', 'a digit must have slipped'); not('toi-3540-b', /A world like Earth/); says('exoplanet', 'hd-164922-b', 'Its width has not been measured', 'an estimate from its mass'); not('hd-164922-b', /g\/cm³/); expect(find('exoplanet', 'hd-164922-b').t.size).toBeNull(); expect(find('exoplanet', 'hd-219134-b').t.size).toBeGreaterThan(1e7)
+    says('exoplanet', 'toi-849-b', 'far too dense for a ball of gas'); says('exoplanet', 'wasp-43-b', 'squeezes its own gas'); says('exoplanet', 'kepler-1661-b', 'pair of stars'); says('exoplanet', 'psr-b1620-26-b', 'white dwarf', 'pair of stars'); says('exoplanet', 'dh-tau-b', 'the star DH Tau,'); not('dh-tau-b', /drift/); says('exoplanet', 'ogle-2016-blg-1928', 'may drift through space'); says('exoplanet', 'wd-1856-534-b', 'more than half of the light'); not('kepler-1654-b', /g\/cm³/); says('exoplanet', 'kmt-2021-blg-2478-b', 'the true one may be larger')
+    for (const t of all.get('exoplanet')!) { const p = pages.get(key(t))!, s = words(p).join(' '); if (/Neither its year nor/.test(s)) continue; if (t.row.guess) expect(s, t.id).not.toMatch(/with a measured radius/); if (t.row.Ts !== null) expect(t.row.Ts > 2000 || t.row.Ms < 0.08, t.id).toBe(true) }
+  })
+  it('repaired facts about the sky', () => {
+    const not = (k: string, id: string, q: RegExp) => expect(words(find(k, id).p).join('\n'), id).not.toMatch(q)
+    not('star', 'bubup', /Wolf-Rayet/); says('star', 'mira', 'eleven months', '3000 K'); not('star', 'mira', /too faint for the naked eye, although/); says('star', 'capella', 'pair of yellow giants'); for (const id of ['guniibuu', 'monch', 'citala']) not('star', id, /is a giant/); for (const id of ['solaris', 'pincoya']) expect(find('star', id).t.size).toBeNull(); says('star', 'alnilam', '66 000 times')
+    says('constellation', 'pegasus', 'borrowed from Andromeda'); says('constellation', 'pyxis', 'borrowed from Puppis'); not('constellation', 'orion', /borrowed/)
+    expect(find('asteroid', '136199-eris').t.row.d).toBe(2326); says('asteroid', '134340-pluto', 'the largest of all', 'Eris is a little smaller but heavier'); says('asteroid', '136108-haumea', 'like an egg', '2322 × 1704 × 1026'); expect(find('asteroid', '4179-toutatis').t.row.d).toBeCloseTo(2.45, 2); expect(find('asteroid', '2063-bacchus').t.row.d).toBeCloseTo(0.665, 3); says('asteroid', '42355-typhon', 'comes nearer than that planet'); not('asteroid', '42355-typhon', /circles beyond Neptune/)
+    for (const t of all.get('asteroid')!) if (words(pages.get(key(t))!).join(' ').includes('Its speed hardly changes')) expect(t.row.e, t.id).toBeLessThan(0.05)
+    for (const id of ['26p-grigg-skjellerup', '21p-giacobini-zinner']) says('comet', id, 'What its core looks like from close by'); says('comet', '1p-halley', 'first sharp pictures'); says('comet', '3d-biela', 'break in two'); says('comet', '354p-linear', 'the orbit of an asteroid'); not('comet', '29p-schwassmann-wachmann', /races/)
+    says('moon', 'pan', 'found in 1990'); says('moon', 'hippocamp', 'found in 2013'); says('moon', 'sycorax', 'against the direction in which the planets circle the Sun'); not('moon', 'styx', /do not quite fit/); says('moon', 'methone', 'Its size is not in the table'); not('moon', 'methone', /faint point/)
+    says('mission', 'dawn', 'for the asteroid Vesta and the dwarf planet Ceres'); says('mission', 'parker-solar-probe', 'for the Sun, swinging past Venus'); not('mission', 'rosetta', /so far/); says('mission', 'voyager-1', 'the last part as JPL forecasts it'); says('planet', 'uranus', 'more than 90° means that it turns backwards')
   })
   it('missions and molecules', () => { says('mission', 'voyager-2', 'August 1989', '4620 km above the clouds'); says('mission', 'cassini', 'arrived at Saturn in July 2004'); says('mission', 'parker-solar-probe', 'seven times', 'the fastest of all 15'); says('molecule', 'haemoglobin', 'four chains with 574 amino acids'); says('molecule', 'nucleosome', /10 chains|ten chains/) })
 })

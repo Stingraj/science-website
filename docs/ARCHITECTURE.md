@@ -10,6 +10,7 @@ SCIENCE is a static web application. There is no server to run, and nothing a vi
 | `src/core` | Universe Engine (three.js scene, camera, labels, picking, quality), exports, Python client, units | `science` |
 | `src/labs` | One file per laboratory | `core`, `science`, `ui` |
 | `src/topics` | The scripts of the hundred films. `library.json` is the generated list the pages read | `core` types |
+| `src/atlas` | The kinds of objects: how rows of a table become text, values, neighbours and a film (`kinds`), their 3D scenes (`scenes`), the map and the search (`ui`) | `core`, `science`, `topics` types |
 | `src/ui` | The laboratory shell, the film player, plots, controls | `core`, `workspace`, `topics` |
 | `src/workspace` | Projects, runs, comparison, reports, import checks | `core` |
 | `src/pages` | Home, departments, learning, workspace, about, embedding | Everything |
@@ -51,6 +52,24 @@ A film is a laboratory plus a script. A script is data, not code that draws:
 - `scripts/film-check.mjs` does the same without the test runner, makes contact sheets, and with `--stills` takes the library pictures.
 
 To add a film, append it to a file in `src/topics`, run `UPDATE=1 npx vitest run tests/unit/topics.test.ts` to refresh the list, and take its picture with `film-check.mjs --stills <id>`.
+
+## How the atlas is made
+
+One file in `src/atlas/kinds` describes a kind of object:
+
+```ts
+{ id: 'moon', one: 'moon', many: 'Moons', dept: 'space', line, color,
+  measures: { size: { label, unit, log, of: row => row.d, /* words for largest and smallest */ } },
+  load: get => /* rows of the data files, as things with id, name and size */,
+  page: (thing, all) => ({ title, line, about, facts, unknown, near, film, scene, visit, src, how }) }
+```
+
+- `page` is a pure function of the data, so the browser, the tests and the build all produce the same page. `tests/unit/atlas.test.ts` builds all of them and checks links, units, broken values, ranks and comparisons.
+- `film` is a script like that of any other film. `scene` names one of four small stages (orbits, stars, nuclei, elements) or a laboratory of the platform. The film player does not know the difference.
+- `scripts/atlas-pages.mjs` runs after the build and writes one HTML file per object with its text, so that it can be read without JavaScript and found by search engines. It stops the build if a link leads nowhere. Each file names the root of the site in a `<base>` element, so the site still works from any folder.
+- `src/router.ts` joins two kinds of address: real ones for the atlas, and the older ones after `#` for everything else. The development server has no files for the atlas and uses `#/atlas/…`.
+
+To add a kind, write its file, add it to `src/atlas/index.ts`, and run `UPDATE=1 npx vitest run tests/unit/atlas.test.ts` to refresh the lists for search and menus. Data come from `scripts/assets/build_atlas.mjs` (NASA/JPL and ENDF) and `build_atlas_local.mjs` (files already in the project).
 
 ## Scientific integrity
 

@@ -4,7 +4,7 @@ import { LEVEL, TOPICS } from '@/topics'
 import { useRoute } from '@/router'
 import { useLearned } from '@/ui/Trail'
 import { Page } from '@/ui/Site'
-import { TopicCard } from './Topic'
+import { TopicCard } from '@/ui/TopicCard'
 
 export default function Topics() {
   const r = useRoute(), [q, setQ] = useState(''), [dept, setDept] = useState<DeptId | ''>((r.query.get('in') as DeptId) ?? ''), [level, setLevel] = useState(0), done = useLearned(), seen = TOPICS.filter(t => done.has(`topic.${t.id}`)).length

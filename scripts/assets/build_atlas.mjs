@@ -1,4 +1,4 @@
-// Data of the atlas: asteroids, comets and moons from NASA/JPL, half-lives from ENDF/B-VIII.0.
+// Data of the atlas: asteroids, comets and moons from NASA/JPL. The atomic nuclei come from build_nubase.mjs.
 // usage: node scripts/assets/build_atlas.mjs [folder for the downloads]      Prints what was left out and why.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -39,8 +39,3 @@ for (const r of elem) {
 }
 console.log(`moons: ${moons.length}; listed twice and used once: ${twice.join() || 'none'}; without a discoverer in the table: ${moons.filter(m => !m[14]).map(m => m[1]).join()}`)
 write('moon', 'NASA/JPL Solar System Dynamics: mean orbits, physical parameters and discovery circumstances of the planetary satellites. a km, i degrees to the plane named by frame (e ecliptic, L Laplace plane, q equator), P days, R km, GM km3/s2, rho g/cm3', ['planet', 'name', 'first', 'frame', 'a', 'e', 'i', 'P', 'R', 'dR', 'GM', 'dGM', 'rho', 'year', 'who'], moons)
-
-// ---- half-lives
-const H = JSON.parse(await get('half_life.json', 'https://raw.githubusercontent.com/openmc-dev/openmc/develop/openmc/data/half_life.json')), N = JSON.parse(fs.readFileSync('public/data/nuclides.json', 'utf8')), hl = []
-for (const [z, n] of N.nuclides) { const t = H[`${N.symbols[z].toLowerCase()}${z + n}`]; if (t) hl.push([z, n, num(t, 5)]) }
-write('half-lives', 'Half-lives in seconds of the ground states, from the ENDF/B-VIII.0 decay sublibrary as packaged by OpenMC. Z, N, seconds. A nucleus of natural abundance that is missing here is stable as far as anyone has seen', ['Z', 'N', 's'], hl)

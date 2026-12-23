@@ -11,7 +11,7 @@ import { address } from '@/router'
 import { useLearned } from '@/ui/Trail'
 import { Hero } from './Hero'
 import { OrbitToy } from './OrbitToy'
-import { TopicCard } from './Topic'
+import { TopicCard } from '@/ui/TopicCard'
 
 export const Shot = ({ id, alt = '', eager }: { id: string; alt?: string; eager?: boolean }) => <img src={`./shots/${id}.webp`} alt={alt} width="1080" height="720" loading={eager ? 'eager' : 'lazy'} decoding="async" />
 const GATE: Record<string, string> = { research: 'cell', physics: 'waves', space: 'blackhole', computing: 'complex' }

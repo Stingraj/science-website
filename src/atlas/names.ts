@@ -10,7 +10,7 @@ export const ATLAS: { id: string; one: string; many: string; dept: DeptId; color
   { id: 'constellation', one: 'constellation', many: 'Constellations', dept: 'space', color: '#7aa8ff', n: 88, line: 'The 88 figures that divide the whole sky. Their stars only look like neighbours.' },
   { id: 'mission', one: 'space mission', many: 'Space missions', dept: 'space', color: '#8a76f0', n: 15, line: 'Fifteen spacecraft on the paths they really flew.' },
   { id: 'element', one: 'element', many: 'Chemical elements', dept: 'research', color: '#7fe0c0', n: 118, line: 'The 118 elements that everything we know is made of.' },
-  { id: 'nucleus', one: 'nucleus', many: 'Atomic nuclei', dept: 'research', color: '#ff8a7a', n: 2938, line: 'Every kind of atomic nucleus in the tables of 2020, from heavy hydrogen to oganesson.' },
+  { id: 'nucleus', one: 'nucleus', many: 'Atomic nuclei', dept: 'research', color: '#ff8a7a', n: 3338, line: 'Every kind of atomic nucleus observed up to 2020, from heavy hydrogen to oganesson.' },
   { id: 'molecule', one: 'molecule of life', many: 'Molecules of life', dept: 'research', color: '#f7a8d8', n: 12, line: 'Proteins and DNA whose atoms have been located one by one.' },
 ]
 export const TOTAL = ATLAS.reduce((a, k) => a + k.n, 0)

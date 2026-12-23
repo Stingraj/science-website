@@ -2,7 +2,7 @@
 
 Explore everything. Understand anything. Discover more.
 
-SCIENCE is a scientific observatory that runs in a web browser: 68 laboratories where you can change an experiment, measure what happens, record it and compare, and 100 short films in which a moving camera explains what you see. There is nothing to install and no server. Projects stay on your device until you export or share them.
+SCIENCE is a scientific observatory that runs in a web browser: 68 laboratories where you can change an experiment, measure what happens, record it and compare, 100 short films in which a moving camera explains what you see, and an atlas of 15,174 real objects with a page and a flight for each. There is nothing to install and no server. Projects stay on your device until you export or share them.
 
 | Department | Laboratories | A few of them |
 | --- | --- | --- |
@@ -16,6 +16,12 @@ SCIENCE is a scientific observatory that runs in a web browser: 68 laboratories 
 A film is not a recording. The laboratory runs live while a camera is flown through it and a narrator says what to look at. The numbers in the narration are read from the running experiment. You can stop anywhere, turn the scene, open the laboratory at that moment, or read the whole film as text. Each one ends by handing you the controls and asking a question. [docs/TOPICS.md](docs/TOPICS.md) lists all hundred.
 
 Every shot of every film is played by a test. In 218 of the 507 shots the test also checks what the narrator claims against the instruments. The other 289 state facts that no instrument in the scene can show; those were read against sources in a separate review.
+
+## The atlas
+
+From atomic nuclei to giant stars: planets, moons, asteroids, comets, planets of other stars, named stars, constellations, space missions, elements, nuclei and molecules of life. Each object has its own address, such as `/atlas/moon/io.html`, with a short flight around it, its measured values beside those of its kind, its neighbours and its source. A map shows everything by size, and lists can be searched, sorted and saved.
+
+No page was written by hand. A program builds sentences, charts and camera moves from published tables, and every page is checked by calculation. What the tables do not say is listed as unknown; planets of other stars are drawn as plain balls because nobody has seen them. How it is made: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#how-the-atlas-is-made).
 
 ## Evidence
 
@@ -55,7 +61,7 @@ The first command checks the calculations. The second drives the finished site i
 
 ## Put it online
 
-`npm run build` writes a static site to `dist/`. Any static host can serve it, from the root or a sub-folder.
+`npm run build` writes a static site to `dist/`, about 15,700 files with one page for each object of the atlas. Any static host can serve it, from the root or a sub-folder. Set `SITE_URL=https://your.address` to get a sitemap and full addresses for search engines; on Vercel this happens by itself.
 
 - **Vercel, Netlify, Cloudflare Pages:** build command `npm run pyodide:vendor && npm run build`, output folder `dist`.
 - **Your own server:** copy `dist/`. Serve `.wasm` as `application/wasm`, use HTTPS, and compress text and WebAssembly files.

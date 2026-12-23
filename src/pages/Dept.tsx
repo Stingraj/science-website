@@ -10,7 +10,7 @@ import { whole } from '@/atlas/text'
 import { address } from '@/router'
 import '@/styles/atlas.css'
 import { Shot } from './Home'
-import { TopicCard } from './Topic'
+import { TopicCard } from '@/ui/TopicCard'
 
 const LEAD: Record<string, [string, string, string]> = { research: ['cell', 'power-stations', 'A cell, cut open'], physics: ['waves', 'young-s-double-slit', 'Light through two slits'], space: ['blackhole', 'edge-on-as-in-the-cinema', 'Light bent around a black hole'], computing: ['complex', 'peaks-pits-and-whirls', 'A function of complex numbers'] }
 /** Work that belongs to a department but cannot run yet. Said plainly instead of shown as a button that does nothing. */

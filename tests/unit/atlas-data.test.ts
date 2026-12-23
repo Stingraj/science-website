@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 type T = { fields: string[]; rows: (string | number | null)[][] }
 const load = (n: string) => { const j = JSON.parse(readFileSync(`public/data/atlas/${n}.json`, 'utf8')) as T; return j.rows.map(r => { expect(r.length).toBe(j.fields.length); return Object.fromEntries(j.fields.map((k, i) => [k, r[i]])) as Record<string, any> }) }
-const ast = load('asteroid'), com = load('comet'), moon = load('moon'), hl = load('half-lives')
+const ast = load('asteroid'), com = load('comet'), moon = load('moon'), hl = load('nuclides')
 
 describe('the data of the atlas', () => {
   it('has the asteroids it promises', () => {
@@ -22,6 +22,7 @@ describe('the data of the atlas', () => {
     const GM: Record<string, number> = { Earth: 403503, Mars: 42828, Jupiter: 126686532, Saturn: 37931206, Uranus: 5793951, Neptune: 6835100, Pluto: 975.5 }, off = moon.filter(m => Math.abs((2 * Math.PI * Math.sqrt(m.a ** 3 / GM[m.planet])) / 86400 / m.P - 1) > 0.03).map(m => m.name)
     /* The table gives Styx a mean orbit that does not fit its period by 6%. The atlas shows both and says so. */ expect(off).toEqual(['Styx'])
   })
-  it('has the half-lives people know', () => { const h = (z: number, n: number) => hl.find(q => q.Z === z && q.N === n)?.s, y = 31556926; expect(h(6, 8) / y).toBeCloseTo(5700, -2); expect(h(92, 146) / y / 1e9).toBeCloseTo(4.468, 1); expect(h(86, 136) / 86400).toBeCloseTo(3.82, 1); expect(h(6, 6)).toBeUndefined(); expect(h(82, 126)).toBeUndefined() })
-  it('agrees with the half-lives already used in the nucleus laboratory', async () => { const { CHAINS } = await import('@/science/nuclei'); const bad: string[] = []; for (const c of Object.values(CHAINS)) for (const [z, n, t] of c.links) { const h = hl.find(q => q.Z === z && q.N === n)?.s; if (Number.isFinite(t) ? !h || Math.abs(h / t - 1) > 0.05 : h !== undefined) bad.push(`${z}-${z + n}: ${t} against ${h}`) } /* The chain passes through an excited state of protactinium-234 that lives 70 seconds. The ground state lives 6.7 hours. */ expect(bad).toEqual(['91-234: 69.54 against 24120']) })
+  it('has the half-lives people know', () => { const h = (z: number, n: number) => hl.find(q => q.Z === z && q.N === n)?.s, y = 31556926; expect(h(6, 8) / y).toBeCloseTo(5700, -2); expect(h(92, 146) / y / 1e9).toBeCloseTo(4.463, 2); expect(h(86, 136) / 86400).toBeCloseTo(3.82, 1); for (const [z, n] of [[6, 6], [82, 126], [82, 122], [74, 112]]) expect(hl.find(q => q.Z === z && q.N === n)!.how).toBe('s') })
+  it('has a full table of nuclei', () => { expect(hl.length).toBe(3338); expect(new Set(hl.map(q => `${q.Z}-${q.N}`)).size).toBe(hl.length); expect(hl.filter(q => q.how === 's').length).toBe(252); const sum: Record<number, number> = { 1: 99.9855 /* ordinary hydrogen, a lone proton, has no page of its own */ }; for (const q of hl) if (q.ab) sum[q.Z] = (sum[q.Z] ?? 0) + q.ab; for (const [z, v] of Object.entries(sum)) expect(Math.abs(v - 100), z).toBeLessThan(0.06) })
+  it('agrees with the half-lives already used in the nucleus laboratory', async () => { const { CHAINS } = await import('@/science/nuclei'); const bad: string[] = []; for (const c of Object.values(CHAINS)) for (const [z, n, t] of c.links) { const h = hl.find(q => q.Z === z && q.N === n)?.s; if (Number.isFinite(t) ? !h || Math.abs(h / t - 1) > 0.05 : h !== undefined && h !== null) bad.push(`${z}-${z + n}: ${t} against ${h}`) } /* The chain passes through an excited state of protactinium-234 that lives 70 seconds. The ground state lives 6.7 hours. */ expect(bad).toEqual(['91-234: 69.54 against 24120']) })
 })

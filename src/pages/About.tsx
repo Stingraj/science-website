@@ -1,3 +1,6 @@
+import { TOTAL } from '@/atlas/names'
+import { whole } from '@/atlas/text'
+import { address } from '@/router'
 import { Fragment, useEffect, useState } from 'react'
 import { DEPARTMENTS, LABS, type LabEntry } from '@/catalog'
 import { EVIDENCE, type Evidence } from '@/core/experiment'
@@ -17,7 +20,7 @@ function Labels() {
 }
 
 function Status() {
-  return <><h1>What works and what does not</h1><p className="lead">{LABS.length} laboratories and <a href="#/topics">100 films</a> run today, in your browser, without an account. This page lists the gaps.</p>
+  return <><h1>What works and what does not</h1><p className="lead">{LABS.length} laboratories and <a href="#/topics">100 films</a> run today, in your browser, without an account, together with an <a href={address('/atlas')}>atlas of {whole(TOTAL)} real things</a>. This page lists the gaps.</p>
     {DEPARTMENTS.map(d => <section key={d.id} className="st-dept" style={{ '--accent': d.accent } as React.CSSProperties}><h2>{d.name}</h2><p>{LABS.filter(l => l.dept === d.id).map((l: LabEntry, i, a) => <Fragment key={l.id}><a href={`#/lab/${l.id}`}>{l.title}</a>{i < a.length - 1 ? ', ' : ''}</Fragment>)}</p></section>)}
     <h2>Not built</h2><dl className="gap-list">
       <div><dt>AI Research Studio</dt><dd>It needs a language model, an account to pay for it, and a server to hold the key. None of these exist yet, so there is no button for it. No text in SCIENCE is written by an AI on request.</dd></div>
@@ -28,7 +31,8 @@ function Status() {
       <div><dt>Review by specialists</dt><dd>None yet. The calculations are tested against published results, and the texts were written with the help of an AI assistant. If you find a mistake, trust your textbook.</dd></div>
       <div><dt>Engineering files</dt><dd>Models leave as STL and GLB. STEP files, which carry exact CAD surfaces, cannot be read or written.</dd></div>
       <div><dt>Anatomy</dt><dd>One adult male body model. It does not show how much people differ.</dd></div>
-      <div><dt>Small bodies</dt><dd>Asteroid and comet orbits stay within 0.004 au of NASA/JPL Horizons. That is good for seeing where they are and not for pointing a telescope.</dd></div>
+      <div><dt>The atlas</dt><dd>Its pages are put together by a program from published tables, and tables contain mistakes and grow old. The planets of other stars are as listed in 2023. Orbits of asteroids and comets in the atlas are those of one date, drawn as unchanging ellipses. Moons run on average paths, and where they stand on them today is not shown.</dd></div>
+      <div><dt>Small bodies in the Solar System laboratory</dt><dd>Asteroid and comet orbits stay within 0.004 au of NASA/JPL Horizons. That is good for seeing where they are and not for pointing a telescope.</dd></div>
       <div><dt>Phones</dt><dd>All laboratories open on a phone. The notebook and the Data Bench are easier on a larger screen.</dd></div></dl></>
 }
 

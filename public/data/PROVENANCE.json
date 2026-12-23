@@ -132,12 +132,12 @@
     "kind": "measured",
     "transform": "Three tables joined by name. One doubled row (Puck) used once, two misspelled names corrected (Megaclite, Philophrosyne)."
   },
-  "atlas/half-lives.json": {
-    "source": "ENDF/B-VIII.0 decay sublibrary (Brown et al. 2018), as packaged by OpenMC",
-    "url": "https://github.com/openmc-dev/openmc/blob/develop/openmc/data/half_life.json",
-    "license": "MIT (OpenMC); evaluated data by CSEWG, freely distributed",
+  "atlas/nuclides.json": {
+    "source": "NUBASE2020 (Kondev, Wang, Huang, Naimi, Audi 2021), table nubase_1.mas20 as kept by the nuclearmasses project",
+    "url": "https://doi.org/10.1088/1674-1137/abddae",
+    "license": "CC BY 3.0",
     "kind": "evaluated",
-    "transform": "Ground states of the nuclides in nuclides.json; 5 digits."
+    "transform": "Ground states only: mass excess, half-life or limit, share in nature, year of discovery, ways of decay. 218 nuclei never observed are kept only for their estimated masses. A few slips of the text file are corrected in scripts/assets/build_nubase.mjs, where each is named."
   },
   "atlas/protein.json": {
     "source": "Protein Data Bank entries kept in pdb/",
