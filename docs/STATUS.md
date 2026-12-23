@@ -151,9 +151,9 @@ Not checked: real voices, real phones, Safari and Firefox.
 
 ## Test address
 
-A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. It serves commit `e9c061b`, the reviewed version with the hundred films. On 23 December 2026, 155 of its files were compared with the tested build and were identical. The list of films and two films, other worlds and the core of the Earth, were opened there in Chromium and ran without errors. The home page, three laboratories and a Python notebook were opened there earlier, with commit `dbb9453`.
+A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. It serves commit `fc24c86`, the reviewed version with the atlas. On 23 December 2026, 102 of its files, picked at random and including 45 pages of the atlas, were compared with the build made here from the same commit and were identical. The entrance of the atlas, the pages of TRAPPIST-1 e and uranium-238, and the film on other worlds were opened there in Chromium and ran without errors. The sitemap lists 15,587 addresses. Other films were opened there with the version before. The home page, three laboratories and a Python notebook were opened there earlier, with commit `dbb9453`.
 
-Vercel protects the address against robots. When an automated browser opened many pages in quick succession, Vercel put a security check in front of the site for that browser for some minutes. Whether many people behind one connection, such as a school, could meet the same check has not been tested.
+Vercel protects the address against robots. When an automated browser opened many pages in quick succession, Vercel put a security check in front of the site for that browser for some minutes. It happened again after a hundred file requests and two pages, and was over ten minutes later. Whether many people behind one connection, such as a school, could meet the same check has not been tested.
 
 Every push to the working branch also makes a preview, which asks for a Vercel login. The preview of commit `ca1cc3a` served the same files as the tested build (page, embed client and Python file list compared by fingerprint).
 
@@ -167,6 +167,9 @@ Measured on the build machine without network delay, so read the kilobytes, not 
 | Topics, one hundred films | 1.4 MB | 0.4 s |
 | A film, orbits | 0.8 MB | 1.9 s |
 | Department | 0.91 MB | 0.4 s |
+| Atlas, with the map of all sizes | 0.46 MB | 0.4 s |
+| A list in the atlas, moons; asteroids | 0.31; 0.64 MB | 0.4 s |
+| An object with its flight: a nucleus; a planet of another star; an asteroid | 0.75; 1.8; 2.2 MB | 0.1 to 1.9 s |
 | Workspace | 0.22 MB | 0.4 s |
 | Gravity | 0.46 MB | 0.4 s |
 | Molecules, with RDKit | 3.7 MB | 1.6 s |
