@@ -82,7 +82,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
     <ParamPanel defs={exp.params} params={params} set={change} />
     {lab?.Panel && <lab.Panel />}
     {lab?.files && <label className="btn file"><Icon name="folder" /><span>{lab.files.label}</span><input type="file" accept={lab.files.accept} onChange={e => { void open(e.target.files?.[0]); e.target.value = '' }} /></label>}
-    {!!lab?.actions?.length && <div className="actions">{lab.actions.map(a => <Btn key={a.label} small title={a.help} onClick={() => { attempt(a.run); eng?.wake(); poll() }}>{a.label}</Btn>)}</div>}
+    {!!lab?.actions?.some(a => a.when?.() ?? true) && <div className="actions">{lab.actions.filter(a => a.when?.() ?? true).map(a => <Btn key={a.label} small title={a.help} onClick={() => { attempt(a.run); eng?.wake(); poll() }}>{a.label}</Btn>)}</div>}
   </div>
   const readings = <div className="dock-body">
     {info && <section className="picked"><header><h3>{info.title}</h3><Btn icon="close" small aria-label="Clear selection" onClick={() => setInfo(null)} /></header>{info.subtitle && <p className="sub">{info.subtitle}</p>}{info.text && <p>{info.text}</p>}{info.rows && <dl>{info.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}{info.link && <a href={info.link.url} {...(info.link.url.startsWith('#') ? {} : { target: '_blank', rel: 'noreferrer' })}>{info.link.text}</a>}</section>}

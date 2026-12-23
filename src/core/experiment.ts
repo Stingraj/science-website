@@ -48,7 +48,7 @@ export interface LabInstance {
   reset?(): void
   readouts?(): Readout[]
   charts?: ChartDef[]
-  actions?: { label: string; run: () => void; help?: string }[]
+  actions?: { label: string; run: () => void; help?: string; when?: () => boolean }[]
   downloads?: Download[]
   files?: { accept: string; label: string; load: (name: string, text: string) => void | Promise<void> }
   /** Metres per scene unit, so the scale ruler can follow the camera. */

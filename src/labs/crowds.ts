@@ -1,0 +1,39 @@
+import * as THREE from 'three'
+import type { Experiment } from '@/core/experiment'
+import { line, setSphere, spheres } from '@/core/viz'
+import { glass, put, solid } from '@/core/views'
+import { rng } from '@/science/rng'
+import { expected, gather, places, Trap, type Kind } from '@/science/thermal'
+
+const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), K = 14, STEP = 0.34, SEE = 9
+/** Where place i of shelf k sits: rows of a triangle. */
+const seat = (i: number, k: number): [number, number] => { let row = 0, r = i; while (r > row) { r -= row + 1; row++ } const s = 0.3; return [(r - row / 2) * s, (row - (2 * k) / 3) * s * 0.87] }
+export default {
+  params: [
+    { key: 'kind', label: 'What is in the trap', type: 'select', value: 'fermions', group: 'Crowd', options: [['fermions', 'Fermions: never two in one place'], ['bosons', 'Bosons: they like company'], ['marbles', 'Marbles: they do not care']] },
+    { key: 'N', label: 'How many', type: 'range', value: 35, min: 5, max: 84, step: 1, group: 'Crowd' },
+    { key: 'T', label: 'Temperature', symbol: 'T', type: 'range', value: 3, min: 0.05, max: 6, step: 0.05, unit: 'steps', group: 'Crowd', help: 'Measured in steps from one shelf to the next.' },
+  ],
+  presets: [{ name: 'Fermions, warm', set: { kind: 'fermions', N: 35, T: 3 } }, { name: 'Fermions, cold', set: { kind: 'fermions', N: 35, T: 0.05 } }, { name: 'Bosons, warm', set: { kind: 'bosons', N: 60, T: 5 } }, { name: 'Bosons gather', set: { kind: 'bosons', N: 60, T: 1.2 } }, { name: 'Marbles, cold', set: { kind: 'marbles', N: 60, T: 1.2 } }],
+  autoplay: true, speeds: [0.5, 1, 2, 4],
+  method: { version: '1.0', engine: 'SCIENCE crowds', numerics: 'Random steps (Metropolis) between the places of a round trap. The chances to move are those of quantum theory for each kind of particle. The dashed line is the exact expectation for a crowd whose size is right on average.', evidence: ['simulated'], evidenceNote: 'Computed. The gathering of bosons was first made in a gas in 1995, with atoms of rubidium.', assumptions: ['The particles do not push or pull each other.', 'The trap is round, so shelf number k has (k + 1)(k + 2)/2 places.', 'Fermions all have the same spin.'], limitations: ['The balls are drawn at places on a shelf. In truth each place is a wave that fills the trap.', 'With so few particles the gathering is gradual. With millions it sets in sharply.', 'Shelves above the fourteenth are left out, which matters only at the highest temperatures.'], references: [{ text: 'Pauli 1925, Über den Zusammenhang des Abschlusses der Elektronengruppen im Atom mit der Komplexstruktur der Spektren, Zeitschrift für Physik 31, 765', url: 'https://doi.org/10.1007/BF02980631' }, { text: 'Bose 1924, Plancks Gesetz und Lichtquantenhypothese, Zeitschrift für Physik 26, 178', url: 'https://doi.org/10.1007/BF01327326' }, { text: 'Anderson, Ensher, Matthews, Wieman and Cornell 1995, Observation of Bose–Einstein condensation in a dilute atomic vapor, Science 269, 198', url: 'https://doi.org/10.1126/science.269.5221.198' }] },
+  create({ engine: e, params: p, seed }) {
+    e.studio(0.65, 1.3); e.background('#0a1430', '#03060f'); e.setBloom(0.35, 0.6, 0.6); e.fit(2.05, V(0.2, 1.4, 0), V(0.35, 0.35, 1), 0)
+    const holes: number[] = [], S: { k: number; at: THREE.Vector3 }[] = []; for (let k = 0; k < K; k++) for (let i = 0; i < places(k); i++) { const [x, z] = seat(i, k); S.push({ k, at: V(x, k * STEP, z) }) }
+    for (let k = 0; k < SEE; k++) { const r = 0.24 + 0.2 * k, d = put(e.root, solid(new THREE.CylinderGeometry(r, r, 0.018, 72), glass('#5b7fc4', 0.16)), 0, k * STEP - 0.07, 0); d.name = `Shelf ${k + 1}` } for (const s of S) if (s.k < SEE) for (let q = 0; q < 12; q++) { const a = (q / 12) * 6.283, b = ((q + 1) / 12) * 6.283; holes.push(s.at.x + 0.085 * Math.cos(a), s.at.y - 0.055, s.at.z + 0.085 * Math.sin(a), s.at.x + 0.085 * Math.cos(b), s.at.y - 0.055, s.at.z + 0.085 * Math.sin(b)) }
+    e.root.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(holes, 3)), new THREE.LineBasicMaterial({ color: 0x9cc4ff, transparent: true, opacity: 0.35 })))
+    const M = spheres(84, 3, { emissive: '#ffffff', emissiveIntensity: 0.05 }); e.root.add(M); const COL: Record<Kind, THREE.Color> = { fermions: new THREE.Color('#7fe9ff'), bosons: new THREE.Color('#ffb347'), marbles: new THREE.Color('#b9c6e6') }, base = e.label('Lowest shelf', V(0.42, -0.06, 0.2), { cls: 'axis' }), edge = e.label('Filled up to here', V(-1.2, 0, 0), { priority: 6 }), rise = line([2.15, -0.1, 0, 2.15, (SEE - 1) * STEP + 0.2, 0], '#9cc4ff', 1.4, { opacity: 0.6 }); e.root.add(rise); e.label('Energy', V(2.05, (SEE - 1) * STEP + 0.38, 0), { cls: 'axis' })
+    let trap: Trap, R = rng(seed), P: THREE.Vector3[] = [], goal: THREE.Vector3[] = [], avg = new Float64Array(K), rounds = 0, ex: number[] = []
+    const target = () => { const seen = new Map<number, number>(); goal = Array.from(trap.at, s => { const c = seen.get(s) ?? 0; seen.set(s, c + 1); const o = S[s]; if (p.kind === 'fermions' || c === 0) return o.at; const a = c * 2.399963, r = 0.034 * Math.sqrt(c); return V(o.at.x + r * Math.cos(a), o.at.y + 0.012 * c, o.at.z + r * Math.sin(a)) }) }
+    const fermi = () => { let k = 0, c = 0; while (c + places(k) < p.N) c += places(k++); return k }, look = () => { edge.visible = p.kind === 'fermions' && p.T < 0.3; (edge.at as THREE.Vector3).set(-0.35 - 0.2 * fermi(), fermi() * STEP, 0); base.set(p.kind === 'bosons' && p.T < gather(p.N) * 0.7 ? 'The crowd gathers here' : 'Lowest shelf') }, tally = () => { rounds++; for (let k = 0; k < K; k++) avg[k] += (trap.on(k) - avg[k]) / rounds }
+    const fresh = (settle: boolean) => { R = rng(seed * 19 + 7); trap = new Trap(p.kind, p.N, K, R); trap.step(p.T, settle ? 400000 : 0); avg = new Float64Array(K); rounds = 0; ex = expected(p.kind, p.N, K, p.T); tally(); target(); P = goal.map(g => g.clone()); for (let i = 0; i < 84; i++) { setSphere(M, i, 0, -50, 0, 1e-4); M.setColorAt(i, COL[p.kind as Kind]) } M.instanceColor!.needsUpdate = true; look(); place() }
+    const place = () => { for (let i = 0; i < P.length; i++) setSphere(M, i, P[i].x, P[i].y, P[i].z, P[i].y > (SEE - 0.5) * STEP ? 1e-4 : 0.075); M.instanceMatrix.needsUpdate = true }; fresh(true); let due = 0
+    return {
+      update(dt) { due += dt; if (due > 0.22) { due = 0; trap.step(p.T, 4000); tally(); target() } const f = 1 - Math.exp(-dt * 9); for (let i = 0; i < P.length; i++) P[i].lerp(goal[i], f); place() },
+      param(k) { if (k === 'T') { ex = expected(p.kind, p.N, K, p.T); avg.fill(0); rounds = 0; look() } else fresh(true) }, reset: () => fresh(true),
+      spot: s => (s === 'Lowest shelf' ? { at: V(0, 0.1, 0), r: 0.6 } : s === 'Edge' ? { at: V(0, fermi() * STEP, 0), r: 1.1 } : null),
+      readouts: () => [{ key: 'low', label: 'On the lowest shelf', value: trap.on(0) }, { key: 'avg', label: 'On the lowest shelf, on average', value: avg[0], digits: 3 }, { key: 'law', label: 'Theory expects there', value: ex[0], digits: 3 }, { key: 'E', label: 'Average height', value: trap.energy(), unit: 'steps', digits: 3 }, { key: 'top', label: 'Highest shelf in use', value: Math.max(...Array.from(trap.at, s => S[s].k)) + 1 }, ...(p.kind === 'bosons' ? [{ key: 'Tc', label: 'They gather below about', value: gather(p.N), unit: 'steps', digits: 3 }] : []), ...(p.kind === 'fermions' ? [{ key: 'most', label: 'Most found in one place', value: Math.max(...trap.n) }] : [])],
+      charts: [{ id: 'shelf', title: 'How many on each shelf', x: 'shelf', y: 'particles', xMin: 0.5, xMax: K + 0.5, yMin: 0, series: () => { const x = Array.from({ length: K }, (_, k) => k + 1); return [{ name: 'Average so far', x, y: Array.from(avg), kind: 'bars' }, { name: 'Theory', x, y: ex, dash: true }] } }],
+    }
+  },
+} satisfies Experiment

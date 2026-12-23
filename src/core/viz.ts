@@ -9,6 +9,7 @@ const ramps: Record<string, string[]> = {
   viridis: ['#440154', '#482878', '#3e4989', '#31688e', '#26828e', '#1f9e89', '#35b779', '#6ece58', '#b5de2b', '#fde725'],
   inferno: ['#000004', '#1b0c41', '#4a0c6b', '#781c6d', '#a52c60', '#cf4446', '#ed6925', '#fb9b06', '#f7d13d', '#fcffa4'],
   ice: ['#040a1c', '#0a1f45', '#0e3d73', '#11649c', '#1b8dbf', '#39b4d8', '#74d3ea', '#b0eaf5', '#e4fbff'],
+  calm: ['#a9f3ff', '#4fbdf0', '#2f7fd0', '#2c5bA0', '#2b437c', '#5b4a8c', '#a65484', '#ee7f6c', '#ffd3a3'],
   diverge: ['#7fe3ff', '#2aa7d8', '#1b6296', '#122f52', '#0c1426', '#4a2140', '#99385c', '#e06a6a', '#ffc09a'],
 }
 export type Ramp = keyof typeof ramps | string
