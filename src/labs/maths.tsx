@@ -3,7 +3,8 @@ import type { PageLab, PageProps } from '@/ui/LabPage'
 import { compile, toSymPy } from '@/science/expr'
 import { python } from '@/core/python'
 import { fmt } from '@/core/units'
-import { Btn, Field, Loading, Tex } from '@/ui/kit'
+import { Btn, Field, Loading } from '@/ui/kit'
+import { Tex } from '@/ui/text'
 import { Plot } from '@/ui/Plot'
 
 interface State { task: string; expr: string; by: string; a: string; b: string; n: number; ode: string; ics: string; m: string }

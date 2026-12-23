@@ -4,9 +4,7 @@ import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js'
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
 import type { UniverseEngine } from './engine'
 
-export const PALETTE = ['#19a7c7', '#d07a1e', '#8a76f0', '#8c9a2a', '#d8588a', '#4f86f7']
-/** Brighter siblings of the chart palette for luminous 3D marks. Same order, same meaning. */
-export const GLOW = ['#4fe0ff', '#ffb05c', '#b5a5ff', '#d3e06a', '#ff8fbb', '#8db4ff']
+export { PALETTE, GLOW } from './colors'
 const ramps: Record<string, string[]> = {
   viridis: ['#440154', '#482878', '#3e4989', '#31688e', '#26828e', '#1f9e89', '#35b779', '#6ece58', '#b5de2b', '#fde725'],
   inferno: ['#000004', '#1b0c41', '#4a0c6b', '#781c6d', '#a52c60', '#cf4446', '#ed6925', '#fb9b06', '#f7d13d', '#fcffa4'],

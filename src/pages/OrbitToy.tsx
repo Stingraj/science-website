@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NBody } from '@/science/nbody'
 import { elements } from '@/science/orbital'
-import { shareURL } from '@/core/export'
+import { shareURL } from '@/core/files'
 
 /** A working two- or three-body experiment, solved with the same integrator as the Gravity Experiment. */
 export function OrbitToy() {

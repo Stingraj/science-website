@@ -5,7 +5,8 @@ import { dists, histogram, mannWhitney, mean, quantile, sd, welch } from '@/scie
 import { compile, differentiate } from '@/science/expr'
 import { rng } from '@/science/rng'
 import { fmt } from '@/core/units'
-import { Btn, Field, Tabs, Tex } from '@/ui/kit'
+import { Btn, Field, Tabs } from '@/ui/kit'
+import { Tex } from '@/ui/text'
 import { Plot } from '@/ui/Plot'
 import type { SavedSeries } from '@/workspace/store'
 

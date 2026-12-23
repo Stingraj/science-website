@@ -1,8 +1,8 @@
 import { useId, useMemo, useRef, useState } from 'react'
-import { PALETTE } from '@/core/viz'
+import { PALETTE } from '@/core/colors'
 import type { Series } from '@/core/experiment'
 import { fmt, sup } from '@/core/units'
-import { save, seriesCSV, slug } from '@/core/export'
+import { save, seriesCSV, slug } from '@/core/files'
 import { Icon, Sub } from './kit'
 
 export interface PlotProps { title: string; x: string; y: string; series: Series[]; height?: number; xLog?: boolean; yLog?: boolean; xMin?: number; xMax?: number; yMin?: number; yMax?: number; mark?: number | null; note?: string; compact?: boolean; bands?: { x: ArrayLike<number>; lo: ArrayLike<number>; hi: ArrayLike<number>; name: string }[]; cats?: string[]; onPoint?: (s: number, i: number) => void; hideTitle?: boolean }

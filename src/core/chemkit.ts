@@ -15,6 +15,10 @@ export async function embed(smiles: string, name: string, seed = 42, conformers 
   const bonds = Array.from({ length: q.getAllBonds() }, (_, i) => [q.getBondAtom(0, i), q.getBondAtom(1, i), q.getBondOrder(i) || 1] as [number, number, number])
   return { structure: { atoms, bonds, residues: [], chains: [], title: name, format: 'SMILES' }, energy0: best.e0, energy: best.e, smiles, formula: f.formula, weight: f.relativeWeight }
 }
+/** The canonical SMILES of a MOL or SDF record, or null when RDKit cannot read it. Hydrogens drawn as atoms become implicit. */
+export async function smilesOf(molfile: string) { const R = await rdkit(); let m; try { m = R.get_mol(molfile.split('$$$$')[0]) } catch { return null } try { return m?.is_valid() ? (m.get_smiles() as string) : null } finally { m?.delete() } }
+/** Molecular formula in Hill order: carbon, hydrogen, then the rest by name. */
+export function hill(atoms: { el: string }[]) { const n: Record<string, number> = {}; for (const a of atoms) n[a.el] = (n[a.el] ?? 0) + 1; const k = Object.keys(n).sort(), first = n.C ? ['C', 'H'].filter(q => n[q]) : []; return [...first, ...k.filter(q => !first.includes(q))].map(q => q + (n[q] > 1 ? n[q] : '')).join('') }
 export interface Descriptors { mw: number; exact: number; logP: number; tpsa: number; hbd: number; hba: number; rot: number; rings: number; fsp3: number; inchikey: string; inchi: string; svg: string; canonical: string }
 export async function describe(smiles: string, match?: string): Promise<Descriptors> {
   const R = await rdkit(), m = R.get_mol(smiles); if (!m || !m.is_valid()) { m?.delete(); throw new Error('RDKit could not read this structure') }

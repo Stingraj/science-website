@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { PALETTE } from '@/core/viz'
+import { PALETTE } from '@/core/colors'
 import type { ParamDef } from '@/core/experiment'
 import { fmt } from '@/core/units'
 import { go, useRoute } from '@/router'

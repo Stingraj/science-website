@@ -38,7 +38,7 @@ function Credits() {
   return <><h1>Built on other people’s work</h1><p className="lead">SCIENCE rests on open data and open-source software. These are the people and projects behind it, with the terms they set.</p>
     <h2>Data, models and pictures</h2><div className="cmp-scroll"><table className="cred"><thead><tr><th scope="col">Used here</th><th scope="col">Source</th><th scope="col">Terms</th><th scope="col">What was changed</th></tr></thead><tbody>{Object.entries(d).map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td><a href={v.url} target="_blank" rel="noreferrer">{v.source}</a></td><td>{v.license}</td><td>{v.transform}</td></tr>)}</tbody></table></div>
     <p>BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. NASA material is used under its media guidelines, and NASA does not endorse this product.</p>
-    <h2>Software</h2>{list(direct)}<h3>Python in the browser</h3>{list(py)}<details><summary>{rest.length} smaller packages these depend on</summary>{list(rest)}</details><p><a href="./THIRD_PARTY_LICENSES.txt" target="_blank">Read the full licence texts</a></p></>
+    <h2>Software</h2>{list(direct)}<h3>Python in the browser</h3>{list(py)}<details><summary>{rest.length} smaller packages these depend on</summary>{list(rest)}</details><p><a className="btn" href="./THIRD_PARTY_LICENSES.txt" target="_blank">Read the full licence texts</a></p></>
 }
 
 function Connect() {

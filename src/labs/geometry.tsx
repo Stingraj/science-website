@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { PageLab, PageProps } from '@/ui/LabPage'
 import { solveTriangle, triangle, type P } from '@/science/triangle'
 import { fmt } from '@/core/units'
-import { Btn, Field, Tabs, Tex } from '@/ui/kit'
+import { Btn, Field, Tabs } from '@/ui/kit'
+import { Tex } from '@/ui/text'
 import { Plot } from '@/ui/Plot'
 
 interface State { tab: string; A: P; B: P; C: P; show: string[]; th: number; known: Record<string, string> }
