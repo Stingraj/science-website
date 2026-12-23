@@ -19,12 +19,13 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 - **No real graphics card.** Tests draw in software. Looks were judged from screenshots; smoothness on real devices is unmeasured.
 - **Phones are emulated**, not real.
 - **Accessibility was checked by machine** (axe-core, WCAG 2.2 A and AA rules, 28 pages) and with the keyboard. Nobody has used it with a screen reader.
-- **No specialist has reviewed the science.** It was checked against published numbers and other software, as listed below.
+- **No specialist has reviewed the science.** It was checked against published numbers and other software, as listed below. The films' texts were written with the help of an AI assistant. All 137 papers they and the laboratories cite were looked up in the Crossref register, and author, year and title or journal match. Twelve of the hundred web links were opened. The papers themselves were not reread against each sentence.
 
 ## Acceptance criteria
 
 | Criterion | State | Evidence |
 | --- | --- | --- |
+| One hundred films | Works | `films`: every shot of every film is played and what the narrator claims is read from the instruments. Playing, stopping, jumping, taking the camera, captions, shot list, embedding, reduced motion |
 | Four department entrances | Works | `features`: every link leads somewhere. `access`, `phone` |
 | Unified workspace | Works | `workspace`: record, describe, reproduce, compare, report, export, delete, import |
 | Five showcase experiences | Works | Solar System, molecules, cell, gravity and graphs, in `labs`, `exports`, `access`, `phone` |
@@ -60,6 +61,15 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 | Spacecraft paths | 360 positions from JPL Horizons that were not used to make the file; published encounter distances; planet positions from Astronomy Engine | Within 3000 km inside Earth's orbit and 0.002% of the distance beyond. Voyager 2 passes Neptune at 29,241 km. Parker's record speed falls on 24 December 2024 |
 | Asteroids and comets | 150 positions from JPL Horizons, 1600 to 2300 | Within 0.004 au. Halley returns in July 2061 |
 | Black hole | Light deflection in general relativity | Agrees |
+| Nerve | The speed Hodgkin and Huxley calculated for a squid axon in 1952, 18.8 m/s; they measured 21.2 | Between 18.0 and 19.6 m/s |
+| Rainbow | Descartes' angle from the measured refractive index of water | 42.4° for red, 40.5° for violet; the second bow 50.3° and 53.6° |
+| Earth's shadow and eclipses | NASA's place of greatest eclipse on 2 August 2027, 25.5° N 33.2° E; the total lunar eclipse of 31 December 2028 | Within half a degree; the right hour |
+| Earthquake waves | Travel times to 60° and through the centre; the shadow behind the core | P 10.1, S 18.4 and P through the centre 20.2 minutes, each within half a minute; the shadow begins between 95° and 105° |
+| Crystals | Neighbour distances; X-ray peak angles of salt | 2.82 Å in salt; first strong peak at 31.7° |
+| Drums | Zeros of Bessel functions | Second note 1.593 times the first |
+| Atomic nuclei | The 2020 Atomic Mass Evaluation | Iron-56 8.79 MeV a nucleon; 51.7 MeV along the uranium chain |
+| Expanding universe | Age from the Planck satellite's values | 13.8 billion years |
+| Relativity | Exact formulas for time, colour and direction | Agree |
 | Statistics | R and SciPy | Welch, ANOVA, regression and Mann–Whitney agree |
 | Sequences | Biopython; protein P01308 | Same scores; insulin found |
 | Neural network | Finite differences | Gradients agree |
@@ -85,7 +95,7 @@ The layout does not jump while loading (shift at most 0.005).
 | Feature | Works | Missing |
 | --- | --- | --- |
 | Collaboration | Project files, read-only copies, merging, share links to a run | Accounts, working together live, real access control |
-| Classroom use | Eight guided journeys, thirteen challenges that check themselves | Classes, assignments, progress for a teacher |
+| Classroom use | One hundred films with a question each, eight guided journeys, thirteen challenges that check themselves | Classes, assignments, progress for a teacher |
 | CAD exchange | STL, DXF, GLB | STEP |
 | Astronomy images | Cassiopeia A in 3D | A viewer for telescope files |
 | Ecosystem | Open formats, live embedding with a tested protocol | Direct links to the sibling products, which could not be reached |
@@ -97,7 +107,6 @@ The layout does not jump while loading (shift at most 0.005).
 | AI Research Studio | Needs a model provider's key, a server to keep it, and limits on use. No imitation was put in its place |
 | Hosted computing, LAMMPS, OpenFOAM | Needs servers. The browser engines cover small problems only |
 | Accounts, billing, editions | Designed in [PLAN.md](PLAN.md). Nothing is sold and nothing is locked |
-| Public deployment | Waits for the owner's decision |
 
 ## Licence risks
 

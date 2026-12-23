@@ -24,7 +24,7 @@ export function Plot(o: PlotProps) {
     if (!Number.isFinite(x0)) { x0 = o.xLog ? 1 : 0; x1 = o.xLog ? 10 : 1 } if (!Number.isFinite(y0)) { y0 = o.yLog ? 1 : 0; y1 = o.yLog ? 10 : 1 }
     if (bars && !o.yLog) { y0 = Math.min(0, y0); y1 = Math.max(0, y1) }
     const bw = bars && S[0].x.length > 1 ? Math.abs(S[0].x[1] - S[0].x[0]) : bars ? 1 : 0; if (S.some(s => s.kind === 'bars')) { x0 -= bw / 2; x1 += bw / 2 }
-    if (!bars && !o.xLog && x1 > x0 && S.some(s => s.kind === 'dots')) { const p = (x1 - x0) * 0.02; x0 -= p; x1 += p }
+    if (!bars && !o.xLog && x1 > x0 && S.some(s => s.kind === 'dots')) { const p = (x1 - x0) * 0.02; x0 -= p; x1 += p } if (o.xLog && x0 > 0 && x1 > x0 && S.some(s => s.kind === 'dots')) { const p = (x1 / x0) ** 0.025; x0 /= p; x1 *= p }
     if (x1 === x0) { x0 -= 0.5; x1 += 0.5 } if (y1 === y0) { const p = Math.abs(y0) * 0.1 || 0.5; y0 -= p; y1 += p } else if (!o.yLog) { const p = (y1 - y0) * 0.06; if (!bars || y0 < 0) y0 -= p; y1 += p }
     x0 = o.xMin ?? x0; x1 = o.xMax ?? x1; y0 = o.yMin ?? y0; y1 = o.yMax ?? y1; const f = (a: number, b: number, log?: boolean) => (log ? (v: number) => (Math.log10(v) - Math.log10(a)) / (Math.log10(b) - Math.log10(a)) : (v: number) => (v - a) / (b - a))
     const tx = ticks(x0, x1, Math.max(3, Math.floor(w / 105)), o.xLog), ty = ticks(y0, y1, Math.max(3, Math.floor(H / 48)), o.yLog), len = Math.max(...ty.map(t => (o.yLog ? pow(t) : fmt(t, digits(ty))).length)), m = { l: Math.min(92, Math.max(44, 32 + len * 6)), r: 14, t: 10, b: 38 }

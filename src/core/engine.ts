@@ -23,7 +23,7 @@ export class UniverseEngine {
   private layer: HTMLElement; private composer: EffectComposer; private bloom: UnrealBloomPass; private labels = new Set<Label>()
   private raf = 0; private last = 0; private awakeUntil = 0; private ro: ResizeObserver; private ray = new THREE.Raycaster()
   private slow = 0; private frames = 0; private acc = 0; private scale = 1; private flight: ((dt: number) => boolean) | null = null
-  private insets = { l: 0, r: 0, t: 0, b: 0 }; get room() { return this.insets }; private bloomWanted = 0; readonly software: boolean
+  private insets = { l: 0, r: 0, t: 0, b: 0 }; get room() { return this.insets }; /** Something laid over the top right corner of the picture, that labels must not run under: its left and bottom edge in pixels. */ cover: [number, number] | null = null; private bloomWanted = 0; readonly software: boolean
   quality: Quality = 'auto'; running = false; tick: ((dt: number) => void) | null = null; onStats: ((s: Stats) => void) | null = null
   pickables: THREE.Object3D[] = []; onPick: ((p: Pick | null) => void) | null = null; onKey: ((e: KeyboardEvent) => boolean) | null = null
   stats: Stats = { fps: 0, ms: 0, calls: 0, triangles: 0, points: 0, dpr: 1, tier: 'high', renderer: '' }
@@ -133,8 +133,8 @@ export class UniverseEngine {
       }
       if (on) {
         if (!l.w) { l.el.style.display = ''; l.w = l.el.offsetWidth; l.h = l.el.offsetHeight }
-        const x = ((V.x + 1) / 2) * this.width + gap, y = ((1 - V.y) / 2) * this.height, b = [x + 6, y - l.h / 2, x + 6 + l.w, y + l.h / 2], edge = this.width - this.insets.r
-        // A label that would run under the panel on the right goes to the other side of its point.
+        const x = ((V.x + 1) / 2) * this.width + gap, y = ((1 - V.y) / 2) * this.height, b = [x + 6, y - l.h / 2, x + 6 + l.w, y + l.h / 2], edge = Math.min(this.width - this.insets.r, this.cover && y - l.h / 2 < this.cover[1] ? this.cover[0] - 8 : Infinity)
+        // A label that would run under a panel on the right goes to the other side of its point.
         if (b[2] > edge && x - 2 * gap - 6 - l.w > this.insets.l) { b[2] = x - 2 * gap - 6; b[0] = b[2] - l.w }
         if (b[0] > edge || b[2] < this.insets.l || boxes.some(q => b[0] < q[2] + 4 && b[2] > q[0] - 4 && b[1] < q[3] && b[3] > q[1])) on = false
         else { boxes.push(b); l.el.style.transform = `translate(${b[0].toFixed(1)}px,${b[1].toFixed(1)}px)` }

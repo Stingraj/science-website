@@ -13,7 +13,8 @@ const crop = async png => {
   const m = await sharp(png).metadata(), k = m.width / w; if (n < 60) return sharp(png)
   const ends = a => { let s = 0, lo = 0, hi = a.length - 1; for (; lo < a.length && (s += a[lo]) < n * 0.015; lo++); for (s = 0; hi > 0 && (s += a[hi]) < n * 0.015; hi--); return [lo, hi] }, [x0, x1] = ends(X), [y0, y1] = ends(Y)
   const cw = Math.min(w, Math.max(w / 1.7, (x1 - x0) * 1.2, (y1 - y0) * 1.2 * 1.6)), ch = Math.min(h, cw / 1.6), clamp = (v, hi) => Math.max(0, Math.min(hi, v))
-  return sharp(png).extract({ left: Math.floor(clamp((x0 + x1 - cw) / 2, w - cw) * k), top: Math.floor(clamp((y0 + y1 - ch) / 2, h - ch) * k), width: Math.floor(cw * k), height: Math.floor(ch * k) })
+  const left = Math.floor(clamp((x0 + x1 - cw) / 2, w - cw) * k), top = Math.floor(clamp((y0 + y1 - ch) / 2, h - ch) * k)
+  return sharp(png).extract({ left, top, width: Math.min(m.width - left, Math.floor(cw * k)), height: Math.min(m.height - top, Math.floor(ch * k)) })
 }
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), out = {}, queue = [...ids]; let bad = 0
 await Promise.all(Array.from({ length: +(process.env.JOBS ?? 4) }, async () => { while (queue.length) {

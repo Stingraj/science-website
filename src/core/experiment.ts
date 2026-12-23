@@ -56,6 +56,8 @@ export interface LabInstance {
   time?(): string
   Panel?: ComponentType
   /** Named places a film can point its camera at, beyond the labels in the scene. r is the size of the thing, in scene units. */
+  /** False while readings are still being worked out in the background. A film waits for them before it starts a shot. */
+  settled?: () => boolean
   spot?(name: string): { at: import('three').Vector3; r?: number } | null
   /** Object tree offered for GLB and STL export. Defaults to everything in the scene. */
   exportRoot?: (format: 'glb' | 'stl') => import('three').Object3D
