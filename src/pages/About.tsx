@@ -27,7 +27,7 @@ function Status() {
     <h2>Limited</h2><dl className="gap-list">
       <div><dt>Engineering files</dt><dd>Models leave as STL and GLB. STEP files, which carry exact CAD surfaces, cannot be read or written.</dd></div>
       <div><dt>Anatomy</dt><dd>One adult male body model. It does not show how much people differ.</dd></div>
-      <div><dt>Small bodies</dt><dd>Asteroid and comet orbits use rounded published elements, good for seeing the shape of an orbit and not for pointing a telescope.</dd></div>
+      <div><dt>Small bodies</dt><dd>Asteroid and comet orbits stay within 0.004 au of NASA/JPL Horizons. That is good for seeing where they are and not for pointing a telescope.</dd></div>
       <div><dt>Phones</dt><dd>All laboratories open on a phone. The notebook and the Data Bench are easier on a larger screen.</dd></div></dl></>
 }
 

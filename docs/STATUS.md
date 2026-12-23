@@ -6,8 +6,8 @@ State on 23 December 2026. Three words are used strictly: **works** means a test
 
 | Suite | Result | Where |
 | --- | --- | --- |
-| Calculations | 139 of 139 pass | `tests/unit`, `npm test` |
-| Finished site in a browser | 178 of 178 pass. 177 in one run; the last change touched only Python error messages, after which every test that uses Python was run again | `tests/e2e`, `npm run test:e2e` |
+| Calculations | 149 of 149 pass | `tests/unit`, `npm test` |
+| Finished site in a browser | 184 of 184 pass, in one run | `tests/e2e`, `npm run test:e2e` |
 | Clean clone: install, build, unit tests | Pass | Done by hand |
 | Known vulnerabilities in what ships | None | `npm audit --omit=dev` |
 
@@ -18,7 +18,7 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 - **One engine.** Chromium 159 only. Firefox and Safari have not been tried.
 - **No real graphics card.** Tests draw in software. Looks were judged from screenshots; smoothness on real devices is unmeasured.
 - **Phones are emulated**, not real.
-- **Accessibility was checked by machine** (axe-core, WCAG 2.2 A and AA rules, 27 pages) and with the keyboard. Nobody has used it with a screen reader.
+- **Accessibility was checked by machine** (axe-core, WCAG 2.2 A and AA rules, 28 pages) and with the keyboard. Nobody has used it with a screen reader.
 - **No specialist has reviewed the science.** It was checked against published numbers and other software, as listed below.
 
 ## Acceptance criteria
@@ -57,6 +57,8 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 | Bridges | Hand solution, equilibrium of three truss types | Agree |
 | Wind tunnel | Cylinder at Reynolds number 100 | Strouhal 0.176 against about 0.165. **Drag 1.60 against 1.33 to 1.4, 15 to 20% high**, stated in the laboratory |
 | Water tank | Limit for a dam front, 2√(gH) | 1.92 m/s, below the limit of 4.85. Viscosity is far above that of real water, stated in the laboratory |
+| Spacecraft paths | 360 positions from JPL Horizons that were not used to make the file; published encounter distances; planet positions from Astronomy Engine | Within 3000 km inside Earth's orbit and 0.002% of the distance beyond. Voyager 2 passes Neptune at 29,241 km. Parker's record speed falls on 24 December 2024 |
+| Asteroids and comets | 150 positions from JPL Horizons, 1600 to 2300 | Within 0.004 au. Halley returns in July 2061 |
 | Black hole | Light deflection in general relativity | Agrees |
 | Statistics | R and SciPy | Welch, ANOVA, regression and Mann–Whitney agree |
 | Sequences | Biopython; protein P01308 | Same scores; insulin found |
@@ -69,12 +71,12 @@ Measured on the build machine without network delay, so read the kilobytes, not 
 
 | Page | Sent in 5 seconds | Largest paint |
 | --- | --- | --- |
-| Home, with the 3D scene and planet images | 3.5 MB | 0.5 s |
+| Home, with the 3D scene and planet images | 4.5 MB | 0.4 s |
 | Department | 0.46 MB | 0.4 s |
 | Workspace | 0.22 MB | 0.4 s |
 | Gravity | 0.46 MB | 0.4 s |
-| Molecules, with RDKit | 3.7 MB | 1.9 s |
-| Solar System | 4.1 MB | 0.7 s |
+| Molecules, with RDKit | 3.7 MB | 1.5 s |
+| Solar System, with fifteen spacecraft | 4.3 MB | 0.6 s |
 
 The layout does not jump while loading (shift at most 0.005).
 
@@ -84,7 +86,6 @@ The layout does not jump while loading (shift at most 0.005).
 | --- | --- | --- |
 | Collaboration | Project files, read-only copies, merging, share links to a run | Accounts, working together live, real access control |
 | Classroom use | Eight guided journeys, thirteen challenges that check themselves | Classes, assignments, progress for a teacher |
-| Spacecraft trajectories | Transfers computed from planet positions and compared with real missions | Recorded paths from JPL Horizons |
 | CAD exchange | STL, DXF, GLB | STEP |
 | Astronomy images | Cassiopeia A in 3D | A viewer for telescope files |
 | Ecosystem | Open formats, live embedding with a tested protocol | Direct links to the sibling products, which could not be reached |

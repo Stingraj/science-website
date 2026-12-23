@@ -1,93 +1,107 @@
 {
- "elements.json": {
-  "source": "mendeleev 1.4.0 (L. M. Mentel)",
-  "url": "https://github.com/lmmentel/mendeleev",
-  "license": "MIT",
-  "kind": "published",
-  "transform": "Selected columns exported from the bundled SQLite database; no values changed."
- },
- "stars.bin / stars.json": {
-  "source": "HYG 4.1 (D. Nash): Hipparcos, Yale Bright Star, Gliese; constellation figures from d3-celestial 0.7.35 (O. Frohn)",
-  "url": "https://codeberg.org/astronexus/hyg",
-  "license": "CC BY-SA 4.0 (HYG); BSD-3-Clause (d3-celestial)",
-  "kind": "measured",
-  "transform": "Kept stars with V <= 7.0 or distance <= 60 pc and a valid distance. Position, V, absolute magnitude and B-V stored as float32. Constellation vertices matched to the nearest V <= 6.6 star within 0.35 degrees."
- },
- "exoplanets.csv": {
-  "source": "Open Exoplanet Catalogue (H. Rein et al., arXiv:1211.7121)",
-  "url": "https://github.com/OpenExoplanetCatalogue/oec_tables",
-  "license": "MIT",
-  "kind": "published",
-  "transform": "Confirmed planets only; 13 of 25 columns kept and renamed with units. Values unchanged."
- },
- "mauna_loa_co2.csv": {
-  "source": "NOAA GML Mauna Loa CO2 monthly means, via datasets/co2-ppm",
-  "url": "https://gml.noaa.gov/ccgg/trends/",
-  "license": "US Government public domain; packaging PDDL",
-  "kind": "measured",
-  "transform": "Three columns kept and renamed."
- },
- "global_temperature.csv": {
-  "source": "NASA GISTEMP and NOAA GCAG annual anomalies, via datasets/global-temp",
-  "url": "https://github.com/datasets/global-temp",
-  "license": "US Government public domain; packaging PDDL",
-  "kind": "measured",
-  "transform": "Pivoted from long to wide; values unchanged."
- },
- "palmer_penguins.csv": {
-  "source": "Palmer Station LTER, K. Gorman; palmerpenguins, via vega-datasets",
-  "url": "https://allisonhorst.github.io/palmerpenguins/",
-  "license": "CC0",
-  "kind": "measured",
-  "transform": "Columns renamed; values unchanged."
- },
- "pdb/*.pdb": {
-  "source": "Worldwide Protein Data Bank, 2024-01-01 snapshot on the AWS Registry of Open Data",
-  "url": "https://www.wwpdb.org/",
-  "license": "CC0 1.0",
-  "kind": "measured",
-  "transform": "Decompressed only."
- },
- "textures (planets, Moon, Sun, Milky Way, ring)": {
-  "source": "Solar System Scope texture library, based on NASA imagery and elevation data",
-  "url": "https://www.solarsystemscope.com/textures/",
-  "license": "CC BY 4.0",
-  "kind": "measured",
-  "transform": "Resampled to 1024-4096 px and re-encoded as WebP. The Sun, Venus atmosphere and gas giants include artistic colour treatment by the author."
- },
- "textures (moons, Pluto, Charon)": {
-  "source": "NASA 3D Resources; NASA/JPL-Caltech, USGS mosaics",
-  "url": "https://github.com/nasa/NASA-3D-Resources",
-  "license": "NASA media usage guidelines (generally not subject to US copyright)",
-  "kind": "measured",
-  "transform": "Re-encoded as WebP. Some moons have incomplete spacecraft coverage; blank regions are unmapped terrain."
- },
- "models/anatomy-*.glb": {
-  "source": "BodyParts3D, The Database Center for Life Science",
-  "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
-  "license": "CC BY 4.0 (licensor page, updated 2025-02-27). Older mirrors still state CC BY-SA 2.1 JP: confirm before commercial release.",
-  "kind": "published",
-  "transform": "Grouped into eight body systems, meshes simplified and compressed. Shapes derive from one adult male body model."
- },
- "models/cassiopeia-a.glb": {
-  "source": "NASA 3D Resources; Chandra X-ray, Spitzer and optical data",
-  "url": "https://github.com/nasa/NASA-3D-Resources",
-  "license": "NASA media usage guidelines (generally not subject to US copyright)",
-  "kind": "published",
-  "transform": "Surface parts simplified and compressed. Colours mark the published components, not visible light."
- },
- "models (spacecraft, Bennu)": {
-  "source": "NASA 3D Resources",
-  "url": "https://github.com/nasa/NASA-3D-Resources",
-  "license": "NASA media usage guidelines (generally not subject to US copyright). No endorsement by NASA is implied.",
-  "kind": "published",
-  "transform": "Simplified, textures resized and compressed. Bennu surface normals recomputed."
- },
- "snow.bin": {
-  "source": "Computed for SCIENCE with the Reiter snow-crystal automaton (Chaos, Solitons and Fractals 23, 2005)",
-  "url": "https://doi.org/10.1016/j.chaos.2004.06.071",
-  "license": "Part of SCIENCE",
-  "kind": "simulated",
-  "transform": "Output of scripts/assets/snow-crystal.mjs."
- }
+  "elements.json": {
+    "source": "mendeleev 1.4.0 (L. M. Mentel)",
+    "url": "https://github.com/lmmentel/mendeleev",
+    "license": "MIT",
+    "kind": "published",
+    "transform": "Selected columns exported from the bundled SQLite database; no values changed."
+  },
+  "stars.bin / stars.json": {
+    "source": "HYG 4.1 (D. Nash): Hipparcos, Yale Bright Star, Gliese; constellation figures from d3-celestial 0.7.35 (O. Frohn)",
+    "url": "https://codeberg.org/astronexus/hyg",
+    "license": "CC BY-SA 4.0 (HYG); BSD-3-Clause (d3-celestial)",
+    "kind": "measured",
+    "transform": "Kept stars with V <= 7.0 or distance <= 60 pc and a valid distance. Position, V, absolute magnitude and B-V stored as float32. Constellation vertices matched to the nearest V <= 6.6 star within 0.35 degrees."
+  },
+  "exoplanets.csv": {
+    "source": "Open Exoplanet Catalogue (H. Rein et al., arXiv:1211.7121)",
+    "url": "https://github.com/OpenExoplanetCatalogue/oec_tables",
+    "license": "MIT",
+    "kind": "published",
+    "transform": "Confirmed planets only; 13 of 25 columns kept and renamed with units. Values unchanged."
+  },
+  "mauna_loa_co2.csv": {
+    "source": "NOAA GML Mauna Loa CO2 monthly means, via datasets/co2-ppm",
+    "url": "https://gml.noaa.gov/ccgg/trends/",
+    "license": "US Government public domain; packaging PDDL",
+    "kind": "measured",
+    "transform": "Three columns kept and renamed."
+  },
+  "global_temperature.csv": {
+    "source": "NASA GISTEMP and NOAA GCAG annual anomalies, via datasets/global-temp",
+    "url": "https://github.com/datasets/global-temp",
+    "license": "US Government public domain; packaging PDDL",
+    "kind": "measured",
+    "transform": "Pivoted from long to wide; values unchanged."
+  },
+  "palmer_penguins.csv": {
+    "source": "Palmer Station LTER, K. Gorman; palmerpenguins, via vega-datasets",
+    "url": "https://allisonhorst.github.io/palmerpenguins/",
+    "license": "CC0",
+    "kind": "measured",
+    "transform": "Columns renamed; values unchanged."
+  },
+  "pdb/*.pdb": {
+    "source": "Worldwide Protein Data Bank, 2024-01-01 snapshot on the AWS Registry of Open Data",
+    "url": "https://www.wwpdb.org/",
+    "license": "CC0 1.0",
+    "kind": "measured",
+    "transform": "Decompressed only."
+  },
+  "textures (planets, Moon, Sun, Milky Way, ring)": {
+    "source": "Solar System Scope texture library, based on NASA imagery and elevation data",
+    "url": "https://www.solarsystemscope.com/textures/",
+    "license": "CC BY 4.0",
+    "kind": "measured",
+    "transform": "Resampled to 1024-4096 px and re-encoded as WebP. The Sun, Venus atmosphere and gas giants include artistic colour treatment by the author."
+  },
+  "textures (moons, Pluto, Charon)": {
+    "source": "NASA 3D Resources; NASA/JPL-Caltech, USGS mosaics",
+    "url": "https://github.com/nasa/NASA-3D-Resources",
+    "license": "NASA media usage guidelines (generally not subject to US copyright)",
+    "kind": "measured",
+    "transform": "Re-encoded as WebP. Some moons have incomplete spacecraft coverage; blank regions are unmapped terrain."
+  },
+  "missions.json": {
+    "source": "NASA/JPL Horizons System, Solar System Dynamics group",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "license": "Published by NASA/JPL for public use. No endorsement by NASA or JPL is implied.",
+    "kind": "published",
+    "transform": "Paths of fifteen spacecraft. Fetched daily, hourly near the Sun and every 1 to 10 minutes during encounters, then thinned to the points a smooth curve needs. Tested against 360 other positions from Horizons. Dates after the file was made are JPL’s forecast."
+  },
+  "small-bodies.json": {
+    "source": "NASA/JPL Horizons System, Solar System Dynamics group",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "license": "Published by NASA/JPL for public use. No endorsement by NASA or JPL is implied.",
+    "kind": "published",
+    "transform": "Orbits of three asteroids and three comets, 1600 to 2300 (Bennu 1900 to 2135). A new orbit starts wherever the last one is 0.004 au off."
+  },
+  "models/anatomy-*.glb": {
+    "source": "BodyParts3D, The Database Center for Life Science",
+    "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "license": "CC BY 4.0 (licensor page, updated 2025-02-27). Older mirrors still state CC BY-SA 2.1 JP: confirm before commercial release.",
+    "kind": "published",
+    "transform": "Grouped into eight body systems, meshes simplified and compressed. Shapes derive from one adult male body model."
+  },
+  "models/cassiopeia-a.glb": {
+    "source": "NASA 3D Resources; Chandra X-ray, Spitzer and optical data",
+    "url": "https://github.com/nasa/NASA-3D-Resources",
+    "license": "NASA media usage guidelines (generally not subject to US copyright)",
+    "kind": "published",
+    "transform": "Surface parts simplified and compressed. Colours mark the published components, not visible light."
+  },
+  "models (spacecraft, Bennu)": {
+    "source": "NASA 3D Resources",
+    "url": "https://github.com/nasa/NASA-3D-Resources",
+    "license": "NASA media usage guidelines (generally not subject to US copyright). No endorsement by NASA is implied.",
+    "kind": "published",
+    "transform": "Simplified, textures resized and compressed. Bennu surface normals recomputed."
+  },
+  "snow.bin": {
+    "source": "Computed for SCIENCE with the Reiter snow-crystal automaton (Chaos, Solitons and Fractals 23, 2005)",
+    "url": "https://doi.org/10.1016/j.chaos.2004.06.071",
+    "license": "Part of SCIENCE",
+    "kind": "simulated",
+    "transform": "Output of scripts/assets/snow-crystal.mjs."
+  }
 }

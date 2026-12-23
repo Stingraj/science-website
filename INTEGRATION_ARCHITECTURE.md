@@ -74,7 +74,7 @@ A run stores its laboratory, all settings, the random seed, the camera and the m
 </script>
 ```
 
-A working page is at `embed-demo.html`. Only the 44 laboratories with a 3D view can be embedded.
+A working page is at `embed-demo.html`. Only the 45 laboratories with a 3D view can be embedded.
 
 `embed(target, options)` takes `lab`, `preset`, `state` (the `s` value of a link), `caption` (default true), `play` (default true), `timeout` in milliseconds and `base`.
 

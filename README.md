@@ -2,7 +2,7 @@
 
 Explore everything. Understand anything. Discover more.
 
-SCIENCE is a scientific observatory that runs in a web browser: 55 laboratories where you can change an experiment, measure what happens, record it and compare. There is nothing to install and no server. Projects stay on your device until you export or share them.
+SCIENCE is a scientific observatory that runs in a web browser: 56 laboratories where you can change an experiment, measure what happens, record it and compare. There is nothing to install and no server. Projects stay on your device until you export or share them.
 
 | Department | Laboratories | A few of them |
 | --- | --- | --- |

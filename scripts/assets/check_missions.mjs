@@ -1,0 +1,6 @@
+// Spacecraft positions from JPL Horizons at dates that build_missions.mjs did not use. tests/unit/voyages.test.ts compares our paths with them.
+// usage, from the project folder: node scripts/assets/check_missions.mjs
+import fs from 'node:fs'
+const D=JSON.parse(fs.readFileSync('public/data/missions.json')).missions,out={}
+for(const [k,m] of Object.entries(D)){const T=[];for(let i=1;i<=24;i++)T.push(+(m.from+((m.to-m.from)*(i+0.371))/25.5).toFixed(5));const q=new URLSearchParams({format:'json',OBJ_DATA:"'NO'",MAKE_EPHEM:"'YES'",CSV_FORMAT:"'YES'",REF_PLANE:"'ECLIPTIC'",CENTER:"'500@10'",COMMAND:`'${m.id}'`,EPHEM_TYPE:"'VECTORS'",VEC_TABLE:"'2'",OUT_UNITS:"'AU-D'",TLIST:T.map(t=>`'${t}'`).join(' '),TLIST_TYPE:"'JD'"});const d=await (await fetch('https://ssd.jpl.nasa.gov/api/horizons.api?'+q)).json();const t=d.result;if(!t?.includes('$$SOE')){console.log(k,(d.error??t).slice(-300));continue}out[k]=t.slice(t.indexOf('$$SOE')+5,t.indexOf('$$EOE')).trim().split('\n').map(l=>{const c=l.split(',').map(s=>s.trim());return[+c[0],...c.slice(2,8).map(v=>+(+v).toFixed(8))]})}
+fs.writeFileSync('tests/unit/data/missions-check.json',JSON.stringify(out));console.log(Object.entries(out).map(([k,v])=>k+':'+v.length).join(' '))

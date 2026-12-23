@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 Foundation | Done | |
 | 2 Visual exploration | Done: all five showcases | |
-| 3 Scientific laboratories | Done for a first version: 55 laboratories | Listed gaps below |
+| 3 Scientific laboratories | Done for a first version: 56 laboratories | Listed gaps below |
 | 4 Computational science | Done in the browser | Heavier jobs need hosted computing |
 | 5 Research workspace | Done on one device | Accounts, online storage, working together |
 | 6 Ecosystem | Open formats and embedding work | Direct links, once the other products can be reached |
@@ -17,10 +17,9 @@
 1. **Try it on real devices.** Everything so far was tested in one browser engine with software graphics.
 2. **Settle the open licence questions** in [DEPENDENCY_AUDIT.md](../DEPENDENCY_AUDIT.md#open-questions).
 3. **Have specialists read the laboratories**, starting with anatomy, cell biology and chemistry.
-4. **Real mission paths** from JPL Horizons.
-5. **Accounts and shared projects**, using the present project file as the payload.
-6. **Hosted computing** with a queue, containers and limits. First candidates: LAMMPS and OpenFOAM as separate programs.
-7. **AI Research Studio**, once there is a server to hold a key and enforce limits.
+4. **Accounts and shared projects**, using the present project file as the payload.
+5. **Hosted computing** with a queue, containers and limits. First candidates: LAMMPS and OpenFOAM as separate programs.
+6. **AI Research Studio**, once there is a server to hold a key and enforce limits.
 
 ## Known gaps in the laboratories
 

@@ -95,3 +95,17 @@ for (const c of CHALLENGES) test(`challenge: ${c.title}`, async ({ page }) => {
   test.slow(); await page.goto(link(c.lab, win[c.id], `&challenge=${c.id}`)); await ready(page); const speed = page.locator('.transport select'); if (['spiral', 'ghost'].includes(c.id) && await speed.count()) await speed.selectOption({ index: (await speed.locator('option').count()) - 1 })
   await expect(page.locator('.trail')).toContainText(/Solved|Done|reached/i, { timeout: 200_000 })
 })
+test('real missions fly their recorded paths', async ({ page }) => {
+  test.slow(); await page.goto('/#/lab/voyages?preset=voyager-2-bends-around-neptune'); await ready(page); const R = async () => Object.fromEntries((await state(page)).reads.map((r: any) => [r.key, r.value])); let r = await R()
+  expect(r.min).toBeGreaterThan(4500); expect(r.min).toBeLessThan(4800); expect(r.src).toBe('reconstructed from tracking'); expect(r.gain).toBeCloseTo(2.1, 0); await expect(page.locator('.dock.right')).toContainText('Speed the planet took')
+  // Choosing an encounter from the list changes the view.
+  const list = page.locator('.lib'); await list.getByRole('button', { name: /Passes Uranus/ }).click(); await expect.poll(async () => (await R()).min).toBeGreaterThan(80_000); await list.getByRole('button', { name: /The whole journey/ }).click(); await expect.poll(async () => (await R()).r).toBeGreaterThan(0.5)
+  // The last part of the path lies in the future and has to say so.
+  await page.evaluate(() => { const { lab } = (window as any).__lab; for (let i = 0; i < 4000; i++) lab.update(1 / 30) }); r = await R(); expect(r.src).toBe('a forecast by JPL'); expect(r.free).toBe('yes'); expect(r.r).toBeGreaterThan(140)
+})
+test('the Solar System shows a spacecraft only while its path is known', async ({ page }) => {
+  test.slow(); const names = async (date: string) => { await page.goto('/#/'); await page.goto(link('solar', { focus: 'sun', date, rate: '0.0000116' })); await ready(page); await page.getByRole('button', { name: 'Export', exact: true }).click(); return (await got(page, () => page.getByRole('button', { name: /Heliocentric positions/ }).click())).data.toString() }
+  const a = await names('1960-01-01'); expect(a).toContain('Halley'); expect(a).not.toMatch(/Voyager|Pioneer|Parker/); const b = await names('1986-02-09'); expect(b).toMatch(/Voyager 1[\s\S]*Voyager 2|Voyager 2[\s\S]*Voyager 1/); expect(b).not.toContain('Parker')
+  // Halley was closest to the Sun, 0.59 au, on 9 February 1986.
+  expect(+/^1P\/Halley,.*,([\d.]+)$/m.exec(b)![1]).toBeCloseTo(0.587, 2)
+})

@@ -13,7 +13,7 @@ const looks: Record<string, (t: string, b: Buffer) => void> = {
   XYZ: t => { const r = t.trim().split(/\r?\n/); expect(r).toHaveLength(+r[0] + 2); expect(r[2].trim().split(/\s+/).slice(1, 4).every(v => Number.isFinite(+v))).toBe(true) },
   PNG: (_, b) => { expect(b.subarray(1, 4).toString()).toBe('PNG') }, SVG: t => { expect(t).toMatch(/<svg[\s\S]+<\/svg>/); expect(t).not.toContain('NaN') },
 }
-for (const l of ['bridge', 'circuits', 'collision', 'data', 'dna', 'elements', 'exoplanets', 'fluid', 'gears', 'genes', 'genetics', 'graph', 'gravity', 'matter', 'ml', 'molecule', 'planets', 'projectile', 'protein', 'reactions', 'solar', 'transfer']) test(`files from ${l}`, async ({ page }) => {
+for (const l of ['bridge', 'circuits', 'collision', 'data', 'dna', 'elements', 'exoplanets', 'fluid', 'gears', 'genes', 'genetics', 'graph', 'gravity', 'matter', 'ml', 'molecule', 'planets', 'projectile', 'protein', 'reactions', 'solar', 'transfer', 'voyages']) test(`files from ${l}`, async ({ page }) => {
   test.slow(); await page.goto(`/#/lab/${l}`); await ready(page); await page.waitForTimeout(2500); const open = () => page.getByRole('button', { name: 'Export', exact: true }).click(); await open(); const names = (await page.locator('.menu-items button').allTextContents()).filter(n => /\((CSV|JSON|FASTA|DXF|SDF|XYZ|PNG|SVG)\)$/.test(n)); await page.keyboard.press('Escape'); expect(names.length).toBeGreaterThan(0)
   for (const n of names) { await open(); const f = await got(page, () => page.locator('.menu-items').getByRole('button', { name: n, exact: true }).click()); looks[/\((\w+)\)$/.exec(n)![1]](f.data.toString(), f.data) }
 })

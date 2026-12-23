@@ -8,6 +8,7 @@ Each file's source, licence and every change made to it are also in [`public/dat
 | --- | --- | --- | --- |
 | Stars: position, brightness, colour | [HYG 4.1](https://codeberg.org/astronexus/hyg), David Nash, from Hipparcos, the Yale Bright Star Catalogue and Gliese | CC BY-SA 4.0. See the open question in the [audit](DEPENDENCY_AUDIT.md#open-questions) | Kept stars of magnitude 7.0 or brighter, or within 60 parsecs, that have a valid distance |
 | Constellation figures | [d3-celestial 0.7.35](https://github.com/ofrohn/d3-celestial), Olaf Frohn | BSD-3-Clause | Joined to catalogue stars. Twelve vertices had no star within 0.35° |
+| Paths of fifteen spacecraft; orbits of three asteroids and three comets | [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) | Published for public use; the service states no separate data licence | Thinned to what a smooth curve needs, by `scripts/assets/build_missions.mjs` and `build_small_bodies.mjs`. Dates after the download are forecasts |
 | Exoplanets | [Open Exoplanet Catalogue](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue), Hanno Rein and others ([arXiv:1211.7121](https://arxiv.org/abs/1211.7121)) | MIT, citation requested | Confirmed planets only, 13 columns, values unchanged |
 | Chemical elements | [mendeleev 1.4.0](https://github.com/lmmentel/mendeleev), Łukasz Mentel | MIT | Selected columns, values unchanged |
 | Protein and DNA structures | [Worldwide Protein Data Bank](https://www.wwpdb.org/), snapshot of 1 January 2024 | CC0 1.0 | Decompressed only |
@@ -25,8 +26,8 @@ Each file's source, licence and every change made to it are also in [`public/dat
 | Spacecraft, asteroid Bennu | NASA 3D Resources | As above | Simplified. Bennu's surface normals recomputed |
 | Cassiopeia A | NASA 3D Resources, from Chandra, Spitzer and optical data | As above | Simplified. Colours mark components, not visible light |
 
-NASA does not endorse SCIENCE, and no NASA insignia are used.
+NASA and JPL do not endorse SCIENCE, and no NASA insignia are used.
 
 ## Made for SCIENCE
 
-The snow crystal is computed by `scripts/assets/snow-crystal.mjs` with Reiter's published model. Page pictures are photographs of our own laboratories, taken by `scripts/capture-labs.mjs`. The example project holds six real runs recorded by `scripts/make-example.mjs`. Comet and asteroid orbits use rounded published elements and are labelled as rounded.
+The snow crystal is computed by `scripts/assets/snow-crystal.mjs` with Reiter's published model. Page pictures are photographs of our own laboratories, taken by `scripts/capture-labs.mjs`. The example project holds six real runs recorded by `scripts/make-example.mjs`.
