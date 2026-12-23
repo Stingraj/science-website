@@ -138,5 +138,26 @@
     "license": "MIT (OpenMC); evaluated data by CSEWG, freely distributed",
     "kind": "evaluated",
     "transform": "Ground states of the nuclides in nuclides.json; 5 digits."
+  },
+  "atlas/protein.json": {
+    "source": "Protein Data Bank entries kept in pdb/",
+    "url": "https://www.rcsb.org/",
+    "license": "CC0 1.0 (wwPDB)",
+    "kind": "measured",
+    "transform": "Counts of atoms, chains and residues and the greatest width, computed from the coordinate files in pdb/ by scripts/assets/build_atlas_local.mjs."
+  },
+  "atlas/mission.json": {
+    "source": "missions.json (NASA/JPL Horizons)",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "license": "US Government work, public domain; JPL asks to be credited",
+    "kind": "measured",
+    "transform": "First and last date, closest approaches and highest speeds, computed from the recorded paths by scripts/assets/build_atlas_local.mjs."
+  },
+  "atlas/index.json": {
+    "source": "All data files of the atlas",
+    "url": "https://github.com/Stingraj/science-website",
+    "license": "Names and sizes taken from the files listed here, under the terms given for each",
+    "kind": "published",
+    "transform": "Address, name and logarithm of the diameter of every object, written by tests/unit/atlas.test.ts with UPDATE=1."
   }
 }

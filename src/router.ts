@@ -5,7 +5,7 @@ export const ROOT = new URL('.', document.querySelector('base')?.href ?? locatio
 /** Built sites have a file for every page of the atlas, so those have addresses without a hash. The development server has not. */
 const REAL = import.meta.env.PROD, atlas = (p: string) => /^\/?atlas(?=[/?]|$)/.test(p), file = () => location.href.split(/[?#]/)[0].slice(ROOT.length)
 const parse = (): Route => {
-  const h = location.hash.replace(/^#\/?/, ''), f = file(), real = !h && atlas(f), [p, q] = real ? [f.replace(/(^|\/)index\.html$|\.html$/, ''), location.search.slice(1)] : h.split('?'), safe = (s: string) => { try { return decodeURIComponent(s) } catch { return s } }
+  const h = location.hash.replace(/^#\/?/, ''), f = file().replace(/(^|\/)index\.html$|\.html$/, ''), real = !h && atlas(f), [p, q] = real ? [f, location.search.slice(1)] : h.split('?'), safe = (s: string) => { try { return decodeURIComponent(s) } catch { return s } }
   return { path: p.split('/').filter(Boolean).map(safe), query: new URLSearchParams(q ?? ''), key: real ? `${p}?${q}` : h }
 }
 let cur = parse(); const subs = new Set<() => void>(), look = () => { const n = parse(); if (n.key !== cur.key) { cur = n; subs.forEach(f => f()) } }
