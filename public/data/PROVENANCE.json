@@ -110,5 +110,33 @@
     "license": "periodictable is in the public domain; the masses are published facts",
     "kind": "published",
     "transform": "Binding energy per nucleon computed from the atomic masses, natural abundance kept. Half-lives in the decay chains are typed from NUBASE2020."
+  },
+  "atlas/asteroid.json": {
+    "source": "NASA/JPL Small-Body Database (Query API) and JPL planetary physical parameters for Pluto, Eris, Haumea and Makemake",
+    "url": "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html",
+    "license": "US Government work, public domain; JPL asks to be credited",
+    "kind": "measured",
+    "transform": "Named asteroids with a measured diameter: all outside the main belt, and those of 10 km or more inside it. Numbers rounded to at most 6 digits (time of perihelion 10)."
+  },
+  "atlas/comet.json": {
+    "source": "NASA/JPL Small-Body Database (Query API)",
+    "url": "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html",
+    "license": "US Government work, public domain; JPL asks to be credited",
+    "kind": "measured",
+    "transform": "Every comet with a permanent number. Pieces of broken comets and unnumbered comets left out."
+  },
+  "atlas/moon.json": {
+    "source": "NASA/JPL Solar System Dynamics: satellite mean elements, physical parameters and discovery circumstances",
+    "url": "https://ssd.jpl.nasa.gov/sats/",
+    "license": "US Government work, public domain; JPL asks to be credited",
+    "kind": "measured",
+    "transform": "Three tables joined by name. One doubled row (Puck) used once, two misspelled names corrected (Megaclite, Philophrosyne)."
+  },
+  "atlas/half-lives.json": {
+    "source": "ENDF/B-VIII.0 decay sublibrary (Brown et al. 2018), as packaged by OpenMC",
+    "url": "https://github.com/openmc-dev/openmc/blob/develop/openmc/data/half_life.json",
+    "license": "MIT (OpenMC); evaluated data by CSEWG, freely distributed",
+    "kind": "evaluated",
+    "transform": "Ground states of the nuclides in nuclides.json; 5 digits."
   }
 }
