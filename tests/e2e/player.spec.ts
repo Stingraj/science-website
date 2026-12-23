@@ -1,7 +1,9 @@
 import { deflateRawSync } from 'node:zlib'
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 
 /* Faults that a review of the film player found. Each of these failed before it was repaired. */
+const library = JSON.parse(readFileSync('src/topics/library.json', 'utf8')) as { dept: string }[]
 const ready = (page: Page) => page.waitForFunction(() => (window as any).__film && (window as any).__lab?.state.busy === false, null, { timeout: 60_000 })
 const open = async (page: Page, id: string, q = '') => { await page.goto(`/?quality=low#/topic/${id}${q}`); await ready(page) }
 const film = (page: Page) => page.evaluate(() => { const s = (window as any).__lab.state; return { i: s.i, run: s.run, done: s.done, p: { ...s.p } } })
@@ -58,7 +60,7 @@ test('a changed speed does not make the camera jump', async ({ page }) => {
   await open(page, 'orbits-are-ellipses'); await page.waitForTimeout(6000); const j = await page.evaluate(async () => { const { engine } = (window as any).__lab, az = () => { const c = engine.camera.position, t = engine.controls.target; return (Math.atan2(c.x - t.x, c.z - t.z) * 180) / Math.PI }; await new Promise(requestAnimationFrame); const d = engine.director; d(0); const a = az(); (window as any).__lab.state.d.rate = 1.5; d(0); return Math.abs(az() - a) }); expect(j).toBeLessThan(0.02)
 })
 test('the list of topics follows its address', async ({ page }) => {
-  await page.goto('/#/topics?in=physics'); await expect(page.locator('.t-card')).toHaveCount(35); await page.evaluate(() => { location.hash = '#/topics' }); await expect(page.locator('.t-card')).toHaveCount(100)
+  await page.goto('/#/topics?in=physics'); await expect(page.locator('.t-card')).toHaveCount(library.filter(t => t.dept === 'physics').length); await page.evaluate(() => { location.hash = '#/topics' }); await expect(page.locator('.t-card')).toHaveCount(library.length)
 })
 test('a link with half a mode number does not hang the drum', async ({ page }) => {
   await page.goto('/?quality=low#/lab/drum'); await page.waitForFunction(() => (window as any).__lab?.lab, null, { timeout: 60_000 }); const s = deflateRawSync(JSON.stringify({ p: { kind: 'drum', how: 'one', m: 1, n: 2.5 }, n: 1 })).toString('base64url'); await page.goto('about:blank'); await page.goto(`/?quality=low#/lab/drum?s=${s}`); await page.waitForFunction(() => (window as any).__lab?.lab, null, { timeout: 15_000 }); expect(await page.evaluate(() => 1 + 1)).toBe(2)

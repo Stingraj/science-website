@@ -50,7 +50,7 @@ test('chapters can be read without JavaScript, and their links work', async ({ b
 })
 test('chapters are linked from films and laboratories, found by the search box, and unknown ones are explained', async ({ page }) => {
   await page.goto('/#/topic/thin-wall-sloshing?play=0'); await page.getByRole('link', { name: 'Through the wall' }).click(); await expect(page).toHaveURL(/\/theory\/tunnelling\.html$/); await page.goto('/?quality=low#/lab/bell?guide=1'); await expect(page.locator('.guide-films a[href*="/theory/"]').first()).toBeVisible({ timeout: 60_000 })
-  await page.goto('/#/topics'); await page.keyboard.press('Control+k'); await page.getByRole('combobox').fill('entangled'); const o = page.getByRole('option').filter({ hasText: 'Theory' }); await expect(o.first()).toBeVisible(); await o.first().click(); await expect(page).toHaveURL(/\/theory\/[a-z-]+\.html$/)
+  await page.goto('/#/topics'); await expect(page.locator('main h1')).toBeVisible(); await page.keyboard.press('Control+k'); await page.getByRole('combobox').fill('entangled'); const o = page.getByRole('option').filter({ hasText: 'Theory' }); await expect(o.first()).toBeVisible(); await o.first().click(); await expect(page).toHaveURL(/\/theory\/[a-z-]+\.html$/)
   await page.goto('/#/theory/phlogiston'); await expect(page.locator('h1')).toHaveText('There is no page here')
 })
 for (const [name, url] of [['the map', '/theory.html'], ['a chapter at full depth', '/theory/schrodinger.html?quality=low'], ['an untested chapter', '/theory/hawking.html?quality=low']] as const) test(`${name} has no accessibility faults a machine can find`, async ({ page }) => {

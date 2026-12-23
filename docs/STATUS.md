@@ -6,8 +6,8 @@ State on 23 December 2026. Three words are used strictly: **works** means a test
 
 | Suite | Result | Where |
 | --- | --- | --- |
-| Calculations | 339 of 339 pass | `tests/unit`, `npm test` |
-| Finished site in a browser | 371 of 371 pass, in one run | `tests/e2e`, `npm run test:e2e` |
+| Calculations | 804 of 804 pass | `tests/unit`, `npm test` |
+| Finished site in a browser | 465 of 465 pass, in one run | `tests/e2e`, `npm run test:e2e` |
 | Clean clone: install, build, unit tests | Pass | Done by hand |
 | Known vulnerabilities in what ships | None | `npm audit --omit=dev` |
 
@@ -18,15 +18,16 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 - **One engine.** Chromium 159 only. Firefox and Safari have not been tried.
 - **No real graphics card.** Tests draw in software. Looks were judged from screenshots; smoothness on real devices is unmeasured.
 - **Phones are emulated**, not real.
-- **Accessibility was checked by machine** (axe-core, WCAG 2.2 A and AA rules, 31 pages) and with the keyboard. Nobody has used it with a screen reader.
-- **No specialist has reviewed the science.** It was checked against published numbers and other software, as listed below. The films' texts were written with the help of an AI assistant. All 138 papers they and the laboratories cite were looked up in the Crossref register, and author, year and title or journal match. Twelve of the hundred web links were opened. The papers themselves were not reread against each sentence. AI reviewers read all hundred films a second time, see [the review](#review-of-the-films).
+- **Accessibility was checked by machine** (axe-core, WCAG 2.2 A and AA rules, 37 pages) and with the keyboard. Nobody has used it with a screen reader.
+- **No specialist has reviewed the science.** It was checked against published numbers and other software, as listed below. The films' texts were written with the help of an AI assistant. The 138 papers cited for the first hundred films and 68 laboratories were looked up in the Crossref register, and author, year and title or journal match. Of the 91 cited for the theory, 35 were looked up; see [the theory](#the-theory). Twelve of the hundred web links were opened. The papers themselves were not reread against each sentence. AI reviewers read the first hundred films and all chapters a second time, see [the review of the films](#review-of-the-films) and [of the theory](#review-of-the-theory). The narration of the 43 films made for the theory was reread only by the assistant that wrote it.
 
 ## Acceptance criteria
 
 | Criterion | State | Evidence |
 | --- | --- | --- |
-| One hundred films | Works | `films`: every one of the 507 shots is played. In 218 of them the narrator's claim is checked against the instruments; in the other 289 the test only confirms that the shot runs and that its readings, places and graph exist. Playing, stopping, jumping, taking the camera, captions, shot list, embedding, reduced motion |
-| Sixty-eight laboratories | Works | `labs`: each one opens, draws, and records a run |
+| 143 films | Works | `films`: every one of the 718 shots is played. In 352 of them the narrator's claim is checked against the instruments; in the other 366 the test only confirms that the shot runs and that its readings, places and graph exist. Playing, stopping, jumping, taking the camera, captions, shot list, embedding, reduced motion |
+| Eighty-four laboratories | Works | `labs`: each one opens, draws, and records a run |
+| The theory in 72 chapters | Works | `theory`: the map, the way to a chosen chapter, the three depths, film, question, real addresses. Next section |
 | Four department entrances | Works | `features`: every link leads somewhere. `access`, `phone` |
 | Unified workspace | Works | `workspace`: record, describe, reproduce, compare, report, export, delete, import |
 | Five showcase experiences | Works | Solar System, molecules, cell, gravity and graphs, in `labs`, `exports`, `access`, `phone` |
@@ -42,6 +43,41 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 | Loading states | Works | Every laboratory test waits for them to finish |
 | Performance monitoring | Works | Frame rate, frame time and automatic quality in every 3D laboratory |
 | Licence documentation | Works | `npm run licenses -- --check` compares the register with the installed packages |
+
+## The theory
+
+72 chapters in nine parts, from motion to the open questions of physics, each in three depths and with a film. Sixteen laboratories and 43 films were made for them.
+
+**What is checked for every chapter.** It rests only on earlier chapters. The words it introduces are not used in the easy text of any chapter before it. Every worked example was calculated a second time by [`scripts/theory-known.py`](../scripts/theory-known.py), with other constants, or compared with a published value. All 189 numbers agree, most within 1.2%. Every formula can be typeset, and the film and the shot it opens with exist. The chapters are written as 72 pages that can be read without JavaScript.
+
+**What the new laboratories are compared with.** Energies of an electron in a box and in a spring; Planck's law against Wien's and Stefan's; Bell's bet, 2.83 for quantum pairs and never above 2 for prepared answers; Grover's search; the clocks of navigation satellites, 38.5 microseconds a day; Mercury, 43 seconds of arc a century; starlight at the Sun, 1.75 seconds of arc; the first black holes heard in 2015; the reach of the nuclear and the weak force; the strong force at 1,000 GeV; charges, masses and allowed decays of the particles.
+
+**What is not checked.** No physicist has read the chapters. The sixteen laboratories have films but no step-by-step guide like the older ones. Of the 91 papers cited for them, the entries of 35 were compared with the Crossref register, and all of these are right; the other 56 were cited from memory and could not be looked up here.
+
+### Review of the theory
+
+Three AI reviewers who had not written the chapters read every sentence and recalculated the numbers, from their own knowledge and without looking things up. They reported about 150 points, 43 of them as wrong. Nearly all were adopted. The worst were:
+
+- A grain of dust in air was said to lose its quantum behaviour in 10⁻²⁴ seconds. The published rate is per square centimetre, not per square metre, and it holds only for tiny distances. About 10⁻¹⁸ seconds is right.
+- Silicon with one foreign atom in a million conducts about a million times better, not a thousand times.
+- Microwave ovens were given as an example of resonance. They do not work that way.
+- One text said that Bell's experiments prove that nature plays dice. They rule out one large class of hidden causes, not all.
+- The chapter on the Higgs field read as if it gave all things their mass. Most of the mass of a body comes from the strong force.
+- A page showed “4 to 4 hydrogen atoms”.
+- A star seen from a very fast ship was said to disappear. It changes its colour.
+
+A fourth AI reviewer read the code of the section and drove the finished site to break it. It confirmed 21 faults and a few trifles. All are repaired, and `tests/e2e/repairs.spec.ts` keeps them from coming back: nine of its ten tests fail on the version before the repair. The ones that mattered most:
+
+- **One wrong reading.** In Curved Space the turning of a light ray was added up only inside the picture. At eight times the radius of the mass it now says 17.8°, the whole bending.
+- Most of the new laboratories opened with a part of their subject behind the side panels. The camera now knows what the panels cover before it takes its place, in all 84 laboratories.
+- In browsers that refuse to store anything, the home page, the laboratories and the films stayed blank.
+- A fraction typed into a setting for whole numbers stopped two laboratories.
+- After “Watch the film” was pressed with the keyboard, the space bar scrolled the page instead of pausing the film.
+- The expected crowd on the lowest shelf was calculated for a crowd of changing size, 13.5 instead of 11.0 for sixty bosons at temperature 3. It is now counted exactly for the number in the trap.
+- The site ignored the larger text a visitor may have set in the browser. It follows now, and pages hold together up to twice the usual size.
+- The bar for the mass of the quarks looked ten times too thick, because the camera saw it from above.
+
+Not checked: real phones, Safari and Firefox.
 
 ## The atlas
 
@@ -164,7 +200,9 @@ Measured on the build machine without network delay, so read the kilobytes, not 
 | Page | Sent in 5 seconds | Largest paint |
 | --- | --- | --- |
 | Home, with the 3D scene, planet and film pictures | 5.1 MB | 0.4 s |
-| Topics, one hundred films | 1.4 MB | 0.4 s |
+| Topics, 143 films | 1.2 MB | 0.4 s |
+| Theory, the map of all chapters | 0.34 MB | 0.4 s |
+| A chapter with its film | 0.8 MB | 0.4 to 1.6 s |
 | A film, orbits | 0.8 MB | 1.9 s |
 | Department | 0.91 MB | 0.4 s |
 | Atlas, with the map of all sizes | 0.46 MB | 0.4 s |
@@ -182,7 +220,7 @@ The layout does not jump while loading (shift at most 0.006).
 | Feature | Works | Missing |
 | --- | --- | --- |
 | Collaboration | Project files, read-only copies, merging, share links to a run | Accounts, working together live, real access control |
-| Classroom use | One hundred films with a question each, eight guided journeys, thirteen challenges that check themselves | Classes, assignments, progress for a teacher |
+| Classroom use | 143 films and 72 chapters with a question each, eight guided journeys, thirteen challenges that check themselves | Classes, assignments, progress for a teacher |
 | CAD exchange | STL, DXF, GLB | STEP |
 | Astronomy images | Cassiopeia A in 3D | A viewer for telescope files |
 | Ecosystem | Open formats, live embedding with a tested protocol | Direct links to the sibling products, which could not be reached |

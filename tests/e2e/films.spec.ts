@@ -2,7 +2,7 @@ import { expect, got, ready, test } from './help'
 import { readFileSync } from 'node:fs'
 import type { Page } from '@playwright/test'
 // The library is the source of truth: a topic added there is played here.
-const topics = JSON.parse(readFileSync('src/topics/library.json', 'utf8')) as { id: string; lab: string; title: string; shots: number }[]
+const topics = JSON.parse(readFileSync('src/topics/library.json', 'utf8')) as { id: string; lab: string; dept: string; title: string; shots: number }[]
 const opened = (page: Page) => page.waitForFunction(() => (window as any).__film && (window as any).__lab?.state.busy === false, null, { timeout: 60_000 })
 const shot = (page: Page) => page.evaluate(() => (window as any).__lab.state.i + 1)
 
@@ -17,8 +17,8 @@ for (const t of topics) test(`film: ${t.title}`, async ({ page }) => {
 
 test('the library can be searched and narrowed', async ({ page }) => {
   await page.goto('/#/topics'); await expect(page.locator('main h1')).toContainText(String(topics.length)); const cards = page.locator('.t-card'); await expect(cards).toHaveCount(topics.length)
-  await page.getByRole('searchbox', { name: 'Search the topics' }).fill('rainbow'); await expect(cards).toHaveCount(topics.filter(t => t.lab === 'rainbow').length); await page.getByRole('searchbox').fill('zzzz'); await expect(cards).toHaveCount(0); await page.getByRole('button', { name: 'show all topics' }).click(); await expect(cards).toHaveCount(100)
-  await page.getByRole('button', { name: 'Space & Astronomy' }).click(); await expect(cards).toHaveCount(28); await page.getByRole('button', { name: 'Start here' }).click(); expect(await cards.count()).toBeLessThan(28); await cards.first().click(); await expect(page).toHaveURL(/#\/topic\//); await opened(page)
+  await page.getByRole('searchbox', { name: 'Search the topics' }).fill('rainbow'); await expect(cards).toHaveCount(topics.filter(t => t.lab === 'rainbow').length); await page.getByRole('searchbox').fill('zzzz'); await expect(cards).toHaveCount(0); await page.getByRole('button', { name: 'show all topics' }).click(); await expect(cards).toHaveCount(topics.length)
+  await page.getByRole('button', { name: 'Space & Astronomy' }).click(); const space = topics.filter(t => t.dept === 'space').length; await expect(cards).toHaveCount(space); await page.getByRole('button', { name: 'Start here' }).click(); expect(await cards.count()).toBeLessThan(space); await cards.first().click(); await expect(page).toHaveURL(/#\/topic\//); await opened(page)
 })
 test('a film plays, stops, jumps, and gives the camera away and back', async ({ page }) => {
   test.slow(); await page.goto('/#/topic/orbits-are-ellipses'); await opened(page); const moves = () => page.evaluate(() => (window as any).__lab.engine.camera.position.toArray().map((v: number) => +v.toFixed(3)).join())
@@ -46,7 +46,7 @@ test('with reduced motion nothing starts by itself and the camera only cuts', as
 })
 test('films are found by search, in their department and in their laboratory', async ({ page }) => {
   test.slow(); await page.goto('/#/learn'); await expect(page.locator('main h1')).toBeVisible(); await page.keyboard.press('Control+k'); await page.keyboard.type('hydrogen why atoms glow'); await page.keyboard.press('Escape'); await page.keyboard.press('Control+k'); await page.keyboard.type('atoms glow'); await page.keyboard.press('Enter'); await expect(page).toHaveURL(/topic\/atoms-glow/)
-  await page.goto('/#/dept/physics'); await expect(page.locator('.dept-films .t-card')).toHaveCount(4); await page.getByRole('link', { name: /All 35 films/ }).click(); await expect(page.locator('.t-card')).toHaveCount(35)
+  await page.goto('/#/dept/physics'); await expect(page.locator('.dept-films .t-card')).toHaveCount(4); const n = topics.filter(t => t.dept === 'physics').length; await page.getByRole('link', { name: `All ${n} films` }).click(); await expect(page.locator('.t-card')).toHaveCount(n)
   await page.goto('/#/lab/rainbow?guide=1'); await ready(page); await expect(page.getByRole('heading', { name: 'Films shot here' })).toBeVisible(); await expect(page.locator('.guide-films a')).toHaveCount(2)
 })
 test('another page can hold and drive a film', async ({ page }) => {
