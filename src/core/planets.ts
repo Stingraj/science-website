@@ -9,7 +9,7 @@ export function earthMaterial(day: THREE.Texture, night: THREE.Texture, clouds: 
     fragmentShader: `uniform sampler2D day,night,clouds; uniform vec3 sun; uniform float drift,ambient,opacity; varying vec2 vUv; varying vec3 vN,vP;
 void main(){ vec3 n=normalize(vN),v=normalize(cameraPosition-vP),l=normalize(sun); float mu=dot(n,l); float lit=smoothstep(-.12,.28,mu)*max(mu,0.)*1.0+smoothstep(-.1,.1,mu)*.02;
 vec3 d=texture2D(day,vUv).rgb; float c=texture2D(clouds,vUv+vec2(drift,0.)).r; float sh=texture2D(clouds,vUv+vec2(drift+.0025,.001)).r; float water=smoothstep(.06,.0,d.r-d.b*.72);
-vec3 h=normalize(l+v); float spec=pow(max(dot(n,h),0.),70.)*water*(1.-c)*.85; vec3 col=d*(1.-sh*.45)*1.55*(lit+ambient)+vec3(1.,.88,.7)*spec*step(0.,mu); col=mix(col,vec3(1.)*(lit*1.15+ambient),c*.92);
+vec3 h=normalize(l+v); float spec=pow(max(dot(n,h),0.),70.)*water*(1.-c)*.3; vec3 col=d*(1.-sh*.45)*1.55*(lit+ambient)+vec3(1.,.88,.7)*spec*step(0.,mu); col=mix(col,vec3(1.)*(lit*1.15+ambient),c*.92);
 vec3 nl=texture2D(night,vUv).rgb; col+=pow(nl,vec3(1.4))*vec3(1.7,1.25,.75)*smoothstep(.06,-.18,mu)*(1.-c*.75);
 float f=1.-max(dot(n,v),0.); col+=mix(vec3(.9,.35,.12),vec3(.2,.5,1.),smoothstep(-.1,.3,mu))*pow(f,3.2)*smoothstep(-.22,.35,mu)*.95; gl_FragColor=vec4(col,opacity);
 #include <colorspace_fragment>

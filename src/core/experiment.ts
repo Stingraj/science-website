@@ -14,7 +14,7 @@ export type Value = number | string | boolean
 export type Params = Record<string, any>
 export interface ParamDef {
   key: string; label: string; type: 'range' | 'select' | 'toggle' | 'text'; value: Value; symbol?: string; unit?: string; min?: number; max?: number; step?: number; log?: boolean
-  options?: [string, string][]; group?: string; help?: string; when?: (p: Params) => boolean; format?: (v: number) => string; placeholder?: string
+  options?: [string, string][]; group?: string; help?: string; when?: (p: Params) => boolean; format?: (v: number) => string; parse?: (s: string) => number; placeholder?: string
 }
 export interface Preset { name: string; note?: string; set: Params }
 export interface Reference { text: string; url?: string }

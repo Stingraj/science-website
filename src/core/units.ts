@@ -5,7 +5,7 @@ export const sub = (s: string) => s.replace(/\d/g, d => '₀₁₂₃₄₅₆�
 export function fmt(v: number | string | null | undefined, digits = 4): string {
   if (typeof v === 'string') return v; if (v == null || Number.isNaN(v)) return 'n/a'; if (!Number.isFinite(v)) return v > 0 ? '∞' : '−∞'; if (v === 0) return '0'
   const a = Math.abs(v); let s: string
-  if (a >= 1e6 || a < 1e-3) { const e = Math.floor(Math.log10(a)), m = (v / 10 ** e).toFixed(Math.max(0, digits - 1)).replace(/\.?0+$/, ''); s = `${m} × 10${sup(e)}` }
+  if (a >= 1e6 || a < 1e-3) { let e = Math.floor(Math.log10(a)); if (+(a / 10 ** e).toFixed(Math.max(0, digits - 1)) >= 10) e++; const m = (v / 10 ** e).toFixed(Math.max(0, digits - 1)).replace(/\.?0+$/, ''); s = `${m} × 10${sup(e)}` }
   else { const d = Math.max(0, digits - 1 - Math.floor(Math.log10(a))); s = v.toFixed(Math.min(8, d)); if (s.includes('.')) s = s.replace(/\.?0+$/, ''); const [i, f] = s.split('.'); if (i.replace('-', '').length > 4) s = i.replace(/\B(?=(\d{3})+$)/g, ' ') + (f ? '.' + f : '') }
   return s.replace(/^-/, '−').replace(/^−0$/, '0')
 }

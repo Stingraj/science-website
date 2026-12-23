@@ -55,3 +55,11 @@ describe('Truss solver', () => {
     expect(r.force[t.members.findIndex(m => m.kind === 'top chord')]).toBeLessThan(0)
   })
 })
+
+import { lambert, gravityJ2 } from '@/science/orbital'
+import { day, transfer } from '@/labs/transfer'
+describe('Interplanetary transfers', () => {
+  it('solves the textbook Lambert problem (Curtis, example 5.2)', () => { const L = lambert(398600, [5000, 10000, 2100], [-14600, 2500, 7000], 3600)!; [-5.9925, 1.9254, 3.2456].forEach((v, i) => expect(L.v1[i]).toBeCloseTo(v, 3)); [-3.3125, -4.1966, -0.38529].forEach((v, i) => expect(L.v2[i]).toBeCloseTo(v, 3)) })
+  it('lands near the published launch energy of real missions', () => { const c3 = (to: string, a: string, b: string) => transfer('earth', to, day(a), day(b) - day(a))!.vinf1 ** 2, nh = c3('jupiter', '2006-01-19', '2007-02-28'), pv = c3('mars', '2020-07-30', '2021-02-18'), cu = c3('mars', '2011-11-26', '2012-08-06'); console.log('C3 New Horizons', nh.toFixed(1), 'Perseverance', pv.toFixed(1), 'Curiosity', cu.toFixed(1)); expect(nh).toBeGreaterThan(145); expect(nh).toBeLessThan(170); expect(pv).toBeGreaterThan(10); expect(pv).toBeLessThan(18); expect(cu).toBeLessThan(16) })
+  it('precesses a Sun-synchronous orbit by about 0.986 degrees a day', () => { const mu = 398600.4418, R = 6378.137, J2 = 1.08263e-3, a = 7078.137, i = (98.2 * Math.PI) / 180, s = [a, 0, 0, 0, Math.sqrt(mu / a) * Math.cos(i), Math.sqrt(mu / a) * Math.sin(i)], o = [0, 0, 0], d = (q: number[]) => { gravityJ2(mu, R, J2, q, o); return [q[3], q[4], q[5], o[0], o[1], o[2]] }; const h = 20, n = 864000 / h; for (let k = 0; k < n; k++) { const A = d(s), B = d(s.map((x, j) => x + (h / 2) * A[j])), C = d(s.map((x, j) => x + (h / 2) * B[j])), D = d(s.map((x, j) => x + h * C[j])); for (let j = 0; j < 6; j++) s[j] += (h / 6) * (A[j] + 2 * B[j] + 2 * C[j] + D[j]) } const hx = s[1] * s[5] - s[2] * s[4], hy = s[2] * s[3] - s[0] * s[5], node = (Math.atan2(hx, -hy) * 180) / Math.PI; expect(node / 10).toBeCloseTo(0.986, 1) })
+})
