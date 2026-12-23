@@ -5,9 +5,10 @@
 | Phase | State | Left to do |
 | --- | --- | --- |
 | 1 Foundation | Done | |
-| 2 Visual exploration | Done: all five showcases, and [one hundred films](TOPICS.md) | |
+| 2 Visual exploration | Done: all five showcases, and [143 films](TOPICS.md) | |
 | 2b Atlas | Done: 15,574 real objects, each with a page and a flight | More kinds, see below |
-| 3 Scientific laboratories | Done for a first version: 68 laboratories | Listed gaps below |
+| 2c Theory | Done: 72 chapters in three depths, 16 laboratories and 43 films for them | A physicist should read it |
+| 3 Scientific laboratories | Done for a first version: 84 laboratories | Listed gaps below |
 | 4 Computational science | Done in the browser | Heavier jobs need hosted computing |
 | 5 Research workspace | Done on one device | Accounts, online storage, working together |
 | 6 Ecosystem | Open formats and embedding work | Direct links, once the other products can be reached |
@@ -17,7 +18,7 @@
 
 1. **Try it on real devices.** Everything so far was tested in one browser engine with software graphics.
 2. **Settle the open licence questions** in [DEPENDENCY_AUDIT.md](../DEPENDENCY_AUDIT.md#open-questions).
-3. **Have specialists read the laboratories**, starting with anatomy, cell biology and chemistry.
+3. **Have specialists read the laboratories**, starting with anatomy, cell biology and chemistry, and the chapters of the theory.
 4. **Accounts and shared projects**, using the present project file as the payload.
 5. **Hosted computing** with a queue, containers and limits. First candidates: LAMMPS and OpenFOAM as separate programs.
 6. **AI Research Studio**, once there is a server to hold a key and enforce limits.
@@ -25,7 +26,7 @@
 ## Four stages of growth
 
 1. **Atlas: wide.** Done. Every real object the open tables hold gets a page. Next candidates, each with an open licence: earthquakes and volcanoes (USGS), minerals, living species, Moon and Mars places with a name (IAU gazetteer), comets without a permanent number.
-2. **Depth.** Five levels in every laboratory: see, measure, calculate, derive, research. Exercises that check the answer.
+2. **Depth.** Begun with the theory of physics: 72 chapters, each with the idea, an example in numbers and the mathematics. Next, the same for chemistry, biology and astronomy. After that: five levels in every laboratory: see, measure, calculate, derive, research. Exercises that check the answer.
 3. **Great journeys.** One hundred new films written by hand that connect subjects, each checked twice.
 4. **Together.** Accounts, classes, shared projects, hosted computing and an assistant. This needs a server with running costs and a separate decision.
 

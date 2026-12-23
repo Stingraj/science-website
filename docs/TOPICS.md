@@ -1,6 +1,6 @@
-# One hundred topics, shown by a moving camera
+# 143 topics, shown by a moving camera
 
-The plan for the second milestone, now carried out: 100 topics and 12 more laboratories, 68 in all. What was tested is in [STATUS.md](STATUS.md).
+The second milestone brought 100 topics and 12 laboratories. The theory section added 43 topics and 16 laboratories, so there are 84 laboratories now. What was tested is in [STATUS.md](STATUS.md).
 
 ## What a topic is
 
@@ -39,7 +39,7 @@ Positions are written relative to the framing the laboratory chooses for itself,
 
 ## New laboratories
 
-Subjects the first 56 could not show:
+Twelve for subjects the first 56 could not show:
 
 | Department | Laboratory | What is computed |
 | --- | --- | --- |
@@ -56,9 +56,32 @@ Subjects the first 56 could not show:
 | Space | Earthquake Waves | Rays through a published model of the Earth's interior |
 | Space | The Cosmic Web | Gravity in an expanding universe |
 
+Sixteen more for the foundations of physics:
+
+| Department | Laboratory | What it shows |
+| --- | --- | --- |
+| Physics | The Rink | One puck, two sledges, a ball in a valley. The three laws of motion and the great balance of energy, with nothing in the way. |
+| Physics | Anatomy of Light | The electric and the magnetic field of a light wave, from gamma rays to radio, and what happens at a polarising filter. |
+| Physics | Why Hot Things Glow | Heat a body from red to blue, and see the riddle of 1900 that started quantum theory. |
+| Physics | Light Arrives in Portions | Shine light on metal and count the electrons. Bright red light does nothing, faint violet light does. |
+| Physics | One Particle at a Time | Single electrons, neutrons and molecules at two slits, dot by dot. Then look which way they go. |
+| Physics | An Electron in a Trap | Why energy comes in steps, what uncertainty means, and how a row of atoms becomes a crystal. |
+| Physics | Up or Down | Send atoms through turned magnets and learn what a quantum answer is. |
+| Physics | The Bell Test | Two particles, two stations and a bet that nature wins. Test whether the answers were fixed all along. |
+| Physics | Crowds of Particles | Fermions need a place of their own, bosons pile up. Cool both and see the reason for atoms, metals and lasers. |
+| Physics | A Small Quantum Computer | Three quantum bits, step by step: mix them, tie them together, and find one prize among eight boxes in two looks. |
+| Physics | Time Is Not the Same for All | Clocks made of light, twins on a journey, and a clock deep in gravity. |
+| Physics | Curved Space | Roll a planet through Einstein’s curved space, bend a ray of light, and feel two black holes meet. |
+| Physics | Every Path at Once | The hidden principle behind all motion: nature adds up every path, and the ordinary one wins. |
+| Physics | Everything Is Fields | Poke a field and a particle runs away. See why empty space trembles and why some forces reach only across a nucleus. |
+| Physics | The Field That Gives Mass | Cool the newborn universe and see the Higgs field roll off its hill and give the particles their mass. |
+| Physics | The Smallest Things We Know | The seventeen particles, the sums that decide what may happen, and where the mass of a proton comes from. |
+
 ## The topics
 
 **Research & Discovery (27):** What an atom looks like; Why atoms glow in their own colours; The shape of caffeine; Why carrots are orange; How blood carries oxygen; The gate that lets only potassium through; Two metres of DNA in every cell; Why fire needs a spark; What a catalyst does; A tour of a human cell; Why cells are small; The battery in every cell; How a gene becomes a protein; Why hot DNA falls apart; How a blind cell finds food; How spots can draw themselves; The frame that carries you; Once round the circulation; The brain, taken apart; How a nerve fires; Why fast nerves are thick or wrapped; When the heart loses its rhythm; Why salt is square; Diamond and pencil lead; Seeing atoms with X-rays; How selection climbs; Stuck on the smaller hill.
+
+**Physics & Engineering, foundations (43):** Motion needs no push; What a push really does; You cannot push alone; Energy only changes its clothes; Why anything is conserved; Light is two fields making each other; The third filter; The colour of heat; Energy comes in coins; Why bright red light fails; One dot at a time; Look, and the stripes are gone; Why footballs make no stripes; Why energy climbs in steps; Nothing is ever quite at rest; To and fro through a wall; Why metals conduct and glass does not; A question with two answers; The answer that was forgotten; The arrow on the ball; Two that answer as one; Bell’s bet; Never two in one place; When atoms become one wave; Two times chance makes certainty; Finding the right box in two looks; Why moving clocks run slow; The twin who came back younger; Time runs slower downstairs; The orbit that would not close; How the Sun bends starlight; When space itself trembles; How nature picks a path; Every path at once; What a particle is; Empty space is not empty; How far a force can reach; Why there has to be light; Where mass comes from; Everything from seventeen pieces; What may happen and what may not; The weight that comes from motion; Were all forces once one?.
 
 **Physics & Engineering (35):** Why orbits are ellipses; Three bodies and no formula; Order, then chaos; Does a pendulum keep time?; What the air takes from a ball; What a crash cannot change; Why a spinning top stays up; The wingnut that flips in space; How to read an electric field; Earth’s radiation belts; One light, two slits; How a lens gathers light; Why rainbows sit at 42 degrees; The second rainbow; What pressure is; Why the past looks different from the future; Why metal feels cold; What melting is; How a drop is born; Breaking a dam; How a wing lifts; When a wing lets go; Why wires sing in the wind; Why bridges are made of triangles; How a robot finds its elbow; Trading speed for strength; One electron, two slits; Through a wall it cannot climb; The butterfly; How a magnet makes up its mind; What you would see near the speed of light; Why stars shine and reactors work; From uranium to lead; The shapes of sound; Why a string sounds like a string.
 

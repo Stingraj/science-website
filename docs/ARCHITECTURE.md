@@ -9,8 +9,9 @@ SCIENCE is a static web application. There is no server to run, and nothing a vi
 | `src/science` | Engines: pure calculations with no screen, no DOM and no 3D. Tested in Node | Nothing above it |
 | `src/core` | Universe Engine (three.js scene, camera, labels, picking, quality), exports, Python client, units | `science` |
 | `src/labs` | One file per laboratory | `core`, `science`, `ui` |
-| `src/topics` | The scripts of the hundred films. `library.json` is the generated list the pages read | `core` types |
+| `src/topics` | The scripts of the films. `library.json` is the generated list the pages read | `core` types |
 | `src/atlas` | The kinds of objects: how rows of a table become text, values, neighbours and a film (`kinds`), their 3D scenes (`scenes`), the map and the search (`ui`) | `core`, `science`, `topics` types |
+| `src/theory` | The chapters (`parts`), which are data: texts, one worked example with its calculation, a film and sources. `library.json` is the generated list for the map, the search and the links | `science`, `core` types |
 | `src/ui` | The laboratory shell, the film player, plots, controls | `core`, `workspace`, `topics` |
 | `src/workspace` | Projects, runs, comparison, reports, import checks | `core` |
 | `src/pages` | Home, departments, learning, workspace, about, embedding | Everything |
@@ -47,11 +48,31 @@ A film is a laboratory plus a script. A script is data, not code that draws:
 ```
 
 - `{day}` in the narration is the laboratory's own reading at that moment. A script cannot print a number the laboratory does not have.
-- `holds` is what the sentence claims, as a test, where the laboratory can measure it: 218 of 507 shots have one. `tests/e2e/films.spec.ts` plays every shot, checks `holds`, and checks that the readings, places and graphs the shot asks for exist.
+- `holds` is what the sentence claims, as a test, where the laboratory can measure it: 352 of 718 shots have one. `tests/e2e/films.spec.ts` plays every shot, checks `holds`, and checks that the readings, places and graphs the shot asks for exist.
 - The camera is described relative to the laboratory's framing or to a named thing in it, so the same script works on any screen. `src/core/director.ts` turns it into motion.
 - `scripts/film-check.mjs` does the same without the test runner, makes contact sheets, and with `--stills` takes the library pictures.
 
 To add a film, append it to a file in `src/topics`, run `UPDATE=1 npx vitest run tests/unit/topics.test.ts` to refresh the list, and take its picture with `film-check.mjs --stills <id>`.
+
+## How a chapter is made
+
+A chapter is one object in a file of `src/theory/parts`:
+
+```ts
+{ id: 'tunnelling', title, line, needs: ['schrodinger'], film: 'thin-wall-sloshing', at: 1, stand: 'tested',
+  see: 'the idea, in everyday words', words: [['tunnelling', 'one sentence']],
+  num: { eq: '…', say: 'what the letters mean', work: 'lets {a:2} through', v: () => ({ a: /* calculated */ }) },
+  maths: '…', how: 'how we know', limits: 'where it ends', ask: { q, a, right, why }, src: [S.gamow] }
+```
+
+`tests/unit/theory.test.ts` holds the rules:
+
+- `needs` names earlier chapters only, so the path has no circles.
+- A word is explained once, and no easy text uses it before that. The page links a word back to its chapter.
+- Every number in a worked example comes from `v`. It is compared with `tests/unit/helpers/theory-known.ts`, where each example was calculated a second time, in Python and with other constants.
+- Every formula can be typeset, every film and shot exists, and every source has an address.
+
+`src/theory/print.ts` writes the same chapters as plain pages at build time, with formulas as MathML. To add a chapter, write it, add its second calculation, and run `UPDATE=1 npx vitest run tests/unit/theory.test.ts`.
 
 ## How the atlas is made
 
@@ -67,7 +88,7 @@ One file in `src/atlas/kinds` describes a kind of object:
 - `page` is a pure function of the data, so the browser, the tests and the build all produce the same page. `tests/unit/atlas.test.ts` builds all of them and checks links, units, broken values, ranks and comparisons.
 - `film` is a script like that of any other film. `scene` names one of four small stages (orbits, stars, nuclei, elements) or a laboratory of the platform. The film player does not know the difference.
 - `scripts/atlas-pages.mjs` runs after the build and writes one HTML file per object with its text, so that it can be read without JavaScript and found by search engines. It stops the build if a link leads nowhere. Each file names the root of the site in a `<base>` element, so the site still works from any folder.
-- `src/router.ts` joins two kinds of address: real ones for the atlas, and the older ones after `#` for everything else. The development server has no files for the atlas and uses `#/atlas/…`.
+- `src/router.ts` joins two kinds of address: real ones for the atlas and the theory, and the older ones after `#` for everything else. The development server has no such files and uses `#/atlas/…` and `#/theory/…`.
 
 To add a kind, write its file, add it to `src/atlas/index.ts`, and run `UPDATE=1 npx vitest run tests/unit/atlas.test.ts` to refresh the lists for search and menus. Data come from `scripts/assets/build_atlas.mjs` (NASA/JPL), `build_nubase.mjs` (the nuclear table NUBASE2020) and `build_atlas_local.mjs` (files already in the project).
 

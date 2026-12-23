@@ -1,4 +1,4 @@
-/** The papers and tables behind the films and chapters on the foundations of physics. Every DOI was looked up at Crossref (see docs/STATUS.md). */
+/** The papers and tables behind the films and chapters on the foundations of physics. Which of them were looked up at Crossref is written in docs/STATUS.md. */
 const d = (text: string, doi: string) => ({ text, url: 'https://doi.org/' + doi }), w = (text: string, url: string) => ({ text, url })
 export const S = {
   phys1: w('OpenStax, University Physics, volume 1 (free textbook)', 'https://openstax.org/details/books/university-physics-volume-1'),

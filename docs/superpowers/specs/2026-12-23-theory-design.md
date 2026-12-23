@@ -6,11 +6,11 @@
 
 ## What gets built
 
-1. **A path of 66 chapters in nine parts**: motion; waves and crowds; fields and light; space and time; the quantum begins; the rules of quantum theory; what quantum theory builds; the deepest level; the edge of knowledge.
+1. **A path of 72 chapters in nine parts**: motion; waves and crowds; fields and light; space and time; the quantum begins; the rules of quantum theory; what quantum theory builds; the deepest level; the edge of knowledge.
 2. **Three depths on every page.** The idea, in everyday words and without a formula. With numbers: one formula, every symbol explained, one worked example that the page calculates. The mathematics. The visitor chooses, and the choice is remembered.
 3. **Every chapter also says** how we know it, where the idea stops being true, what it rests on and what it leads to, with sources and a question.
 4. **A map** of all chapters. Choose one and see everything it rests on.
-5. **Sixteen laboratories and forty films** for subjects that had none.
+5. **Sixteen laboratories and 43 films** for subjects that had none.
 6. **Addresses of their own**, readable without JavaScript, as in the atlas.
 
 ## Rules

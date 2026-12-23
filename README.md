@@ -2,20 +2,26 @@
 
 Explore everything. Understand anything. Discover more.
 
-SCIENCE is a scientific observatory that runs in a web browser: 68 laboratories where you can change an experiment, measure what happens, record it and compare, 100 short films in which a moving camera explains what you see, and an atlas of 15,574 real objects with a page and a flight for each. There is nothing to install and no server. Projects stay on your device until you export or share them.
+SCIENCE is a scientific observatory that runs in a web browser: 84 laboratories where you can change an experiment, measure what happens, record it and compare, 143 short films in which a moving camera explains what you see, 72 chapters that lead from a sliding book to quantum theory and the open questions of physics, and an atlas of 15,574 real objects with a page and a flight for each. There is nothing to install and no server. Projects stay on your device until you export or share them.
 
 | Department | Laboratories | A few of them |
 | --- | --- | --- |
 | Research & Discovery | 17 | Molecules, proteins, orbitals, a human cell, DNA, anatomy, nerves, crystals |
-| Physics & Engineering | 24 | Gravity, fluids, a wind tunnel, circuits, bridges, quantum waves, rainbows, near light speed |
+| Physics & Engineering | 40 | Gravity, fluids, a wind tunnel, circuits, bridges, rainbows, curved space, Bell's test, a small quantum computer, the Higgs field |
 | Space & Astronomy | 16 | The Solar System on any date, black holes, galaxies, flights to Mars, eclipses, the cosmic web |
 | Scientific Computing | 11 | Python notebooks, data, statistics, symbolic maths, graphs, neural networks |
 
 ## The films
 
-A film is not a recording. The laboratory runs live while a camera is flown through it and a narrator says what to look at. The numbers in the narration are read from the running experiment. You can stop anywhere, turn the scene, open the laboratory at that moment, or read the whole film as text. Each one ends by handing you the controls and asking a question. [docs/TOPICS.md](docs/TOPICS.md) lists all hundred.
+A film is not a recording. The laboratory runs live while a camera is flown through it and a narrator says what to look at. The numbers in the narration are read from the running experiment. You can stop anywhere, turn the scene, open the laboratory at that moment, or read the whole film as text. Each one ends by handing you the controls and asking a question. [docs/TOPICS.md](docs/TOPICS.md) lists them all.
 
-Every shot of every film is played by a test. In 218 of the 507 shots the test also checks what the narrator claims against the instruments. The other 289 state facts that no instrument in the scene can show; those were read against sources in a separate review.
+Every shot of every film is played by a test. In 352 of the 718 shots the test also checks what the narrator claims against the instruments. The other 366 state facts that no instrument in the scene can show; those were read against sources in a separate review.
+
+## The theory
+
+Physics from the ground up, in 72 short chapters and nine parts: motion, waves and crowds, fields and light, space and time, how the quantum began, its rules, what it builds, the deepest level we know, and the edge of knowledge. A chapter uses only what earlier chapters have explained, and a map shows what rests on what. Pick anything, such as black holes or the Higgs field, and it lists the way there.
+
+Every chapter has three depths, and you choose how far to go: the idea in everyday words, an example with numbers, and the mathematics. It also has a film, tells how we know it and where the idea ends, and asks one question. Chapters are marked as well tested (62), partly open (7) or not tested yet (3). Each has an address such as `/theory/uncertainty.html` and can be read without JavaScript.
 
 ## The atlas
 
@@ -61,7 +67,7 @@ The first command checks the calculations. The second drives the finished site i
 
 ## Put it online
 
-`npm run build` writes a static site to `dist/`, about 15,700 files with one page for each object of the atlas. Any static host can serve it, from the root or a sub-folder. Set `SITE_URL=https://your.address` to get a sitemap and full addresses for search engines; on Vercel this happens by itself.
+`npm run build` writes a static site to `dist/`, about 15,900 files with one page for each object of the atlas and each chapter of the theory. Any static host can serve it, from the root or a sub-folder. Set `SITE_URL=https://your.address` to get a sitemap and full addresses for search engines; on Vercel this happens by itself.
 
 - **Vercel, Netlify, Cloudflare Pages:** build command `npm run pyodide:vendor && npm run build`, output folder `dist`.
 - **Your own server:** copy `dist/`. Serve `.wasm` as `application/wasm`, use HTTPS, and compress text and WebAssembly files.
@@ -74,7 +80,7 @@ A test version runs at <https://science-website-beta.vercel.app>. Every push to 
 | Document | About |
 | --- | --- |
 | [docs/STATUS.md](docs/STATUS.md) | What works, how that was checked, and what does not work |
-| [docs/TOPICS.md](docs/TOPICS.md) | The hundred films: rules, camera language, list |
+| [docs/TOPICS.md](docs/TOPICS.md) | The films: rules, camera language, list |
 | [docs/PLAN.md](docs/PLAN.md) | Phases, next steps, editions |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Structure, how to add a laboratory, security, design system |
 | [INTEGRATION_ARCHITECTURE.md](INTEGRATION_ARCHITECTURE.md) | File formats, links, embedding in other products |
