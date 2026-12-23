@@ -74,9 +74,9 @@ A run stores its laboratory, all settings, the random seed, the camera and the m
 </script>
 ```
 
-A working page is at `embed-demo.html`. Only the 45 laboratories with a 3D view can be embedded.
+A working page is at `embed-demo.html`. The 57 laboratories with a 3D view can be embedded, and so can each of the 100 films.
 
-`embed(target, options)` takes `lab`, `preset`, `state` (the `s` value of a link), `caption` (default true), `play` (default true), `timeout` in milliseconds and `base`.
+`target` is an element or a selector. `embed(target, options)` takes `lab` or `film`, `preset`, `state` (the `s` value of a link), `caption` (default true), `play` (default true), `timeout` in milliseconds and `base`.
 
 | Command | Arguments | Answer |
 | --- | --- | --- |
@@ -94,6 +94,34 @@ A working page is at `embed-demo.html`. Only the 45 laboratories with a 3D view 
 | `animation({ frames, fps })` | up to 900 frames | Animated GLB as a Blob |
 
 `lab.on(event, handler)` hears `change`, `select`, `notice` and `ready`. `lab.remove()` takes the laboratory away.
+
+### Films
+
+A film is a laboratory with a camera script, a narrator and a list of claims. Name one instead of a laboratory; the names are the last part of a film's address, and all of them are in `src/topics/library.json`.
+
+```html
+<div id="stage" style="height: 560px"></div>
+<script type="module">
+  import { embed } from 'https://YOUR-SCIENCE-ADDRESS/science-embed.js'
+  const film = await embed(document.querySelector('#stage'), { film: 'why-seasons', play: false })
+  film.on('shot', ({ number }) => console.log('now showing shot', number))
+  await film.shot(3)
+  await film.play()
+</script>
+```
+
+| Command | Answer |
+| --- | --- |
+| `describe()` | Title, laboratory, sources, and every shot with its narration, length and camera |
+| `get()` | Shot on screen, whether it plays, the experiment's settings and readings |
+| `play()`, `pause()` | |
+| `shot(number)` | Jumps to a shot, counted from 1. The experiment is first run up to that moment |
+
+Events: `ready`, `shot` with its `number`, and `end`. A film takes only these commands. To change the experiment itself, embed its laboratory.
+
+From a film's own page, "More" saves three files for other tools: captions as WebVTT; the shot list as JSON (`format: "science-shots"`), with the start and end of each shot, narration, settings and camera; and a video of the running film (MP4 or WebM, whichever the browser can record), made in real time.
+
+### Messages
 
 Underneath, messages are `{ science: 1, id, do, …arguments }`, answered by `{ science: 1, id, ok, result }` or `{ science: 1, id, ok: false, error }`.
 

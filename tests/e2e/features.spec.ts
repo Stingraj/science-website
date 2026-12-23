@@ -52,7 +52,7 @@ test('every link on the site leads somewhere', async ({ page }) => {
   test.slow(); const seen = new Set<string>(), queue = ['#/', '#/dept/research', '#/dept/physics', '#/dept/space', '#/dept/computing', '#/learn', '#/workspace', '#/compare', '#/about', '#/about/status', '#/about/credits', '#/about/plans', '#/about/connect']
   const ids = new Set((await import('node:fs')).readFileSync('src/catalog.ts', 'utf8').match(/L\('\w+', '[^']*', '(\w+)'/g)!.map(m => m.match(/'(\w+)'$/)![1]))
   for (const h of queue) { await page.goto(`/${h}`); await expect(page.locator('main h1').first()).toBeAttached(); await expect(page.locator('main')).not.toContainText('no page at this address'); for (const a of await page.locator('a[href^="#/"]').evaluateAll(q => q.map(e => e.getAttribute('href')!))) seen.add(a) }
-  for (const h of seen) { const [, k, id] = h.split('?')[0].split('/'); if (k === 'lab') expect(ids.has(id), h).toBe(true); else expect(['', 'dept', 'learn', 'workspace', 'compare', 'about']).toContain(k ?? '') }
+  for (const h of seen) { const [, k, id] = h.split('?')[0].split('/'); if (k === 'lab') expect(ids.has(id), h).toBe(true); else expect(['', 'dept', 'topics', 'topic', 'learn', 'workspace', 'compare', 'about']).toContain(k ?? '') }
 })
 test('find opens with the keyboard and goes to a laboratory', async ({ page }) => { await page.goto('/#/learn'); await expect(page.locator('main h1')).toBeVisible(); await page.keyboard.press('Control+k'); await page.keyboard.type('black hole'); await page.keyboard.press('Enter'); await expect(page).toHaveURL(/lab\/blackhole/) })
 

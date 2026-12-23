@@ -11,6 +11,7 @@ Each file's source, licence and every change made to it are also in [`public/dat
 | Paths of fifteen spacecraft; orbits of three asteroids and three comets | [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) | Published for public use; the service states no separate data licence | Thinned to what a smooth curve needs, by `scripts/assets/build_missions.mjs` and `build_small_bodies.mjs`. Dates after the download are forecasts |
 | Exoplanets | [Open Exoplanet Catalogue](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue), Hanno Rein and others ([arXiv:1211.7121](https://arxiv.org/abs/1211.7121)) | MIT, citation requested | Confirmed planets only, 13 columns, values unchanged |
 | Chemical elements | [mendeleev 1.4.0](https://github.com/lmmentel/mendeleev), Łukasz Mentel | MIT | Selected columns, values unchanged |
+| Masses and binding energies of nuclei | [AME2020](https://doi.org/10.1088/1674-1137/abddaf), Wang and others, through [periodictable 2.1.0](https://github.com/python-periodictable/periodictable) | Public domain (the package) | Binding energy per nucleon computed. Half-lives of the decay chains typed from [NUBASE2020](https://doi.org/10.1088/1674-1137/abddae) |
 | Protein and DNA structures | [Worldwide Protein Data Bank](https://www.wwpdb.org/), snapshot of 1 January 2024 | CC0 1.0 | Decompressed only |
 | Carbon dioxide at Mauna Loa | [NOAA Global Monitoring Laboratory](https://gml.noaa.gov/ccgg/trends/), through datasets/co2-ppm | Public domain, packaging PDDL | Three columns kept |
 | Global temperature | NASA GISTEMP and NOAA, through [datasets/global-temp](https://github.com/datasets/global-temp) | Public domain, packaging PDDL | Rearranged, values unchanged |
@@ -30,4 +31,4 @@ NASA and JPL do not endorse SCIENCE, and no NASA insignia are used.
 
 ## Made for SCIENCE
 
-The snow crystal is computed by `scripts/assets/snow-crystal.mjs` with Reiter's published model. Page pictures are photographs of our own laboratories, taken by `scripts/capture-labs.mjs`. The example project holds six real runs recorded by `scripts/make-example.mjs`.
+The snow crystal is computed by `scripts/assets/snow-crystal.mjs` with Reiter's published model. Page pictures are photographs of our own laboratories, taken by `scripts/capture-labs.mjs`; film pictures are frames of the films, taken by `scripts/film-check.mjs --stills`. The example project holds six real runs recorded by `scripts/make-example.mjs`.

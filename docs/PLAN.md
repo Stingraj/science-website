@@ -5,12 +5,12 @@
 | Phase | State | Left to do |
 | --- | --- | --- |
 | 1 Foundation | Done | |
-| 2 Visual exploration | Done: all five showcases | |
-| 3 Scientific laboratories | Done for a first version: 56 laboratories | Listed gaps below |
+| 2 Visual exploration | Done: all five showcases, and [one hundred films](TOPICS.md) | |
+| 3 Scientific laboratories | Done for a first version: 68 laboratories | Listed gaps below |
 | 4 Computational science | Done in the browser | Heavier jobs need hosted computing |
 | 5 Research workspace | Done on one device | Accounts, online storage, working together |
 | 6 Ecosystem | Open formats and embedding work | Direct links, once the other products can be reached |
-| 7 Production readiness | Partly done | Real graphics cards, Safari and Firefox, expert review, deployment |
+| 7 Production readiness | Partly done | Real graphics cards, Safari and Firefox, expert review, a decision on the final address |
 
 ## Next, in order
 
@@ -20,6 +20,12 @@
 4. **Accounts and shared projects**, using the present project file as the payload.
 5. **Hosted computing** with a queue, containers and limits. First candidates: LAMMPS and OpenFOAM as separate programs.
 6. **AI Research Studio**, once there is a server to hold a key and enforce limits.
+
+## Ideas for more films
+
+- Films across laboratories: one story from an atom to a cell to a body, or from a falling ball to a galaxy.
+- Other languages. The narration is text, so a translation needs no new pictures, only a reader who knows the science.
+- A film editor, so that teachers can write their own shots over any laboratory. The shot list that every film exports is the format it would read.
 
 ## Known gaps in the laboratories
 

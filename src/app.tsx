@@ -8,7 +8,7 @@ import { topic } from './topics'
 import { useWorkspace } from './workspace/store'
 
 const LabStage = lazy(() => import('./ui/LabStage').then(m => ({ default: m.LabStage }))), LabPage = lazy(() => import('./ui/LabPage').then(m => ({ default: m.LabPage })))
-const Home = lazy(() => import('./pages/Home')), Embed = lazy(() => import('./pages/Embed')), Dept = lazy(() => import('./pages/Dept')), Learn = lazy(() => import('./pages/Learn')), Workspace = lazy(() => import('./pages/Workspace')), Project = lazy(() => import('./pages/Project')), Compare = lazy(() => import('./pages/Compare')), About = lazy(() => import('./pages/About')), Topics = lazy(() => import('./pages/Topics')), Topic = lazy(() => import('./pages/Topic'))
+const Home = lazy(() => import('./pages/Home')), Embed = lazy(() => import('./pages/Embed')), Dept = lazy(() => import('./pages/Dept')), Learn = lazy(() => import('./pages/Learn')), Workspace = lazy(() => import('./pages/Workspace')), Project = lazy(() => import('./pages/Project')), Compare = lazy(() => import('./pages/Compare')), About = lazy(() => import('./pages/About')), Topics = lazy(() => import('./pages/Topics')), Topic = lazy(() => import('./pages/Topic')), EmbedFilm = lazy(() => import('./pages/EmbedFilm'))
 
 class Guard extends Component<{ children: ReactNode; name: string }, { e: Error | null }> { state = { e: null as Error | null }; static getDerivedStateFromError(e: Error) { return { e } } componentDidUpdate(p: { name: string }) { if (p.name !== this.props.name && this.state.e) this.setState({ e: null }) } render() { return this.state.e ? <main className="stage-fail" role="alert" style={{ minHeight: '100dvh' }}><h1>Something on this page stopped working</h1><p>{this.state.e.message}</p><a className="btn" href="#/">Go to the observatory</a></main> : this.props.children } }
 export function App() {
@@ -19,6 +19,7 @@ export function App() {
   const Lab = entry?.kind === 'page' ? LabPage : LabStage
   if (entry) body = <Lab key={entry.id + (r.query.get('s') ?? '') + (r.query.get('run') ?? '') + (r.query.get('preset') ?? '')} entry={entry} />
   else if (page === 'embed' && lab(r.path[2])) return <Guard name={r.key}><Suspense fallback={null}><Embed key={r.key} entry={lab(r.path[2])!} /></Suspense></Guard>
+  else if (page === 'embed' && id === 'topic' && topic(r.path[2])) return <Guard name={r.key}><Suspense fallback={null}><EmbedFilm key={r.key} entry={topic(r.path[2])!} /></Suspense></Guard>
   else if (!page) body = <Home />
   else if (page === 'dept' && DEPARTMENTS.some(d => d.id === id)) body = <Dept key={id} dept={DEPARTMENTS.find(d => d.id === id)!} />
   else if (page === 'topics') body = <Topics />

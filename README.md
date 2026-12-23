@@ -2,14 +2,22 @@
 
 Explore everything. Understand anything. Discover more.
 
-SCIENCE is a scientific observatory that runs in a web browser: 56 laboratories where you can change an experiment, measure what happens, record it and compare. There is nothing to install and no server. Projects stay on your device until you export or share them.
+SCIENCE is a scientific observatory that runs in a web browser: 68 laboratories where you can change an experiment, measure what happens, record it and compare, and 100 short films in which a moving camera explains what you see. There is nothing to install and no server. Projects stay on your device until you export or share them.
 
 | Department | Laboratories | A few of them |
 | --- | --- | --- |
-| Research & Discovery | 13 | Molecules, proteins, orbitals, a human cell, DNA, anatomy, reactions |
-| Physics & Engineering | 19 | Gravity, fluids, a wind tunnel, circuits, bridges, quantum waves, molecular dynamics |
-| Space & Astronomy | 12 | The Solar System on any date, black holes, galaxies, flights to Mars, exoplanets |
+| Research & Discovery | 17 | Molecules, proteins, orbitals, a human cell, DNA, anatomy, nerves, crystals |
+| Physics & Engineering | 24 | Gravity, fluids, a wind tunnel, circuits, bridges, quantum waves, rainbows, near light speed |
+| Space & Astronomy | 16 | The Solar System on any date, black holes, galaxies, flights to Mars, eclipses, the cosmic web |
 | Scientific Computing | 11 | Python notebooks, data, statistics, symbolic maths, graphs, neural networks |
+
+## The films
+
+A film is not a recording. The laboratory runs live while a camera is flown through it and a narrator says what to look at. The numbers in the narration are read from the running experiment. You can stop anywhere, turn the scene, open the laboratory at that moment, or read the whole film as text. Each one ends by handing you the controls and asking a question. [docs/TOPICS.md](docs/TOPICS.md) lists all hundred.
+
+What the narrator claims is tested: every shot of every film is played, and the claim is checked against the instruments.
+
+## Evidence
 
 Every laboratory states how it works, how sure it is, and what kind of evidence you are looking at: measured, published, simulated, illustrative or hypothetical.
 
@@ -53,13 +61,14 @@ The first command checks the calculations. The second drives the finished site i
 - **Your own server:** copy `dist/`. Serve `.wasm` as `application/wasm`, use HTTPS, and compress text and WebAssembly files.
 - **Security policy:** it is written into the built page. To limit which sites may embed laboratories, also send the `frame-ancestors` header described in [INTEGRATION_ARCHITECTURE.md](INTEGRATION_ARCHITECTURE.md#security).
 
-It has not been deployed publicly yet.
+A test version runs at <https://science-website-beta.vercel.app>. Every push to a branch makes its own preview there, and a push to `main` replaces the test version.
 
 ## Read more
 
 | Document | About |
 | --- | --- |
 | [docs/STATUS.md](docs/STATUS.md) | What works, how that was checked, and what does not work |
+| [docs/TOPICS.md](docs/TOPICS.md) | The hundred films: rules, camera language, list |
 | [docs/PLAN.md](docs/PLAN.md) | Phases, next steps, editions |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Structure, how to add a laboratory, security, design system |
 | [INTEGRATION_ARCHITECTURE.md](INTEGRATION_ARCHITECTURE.md) | File formats, links, embedding in other products |

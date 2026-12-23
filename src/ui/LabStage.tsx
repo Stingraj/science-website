@@ -3,6 +3,7 @@ import { UniverseEngine, webglAvailable, type Quality, type Stats } from '@/core
 import { EVIDENCE, defaults, sanitize, type Experiment, type Info, type LabInstance, type Params, type Readout, type Series, type Value } from '@/core/experiment'
 import { decodeState, save, seriesCSV, shareURL, slug, toAnimatedGLB, toFrames, toGLB, toSTL } from '@/core/export'
 import { fmt } from '@/core/units'
+import { filmsOf } from '@/topics'
 import { getRun, saveRun, useWorkspace, type SavedSeries } from '@/workspace/store'
 import { DEPARTMENTS, type LabEntry } from '@/catalog'
 import { useMedia, useRoute } from '@/router'
@@ -45,7 +46,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
         s.lab = lab; e.tick = dt => { if (s.playing) lab!.update?.(dt * s.speed); lab!.frame?.(dt) }
         if (cam?.length === 6 && cam.every(Number.isFinite)) { e.camera.position.fromArray(cam); e.controls.target.fromArray(cam, 3); e.controls.update() }
         setBusy(null); setPlaying(x.autoplay !== false && x.plays !== false && !!lab.update); poll()
-        if (route.query.get('guide') && x.guide) setTab('guide'); timer = window.setInterval(() => { if ((s.playing || lab!.frame) && !document.hidden) poll() }, 220)
+        if (route.query.get('guide')) setTab('guide'); timer = window.setInterval(() => { if ((s.playing || lab!.frame) && !document.hidden) poll() }, 220)
         ;(window as any).__lab = { engine: e, lab, state: s }
       } catch (err) { console.error(err); if (!off) { setFail((err as Error).message || 'The laboratory could not start'); setBusy(null) } }
     })()
@@ -91,8 +92,9 @@ export function LabStage({ entry }: { entry: LabEntry }) {
     {!info && !reads.length && !charts.length && <p className="hint">Select something in the view to read about it.</p>}
   </div>
   const G = exp?.guide, gs = G?.[step]
-  const guide = G && gs && <div className="dock-body guide"><p className="hint">Step {step + 1} of {G.length}</p><h3>{gs.title}</h3><p>{gs.text}</p>{gs.set && <Btn small onClick={() => { apply(gs.set!); if (gs.play !== undefined) setPlaying(gs.play) }}>Set this up</Btn>}{gs.check && <p className={`check ${gs.check.test(params, vals) ? 'done' : ''}`}><Icon name="check" size={16} />{gs.check.ask}{gs.check.test(params, vals) && <b>Done.</b>}</p>}<div className="actions"><Btn small tone="ghost" disabled={!step} onClick={() => setStep(step - 1)}>Previous</Btn><Btn small disabled={step === G.length - 1} onClick={() => setStep(step + 1)}>Next step</Btn></div></div>
-  const cur: Tab = wide && tab === 'controls' ? 'readings' : tab, tabs: [Tab, string][] = [...(wide ? [] : [['controls', 'Controls']] as [Tab, string][]), ['readings', 'Readings'], ['method', 'Method'], ...(G ? [['guide', 'Guide']] as [Tab, string][] : [])]
+  const films = filmsOf(entry.id)
+  const guide = (gs || films.length > 0) && <div className="dock-body guide">{G && gs && <><p className="hint">Step {step + 1} of {G.length}</p><h3>{gs.title}</h3><p>{gs.text}</p>{gs.set && <Btn small onClick={() => { apply(gs.set!); if (gs.play !== undefined) setPlaying(gs.play) }}>Set this up</Btn>}{gs.check && <p className={`check ${gs.check.test(params, vals) ? 'done' : ''}`}><Icon name="check" size={16} />{gs.check.ask}{gs.check.test(params, vals) && <b>Done.</b>}</p>}<div className="actions"><Btn small tone="ghost" disabled={!step} onClick={() => setStep(step - 1)}>Previous</Btn><Btn small disabled={step === G.length - 1} onClick={() => setStep(step + 1)}>Next step</Btn></div></>}{films.length > 0 && <section className="guide-films"><h3>{films.length > 1 ? 'Films shot here' : 'A film shot here'}</h3><ul>{films.map(t => <li key={t.id}><a href={`#/topic/${t.id}`}>{t.title}</a><small>{t.line}</small></li>)}</ul></section>}</div>
+  const cur: Tab = wide && tab === 'controls' ? 'readings' : tab, tabs: [Tab, string][] = [...(wide ? [] : [['controls', 'Controls']] as [Tab, string][]), ['readings', 'Readings'], ['method', 'Method'], ...(G || films.length ? [['guide', 'Guide']] as [Tab, string][] : [])]
   useEffect(() => { if (!wide) setTab(route.query.get('guide') ? 'guide' : 'controls') }, [wide])
   const speeds = exp?.speeds ?? [0.25, 0.5, 1, 2, 4]
 

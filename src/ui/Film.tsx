@@ -19,7 +19,7 @@ export const spoken = (say: string, r: Reads, p: Params) => say.replace(/\{([^}:
 const Say = ({ text, r, p }: { text: string; r: Reads; p: Params }) => <>{text.split(/(\{[^}]+\})/).map((t, i) => { const m = /^\{([^}:]+)(?::(\d+))?\}$/.exec(t); return m ? <b key={i} className="live" title="Read from the running experiment">{value(m[1], m[2] ? +m[2] : undefined, r, p) ?? '…'}</b> : t })}</>
 const clock = (s: number) => { const q = Math.floor(s), ms = Math.round((s - q) * 1000); return `${String(Math.floor(q / 3600)).padStart(2, '0')}:${String(Math.floor(q / 60) % 60).padStart(2, '0')}:${String(q % 60).padStart(2, '0')}.${String(ms).padStart(3, '0')}` }
 
-export interface FilmHandle { jump: (i: number) => void }
+export interface FilmHandle { jump: (i: number) => void; run: (v: boolean) => void; state: () => { shot: number; playing: boolean; done: boolean; params: Params; readouts: Readout[] } }
 /** A topic played inside its laboratory: the model runs, the director flies the camera, and the visitor can take over at any moment. */
 export function Film({ topic, entry, start = 0, handle, onShot, onEnd, after }: { topic: Topic; entry: LabEntry; start?: number; handle?: React.RefObject<FilmHandle | null>; onShot?: (i: number) => void; onEnd?: () => void; after?: ReactNode }) {
   const host = useRef<HTMLDivElement>(null), box = useRef<HTMLElement>(null), bar = useRef<HTMLOListElement>(null), toast = useWorkspace(s => s.toast), phone = useMedia('(max-width: 719px)')
@@ -34,20 +34,20 @@ export function Film({ topic, entry, start = 0, handle, onShot, onEnd, after }: 
   const talk = useCallback(() => { const s = S.current; if (!s.voice || typeof speechSynthesis === 'undefined') return; hush(); const q = topic.shots[s.i], u = new SpeechSynthesisUtterance(spoken(q.say, R(), s.p).replace(/(\d)[\u202f\u2009 ](?=\d{3})/g, '$1').replace(/−/g, 'minus ')); u.lang = 'en'; u.rate = 0.97 * s.pace; s.talking = true; u.onend = u.onerror = () => { s.talking = false }; speechSynthesis.speak(u) }, [topic, R])
   const go = useCallback((v: boolean) => { const s = S.current; s.run = v; setRun(v); if (!s.e || !s.d) return; if (v) { if (!s.d.on) { s.d.resume(); setFree(false) } s.d.paused = false; s.e.running = true; if (typeof speechSynthesis !== 'undefined' && speechSynthesis.paused) speechSynthesis.resume() } else { s.d.paused = true; s.e.running = false; if (typeof speechSynthesis !== 'undefined' && s.talking) speechSynthesis.pause() } s.e.wake() }, [])
   /** Let the model run before the picture is shown, without freezing the page. */
-  const skip = useCallback(async (secs: number, rate: number, job: number) => { const s = S.current; let left = Math.min(secs, 60); const t0 = performance.now(), dt = 1 / 60; const slow = setTimeout(() => setAhead(true), 260); try { while (left > 1e-6 && job === s.job && performance.now() - t0 < 14000) { const a = performance.now(); while (left > 1e-6 && performance.now() - a < 26) { s.lab!.update?.(dt * rate); left -= dt } await new Promise(r => setTimeout(r)) } } finally { clearTimeout(slow); setAhead(false) } }, [])
+  const skip = useCallback(async (secs: number, rate: number, job: number, most = 14000) => { const s = S.current; let left = Math.min(secs, 60); const t0 = performance.now(), dt = 1 / 60; const slow = setTimeout(() => setAhead(true), 260); try { while (left > 1e-6 && job === s.job && performance.now() - t0 < most) { const a = performance.now(); while (left > 1e-6 && performance.now() - a < 26) { s.lab!.update?.(dt * rate); left -= dt } await new Promise(r => setTimeout(r)) } } finally { clearTimeout(slow); setAhead(false) } }, [])
   const enter = useCallback(async (k: number, how: 'next' | 'jump' = 'jump') => {
     const s = S.current, job = ++s.job, q = topic.shots[k]; if (!s.lab || !s.d) return; hush(); s.busy = true; s.t = 0; s.done = false; setDone(false); if (!s.d.on) { s.d.take(); setFree(false) }
     const want = settings(topic, s.base, k), again = apply(want); if (how === 'jump' || q.reset) { if (!again) s.lab.reset?.() }
     /* A restart may put a slider back to its start, and new settings may need files or a long calculation. */
     apply(want); while (s.load && job === s.job) await new Promise(r => setTimeout(r, 40)); if (job !== s.job || !s.lab) return
-    let pre = q.skip ?? 0; if (how === 'jump' && !q.reset && !q.skip) { for (let j = k - 1; j >= 0; j--) { const w = topic.shots[j]; pre += (w.play === false ? 0 : Math.min(8, lasts(w)) * (w.speed ?? 1)) + (w.skip ?? 0); if (w.reset || w.skip) break } }
+    const pre = q.skip ?? 0; if (how === 'jump' && !q.reset && s.lab.update) { let past = 0; for (let j = k - 1; j >= 0; j--) { const w = topic.shots[j]; past += (w.play === false ? 0 : lasts(w) * (w.speed ?? 1)) + (w.skip ?? 0); if (w.reset) break } if (past) await skip(past, 1, job, 3500) }
     if (pre && s.lab.update) await skip(pre, 1, job); if (job !== s.job || !s.lab) return
     s.i = k; setI(k); s.d.rate = s.pace; s.d.shot(q.cam ?? {}, lasts(q), q.tags); s.busy = false; poll(); setHeard(`${q.title}. ${spoken(q.say, R(), s.p)}`); onShot?.(k); if (s.run) { s.e!.running = true; s.d.paused = false } else s.d.paused = true; s.e!.wake(5000); talk()
   }, [topic, apply, skip, poll, talk, R, onShot])
   const finish = useCallback(() => { const s = S.current; s.done = true; setDone(true); hush(); if (s.rec) void stopRec(); if (topic.yours.set) apply(topic.yours.set); s.d!.shot(topic.shots.at(-1)!.cam ? { ...topic.shots.at(-1)!.cam, push: 1, turn: 0.5, move: 1.5 } : {}, 9999); s.d!.release(); setFree(true); s.run = true; setRun(true); onEnd?.() }, [topic, apply, onEnd])
   const turn = useCallback((k: number) => { if (k >= topic.shots.length) finish(); else if (k >= 0) void enter(k, k === S.current.i + 1 && !S.current.done ? 'next' : 'jump') }, [topic, enter, finish])
   const T = useRef(turn); T.current = turn
-  if (handle) handle.current = { jump: k => { turn(k); box.current?.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }) } }
+  if (handle) handle.current = { jump: k => { turn(k); box.current?.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }) }, run: go, state: () => { const s = S.current; return { shot: s.i + 1, playing: s.run, done: s.done, params: { ...s.p }, readouts: s.lab?.readouts?.() ?? [] } } }
 
   useEffect(() => {
     let off = false, e: UniverseEngine | undefined, lab: LabInstance | undefined, timer = 0; const s = S.current

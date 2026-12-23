@@ -9,7 +9,8 @@ SCIENCE is a static web application. There is no server to run, and nothing a vi
 | `src/science` | Engines: pure calculations with no screen, no DOM and no 3D. Tested in Node | Nothing above it |
 | `src/core` | Universe Engine (three.js scene, camera, labels, picking, quality), exports, Python client, units | `science` |
 | `src/labs` | One file per laboratory | `core`, `science`, `ui` |
-| `src/ui` | The laboratory shell, plots, controls | `core`, `workspace` |
+| `src/topics` | The scripts of the hundred films. `library.json` is the generated list the pages read | `core` types |
+| `src/ui` | The laboratory shell, the film player, plots, controls | `core`, `workspace`, `topics` |
 | `src/workspace` | Projects, runs, comparison, reports, import checks | `core` |
 | `src/pages` | Home, departments, learning, workspace, about, embedding | Everything |
 
@@ -33,9 +34,27 @@ The shell builds everything else from it: controls, playback, graphs, the method
 
 The scale ruler appears only where `unit()` gives a real size. A chart of temperature against brightness has none.
 
+## How a film is made
+
+A film is a laboratory plus a script. A script is data, not code that draws:
+
+```ts
+{ id: 'why-seasons', lab: 'daylight', title, line, level, set: { /* first settings */ },
+  shots: [{ title, say: 'Daylight there lasts {day} hours.', cam: { at: 'Your place', az: 20, el: 12, dist: 0.8, turn: 2 },
+            set, ramp, play, speed, skip, show: ['day'], chart: 'year', holds: r => r.day > 16 }],
+  yours: { /* controls to hand over */ }, deep: "the longer explanation, with mathematics", ask: { /* one question */ }, src: [/* sources */] }
+```
+
+- `{day}` in the narration is the laboratory's own reading at that moment. A script cannot print a number the laboratory does not have.
+- `holds` is what the sentence claims, as a test. `tests/e2e/films.spec.ts` plays every shot and checks it.
+- The camera is described relative to the laboratory's framing or to a named thing in it, so the same script works on any screen. `src/core/director.ts` turns it into motion.
+- `scripts/film-check.mjs` does the same without the test runner, makes contact sheets, and with `--stills` takes the library pictures.
+
+To add a film, append it to a file in `src/topics`, run `UPDATE=1 npx vitest run tests/unit/topics.test.ts` to refresh the list, and take its picture with `film-check.mjs --stills <id>`.
+
 ## Scientific integrity
 
-Six kinds of evidence are kept apart everywhere: measured, published, simulated, illustrative, hypothetical and AI-generated. Nothing in the application is AI-generated content today. Each has a colour, a shape and a word, so colour is never the only sign. The kind travels into captions, reports and exported runs.
+Six kinds of evidence are kept apart everywhere: measured, published, simulated, illustrative, hypothetical and AI-generated. The application generates nothing with AI while it runs, so the last label is not used yet. The texts and code themselves were written with the help of an AI assistant; [STATUS.md](STATUS.md) says how they were checked and that no specialist has reviewed them. Each has a colour, a shape and a word, so colour is never the only sign. The kind travels into captions, reports and exported runs.
 
 Source data is never edited in place. `public/data/PROVENANCE.json` lists every file's source, licence and transformation. In the Data Bench each cleaning step is replayed on the untouched original, whose fingerprint is stored with the run.
 

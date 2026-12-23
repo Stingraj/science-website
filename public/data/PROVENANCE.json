@@ -103,5 +103,12 @@
     "license": "Part of SCIENCE",
     "kind": "simulated",
     "transform": "Output of scripts/assets/snow-crystal.mjs."
+  },
+  "nuclides.json": {
+    "source": "Atomic Mass Evaluation AME2020 (Wang, Huang, Kondev, Audi and Naimi, Chinese Physics C 45, 030003, 2021), read from the Python package periodictable 2.1.0",
+    "url": "https://doi.org/10.1088/1674-1137/abddaf",
+    "license": "periodictable is in the public domain; the masses are published facts",
+    "kind": "published",
+    "transform": "Binding energy per nucleon computed from the atomic masses, natural abundance kept. Half-lives in the decay chains are typed from NUBASE2020."
   }
 }

@@ -133,8 +133,10 @@ export class UniverseEngine {
       }
       if (on) {
         if (!l.w) { l.el.style.display = ''; l.w = l.el.offsetWidth; l.h = l.el.offsetHeight }
-        const x = ((V.x + 1) / 2) * this.width + gap, y = ((1 - V.y) / 2) * this.height, b = [x + 6, y - l.h / 2, x + 6 + l.w, y + l.h / 2]
-        if (boxes.some(q => b[0] < q[2] + 4 && b[2] > q[0] - 4 && b[1] < q[3] && b[3] > q[1])) on = false
+        const x = ((V.x + 1) / 2) * this.width + gap, y = ((1 - V.y) / 2) * this.height, b = [x + 6, y - l.h / 2, x + 6 + l.w, y + l.h / 2], edge = this.width - this.insets.r
+        // A label that would run under the panel on the right goes to the other side of its point.
+        if (b[2] > edge && x - 2 * gap - 6 - l.w > this.insets.l) { b[2] = x - 2 * gap - 6; b[0] = b[2] - l.w }
+        if (b[0] > edge || b[2] < this.insets.l || boxes.some(q => b[0] < q[2] + 4 && b[2] > q[0] - 4 && b[1] < q[3] && b[3] > q[1])) on = false
         else { boxes.push(b); l.el.style.transform = `translate(${b[0].toFixed(1)}px,${b[1].toFixed(1)}px)` }
       }
       const d = on ? '' : 'none'; if (l.el.style.display !== d) l.el.style.display = d

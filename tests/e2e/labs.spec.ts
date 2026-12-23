@@ -2,7 +2,7 @@ import { expect, ready, state, test } from './help'
 import { readFileSync } from 'node:fs'
 // The catalogue is the source of truth: a laboratory added there is tested here.
 const labs = readFileSync('src/catalog.ts', 'utf8').split('\n').map(l => ({ m: l.match(/^\s*L\('\w+', '[^']*', '(\w+)'/), page: /'page'\)/.test(l) })).filter(l => l.m).map(l => ({ id: l.m![1], page: l.page }))
-test('the catalogue holds 56 laboratories', () => { expect(labs.length).toBe(56); expect(new Set(labs.map(l => l.id)).size).toBe(56); expect(labs.filter(l => l.page).length).toBe(11) })
+test('the catalogue holds 68 laboratories', () => { expect(labs.length).toBe(68); expect(new Set(labs.map(l => l.id)).size).toBe(68); expect(labs.filter(l => l.page).length).toBe(11) })
 for (const l of labs) test(`${l.id} opens, draws and records`, async ({ page }) => {
   test.slow(); await page.goto(`/#/lab/${l.id}`); await ready(page)
   await expect(page.locator('.stage-fail')).toHaveCount(0)
