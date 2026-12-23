@@ -12,13 +12,14 @@ import { Btn, EvidenceTag, Icon, Loading, Menu, ParamPanel, ScaleRuler, Sub, Tab
 import { Plot } from './Plot'
 import { MethodPanel } from './Method'
 import { Trail } from './Trail'
+import { recall, remember } from '@/core/memory'
 
 type Tab = 'controls' | 'readings' | 'method' | 'guide'
 export function LabStage({ entry }: { entry: LabEntry }) {
   const host = useRef<HTMLDivElement>(null), frame = useRef<HTMLDivElement>(null), route = useRoute(), toast = useWorkspace(s => s.toast), wide = useMedia('(min-width: 1080px)'), phone = useMedia('(max-width: 719px)')
   const [exp, setExp] = useState<Experiment | null>(null), [params, setParams] = useState<Params>({}), [playing, setPlayingState] = useState(false), [speed, setSpeed] = useState(1), [info, setInfo] = useState<Info | null>(null)
   const [busy, setBusy] = useState<string | null>('Preparing the laboratory'), [fail, setFail] = useState<string | null>(null), [reads, setReads] = useState<Readout[]>([]), [beat, setBeat] = useState(0), [stats, setStats] = useState<Stats | null>(null)
-  const [tab, setTab] = useState<Tab>('readings'), [left, setLeft] = useState(true), [right, setRight] = useState(true), [quality, setQuality] = useState<Quality>((localStorage.getItem('science.quality') as Quality) ?? 'auto'), [rec, setRec] = useState<{ stop: () => Promise<Blob> } | null>(null), [pins, setPins] = useState<Record<string, Series[]>>({}), [saving, setSaving] = useState(false), [step, setStep] = useState(0), [full, setFull] = useState(false)
+  const [tab, setTab] = useState<Tab>('readings'), [left, setLeft] = useState(true), [right, setRight] = useState(true), [quality, setQuality] = useState<Quality>((recall('science.quality') as Quality) ?? 'auto'), [rec, setRec] = useState<{ stop: () => Promise<Blob> } | null>(null), [pins, setPins] = useState<Record<string, Series[]>>({}), [saving, setSaving] = useState(false), [step, setStep] = useState(0), [full, setFull] = useState(false)
   const S = useRef<{ e?: UniverseEngine; lab?: LabInstance; p: Params; playing: boolean; speed: number; seed: number; exp?: Experiment }>({ p: {}, playing: false, speed: 1, seed: 1 })
   const dept = DEPARTMENTS.find(d => d.id === entry.dept)!
   const setPlaying = useCallback((v: boolean) => { S.current.playing = v; setPlayingState(v); if (S.current.e) { S.current.e.running = v || !!S.current.lab?.frame; S.current.e.wake() } }, [])
@@ -42,7 +43,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
         else if (runId) { const r = await getRun(runId); if (r) { p = sanitize(x, r.params); seed = r.seed; cam = r.camera; toast(`Reproducing “${r.title}”`) } else toast('That saved run is not in this browser', 'error') }
         else if (preset) { const q = x.presets?.find(q => slug(q.name) === preset); if (q) p = { ...p, ...q.set } }
         s.p = p; s.seed = seed; s.exp = x; setExp(x); setParams({ ...p }); setSpeed(1); s.speed = 1
-        e = new UniverseEngine(host.current!, (localStorage.getItem('science.quality') as Quality) ?? 'auto'); s.e = e; e.onStats = setStats
+        e = new UniverseEngine(host.current!, (recall('science.quality') as Quality) ?? 'auto'); s.e = e; e.onStats = setStats; if (wide) e.setInsets(300, 356, 0, 70) /* the first framing must know what the panels cover */
         lab = await x.create({ engine: e, params: p, seed, select: setInfo, setParam: change, notify: (m, t) => toast(m, t), busy: setBusy, setPlaying }); if (off) { lab.dispose?.(); e.dispose(); return }
         s.lab = lab; e.tick = dt => { if (s.playing) lab!.update?.(dt * s.speed); lab!.frame?.(dt) }
         if (cam?.length === 6 && cam.every(Number.isFinite)) { e.camera.position.fromArray(cam); e.controls.target.fromArray(cam, 3); e.controls.update() }
@@ -124,7 +125,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
         {lab?.update && exp?.plays !== false && speeds.length > 1 && <label className="speed"><span className="sr">Playback speed</span><select value={speed} onChange={e => setSpeed(+e.target.value)}>{speeds.map(v => <option key={v} value={v}>{v}×</option>)}</select></label>}
         {lab?.time && <output className="clock" data-beat={beat}>{lab.time()}</output>}
         {/* Only where the view has a real size. A chart of temperature against brightness has none. */}{!phone && viewScale() !== null && <ScaleRuler at={viewScale()!} />}
-        {!phone && <Menu label={stats ? `${Math.round(stats.fps)} fps` : 'Graphics'}><fieldset className="quality"><legend>Graphics quality</legend>{(['auto', 'high', 'medium', 'low'] as Quality[]).map(q => <label key={q}><input type="radio" name="quality" checked={quality === q} onChange={() => { setQuality(q); localStorage.setItem('science.quality', q); eng?.setQuality(q) }} />{q[0].toUpperCase() + q.slice(1)}</label>)}{stats && <dl><div><dt>Frame time</dt><dd>{stats.ms.toFixed(1)} ms</dd></div><div><dt>Draw calls</dt><dd>{stats.calls}</dd></div><div><dt>Triangles</dt><dd>{fmt(stats.triangles)}</dd></div><div><dt>Pixel ratio</dt><dd>{stats.dpr.toFixed(2)}</dd></div></dl>}</fieldset></Menu>}
+        {!phone && <Menu label={stats ? `${Math.round(stats.fps)} fps` : 'Graphics'}><fieldset className="quality"><legend>Graphics quality</legend>{(['auto', 'high', 'medium', 'low'] as Quality[]).map(q => <label key={q}><input type="radio" name="quality" checked={quality === q} onChange={() => { setQuality(q); remember('science.quality', q); eng?.setQuality(q) }} />{q[0].toUpperCase() + q.slice(1)}</label>)}{stats && <dl><div><dt>Frame time</dt><dd>{stats.ms.toFixed(1)} ms</dd></div><div><dt>Draw calls</dt><dd>{stats.calls}</dd></div><div><dt>Triangles</dt><dd>{fmt(stats.triangles)}</dd></div><div><dt>Pixel ratio</dt><dd>{stats.dpr.toFixed(2)}</dd></div></dl>}</fieldset></Menu>}
         <Btn icon="full" aria-label={full ? 'Leave full screen' : 'Full screen'} onClick={() => attempt(() => (document.fullscreenElement ? document.exitFullscreen() : frame.current!.requestFullscreen()))} />
       </footer>
     </div>

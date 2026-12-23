@@ -1,6 +1,7 @@
 import { openDB, type IDBPDatabase } from 'idb'
 import { create } from 'zustand'
 import type { Params, Readout, Series } from '@/core/experiment'
+import { recall, remember } from '@/core/memory'
 
 export interface SavedSeries { chart: string; title: string; x: string; y: string; name: string; xs: number[]; ys: number[]; kind?: Series['kind']}
 export interface Run {
@@ -34,11 +35,11 @@ interface State {
   load(): Promise<void>; toast(text: string, tone?: 'info' | 'error', link?: Toast['link']): void; dismiss(id: string): void; setCurrent(id: string | null): void
 }
 export const useWorkspace = create<State>((set, get) => ({
-  loaded: false, projects: [], recent: [], current: localStorage.getItem('science.project'), toasts: [],
+  loaded: false, projects: [], recent: [], current: recall('science.project'), toasts: [],
   async load() { const [p, r] = await Promise.all([all('projects'), all('runs')]); set({ loaded: true, projects: (p as Project[]).sort((a, b) => b.updated - a.updated), recent: (r as Run[]).sort((a, b) => b.created - a.created).slice(0, 12) }); if (!p.some(x => x.id === get().current)) set({ current: p[0]?.id ?? null }) },
   toast(text, tone = 'info', link) { const id = uid(); set(s => ({ toasts: [...s.toasts.slice(-3), { id, text, tone, link }] })); setTimeout(() => get().dismiss(id), tone === 'error' ? 9000 : 5500) },
   dismiss(id) { set(s => ({ toasts: s.toasts.filter(t => t.id !== id) })) },
-  setCurrent(id) { set({ current: id }); if (id) localStorage.setItem('science.project', id); else localStorage.removeItem('science.project') },
+  setCurrent(id) { set({ current: id }); remember('science.project', id) },
 }))
 const reload = () => useWorkspace.getState().load()
 

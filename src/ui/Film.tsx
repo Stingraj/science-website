@@ -4,6 +4,7 @@ import { Director } from '@/core/director'
 import { UniverseEngine, webglAvailable, type Quality } from '@/core/engine'
 import { defaults, type Experiment, type LabInstance, type Params, type Readout, type Value } from '@/core/experiment'
 import { save, shareURL, slug } from '@/core/files'
+import { recall } from '@/core/memory'
 import { fmt } from '@/core/units'
 import { go as visit, route, useMedia } from '@/router'
 import { lasts, settings, type Reads, type Script, type Shot } from '@/topics/types'
@@ -21,7 +22,7 @@ const clock = (s: number) => { const q = Math.floor(s), ms = Math.round((s - q) 
 
 export interface FilmHandle { jump: (i: number) => void | Promise<unknown>; run: (v: boolean) => void; state: () => { shot: number; playing: boolean; done: boolean; params: Params; readouts: Readout[] } }
 /** A topic played inside its laboratory: the model runs, the director flies the camera, and the visitor can take over at any moment. */
-export function Film({ topic, entry, start = 0, handle, onReady, onShot, onEnd, after, embedded = false, wait = false, leave }: { topic: Script; entry: LabEntry; start?: number; handle?: React.RefObject<FilmHandle | null>; onReady?: () => void; onShot?: (i: number) => void; onEnd?: () => void; after?: ReactNode; embedded?: boolean; /** The film stands at its first picture until somebody starts it, and takes keys only while it has the focus. For films inside a text. */ wait?: boolean; /** Where to go on, for films that do not run in a laboratory of the platform. */ leave?: { to: string; text: string } }) {
+export function Film({ topic, entry, start = 0, handle, onReady, onShot, onEnd, after, embedded = false, wait = false, home, leave }: { topic: Script; entry: LabEntry; start?: number; handle?: React.RefObject<FilmHandle | null>; onReady?: () => void; onShot?: (i: number) => void; onEnd?: () => void; after?: ReactNode; embedded?: boolean; /** The page to come back to from the laboratory, when it is not the film’s own. */ home?: string; /** The film stands at its first picture until somebody starts it, and takes keys only while it has the focus. For films inside a text. */ wait?: boolean; /** Where to go on, for films that do not run in a laboratory of the platform. */ leave?: { to: string; text: string } }) {
   const host = useRef<HTMLDivElement>(null), box = useRef<HTMLElement>(null), bar = useRef<HTMLOListElement>(null), toast = useWorkspace(s => s.toast), phone = useMedia('(max-width: 719px)')
   const [exp, setExp] = useState<Experiment | null>(null), [busy, setBusy] = useState<string | null>('Setting the scene'), [ahead, setAhead] = useState(false), [fail, setFail] = useState<string | null>(null), [i, setI] = useState(start), [run, setRun] = useState(false), [free, setFree] = useState(false), [done, setDone] = useState(false), [reads, setReads] = useState<Readout[]>([]), [params, setParams] = useState<Params>({}), [voice, setVoice] = useState(false), [pace, setPace] = useState(1), [rec, setRec] = useState<'' | 'wait' | 'on'>(''), [heard, setHeard] = useState(''), [begun, setBegun] = useState(!wait); useEffect(() => { if (run || free) setBegun(true) }, [run, free])
   const sideRef = useRef<HTMLElement>(null), small = useRef(phone), said = useRef<string[]>([]), ready = useRef(onReady); small.current = phone; ready.current = onReady
@@ -56,7 +57,7 @@ export function Film({ topic, entry, start = 0, handle, onReady, onShot, onEnd, 
     void (async () => {
       const x = (await entry.load()).default as Experiment; if (off || !host.current) return
       const pre = topic.preset ? x.presets?.find(q => slug(q.name) === topic.preset)?.set : undefined; s.base = { ...defaults(x), ...pre }; s.p = settings(topic, s.base, Math.min(start, topic.shots.length - 1)); setExp(x); setParams({ ...s.p })
-      e = new UniverseEngine(host.current, (localStorage.getItem('science.quality') as Quality) ?? 'auto'); s.e = e; let slim = small.current; e.setInsets(0, 0, slim ? 0 : 34, slim ? 0 : 150)
+      e = new UniverseEngine(host.current, (recall('science.quality') as Quality) ?? 'auto'); s.e = e; let slim = small.current; e.setInsets(0, 0, slim ? 0 : 34, slim ? 0 : 150)
       const set = (k: string, v: Value) => { if (s.p[k] === v) return; if (s.d?.on && !s.done) { s.p[k] = v; return } apply({ [k]: v }) }
       lab = await x.create({ engine: e, params: s.p, seed: s.seed, select: () => {}, setParam: set, notify: () => {}, busy: m => { s.load = !!m; if (!off) setBusy(m) }, setPlaying: () => {} }); if (off) { lab.dispose?.(); e.dispose(); return }
       s.lab = lab; e.controls.enableZoom = matchMedia('(pointer: fine)').matches; const d = new Director(e, n => lab!.spot?.(n) ?? null); s.d = d; d.take()
@@ -92,7 +93,7 @@ export function Film({ topic, entry, start = 0, handle, onReady, onShot, onEnd, 
 
   const lab = S.current.lab, r = Object.fromEntries(reads.map(q => [q.key, q.value])), chart = lab?.charts?.find(c => c.id === (done ? topic.shots.findLast(s => s.chart)?.chart : shot.chart)), shown = done ? topic.shots.findLast(s => s.show)?.show : shot.show
   const cam = () => { const e = S.current.e; return e ? [...e.camera.position.toArray(), ...e.controls.target.toArray()] : undefined }
-  const open = () => { if (leave) { visit(leave.to); return } const to = `${shareURL(entry.id, S.current.p, S.current.seed, cam()).split('#')[1]}&film=${topic.id}.${i + 1}`; if (embedded) window.open(`#${to}`, '_blank', 'noopener'); else location.hash = to }
+  const open = () => { if (leave) { visit(leave.to); return } const to = `${shareURL(entry.id, S.current.p, S.current.seed, cam()).split('#')[1]}&film=${topic.id}.${i + 1}${home ? `&from=${home}` : ''}`; if (embedded) window.open(`#${to}`, '_blank', 'noopener'); else visit(to) }
   const vtt = () => { let t = 0; poll(); const seen = topic.shots.map((s, k) => said.current[k] ?? s.say.replace(/\{[^}]*\}/g, '…')); if (seen.some(q => q.includes('…'))) toast('Numbers are read from the running experiment. Shots you have not watched yet have … in their place.'); save(`${slug(topic.title)}.vtt`, `WEBVTT\n\nNOTE ${topic.title}. SCIENCE\n\n` + topic.shots.map((s, k) => { const a = t; t += lasts(s); return `${k + 1}\n${clock(a)} --> ${clock(t - 0.05)}\n${seen[k]}\n` }).join('\n'), 'text/vtt') }
   const stopRec = async () => { const s = S.current; const w = s.rec; if (!w) return; s.rec = null; const b = await w.stop(); setRec(''); save(`${slug(topic.title)}.${b.type.includes('mp4') ? 'mp4' : 'webm'}`, b) }
   const film = async () => {
@@ -100,9 +101,11 @@ export function Film({ topic, entry, start = 0, handle, onReady, onShot, onEnd, 
     try { const there = await enter(0); if (!s.e) return; if (!there) { toast('Nothing was recorded, because the film moved to another shot first.'); return } s.rec = s.e.startRecording(); go(true); toast('Recording from the first shot. The file is saved at the end.') } catch (e) { toast((e as Error).message, 'error') } finally { s.recWait = false; setRec(s.rec ? 'on' : '') }
   }
   const board = () => { let t = 0; save(`${slug(topic.title)}-shots.json`, JSON.stringify({ format: 'science-shots', version: 1, topic: topic.id, title: topic.title, lab: entry.id, seconds: +total.toFixed(1), note: 'Angles in degrees. dist is a multiple of the laboratory’s own framing. at is a label, a named part or a point in scene units.', shots: topic.shots.map((s, k) => { const a = t; t += lasts(s); return { start: +a.toFixed(2), end: +t.toFixed(2), title: s.title, narration: s.say, camera: s.cam ?? {}, settings: settings(topic, S.current.base, k), glide: s.ramp } }) }, null, 2), 'application/json') }
+  /* The button that was pressed is gone now. Keep the keys with the film. */
+  const hold = () => box.current?.focus({ preventScroll: true })
   const full = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void box.current?.requestFullscreen?.() }
   const defs = (exp?.params ?? []).filter(d => topic.yours.keys.includes(d.key))
-  return <section className={`film ${done ? 'done' : ''} ${free && !done ? 'free' : ''}`} ref={box} aria-label={`Film: ${topic.title}`}>
+  return <section className={`film ${done ? 'done' : ''} ${free && !done ? 'free' : ''}`} ref={box} tabIndex={-1} aria-label={`Film: ${topic.title}`}>
     <div className="stage" ref={host}>{busy && <Loading>{busy}</Loading>}{fail && <p className="stage-fail" role="alert">{fail}</p>}</div>
     {!fail && <>
       <div className="film-shade" aria-hidden="true" />
@@ -113,14 +116,14 @@ export function Film({ topic, entry, start = 0, handle, onReady, onShot, onEnd, 
       </aside>}
       {ahead && <p className="film-ahead" role="status">Letting the model run ahead</p>}
       {!done ? <div className="film-say" key={i}><h2>{shot.title}</h2><p><Say text={shot.say} r={r} p={params} /></p></div>
-        : <div className="film-yours"><h2>Your turn</h2><p>{topic.yours.text}</p>{defs.map(d => <Field key={d.key} d={d} value={params[d.key]} onChange={v => apply({ [d.key]: v })} />)}<div className="actions"><Btn tone="primary" onClick={open}>{leave?.text ?? 'Open the whole laboratory'}</Btn><Btn icon="reset" onClick={() => { go(true); turn(0) }}>Watch again</Btn>{lab?.reset && <Btn tone="ghost" onClick={() => { S.current.lab?.reset?.(); poll() }}>Start the model again</Btn>}</div>{after}</div>}
-      {!begun && !busy && <button type="button" className="film-play" onClick={() => go(true)}><Icon name="play" size={20} />Watch the film<small>{total < 90 ? `${Math.round(total)} seconds` : `${(total / 60).toFixed(1).replace('.0', '')} minutes`}</small></button>}
+        : <div className="film-yours"><h2>Your turn</h2><p>{topic.yours.text}</p>{defs.map(d => <Field key={d.key} d={d} value={params[d.key]} onChange={v => apply({ [d.key]: v })} />)}<div className="actions"><Btn tone="primary" onClick={open}>{leave?.text ?? 'Open the whole laboratory'}</Btn><Btn icon="reset" onClick={() => { go(true); turn(0); hold() }}>Watch again</Btn>{lab?.reset && <Btn tone="ghost" onClick={() => { S.current.lab?.reset?.(); poll() }}>Start the model again</Btn>}</div>{after}</div>}
+      {!begun && !busy && <button type="button" className="film-play" onClick={() => { go(true); hold() }}><Icon name="play" size={20} />Watch the film<small>{total < 90 ? `${Math.round(total)} seconds` : `${(total / 60).toFixed(1).replace('.0', '')} minutes`}</small></button>}
       <div className="film-bar"><Btn icon={done ? 'reset' : run ? 'pause' : 'play'} aria-label={done ? 'Watch again' : run ? 'Pause' : 'Play'} disabled={!!busy} onClick={() => (done ? (go(true), turn(0)) : go(!run))} />
         <ol ref={bar} aria-label="Shots">{topic.shots.map((s, k) => <li key={k} style={{ flexGrow: lasts(s) }}><button type="button" style={{ '--f': k < i || done ? 1 : 0 } as React.CSSProperties} aria-current={k === i && !done ? 'step' : undefined} aria-label={`Shot ${k + 1} of ${topic.shots.length}: ${s.title}`} title={s.title} onClick={() => turn(k)} /></li>)}</ol>
         <Btn icon="left" aria-label="Previous shot" disabled={!!busy || i === 0} onClick={() => turn(i - 1)} /><Btn icon="right" aria-label={i === topic.shots.length - 1 ? 'Finish' : 'Next shot'} disabled={!!busy || done} onClick={() => turn(i + 1)} />
         <Btn small className="film-voice" active={voice} onClick={() => setVoice(!voice)}>{voice ? 'Voice on' : 'Voice off'}</Btn>
         <Menu label="More" align="right"><button type="button" onClick={() => setPace(pace === 1 ? 0.7 : pace === 0.7 ? 1.5 : 1)}>Speed: {pace === 1 ? 'normal' : pace < 1 ? 'slow' : 'fast'}</button><button type="button" onClick={full}>Full screen</button><button type="button" disabled={rec === 'wait'} onClick={() => void film()}>{rec === 'on' ? 'Stop recording and save' : rec ? 'Preparing the recording' : 'Record this film as video'}</button><button type="button" onClick={vtt}>Save captions (VTT)</button><button type="button" onClick={board}>Save shot list with camera (JSON)</button>{!leave && <button type="button" onClick={open}>Open the laboratory at this moment</button>}</Menu></div>
-      {free && !done && <div className="film-free"><p>You have the camera.</p><Btn small tone="primary" icon="play" onClick={() => go(true)}>Carry on with the film</Btn>{!leave && <Btn small onClick={open}>Open the laboratory</Btn>}</div>}
+      {free && !done && <div className="film-free"><p>You have the camera.</p><Btn small tone="primary" icon="play" onClick={() => { go(true); hold() }}>Carry on with the film</Btn>{!leave && <Btn small onClick={open}>Open the laboratory</Btn>}</div>}
       <p className="sr" role="status">{heard}</p>
     </>}
   </section>

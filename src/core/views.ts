@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { Label, UniverseEngine } from './engine'
 import type { Params } from './experiment'
-export interface ViewDef { r: number; at?: [number, number, number]; dir?: [number, number, number] }
+export interface ViewDef { r: number; /** Half the width of the scene, when it is wider than r. */ wide?: number; at?: [number, number, number]; dir?: [number, number, number] }
 /** For laboratories that show several scenes: one group of objects and labels for each, and a framing of its own. */
 export function views<T extends string>(e: UniverseEngine, p: Params, defs: Record<T, ViewDef>) {
   const G = {} as Record<T, THREE.Group>, L: { l: Label; v: T; when?: () => boolean }[] = []; let was = ''
@@ -12,7 +12,7 @@ export function views<T extends string>(e: UniverseEngine, p: Params, defs: Reco
     /** `when` is asked for the first time in show(), when everything it may look at exists. */
     tag(v: T, text: string, at: THREE.Vector3 | THREE.Object3D, o: Parameters<UniverseEngine['label']>[2] = {}, when?: () => boolean) { const l = e.label(text, at, o); L.push({ l, v, when }); l.visible = v === p.view && !when; return l },
     /** Show the chosen scene. The camera moves only when the scene has changed. */
-    show(first = false) { for (const k of Object.keys(defs) as T[]) G[k].visible = k === p.view; sync(); if (first || p.view !== was) { const d = defs[p.view as T]; e.fit(d.r, new THREE.Vector3(...(d.at ?? [0, 0, 0])), new THREE.Vector3(...(d.dir ?? [0.4, 0.4, 1])), first ? 0 : 0.8); was = p.view } },
+    show(first = false) { for (const k of Object.keys(defs) as T[]) G[k].visible = k === p.view; sync(); if (first || p.view !== was) { const d = defs[p.view as T]; e.fit(d.r, new THREE.Vector3(...(d.at ?? [0, 0, 0])), new THREE.Vector3(...(d.dir ?? [0.4, 0.4, 1])), first ? 0 : 0.8, d.wide); was = p.view } },
   }
 }
 export const paint = (color: THREE.ColorRepresentation, o: THREE.MeshPhysicalMaterialParameters = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.38, metalness: 0.05, clearcoat: 0.35, ...o })

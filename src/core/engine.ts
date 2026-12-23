@@ -182,10 +182,10 @@ export class UniverseEngine {
     const r0 = Math.max(1e-6, p0.distanceTo(t0)), r1 = Math.max(1e-6, a.distanceTo(b)), d0 = p0.sub(t0).normalize(), d1 = a.sub(b).normalize()
     this.flight = dt => { t = Math.min(1, t + dt / seconds); const k = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2; this.controls.target.lerpVectors(t0, b, k); this.camera.position.copy(d0).lerp(d1, k).normalize().multiplyScalar(r0 * (r1 / r0) ** k).add(this.controls.target); return t >= 1 }
   }
-  /** Frame a sphere inside the visible area. */
-  fit(radius: number, target = new THREE.Vector3(), dir = new THREE.Vector3(0.5, 0.35, 1), seconds = 0) {
+  /** Frame a sphere inside the visible area. A scene that is wider than it is high says how wide, and that counts wherever the free area is narrow. */
+  fit(radius: number, target = new THREE.Vector3(), dir = new THREE.Vector3(0.5, 0.35, 1), seconds = 0, wide = radius) {
     const { l, r, t, b } = this.insets, vh = Math.max(0.3, (this.height - t - b) / this.height), vw = Math.max(0.25, (this.width - l - r) / this.width), f = Math.tan((this.camera.fov * Math.PI) / 360)
-    const d = radius / Math.min(f * vh, f * this.camera.aspect * vw) * 1.06; this.flyTo(dir.clone().normalize().multiplyScalar(d).add(target), target, seconds)
+    const d = Math.max(radius / vh, wide / (this.camera.aspect * vw)) / f * 1.06; this.flyTo(dir.clone().normalize().multiplyScalar(d).add(target), target, seconds)
   }
 
   async screenshot(o: { scale?: number; caption?: string[]; labels?: boolean; width?: number } = {}): Promise<Blob> {

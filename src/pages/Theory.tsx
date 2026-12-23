@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLearned } from '@/ui/Trail'
 import { CHAPTERS, PARTS, STAND, before, chapter, leads, type Entry } from '@/theory'
-import { address, useMedia, useRoute } from '@/router'
+import { address, note, useMedia, useRoute } from '@/router'
 import { Icon } from '@/ui/kit'
 import { Page } from '@/ui/Site'
 import '@/styles/theory.css'
@@ -27,14 +27,16 @@ function Words() {
 }
 const GOALS = ['light', 'emc2', 'black-holes', 'uncertainty', 'bell', 'exclusion', 'computing', 'gauge', 'higgs', 'quantum-gravity']
 export default function Theory() {
-  const done = useLearned(), r = useRoute(), [seen, look] = useState<Entry | null>(null), [want, setWant] = useState(() => chapter(r.query.get('to') ?? undefined)?.id ?? ''), goal = seen ?? chapter(want), wide = useMedia('(min-width: 1000px)'), n = CHAPTERS.filter(c => done.has(`theory.${c.id}`)).length, next = CHAPTERS.find(c => !done.has(`theory.${c.id}`)) ?? CHAPTERS[0]
+  const done = useLearned(), r = useRoute(), [seen, look] = useState<Entry | null>(null), asked = chapter(r.query.get('to') ?? undefined)?.id ?? '', [want, setWant] = useState(asked), goal = seen ?? chapter(want), wide = useMedia('(min-width: 1000px)'), n = CHAPTERS.filter(c => done.has(`theory.${c.id}`)).length, next = CHAPTERS.find(c => !done.has(`theory.${c.id}`)) ?? CHAPTERS[0]
+  /* The choice is part of the address, so the way back and a shared link keep it. */
+  useEffect(() => setWant(asked), [asked]); const choose = (id: string) => { setWant(id); note(id ? `/theory?to=${id}` : '/theory') }
   const way = want ? [...before(want), chapter(want)!] : []
   return <Page className="theory" accent="#5b95ff">
     <section className="plain-top"><h1>From a sliding book to the edge of knowledge</h1><p>Physics from the ground up, in {CHAPTERS.length} short chapters. Each one uses only what came before it. Each has a film, and three depths: the idea in everyday words, an example with numbers, and the mathematics. You choose how deep you go.</p>
       <div className="top-act"><a className="btn primary" href={to(next)}>{n ? `Go on: ${next.title}` : 'Start at the beginning'}</a>{n > 0 && <span>{n} of {CHAPTERS.length} chapters understood</span>}</div></section>
     <section className="band wide th-over"><header><h2>{wide ? 'What rests on what' : 'Find your way'}</h2>{wide && <p className="th-say" aria-live="off">{goal ? <><b>{goal.title}.</b> {goal.line} It rests on {before(goal.id).length} other chapters.</> : 'Point at a chapter to see everything it rests on. Click to open it.'}</p>}</header>
       {wide && <><Map goal={goal} look={look} done={done} /><p className="th-key"><span className="tested"><i />{STAND.tested}</span><span className="open"><i />{STAND.open}</span><span className="untested"><i />{STAND.untested}</span></p></>}
-      <div className="th-way"><label htmlFor="th-goal">I want to understand</label><select id="th-goal" value={want} onChange={e => setWant(e.target.value)}><option value="">choose something</option><optgroup label="Often asked">{GOALS.map(chapter).map(c => c && <option key={c.id} value={c.id}>{c.title}</option>)}</optgroup>{PARTS.map(p => <optgroup key={p.id} label={p.title}>{p.chapters.filter(c => !GOALS.includes(c.id)).map(c => <option key={c.id} value={c.id}>{c.title}</option>)}</optgroup>)}</select>
+      <div className="th-way"><label htmlFor="th-goal">I want to understand</label><select id="th-goal" value={want} onChange={e => choose(e.target.value)}><option value="">choose something</option><optgroup label="Often asked">{GOALS.map(chapter).map(c => c && <option key={c.id} value={c.id}>{c.title}</option>)}</optgroup>{PARTS.map(p => <optgroup key={p.id} label={p.title}>{p.chapters.filter(c => !GOALS.includes(c.id)).map(c => <option key={c.id} value={c.id}>{c.title}</option>)}</optgroup>)}</select>
         {way.length > 0 && <div role="status"><p>The shortest way there has {way.length} {way.length === 1 ? 'chapter' : 'chapters'}{way.some(c => done.has(`theory.${c.id}`)) ? `, and you know ${way.filter(c => done.has(`theory.${c.id}`)).length} of them` : ''}.</p><ol>{way.map(c => <li key={c.id} className={done.has(`theory.${c.id}`) ? 'done' : ''}><a href={to(c)}>{c.title}</a></li>)}</ol></div>}</div></section>
     {PARTS.map((p, i) => <section key={p.id} className="band th-part" id={`part-${p.id}`}><header><h2>{i + 1}. {p.title}</h2><p>{p.line}</p></header><ol start={p.chapters[0].n}>{p.chapters.map(c => <li key={c.id} value={c.n}><a href={to(c)}><b>{c.title}{done.has(`theory.${c.id}`) && <span className="tick"><Icon name="check" size={15} /><span className="sr">understood</span></span>}</b><small>{c.line}</small></a>{c.stand !== 'tested' && <span className={`stand ${c.stand}`}><i />{STAND[c.stand]}</span>}</li>)}</ol></section>)}
     <Words />

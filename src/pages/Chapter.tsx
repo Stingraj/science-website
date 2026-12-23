@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { markLearned } from '@/content'
 import { lab } from '@/catalog'
 import { Paper } from '@/atlas/ui/paper'
+import { recall, remember } from '@/core/memory'
 import { address } from '@/router'
 import { STAND, CHAPTERS, before, leads, partOf, read, type Entry } from '@/theory'
 import { fill, gloss } from '@/theory/text'
@@ -16,7 +17,7 @@ import { useLearned } from '@/ui/Trail'
 import '@/styles/theory.css'
 
 const KEY = 'science.depth', DEPTHS = [['The idea', 'in everyday words'], ['With numbers', 'an example worked out'], ['Mathematics', 'where it comes from']] as const
-const deep = () => { try { return Math.min(3, Math.max(1, +(localStorage.getItem(KEY) ?? 1) || 1)) } catch { return 1 } }
+const deep = () => Math.min(3, Math.max(1, +(recall(KEY) ?? 1) || 1))
 const Links = ({ L }: { L: Entry[] }) => { const done = useLearned(); return <>{L.map(c => <a key={c.id} href={address(`/theory/${c.id}`)} className={done.has(`theory.${c.id}`) ? 'done' : ''}>{c.title}{done.has(`theory.${c.id}`) && <Icon name="check" size={13} />}</a>)}</> }
 function Ask({ c, e }: { c: C; e: Entry }) {
   const [pick, set] = useState<number | null>(null), right = pick === c.ask.right
@@ -27,7 +28,7 @@ export default function Chapter({ entry: e }: { entry: Entry }) {
   useEffect(() => { let live = true; Promise.all([read(e), script(film)]).then(([a, b]) => { if (live) { setC(a); setT(b) } }).catch(x => live && setFail((x as Error).message)); return () => { live = false } }, [e, film])
   /* A film that has been scrolled out of sight stops, so that nothing moves and nothing is computed while one reads. */
   useEffect(() => { const el = box.current; if (!el) return; const o = new IntersectionObserver(([q]) => { if (!q.isIntersecting && h.current?.state().playing && !document.fullscreenElement) h.current.run(false) }, { threshold: 0.12 }); o.observe(el); return () => o.disconnect() }, [c])
-  const text = useMemo(() => c && { see: gloss(c.see, e), work: fill(c.num.work, c.num.v()), eq: c.num.eq }, [c, e]), want = useRef(0), choose = (n: number) => { want.current = n; setD(n); jump(k => k + 1); try { localStorage.setItem(KEY, String(n)) } catch { /* private windows may refuse storage */ } }
+  const text = useMemo(() => c && { see: gloss(c.see, e), work: fill(c.num.work, c.num.v()), eq: c.num.eq }, [c, e]), want = useRef(0), choose = (n: number) => { want.current = n; setD(n); jump(k => k + 1); remember(KEY, String(n)) }
   /* Whoever asks for a depth is taken there, and a screen reader goes along. */
   useEffect(() => { const s = want.current && document.getElementById(`depth-${want.current}`); want.current = 0; if (!s) return; s.querySelector('h2')?.focus({ preventScroll: true }); s.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }, [asked])
   if (fail) return <Page className="topic" accent="#5b95ff"><section className="plain-top" role="alert"><h1>This chapter could not be opened</h1><p>{fail}. Check your connection, then try again.</p><div className="top-act"><Btn tone="primary" onClick={() => location.reload()}>Try again</Btn></div></section></Page>
@@ -35,7 +36,7 @@ export default function Chapter({ entry: e }: { entry: Entry }) {
   const base = before(e.id), out = leads(e.id)
   return <Page className="topic chapter" accent="#5b95ff">
     <header className="c-top"><p className="t-path"><a href={address('/theory')}>Theory</a><a href={`${address('/theory')}?to=${e.id}`}>{p.title}</a><span>Chapter {e.n} of {CHAPTERS.length}</span></p><h1>{e.title}</h1><p className="t-line">{e.line}</p></header>
-    <div className="c-film" ref={box}><Film key={`${e.id}-${t.id}`} topic={t} entry={lab(film.lab)!} start={Math.min(c.at ?? 0, t.shots.length - 1)} handle={h} wait after={<p className="film-next">Now read on below, or go to <a href={next ? address(`/theory/${next.id}`) : address('/theory')}>{next ? next.title : 'the map of all chapters'}</a>.</p>} /></div>
+    <div className="c-film" ref={box}><Film key={`${e.id}-${t.id}`} topic={t} entry={lab(film.lab)!} start={Math.min(c.at ?? 0, t.shots.length - 1)} handle={h} wait home={`theory/${e.id}`} after={<p className="film-next">Now read on below, or go to <a href={next ? address(`/theory/${next.id}`) : address('/theory')}>{next ? next.title : 'the map of all chapters'}</a>.</p>} /></div>
     <article className="c-body">
       <div className="c-depth" role="group" aria-label="How deep do you want to go?">{DEPTHS.map(([a, b], i) => <button key={a} type="button" aria-pressed={d > i} className={d === i + 1 ? 'here' : ''} onClick={() => choose(i + 1)}><b>{a}</b><span>{b}</span></button>)}</div>
       <div className="c-main">

@@ -27,10 +27,14 @@ export class Trap {
   on(k: number) { let c = 0; for (const s of this.at) if (this.shelf[s] === k) c++; return c }
   energy() { let e = 0; for (const s of this.at) e += this.shelf[s]; return e / this.at.length }
 }
-/** Expected number on each shelf for a crowd whose size is right on average. */
+/** Expected number on each shelf for exactly N particles at temperature T. Every way to share them out is counted, with its weight; logarithms keep the huge numbers in hand. */
 export function expected(kind: Kind, N: number, K: number, T: number) {
-  const f = (mu: number) => Array.from({ length: K }, (_, k) => { const x = (k - mu) / T; return places(k) * (kind === 'fermions' ? 1 / (Math.exp(x) + 1) : kind === 'bosons' ? 1 / Math.expm1(Math.max(1e-12, x)) : Math.exp(-x)) }), sum = (a: number[]) => a.reduce((p, q) => p + q, 0)
-  let a = kind === 'bosons' ? -200 * Math.max(1, T) : -200 * Math.max(1, T), b = kind === 'bosons' ? -1e-9 : K * 4; for (let i = 0; i < 200; i++) { const m = (a + b) / 2; if (sum(f(m)) > N) b = m; else a = m } return f((a + b) / 2)
+  const t = Math.max(T, 1e-3), one = Array.from({ length: N + 1 }, (_, j) => (j ? -Infinity : 0))
+  /* the ways to put j particles on shelf k: without sharing, with sharing, and with names on them */
+  const ways = Array.from({ length: K }, (_, k) => { const g = places(k); let c = 0; return Array.from({ length: N + 1 }, (_, j) => { if (j) c += Math.log((kind === 'fermions' ? Math.max(0, g - j + 1) : kind === 'bosons' ? g + j - 1 : g) / j); return c - (j * k) / t }) })
+  const both = (a: number[], b: number[]) => a.map((_, n) => { let m = -Infinity, s = 0; for (let i = 0; i <= n; i++) m = Math.max(m, a[i] + b[n - i]); if (m === -Infinity) return m; for (let i = 0; i <= n; i++) s += Math.exp(a[i] + b[n - i] - m); return m + Math.log(s) })
+  const above = [one]; for (let k = K - 1; k > 0; k--) above.unshift(both(ways[k], above[0])); let below = one
+  return ways.map((w, k) => { const rest = both(below, above[k]), v = w.map((q, j) => q + rest[N - j]), m = Math.max(...v); let s = 0, n = 0; v.forEach((q, j) => { const c = Math.exp(q - m); s += c; n += j * c }); below = both(below, w); return n / s })
 }
 /** Temperature, in steps of the trap, below which bosons gather on the lowest shelf (for a large crowd). */
 export const gather = (N: number) => (N / 1.2020569) ** (1 / 3)
