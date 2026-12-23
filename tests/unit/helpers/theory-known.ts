@@ -1,4 +1,4 @@
-/** Every worked example of the chapters, calculated a second time in another language and with other constants (hc in eV nm, GM of the Sun and Earth, the Fermi constant, the density of photons …), with the tolerance allowed. The script is quoted in docs/STATUS.md. */
+/** Every worked example of the chapters, calculated a second time in Python with other constants (hc in eV nm, GM of the Sun and Earth, the Fermi constant, the density of photons …), or a published value, with the tolerance allowed. Written by scripts/theory-known.py. */
 export const KNOWN: Record<string, Record<string, [value: number, tolerance: number]>> = {
   'measuring': { t: [499.0, 0.012], m: [8.317, 0.012] },
   'speed': { t: [2.019, 0.012], v: [19.81, 0.012], k: [71.3, 0.012] },

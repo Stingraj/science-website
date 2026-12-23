@@ -69,7 +69,7 @@ A chapter is one object in a file of `src/theory/parts`:
 
 - `needs` names earlier chapters only, so the path has no circles.
 - A word is explained once, and no easy text uses it before that. The page links a word back to its chapter.
-- Every number in a worked example comes from `v`. It is compared with `tests/unit/helpers/theory-known.ts`, where each example was calculated a second time, in Python and with other constants.
+- Every number in a worked example comes from `v`. It is compared with `tests/unit/helpers/theory-known.ts`, where each example was calculated a second time, in Python and with other constants (`scripts/theory-known.py`).
 - Every formula can be typeset, every film and shot exists, and every source has an address.
 
 `src/theory/print.ts` writes the same chapters as plain pages at build time, with formulas as MathML. To add a chapter, write it, add its second calculation, and run `UPDATE=1 npx vitest run tests/unit/theory.test.ts`.
