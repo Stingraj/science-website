@@ -1,0 +1,103 @@
+# Status and evidence
+
+State on 23 December 2026. Three words are used strictly: **works** means a test drives it and it passes; **partly** means a named piece is missing; **not built** means there is nothing there.
+
+## Test results
+
+| Suite | Result | Where |
+| --- | --- | --- |
+| Calculations | 139 of 139 pass | `tests/unit`, `npm test` |
+| Finished site in a browser | 178 of 178 pass. 177 in one run; the last change touched only Python error messages, after which every test that uses Python was run again | `tests/e2e`, `npm run test:e2e` |
+| Clean clone: install, build, unit tests | Pass | Done by hand |
+| Known vulnerabilities in what ships | None | `npm audit --omit=dev` |
+
+Every browser test also fails if the page logs an error, throws, or asks for a file that is not there.
+
+### What these results do not cover
+
+- **One engine.** Chromium 159 only. Firefox and Safari have not been tried.
+- **No real graphics card.** Tests draw in software. Looks were judged from screenshots; smoothness on real devices is unmeasured.
+- **Phones are emulated**, not real.
+- **Accessibility was checked by machine** (axe-core, WCAG 2.2 A and AA rules, 27 pages) and with the keyboard. Nobody has used it with a screen reader.
+- **No specialist has reviewed the science.** It was checked against published numbers and other software, as listed below.
+
+## Acceptance criteria
+
+| Criterion | State | Evidence |
+| --- | --- | --- |
+| Four department entrances | Works | `features`: every link leads somewhere. `access`, `phone` |
+| Unified workspace | Works | `workspace`: record, describe, reproduce, compare, report, export, delete, import |
+| Five showcase experiences | Works | Solar System, molecules, cell, gravity and graphs, in `labs`, `exports`, `access`, `phone` |
+| Real 3D manipulation | Works | `access`: the arrow keys move the camera. Pointer and touch use the same camera |
+| Simulation controls | Works | `features`: stop, step, start |
+| Mathematical graphing | Works | `labs`, `exports`; unit tests of the formula parser |
+| Real calculations | Works | Next table |
+| Import and export | Works | `exports` downloads and checks the files of 22 laboratories and the 3D models of 6 more; Excel, CSV, molecule, notebook and project import |
+| Saved projects, documentation | Works | `workspace`: notes, hypotheses, references, history |
+| Responsive layouts | Works | `phone`: 23 pages without sideways scrolling, and 7 at 360 pixels |
+| Accessibility fundamentals | Works, by machine | `access` |
+| Error handling | Works | Damaged links, foreign and damaged files, missing WebGL, endless Python loops, missing packages |
+| Loading states | Works | Every laboratory test waits for them to finish |
+| Performance monitoring | Works | Frame rate, frame time and automatic quality in every 3D laboratory |
+| Licence documentation | Works | `npm run licenses -- --check` compares the register with the installed packages |
+
+## How the science was checked
+
+| Engine | Checked against | Result |
+| --- | --- | --- |
+| Gravity | Kepler's period; order of convergence; the figure-eight orbit | Energy error near 10⁻¹⁴ in the default run |
+| Flights between planets | Curtis, *Orbital Mechanics*, example 5.2; launch energy of three missions | Example to three decimals. New Horizons 158.6, Perseverance 14.6, Curiosity 10.7 km²/s² |
+| Satellites | Sun-synchronous drift | 0.986° a day |
+| Sky | Eclipses of 12 and 28 August 2026, the 2020 conjunction, the Moon at the Apollo 11 landing | Eclipses within 2 minutes |
+| Quantum waves | Analytic tunnelling | 0.334 against 0.354 for a plane wave. The packet has a spread of energies |
+| Molecular dynamics | Gas law, Maxwell–Boltzmann speeds, energy | Compressibility 1.013 |
+| Reaction kinetics | Arrhenius; thermodynamic balance | 0.378 against 0.368; 2.58 against 2.46 |
+| Magnets | Onsager's exact solution | Agrees below the critical point |
+| Circuits | RC time constant, LC frequency, Kirchhoff | Agree |
+| Bridges | Hand solution, equilibrium of three truss types | Agree |
+| Wind tunnel | Cylinder at Reynolds number 100 | Strouhal 0.176 against about 0.165. **Drag 1.60 against 1.33 to 1.4, 15 to 20% high**, stated in the laboratory |
+| Water tank | Limit for a dam front, 2√(gH) | 1.92 m/s, below the limit of 4.85. Viscosity is far above that of real water, stated in the laboratory |
+| Black hole | Light deflection in general relativity | Agrees |
+| Statistics | R and SciPy | Welch, ANOVA, regression and Mann–Whitney agree |
+| Sequences | Biopython; protein P01308 | Same scores; insulin found |
+| Neural network | Finite differences | Gradients agree |
+| Notebook | Four example books run from top to bottom | No errors |
+
+## Page weight and paint
+
+Measured on the build machine without network delay, so read the kilobytes, not the seconds. Sizes are compressed, as sent.
+
+| Page | Sent in 5 seconds | Largest paint |
+| --- | --- | --- |
+| Home, with the 3D scene and planet images | 3.5 MB | 0.5 s |
+| Department | 0.46 MB | 0.4 s |
+| Workspace | 0.22 MB | 0.4 s |
+| Gravity | 0.46 MB | 0.4 s |
+| Molecules, with RDKit | 3.7 MB | 1.9 s |
+| Solar System | 4.1 MB | 0.7 s |
+
+The layout does not jump while loading (shift at most 0.005).
+
+## Partly done
+
+| Feature | Works | Missing |
+| --- | --- | --- |
+| Collaboration | Project files, read-only copies, merging, share links to a run | Accounts, working together live, real access control |
+| Classroom use | Eight guided journeys, thirteen challenges that check themselves | Classes, assignments, progress for a teacher |
+| Spacecraft trajectories | Transfers computed from planet positions and compared with real missions | Recorded paths from JPL Horizons |
+| CAD exchange | STL, DXF, GLB | STEP |
+| Astronomy images | Cassiopeia A in 3D | A viewer for telescope files |
+| Ecosystem | Open formats, live embedding with a tested protocol | Direct links to the sibling products, which could not be reached |
+
+## Not built
+
+| Feature | Why |
+| --- | --- |
+| AI Research Studio | Needs a model provider's key, a server to keep it, and limits on use. No imitation was put in its place |
+| Hosted computing, LAMMPS, OpenFOAM | Needs servers. The browser engines cover small problems only |
+| Accounts, billing, editions | Designed in [PLAN.md](PLAN.md). Nothing is sold and nothing is locked |
+| Public deployment | Waits for the owner's decision |
+
+## Licence risks
+
+Five open questions are in [DEPENDENCY_AUDIT.md](../DEPENDENCY_AUDIT.md#open-questions). The two to settle before a commercial release are the anatomy models, whose two published licence statements differ, and the star catalogue, which is ShareAlike.

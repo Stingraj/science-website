@@ -65,7 +65,10 @@ async function handle(m: Msg) {
   if (/matplotlib/.test(code)) py.runPython('_science_style()')
   const t0 = performance.now(); let v: any
   try { v = await py.runPythonAsync(code, { globals: ns, filename: 'cell' }); const show = py.globals.get('_science_show'), out = JSON.parse(show(v)); show.destroy(); return { ok: true, out, ms: performance.now() - t0 } }
-  catch (e) { const s = String((e as Error).message ?? e), i = s.indexOf('File "cell"'); try { py.runPython("import sys\nif 'matplotlib.pyplot' in sys.modules:\n    sys.modules['matplotlib.pyplot'].close('all')") } catch { /* nothing to close */ } return { ok: false, error: i > 0 ? s.slice(i).replaceAll('File "cell"', 'In this cell') : s, ms: performance.now() - t0 } }
+  catch (e) { const s = String((e as Error).message ?? e), i = s.indexOf('File "cell"'); try { py.runPython("import sys\nif 'matplotlib.pyplot' in sys.modules:\n    sys.modules['matplotlib.pyplot'].close('all')") } catch { /* nothing to close */ } const text = i > 0 ? s.slice(i).replaceAll('File "cell"', 'In this cell') : s, gone = /No module named '([\w.]+)'/.exec(text)
+    // Pyodide suggests micropip here, which the sealed worker cannot reach. Say what does work.
+    const advice = gone && (/included in the Pyodide distribution/.test(text) ? `${gone[1]} could not be downloaded. Check the connection, then run the cell again.` : `${gone[1]} is not available here. Notebooks come with NumPy, SciPy, pandas, SymPy, Matplotlib and Python’s standard library.`)
+    return { ok: false, error: gone ? `${text.slice(0, gone.index + gone[0].length)}\n\n${advice}` : text, ms: performance.now() - t0 } }
   finally { v?.destroy?.() }
 }
 self.onmessage = (e: MessageEvent<Msg>) => { const m = e.data; busy = busy.then(async () => { try { post({ type: 'done', id: m.id, value: await handle(m) }) } catch (x) { post({ type: 'fail', id: m.id, error: String((x as Error).message ?? x) }) } }) }
