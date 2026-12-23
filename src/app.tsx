@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, type ReactNode } from 'react'
-import { useRoute } from './router'
+import { settle, useRoute } from './router'
 import { ATLAS } from './atlas/names'
 import { Paper } from './atlas/ui/paper'
 import { DEPARTMENTS, lab } from './catalog'
@@ -16,7 +16,7 @@ class Guard extends Component<{ children: ReactNode; name: string }, { e: Error 
 export function App() {
   const r = useRoute(), load = useWorkspace(s => s.load); useEffect(() => { void load() }, [load])
   const [page, id, sub] = r.path, group = page === 'atlas' ? ATLAS.find(k => k.id === id) : undefined, entry = page === 'lab' ? lab(id) : undefined, film = page === 'topic' ? topic(id) : undefined
-  useEffect(() => { if (page !== 'learn' || !id) scrollTo(0, 0); document.title = entry || film ? `${(entry ?? film)!.title} | SCIENCE` : page === 'dept' ? `${DEPARTMENTS.find(d => d.id === id)?.name} | SCIENCE` : ({ learn: 'Learn | SCIENCE', topics: 'Topics | SCIENCE', workspace: 'Workspace | SCIENCE', compare: 'Compare runs | SCIENCE', about: 'About | SCIENCE', atlas: `${group?.many ?? 'Atlas of real things'} | SCIENCE` } as Record<string, string>)[page] ?? 'SCIENCE: explore everything, understand anything' }, [entry, film, page, id, sub])
+  useEffect(() => { if (page !== 'learn' || !id) settle(); document.title = entry || film ? `${(entry ?? film)!.title} | SCIENCE` : page === 'dept' ? `${DEPARTMENTS.find(d => d.id === id)?.name} | SCIENCE` : ({ learn: 'Learn | SCIENCE', topics: 'Topics | SCIENCE', workspace: 'Workspace | SCIENCE', compare: 'Compare runs | SCIENCE', about: 'About | SCIENCE', atlas: `${group?.many ?? 'Atlas of real things'} | SCIENCE` } as Record<string, string>)[page] ?? 'SCIENCE: explore everything, understand anything' }, [entry, film, page, id, sub])
   let body: ReactNode = null
   const Lab = entry?.kind === 'page' ? LabPage : LabStage
   if (entry) body = <Lab key={entry.id + (r.query.get('s') ?? '') + (r.query.get('run') ?? '') + (r.query.get('preset') ?? '')} entry={entry} />

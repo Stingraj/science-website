@@ -100,7 +100,7 @@ describe('atlas: worked out again by hand', () => {
 
 describe('atlas: list for the map of sizes', () => {
   it('is up to date (run with UPDATE=1 to write it)', () => {
-    const list = JSON.stringify({ about: 'Every object of the atlas: address, name, and size as the logarithm (base ten) of its diameter in metres. No size where the data have none.', kinds: Object.fromEntries([...all].map(([k, L]) => [k, L.map(t => (t.size ? [t.id, t.name, Math.round(Math.log10(t.size) * 1000) / 1000] : [t.id, t.name]))])) }), f = dir + 'atlas/index.json'
+    const list = JSON.stringify({ about: 'Every object of the atlas: address, name, size as the logarithm (base ten) of its diameter in metres, and other names people search for. No size where the data have none.', kinds: Object.fromEntries([...all].map(([k, L]) => [k, L.map(t => { const q = t.size ? Math.round(Math.log10(t.size) * 1000) / 1000 : null; return t.aka ? [t.id, t.name, q, t.aka] : q === null ? [t.id, t.name] : [t.id, t.name, q] })])) }), f = dir + 'atlas/index.json'
     if (process.env.UPDATE) fs.writeFileSync(f, list); expect(fs.existsSync(f) && fs.readFileSync(f, 'utf8') === list, 'npm run atlas').toBe(true)
   })
 
@@ -135,7 +135,8 @@ describe('search', () => {
   beforeAll(() => { vi.stubGlobal('fetch', async (u: string) => { const b = fs.readFileSync(dir + u.replace('./data/', '')); return { ok: true, json: async () => JSON.parse(b.toString()) } }) })
   it('finds what people type', async () => {
     const first = async (q: string) => { const h = (await search(q)).hits[0]; return h && `${h.kind}/${h.id}` }
-    expect(await first('bootes')).toBe('constellation/bootes'); expect(await first('BOÖTES')).toBe('constellation/bootes'); expect(await first('halley')).toBe('comet/1p-halley'); expect(await first('67p')).toMatch(/^comet\/67p/); expect(await first('uranium 238')).toBe('nucleus/uranium-238'); expect(await first('io')).toBe('moon/io'); expect(await first('gold')).toBe('element/gold'); expect(await first('trappist 1e')).toBe('exoplanet/trappist-1-e'); expect(await first('voyager')).toBe('mission/voyager-1'); expect(await first('sirius')).toBe('star/sirius'); expect((await search('qqqqzz')).n).toBe(0); expect((await search('  ')).n).toBe(0)
+    expect(await first('bootes')).toBe('constellation/bootes'); expect(await first('BOÖTES')).toBe('constellation/bootes'); expect(await first('halley')).toBe('comet/1p-halley'); expect(await first('67p')).toMatch(/^comet\/67p/); expect(await first('uranium 238')).toBe('nucleus/uranium-238'); expect(await first('io')).toBe('moon/io'); expect(await first('gold')).toBe('element/gold'); expect(await first('trappist 1e')).toBe('exoplanet/trappist-1-e'); expect(await first('voyager')).toBe('mission/voyager-1'); expect(await first('sirius')).toBe('star/sirius'); for (const [q, id] of Object.entries({ moon: 'moon/moon', 'the moon': 'moon/moon', iron: 'element/iron', uranium: 'element/uranium', helium: 'element/helium', Fe: 'element/iron', Au: 'element/gold', u238: 'nucleus/uranium-238', 'U-238': 'nucleus/uranium-238', c14: 'nucleus/carbon-14', aluminum: 'element/aluminium', hemoglobin: 'molecule/haemoglobin', deuterium: 'nucleus/hydrogen-2', tritium: 'nucleus/hydrogen-3', 'alpha centauri': 'star/rigil-kentaurus', 'big dipper': 'constellation/ursa-major', 'north star': 'star/polaris', 'southern cross': 'constellation/crux', mercury: 'planet/mercury', europa: 'moon/europa', encke: 'comet/2p-encke', hunter: 'constellation/orion', titan: 'moon/titan', dna: 'molecule/b-dna' })) expect(await first(q), q).toBe(id)
+    expect((await search('qqqqzz')).n).toBe(0); expect((await search('  ')).n).toBe(0)
   })
 })
 

@@ -31,7 +31,7 @@ interface To { way: string; Z: number; N: number; /** Energy set free, MeV. Null
 const seat = new WeakMap<Thing[], { at: Map<string, Thing>; from: Map<string, Thing[]> }>()
 function places(all: Thing[]) { let s = seat.get(all); if (!s) { s = { at: new Map(all.map(q => [`${q.row.Z}-${q.row.N}`, q])), from: new Map() }; for (const q of all) if (q.row.how !== 's') for (const w of q.row.to as To[]) if (w.share !== null && w.way !== 'split') { const k = `${w.Z}-${w.N}`, L = s.from.get(k); if (!L) s.from.set(k, [q]); else if (!L.includes(q)) L.push(q) } seat.set(all, s) } return s }
 const timed = (r: Row) => r.half !== null && (r.how === 'm' || r.how === '~'), M: Record<string, Measure> = {
-  life: { label: 'Half-life', unit: 'seconds', log: true, of: r => (timed(r) ? r.half : null), top: 'longest-lived', low: 'shortest-lived', over: 'longer-lived', under: 'shorter-lived', who: 'nuclei with a measured half-life' },
+  life: { label: 'Half-life', unit: 'seconds', show: v => life(v), log: true, of: r => (timed(r) ? r.half : null), top: 'longest-lived', low: 'shortest-lived', over: 'longer-lived', under: 'shorter-lived', who: 'nuclei with a measured half-life' },
   hold: { label: 'Energy that holds each particle', unit: 'MeV', of: r => r.per, top: 'most tightly bound', low: 'most loosely bound', over: 'more tightly bound', under: 'more loosely bound', who: 'nuclei here' },
   hill: { label: 'Height above the valley of stability', unit: 'MeV', of: r => r.hill, top: 'farthest above the valley', low: 'lowest', over: 'higher above the valley', under: 'closer to the valley', who: 'nuclei here' },
 }
@@ -49,7 +49,7 @@ export const nuclide: Kind = {
       else for (const [code, share] of r.ways as [string, To['share']][]) { if (STEP[code]) add(code, share); else if (AFTER[code]) { if (typeof share === 'number' && share >= 0.1) after.push([AFTER[code], share]) } else if (share !== null && /^\d+[A-Z]/.test(code)) rare.push([code, share]) }
       const w = (q: To) => (q.share === null ? -1 : q.share === 'seen' ? 50 : q.share); to.sort((a, b) => w(b) - w(a)); const el = en(E[Z - 1].n)
       const row: Row = { Z, N, A, el, s: E[Z - 1].s, B, per: B / A, est: !!r.est, ab: r.ab, half: r.s, how: r.how, min: r.min, year: r.year, hill: (r.me - low.get(A)!) / 1000, mass: A + r.me / U, to, after, rare: rare.map(([c, s]) => [c.split('+').map(k => { const m = /^(\d+)(\w+)$/.exec(k)!; return `${en(E.find((e: Row) => e.s === m[2]).n).toLowerCase()}-${m[1]}` }).join(' or '), s]), calm: calm.get(Z) ?? [], /** No single beta step leads down from here. */ dip: (free(1, -1) ?? 1) <= 0 && (free(-1, 1) ?? 1) <= 0 }
-      return { kind: 'nucleus', id: slug(name(Z, N)), name: name(Z, N), size: 2 * radius(A) * 1e-15, row }
+      return { kind: 'nucleus', id: slug(name(Z, N)), name: name(Z, N), size: 2 * radius(A) * 1e-15, aka: `${row.s}${A}${Z === 1 && A === 2 ? '|deuterium|heavy hydrogen' : Z === 1 && A === 3 ? '|tritium' : ''}`, row }
     })
   },
   page(t, all) {

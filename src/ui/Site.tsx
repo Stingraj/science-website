@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { DEPARTMENTS } from '@/catalog'
-import { address, useRoute } from '@/router'
+import { address, moved, useRoute } from '@/router'
 import { Btn } from './kit'
 import { openPalette } from './Palette'
 
@@ -18,4 +18,6 @@ export function SiteHeader({ over }: { over?: boolean }) {
 }
 export const SiteFooter = () => <footer className="foot"><div><a className="wordmark" href="#/" aria-label="SCIENCE, home"><Mark />SCIENCE</a><p>Everything runs in your browser. Your projects stay on this device until you export or share them.</p></div>
   <nav aria-label="Footer"><a href="#/about">How we label evidence</a><a href="#/about/credits">Data and software credits</a><a href="#/about/status">What works and what does not</a><a href="#/about/plans">Planned editions</a><a href="#/about/connect">Use SCIENCE in other apps</a></nav></footer>
-export function Page({ children, over, className = '', accent }: { children: ReactNode; over?: boolean; className?: string; accent?: string }) { return <div className={`page ${className}`} style={accent ? ({ '--accent': accent } as React.CSSProperties) : undefined}><SiteHeader over={over} /><main id="main" tabIndex={-1}>{children}</main><SiteFooter /></div> }
+export function Page({ children, over, className = '', accent }: { children: ReactNode; over?: boolean; className?: string; accent?: string }) {
+  useEffect(() => { if (moved() && !document.querySelector('[role=dialog]')) document.getElementById('main')?.focus({ preventScroll: true }) }, []) /* so that a screen reader starts at the new page */
+  return <div className={`page ${className}`} style={accent ? ({ '--accent': accent } as React.CSSProperties) : undefined}><SiteHeader over={over} /><main id="main" tabIndex={-1}>{children}</main><SiteFooter /></div> }

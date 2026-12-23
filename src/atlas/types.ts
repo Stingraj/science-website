@@ -4,9 +4,9 @@ import type { Script } from '@/topics/types'
 /** Reads a data file by its name under public/data. The browser fetches it, the build and the tests read it from disk. */
 export type Get = <T = any>(file: string) => Promise<T>
 export type Row = Record<string, any>
-export interface Thing { kind: string; id: string; name: string; /** Diameter in metres for the map of sizes. Null when nobody has measured it. */ size: number | null; row: Row }
+export interface Thing { kind: string; id: string; name: string; /** Diameter in metres for the map of sizes. Null when nobody has measured it. */ size: number | null; /** Other names people search for, with | between them. */ aka?: string; row: Row }
 /** Something every object of a kind can be compared by. */
-export interface Measure { label: string; unit: string; log?: boolean; of: (r: Row) => number | null | undefined; /** Words for a high and a low value: largest, smallest, larger, smaller. */ top: string; low: string; over: string; under: string; /** Whose value is known: "planets with a measured radius". */ who: string }
+export interface Measure { label: string; unit: string; /** A value in words, where number and unit do not read well side by side. */ show?: (v: number) => string; log?: boolean; of: (r: Row) => number | null | undefined; /** Words for a high and a low value: largest, smallest, larger, smaller. */ top: string; low: string; over: string; under: string; /** Whose value is known: "planets with a measured radius". */ who: string }
 export interface Fact { label: string; value: string; note?: string; /** Name of a measure: shows where this one stands among all of its kind. */ m?: string }
 export interface Near { why: string; list: [kind: string, id: string, name: string][] }
 export interface PageText {

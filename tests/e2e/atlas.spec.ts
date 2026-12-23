@@ -25,10 +25,10 @@ for (const k of Object.keys(kinds)) {
 }
 
 test('an object has an address of its own, and links lead on without a reload', async ({ page }) => {
-  const err = noise(page); await page.goto('/atlas/moon/io.html?quality=low&play=0'); await expect(page).toHaveTitle('Io | SCIENCE'); await expect(page.locator('h1')).toHaveText('Io'); await expect(page.locator('main[data-paper]')).toHaveCount(0); await page.waitForFunction(() => (window as any).__film)
-  await page.evaluate(() => { (window as any).stay = 1 }); await page.locator('.t-step a').last().click(); await expect(page).toHaveURL(/\/atlas\/moon\/[a-z0-9-]+\.html$/); await expect(page.locator('h1')).not.toHaveText('Io'); const next = await page.locator('h1').innerText(); await page.waitForFunction(() => (window as any).__film)
-  await page.goBack(); await expect(page.locator('h1')).toHaveText('Io'); await page.goForward(); await expect(page.locator('h1')).toHaveText(next); await expect(page).toHaveTitle(`${next} | SCIENCE`)
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Topics' }).click(); await expect(page).toHaveURL('/#/topics'); await expect(page.locator('h1')).toBeVisible(); await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Atlas' }).click(); await expect(page).toHaveURL('/atlas.html'); await expect(page.locator('h1')).toContainText('real things')
+  const err = noise(page); await page.goto('/atlas/moon/io.html?quality=low&play=0'); await expect(page).toHaveTitle('Io, moon | SCIENCE'); await expect(page.locator('h1')).toHaveText('Io'); await expect(page.locator('main[data-paper]')).toHaveCount(0); await page.waitForFunction(() => (window as any).__film)
+  await page.evaluate(() => { (window as any).stay = 1 }); await page.locator('.t-step a').last().click(); await expect(page).toHaveURL(/\/atlas\/moon\/[a-z0-9-]+\.html\?quality=low$/); await expect(page.locator('h1')).not.toHaveText('Io'); const next = await page.locator('h1').innerText(); await page.waitForFunction(() => (window as any).__film)
+  await page.goBack(); await expect(page.locator('h1')).toHaveText('Io'); await page.goForward(); await expect(page.locator('h1')).toHaveText(next); await expect(page).toHaveTitle(`${next}, moon | SCIENCE`)
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Topics' }).click(); await expect(page).toHaveURL('/?quality=low#/topics'); await expect(page.locator('h1')).toBeVisible(); await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Atlas' }).click(); await expect(page).toHaveURL('/atlas.html?quality=low'); await expect(page.locator('h1')).toContainText('real things')
   expect(await page.evaluate(() => (window as any).stay)).toBe(1); await page.reload(); await expect(page.locator('h1')).toContainText('real things'); expect(err).toEqual([])
 })
 test('a page can be read without JavaScript, and its links work', async ({ browser }) => {

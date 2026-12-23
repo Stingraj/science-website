@@ -18,13 +18,14 @@ const NOTE: Record<string, Note> = {
   '6lu7': { name: 'Main protease of SARS-CoV-2', from: 'the virus SARS-CoV-2', does: 'The virus that causes COVID-19 cuts its proteins into working parts with it. Medicines that block it stop the virus from multiplying.', spot: 'PJE', part: 'Blocked', about: 'A molecule made for this purpose sits in the place where the protease cuts, so nothing else fits in.' },
   '1tim': { name: 'Triose phosphate isomerase', from: 'chicken muscle', does: 'It helps cells to win energy from sugar. It works so fast that it mostly waits for the next molecule to arrive.', spot: null, part: 'A barrel', about: 'In each half eight strands stand in a circle like the staves of a barrel, with helices around them. Many other enzymes are built on the same plan.' },
 }
+const ALSO: Record<string, string> = { '4hhb': 'hemoglobin', '1ema': 'GFP', '1bna': 'DNA|double helix', '6lu7': 'coronavirus|COVID' }
 const who = 'molecules shown here', M: Record<string, Measure> = {
-  size: { label: 'Atoms', unit: 'without hydrogen', log: true, of: r => r.atoms, top: 'largest', low: 'smallest', over: 'larger', under: 'smaller', who },
+  size: { label: 'Atoms', unit: 'without hydrogen', show: v => whole(v), log: true, of: r => r.atoms, top: 'largest', low: 'smallest', over: 'larger', under: 'smaller', who },
   sharp: { label: 'Resolution', unit: 'nm', of: r => (r.res ? r.res / 10 : null), top: 'most blurred', low: 'sharpest', over: 'more blurred', under: 'sharper', who },
 }
 export const protein: Kind = {
   id: 'molecule', one: 'molecule of life', many: 'Molecules of life', dept: 'research', line: 'Proteins and DNA whose atoms have been located one by one.', color: '#f7a8d8', measures: M,
-  async load(get: Get) { const j = await get('atlas/protein.json'); return j.rows.map((q: any[]) => { const r: Row = Object.fromEntries(j.fields.map((k: string, i: number) => [k, q[i]])), n = NOTE[r.id]; return { kind: 'molecule', id: slug(n.name), name: n.name, size: r.wide * 1e-9, row: r } }).sort((a: Row, b: Row) => a.row.atoms - b.row.atoms) },
+  async load(get: Get) { const j = await get('atlas/protein.json'); return j.rows.map((q: any[]) => { const r: Row = Object.fromEntries(j.fields.map((k: string, i: number) => [k, q[i]])), n = NOTE[r.id]; return { kind: 'molecule', id: slug(n.name), name: n.name, size: r.wide * 1e-9, ...(ALSO[r.id] ? { aka: ALSO[r.id] } : {}), row: r } }).sort((a: Row, b: Row) => a.row.atoms - b.row.atoms) },
   page(t, all) {
     const r = t.row, n = t.name, w = NOTE[r.id], pc = (k: number) => `${Math.round((100 * k) / r.aa)}%`, parts = [r.aa ? many(r.aa, 'amino acid') : '', r.nt ? many(r.nt, 'nucleotide') : ''].filter(Boolean), about = [w.does,
       `This one comes from ${w.from}. ${r.chains === 1 ? 'It is a single chain' : `It is built from ${many(r.chains, 'chain')}`} with ${list(parts)}, and it is about ${fmt(r.wide, 2)} nanometres across. ${whole(+(1e6 / r.wide).toPrecision(2))} of them side by side would make one millimetre.`, w.about,

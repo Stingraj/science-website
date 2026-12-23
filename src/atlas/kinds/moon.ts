@@ -28,7 +28,7 @@ const the = (p: string) => (p === 'Pluto' ? 'the dwarf planet Pluto' : p)
 const finder = (w: string) => { const a = w.replace('W.C Bond', 'W.C. Bond').replace(/^(?=\w+ (Imaging )?Science Team)/, 'the ').split(/,\s*/); return a.length > 3 ? `${a[0]} and colleagues` : list(a) }
 export const moon: Kind = {
   id: 'moon', one: 'moon', many: 'Moons', dept: 'space', line: 'Every known companion of the planets and of Pluto with a published orbit, from Ganymede, wider than Mercury, to specks without a name.', color: '#e3cf9f', measures: M,
-  async load(get) { return rows(await get('atlas/moon.json')).map(r => ({ kind: 'moon', id: slug(r.name), name: r.name === 'Moon' ? 'The Moon' : r.name, size: r.R ? r.R * 2e3 : null, row: r })) },
+  async load(get) { return rows(await get('atlas/moon.json')).map(r => ({ kind: 'moon', id: slug(r.name), name: r.name === 'Moon' ? 'The Moon' : r.name, size: r.R ? r.R * 2e3 : null, ...(r.name === 'Moon' ? { aka: 'Luna' } : {}), row: r })) },
   page(t, all) {
     const r = t.row, n = t.name, H = HOST[r.planet], ours = r.name === 'Moon', back = r.i > 90, turn = r.a / H.R, kin = all.filter(q => q.row.planet === r.planet).sort((a, b) => a.row.a - b.row.a), place = kin.indexOf(t) + 1, about: string[] = [], unknown: string[] = [], facts: Fact[] = [], odd = turn > 40 && (r.i > 20 || back) && r.frame !== 'q', turned = r.planet === 'Uranus' && r.frame !== 'q', K = KNOWN.get(r.name), host = the(r.planet), wide = (2 * Math.asin(Math.min(1, H.R / r.a)) * 180) / Math.PI, d = r.R ? r.R * 2 : null
     about.push(kin.length === 1 ? `It is the only moon of ${host}.` : `${host.replace(/^the/, 'The')} has ${whole(kin.length)} moons with a published orbit. Counted outwards, this is ${place === kin.length ? 'the last' : `number ${place}`}.`)
