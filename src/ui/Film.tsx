@@ -6,7 +6,7 @@ import { defaults, type Experiment, type LabInstance, type Params, type Readout,
 import { save, shareURL, slug } from '@/core/files'
 import { fmt } from '@/core/units'
 import { useMedia } from '@/router'
-import { lasts, settings, type Reads, type Shot, type Topic } from '@/topics/types'
+import { lasts, settings, type Reads, type Script, type Shot } from '@/topics/types'
 import { useWorkspace } from '@/workspace/store'
 import { Btn, Field, Loading, Menu, Sub } from './kit'
 import { Plot } from './Plot'
@@ -21,7 +21,7 @@ const clock = (s: number) => { const q = Math.floor(s), ms = Math.round((s - q) 
 
 export interface FilmHandle { jump: (i: number) => void | Promise<unknown>; run: (v: boolean) => void; state: () => { shot: number; playing: boolean; done: boolean; params: Params; readouts: Readout[] } }
 /** A topic played inside its laboratory: the model runs, the director flies the camera, and the visitor can take over at any moment. */
-export function Film({ topic, entry, start = 0, handle, onReady, onShot, onEnd, after, embedded = false }: { topic: Topic; entry: LabEntry; start?: number; handle?: React.RefObject<FilmHandle | null>; onReady?: () => void; onShot?: (i: number) => void; onEnd?: () => void; after?: ReactNode; embedded?: boolean }) {
+export function Film({ topic, entry, start = 0, handle, onReady, onShot, onEnd, after, embedded = false }: { topic: Script; entry: LabEntry; start?: number; handle?: React.RefObject<FilmHandle | null>; onReady?: () => void; onShot?: (i: number) => void; onEnd?: () => void; after?: ReactNode; embedded?: boolean }) {
   const host = useRef<HTMLDivElement>(null), box = useRef<HTMLElement>(null), bar = useRef<HTMLOListElement>(null), toast = useWorkspace(s => s.toast), phone = useMedia('(max-width: 719px)')
   const [exp, setExp] = useState<Experiment | null>(null), [busy, setBusy] = useState<string | null>('Setting the scene'), [ahead, setAhead] = useState(false), [fail, setFail] = useState<string | null>(null), [i, setI] = useState(start), [run, setRun] = useState(false), [free, setFree] = useState(false), [done, setDone] = useState(false), [reads, setReads] = useState<Readout[]>([]), [params, setParams] = useState<Params>({}), [voice, setVoice] = useState(false), [pace, setPace] = useState(1), [rec, setRec] = useState<'' | 'wait' | 'on'>(''), [heard, setHeard] = useState('')
   const sideRef = useRef<HTMLElement>(null), small = useRef(phone), said = useRef<string[]>([]), ready = useRef(onReady); small.current = phone; ready.current = onReady

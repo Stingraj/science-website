@@ -1,0 +1,82 @@
+import fs from 'node:fs'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { KINDS } from '@/atlas'
+import type { Get, PageText, Thing } from '@/atlas/types'
+import { LABS } from '@/catalog'
+import { constellation as signs } from './helpers/astro'
+
+const dir = new URL('../../public/data/', import.meta.url).pathname
+const get: Get = async f => { const b = fs.readFileSync(dir + f); return (f.endsWith('.json') ? JSON.parse(b.toString()) : f.endsWith('.bin') ? b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) : b.toString()) as any }
+const all = new Map<string, Thing[]>(), pages = new Map<string, PageText>(), key = (t: Thing) => `${t.kind}/${t.id}`
+const words = (p: PageText) => [p.title, p.line, ...p.about, ...p.facts.flatMap(f => [f.label, f.value, f.note ?? '']), ...p.unknown, ...p.how, p.visit.text, ...p.near.map(n => n.why), ...p.film.shots.flatMap(s => [s.title, s.say]), p.film.yours.text]
+const find = (k: string, id: string) => { const t = all.get(k)!.find(q => q.id === id); if (!t) throw new Error(`${k}/${id} is missing`); return { t, p: pages.get(key(t))! } }
+const bad = (test: (t: Thing, p: PageText) => unknown) => { const out: string[] = []; for (const L of all.values()) for (const t of L) { const r = test(t, pages.get(key(t))!); if (r) out.push(`${key(t)}: ${r}`) } return out.slice(0, 12) }
+
+beforeAll(async () => { for (const k of KINDS) { const t0 = performance.now(), L = await k.load(get); all.set(k.id, L); for (const t of L) pages.set(key(t), k.page(t, L)); if (process.env.TIMES) console.log(k.id, Math.round(performance.now() - t0), 'ms') } }, 240000)
+
+describe('atlas: every page', () => {
+  it('has more than 10 000 real objects, each with an address of its own', () => {
+    const n = [...all.values()].reduce((a, L) => a + L.length, 0); expect(n).toBeGreaterThan(10000); expect(pages.size).toBe(n)
+    expect(bad(t => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id) && 'address')).toEqual([])
+    expect(Object.fromEntries([...all].map(([k, L]) => [k, L.length]))).toEqual({ planet: 8, moon: 460, asteroid: 5314, comet: 506, exoplanet: 5288, star: 427, constellation: 88, mission: 15, element: 118, nucleus: 2938, molecule: 12 })
+  })
+  it('contains no gap, no leftover of code and no broken sentence', () => {
+    expect(bad((_t, p) => words(p).find(w => /undefined|NaN|\bnull\b|\bn\/a\b|Infinity|∞|\[object|\$\{|`/.test(w)))).toEqual([])
+    expect(bad((_t, p) => [...p.about, p.line, ...p.film.shots.map(s => s.say)].find(w => !/^[A-Z0-9α-ω“(]/.test(w) || !/[.!?”]$/.test(w.trim()) || / {2}|\.\.|,,| ,| \.|,\.|:\.|\( /.test(w)))).toEqual([])
+    expect(bad((_t, p) => p.facts.find(f => !f.value.trim() || !f.label.trim())?.label)).toEqual([])
+    expect(bad((_t, p) => p.about.length < 3 && 'too short')).toEqual([])
+  })
+  it('uses plain wording: no "1 times", no doubled word, no straight apostrophe', () => {
+    expect(bad((_t, p) => words(p).find(w => /(?<![\d.])1 times\b|\b(\w{2,}) \1\b(?! )|\bone (years|days|hours|minutes|moons|times)\b|(?<![\d.])1 (years|days|hours|minutes|seconds|kilometres)\b|\w'\w/i.test(w.replace(/\d[\d\u202f .]*1 (years|days)/g, ''))))).toEqual([])
+  })
+  it('points only at pages that exist', () => {
+    expect(bad((t, p) => { for (const n of p.near) { if (!n.list.length) return `empty: ${n.why}`; for (const [k, id, name] of n.list) { const q = pages.get(`${k}/${id}`); if (!q) return `${k}/${id}`; if (q.title !== name && all.get(k)!.find(z => z.id === id)!.name !== name) return `name ${name}`; if (`${k}/${id}` === key(t)) return 'itself' } } return false })).toEqual([])
+    const labs = new Set(LABS.map(l => l.id)); expect(bad((_t, p) => !labs.has(p.visit.lab) && p.visit.lab)).toEqual([])
+  })
+  it('names its sources and how the numbers were made', () => { expect(bad((_t, p) => (!p.src.length || !p.how.length || p.src.some(s => !/^https:\/\//.test(s.url ?? ''))) && 'source')).toEqual([]) })
+  it('has a film of three to seven shots, and each reading it speaks of is one the scene knows', () => {
+    const KNOW: Record<string, string[]> = { orbit: ['r', 'v', 'sun', 'd', 'turn', 'wide', 'lum', 'deep', 'pull'], star: ['mag', 'gone', 'sun', 'R'], nucleus: ['p', 'n', 'hill', 'per', 'time', 'left'], element: ['e', 'wide'] }
+    expect(bad((_t, p) => (p.film.shots.length < 3 || p.film.shots.length > 7) && `${p.film.shots.length} shots`)).toEqual([])
+    expect(bad((_t, p) => { const L = KNOW[p.film.lab]; return L && p.film.shots.flatMap(s => [...(s.show ?? []), ...[...s.say.matchAll(/\{(\w+)/g)].map(m => m[1])]).find(k => !L.includes(k)) })).toEqual([])
+    expect(bad((_t, p) => p.film.shots.find(s => s.title.length > 60 || s.say.length > 330)?.title)).toEqual([])
+  })
+  it('gives every place among its kind as the data have it', () => {
+    for (const k of KINDS) for (const [name, m] of Object.entries(k.measures)) { const L = all.get(k.id)!, v = L.map(t => m.of(t.row)).filter((x): x is number => typeof x === 'number' && Number.isFinite(x) && (!m.log || x > 0)); if (!v.length) continue; const best = L.filter(t => m.of(t.row) === Math.max(...v)); if (best.length > 1) continue; const said = [...pages].filter(([q]) => q.startsWith(k.id + '/')).filter(([, p]) => p.about.some(a => a.includes(`the ${m.top} of all ${v.length < 1e4 ? v.length : ''}`))).map(([q]) => q); expect(said.length, `${k.id} ${name}: ${said}`).toBeLessThanOrEqual(1); if (said.length) expect(said[0]).toBe(key(best[0])) }
+  })
+})
+
+describe('atlas: worked out again by hand', () => {
+  const says = (k: string, id: string, ...t: (string | RegExp)[]) => { const { p } = find(k, id), s = words(p).join('\n'); for (const q of t) expect(s).toMatch(q instanceof RegExp ? q : new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))) }
+  it('planets, moons and small bodies', () => {
+    says('planet', 'earth', 'which gives us the seasons'); says('planet', 'jupiter', /11 times the width of Earth/); says('planet', 'venus', 'turns backwards')
+    says('moon', 'moon', '27.3 days', 'known since before history'); says('moon', 'triton', 'backwards'); says('moon', 'ganymede', 'the largest of all'); says('moon', 'titan', 'orange haze')
+    says('asteroid', '1-ceres', /939/); says('asteroid', '134340-pluto', '249 years'); says('asteroid', '99942-apophis', /2029/)
+    says('comet', '1p-halley', /7[56](\.\d)? years/)
+  })
+  it('stars', () => {
+    says('star', 'sirius', '8.6 light-years', /about 1\.7 times the width of the Sun/, 'Canis Major'); says('star', 'proxima-centauri', '4.23 light-years', 'red dwarf'); says('star', 'betelgeuse', 'a supergiant', 'Orion'); says('constellation', 'orion', 'Rigel', 'a hunter', 'January')
+    const r = find('star', 'vega').t.row; expect(r.look.R).toBeGreaterThan(2); expect(r.look.R).toBeLessThan(3); expect(find('star', 'arcturus').t.row.look.R / 25.4).toBeCloseTo(1, 0)
+    // The Sun from 10 parsecs has its absolute magnitude, 4.83; from Sirius (2.64 pc) it is 4.83 + 5 log10(0.264) = 1.94.
+    says('star', 'sirius', 'star of magnitude 1.9')
+  })
+  it('constellations stand highest in the evening in the right month', () => { for (const [id, month] of Object.entries(signs)) expect(pages.get(`constellation/${id}`)!.about.join(' '), id).toContain(`in the evening in ${month}`) })
+  it('atomic nuclei', () => {
+    says('nucleus', 'iron-56', '91.8% of the iron', '8.79 MeV'); says('nucleus', 'nickel-62', 'the most tightly bound of all 2938 nuclei here'); says('nucleus', 'carbon-14', '5700 years', 'becomes nitrogen-14', '0.156 MeV'); says('nucleus', 'uranium-238', '4.47 billion years', 'becomes thorium-234', '4.27 MeV'); says('nucleus', 'lead-208', 'both magic numbers')
+    // One gram of radium-226 defined the curie: 3.66e10 decays a second with today's half-life of 1600 years.
+    says('nucleus', 'radium-226', /3\.[67] × 10¹⁰ nuclei decay every second/); says('nucleus', 'hydrogen-2', '2.225 MeV'); says('nucleus', 'oganesson-294', 'heaviest nucleus ever made')
+    expect(find('nucleus', 'helium-4').t.row.B).toBeCloseTo(28.296, 2); expect(find('nucleus', 'iron-56').t.row.mass).toBeCloseTo(55.93494, 4)
+  })
+  it('elements', () => {
+    says('element', 'iron', 'four shells: 2, 8, 14 and 2', '1538 °C', 'four kinds of atoms'); says('element', 'mercury', 'it is liquid'); says('element', 'tin', '232 °C'); says('element', 'sulfur', '115 °C'); says('element', 'selenium', '221 °C'); says('element', 'bromine', 'it is liquid'); says('element', 'osmium', /densest/); says('element', 'tungsten', '3414 °C'); says('element', 'gold', 'one kind of atom, gold-197', '1064 °C'); says('element', 'helium', 'never freezes')
+    for (const t of all.get('element')!) expect((t.row.sh as number[]).reduce((a, b) => a + b, 0), t.name).toBe(t.row.z)
+    const liquid = all.get('element')!.filter(t => pages.get(key(t))!.about.some(a => a.startsWith('In a normal room it is liquid'))).map(t => t.name); expect(liquid.sort()).toEqual(['Bromine', 'Mercury'])
+  })
+  it('missions and molecules', () => { says('mission', 'voyager-2', 'August 1989', '4620 km above the clouds'); says('mission', 'cassini', 'arrived at Saturn in July 2004'); says('mission', 'parker-solar-probe', 'seven times', 'the fastest of all 15'); says('molecule', 'haemoglobin', 'four chains with 574 amino acids'); says('molecule', 'nucleosome', /10 chains|ten chains/) })
+})
+
+describe('atlas: list for the map of sizes', () => {
+  it('is up to date (run with UPDATE=1 to write it)', () => {
+    const list = JSON.stringify({ about: 'Every object of the atlas: address, name, and size as the logarithm (base ten) of its diameter in metres. No size where the data have none.', kinds: Object.fromEntries([...all].map(([k, L]) => [k, L.map(t => (t.size ? [t.id, t.name, Math.round(Math.log10(t.size) * 1000) / 1000] : [t.id, t.name]))])) }), f = dir + 'atlas/index.json'
+    if (process.env.UPDATE) fs.writeFileSync(f, list); expect(fs.existsSync(f) && fs.readFileSync(f, 'utf8') === list, 'npm run atlas').toBe(true)
+  })
+})

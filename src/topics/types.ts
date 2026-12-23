@@ -32,8 +32,10 @@ export interface Topic {
   ask: { q: string; a: string[]; right: number; why: string }
   src: Reference[]; also?: string[]
 }
+/** What the player needs. The pages of the atlas bring their own text and sources. */
+export type Script = Pick<Topic, 'id' | 'lab' | 'title' | 'preset' | 'set' | 'shots' | 'yours'>
 /** Seconds a shot stays: its own time, or the time it takes to read. */
 export const lasts = (s: Shot) => s.secs ?? Math.max(6.5, 2.4 + s.say.replace(/\{[^}]*\}/g, '0000').length / 14)
 export const minutes = (t: { shots: Shot[] }) => t.shots.reduce((a, s) => a + lasts(s), 0) / 60
 /** The settings in force when shot i begins. */
-export function settings(t: Topic, base: Params, i: number): Params { const p = { ...base, ...t.set }; for (let k = 0; k <= i; k++) { const s = t.shots[k]; Object.assign(p, s.set); for (const [q, [a, b]] of Object.entries(s.ramp ?? {})) p[q] = k < i ? b : a } return p }
+export function settings(t: Script, base: Params, i: number): Params { const p = { ...base, ...t.set }; for (let k = 0; k <= i; k++) { const s = t.shots[k]; Object.assign(p, s.set); for (const [q, [a, b]] of Object.entries(s.ramp ?? {})) p[q] = k < i ? b : a } return p }

@@ -4,7 +4,7 @@
     "url": "https://github.com/lmmentel/mendeleev",
     "license": "MIT",
     "kind": "published",
-    "transform": "Selected columns exported from the bundled SQLite database; no values changed."
+    "transform": "Selected columns exported from the bundled SQLite database; no values changed. For tin, sulfur and selenium the melting point is that of the form that really melts; the database also lists temperatures at which one solid form turns into another."
   },
   "stars.bin / stars.json": {
     "source": "HYG 4.1 (D. Nash): Hipparcos, Yale Bright Star, Gliese; constellation figures from d3-celestial 0.7.35 (O. Frohn)",

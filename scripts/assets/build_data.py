@@ -16,7 +16,8 @@ series = {r["id"]: r["name"] for r in c.execute("select * from series")}
 ie = {r["atomic_number"]: r["ionization_energy"] for r in c.execute("select * from ionizationenergies where ion_charge=0")}
 phase = {}
 for r in c.execute("select * from phasetransitions"):
-    phase.setdefault(r["atomic_number"], r)
+    # A temperature at which one solid form turns into another (tin, sulfur, selenium) is not a melting point.
+    if not r["is_transition"]: phase.setdefault(r["atomic_number"], r)
 ox = {}
 for r in c.execute("select * from oxidationstates where category='main'"):
     ox.setdefault(r["atomic_number"], []).append(r["oxidation_state"])
@@ -37,7 +38,7 @@ for r in c.execute("select * from elements order by atomic_number"):
         rad=bool(r["is_radioactive"]), st=stable, mn=common["mass_number"] if common else None))
 json.dump(els, open(f"{D}/elements.json", "w"), separators=(",", ":"), ensure_ascii=False)
 prov["elements.json"] = dict(source="mendeleev 1.4.0 (L. M. Mentel)", url="https://github.com/lmmentel/mendeleev", license="MIT", kind="published",
-    transform="Selected columns exported from the bundled SQLite database; no values changed.")
+    transform="Selected columns exported from the bundled SQLite database; no values changed. For tin, sulfur and selenium the melting point is that of the form that really melts; the database also lists temperatures at which one solid form turns into another.")
 
 # ── Stars (HYG 4.1, CC BY-SA 4.0) ───────────────────────────────────────────
 f = lambda v: float(v) if v not in ("", None) else None
