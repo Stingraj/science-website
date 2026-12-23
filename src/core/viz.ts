@@ -45,12 +45,12 @@ export class Trails {
 }
 
 /** Round luminous points with per-point colour and size. Size is in world units when attenuate is set. */
-export function points(pos: Float32Array, col: Float32Array, size: number | Float32Array, o: { attenuate?: boolean; additive?: boolean; opacity?: number; soft?: number } = {}) {
+export function points(pos: Float32Array, col: Float32Array, size: number | Float32Array, o: { attenuate?: boolean; additive?: boolean; opacity?: number; soft?: number; scaled?: boolean } = {}) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('aSize', new THREE.BufferAttribute(typeof size === 'number' ? new Float32Array(pos.length / 3).fill(size) : size, 1))
   const m = new THREE.ShaderMaterial({ uniforms: { uScale: { value: 1 }, uOpacity: { value: o.opacity ?? 1 }, uSoft: { value: o.soft ?? 0.5 } }, vertexColors: true, transparent: true, depthWrite: false, blending: o.additive === false ? THREE.NormalBlending : THREE.AdditiveBlending,
     vertexShader: `attribute float aSize; varying vec3 vC; uniform float uScale; void main(){ vC=color; vec4 m=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*m; gl_PointSize=${o.attenuate ? 'clamp(aSize*uScale/-m.z,1.,220.)' : 'aSize*uScale'}; }`,
     fragmentShader: `varying vec3 vC; uniform float uOpacity,uSoft; void main(){ float d=length(gl_PointCoord-.5)*2.; if(d>1.) discard; float a=pow(1.-d,uSoft*4.); gl_FragColor=vec4(vC,a*uOpacity);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` })
-  const p = new THREE.Points(g, m); p.onBeforeRender = (r, _s, c) => { const h = r.getDrawingBufferSize(new THREE.Vector2()).y; m.uniforms.uScale.value = o.attenuate ? h / (2 * Math.tan(((c as THREE.PerspectiveCamera).fov * Math.PI) / 360)) : r.getPixelRatio() }
+  const p = new THREE.Points(g, m); p.onBeforeRender = (r, _s, c) => { const h = r.getDrawingBufferSize(new THREE.Vector2()).y; m.uniforms.uScale.value = o.attenuate ? (h / (2 * Math.tan(((c as THREE.PerspectiveCamera).fov * Math.PI) / 360))) * (o.scaled ? p.matrixWorld.getMaxScaleOnAxis() : 1) : r.getPixelRatio() }
   return p
 }
 /** Instanced lit spheres. */
@@ -103,7 +103,9 @@ export async function starSphere(radius: number, limit = 6.5, rot?: THREE.Matrix
 }
 let stars: Promise<Float32Array> | null = null
 export const starData = () => (stars ??= fetch('./data/stars.bin').then(r => { if (!r.ok) throw new Error('The star catalogue could not be loaded'); return r.arrayBuffer() }).then(b => new Float32Array(b)))
-export async function loadGLB(url: string) { const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([import('three/examples/jsm/loaders/GLTFLoader.js'), import('three/examples/jsm/libs/meshopt_decoder.module.js')]); const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); return l.loadAsync(url) }
+export async function loadGLB(url: string) { const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([import('three/examples/jsm/loaders/GLTFLoader.js'), import('three/examples/jsm/libs/meshopt_decoder.module.js')]); const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); const g = await l.loadAsync(url); g.scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && inwardNormals(m.geometry)) { m.geometry.deleteAttribute('normal'); m.geometry.computeVertexNormals() } }); return g }
+/** Some published models store normals that point into the surface. Compare them with the winding of a sample of triangles. */
+function inwardNormals(g: THREE.BufferGeometry) { const p = g.attributes.position, n = g.attributes.normal, ix = g.index; if (!n) return false; const T = Math.floor((ix ? ix.count : p.count) / 3), step = Math.max(1, Math.floor(T / 200)), v = [0, 1, 2].map(() => new THREE.Vector3()), q = new THREE.Vector3(); let s = 0; for (let t = 0; t < T; t += step) { const i = [0, 1, 2].map(k => (ix ? ix.getX(t * 3 + k) : t * 3 + k)); v.forEach((x, k) => x.fromBufferAttribute(p, i[k])); q.fromBufferAttribute(n, i[0]); s += Math.sign(v[1].sub(v[0]).cross(v[2].sub(v[0])).dot(q)) } return s < 0 }
 /** One-pixel lines from a flat xyz list (segments or a strip). */
 export function wires(p: number[] | Float32Array, color: THREE.ColorRepresentation, o: { opacity?: number; strip?: boolean; colors?: number[] | Float32Array; additive?: boolean } = {}): THREE.LineSegments { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p instanceof Float32Array ? p : Float32Array.from(p), 3)); if (o.colors) g.setAttribute('color', new THREE.BufferAttribute(o.colors instanceof Float32Array ? o.colors : Float32Array.from(o.colors), 3)); const m = new THREE.LineBasicMaterial({ color: o.colors ? 0xffffff : color, vertexColors: !!o.colors, transparent: true, opacity: o.opacity ?? 1, depthWrite: false, blending: o.additive ? THREE.AdditiveBlending : THREE.NormalBlending }); return (o.strip ? new THREE.Line(g, m) : new THREE.LineSegments(g, m)) as unknown as THREE.LineSegments }
 /** Tube swept along points with constant or varying radius. */

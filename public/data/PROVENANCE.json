@@ -61,5 +61,33 @@
   "license": "NASA media usage guidelines (generally not subject to US copyright)",
   "kind": "measured",
   "transform": "Re-encoded as WebP. Some moons have incomplete spacecraft coverage; blank regions are unmapped terrain."
+ },
+ "models/anatomy-*.glb": {
+  "source": "BodyParts3D, The Database Center for Life Science",
+  "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "license": "CC BY 4.0 (licensor page, updated 2025-02-27). Older mirrors still state CC BY-SA 2.1 JP: confirm before commercial release.",
+  "kind": "published",
+  "transform": "Grouped into eight body systems, meshes simplified and compressed. Shapes derive from one adult male body model."
+ },
+ "models/cassiopeia-a.glb": {
+  "source": "NASA 3D Resources; Chandra X-ray, Spitzer and optical data",
+  "url": "https://github.com/nasa/NASA-3D-Resources",
+  "license": "NASA media usage guidelines (generally not subject to US copyright)",
+  "kind": "published",
+  "transform": "Surface parts simplified and compressed. Colours mark the published components, not visible light."
+ },
+ "models (spacecraft, Bennu)": {
+  "source": "NASA 3D Resources",
+  "url": "https://github.com/nasa/NASA-3D-Resources",
+  "license": "NASA media usage guidelines (generally not subject to US copyright). No endorsement by NASA is implied.",
+  "kind": "published",
+  "transform": "Simplified, textures resized and compressed. Bennu surface normals recomputed."
+ },
+ "snow.bin": {
+  "source": "Computed for SCIENCE with the Reiter snow-crystal automaton (Chaos, Solitons and Fractals 23, 2005)",
+  "url": "https://doi.org/10.1016/j.chaos.2004.06.071",
+  "license": "Part of SCIENCE",
+  "kind": "simulated",
+  "transform": "Output of scripts/assets/snow-crystal.mjs."
  }
 }

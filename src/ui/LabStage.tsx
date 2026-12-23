@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { UniverseEngine, webglAvailable, type Quality, type Stats } from '@/core/engine'
 import { EVIDENCE, defaults, sanitize, type Experiment, type Info, type LabInstance, type Params, type Readout, type Series, type Value } from '@/core/experiment'
-import { decodeState, save, seriesCSV, shareURL, slug, toGLB, toSTL } from '@/core/export'
+import { decodeState, save, seriesCSV, shareURL, slug, toAnimatedGLB, toFrames, toGLB, toSTL } from '@/core/export'
 import { fmt } from '@/core/units'
 import { getRun, saveRun, useWorkspace, type SavedSeries } from '@/workspace/store'
 import { DEPARTMENTS, type LabEntry } from '@/catalog'
@@ -9,6 +9,7 @@ import { useMedia, useRoute } from '@/router'
 import { Btn, EvidenceTag, Icon, Loading, Menu, ParamPanel, ScaleRuler, Sub, Tabs } from './kit'
 import { Plot } from './Plot'
 import { MethodPanel } from './Method'
+import { Trail } from './Trail'
 
 type Tab = 'controls' | 'readings' | 'method' | 'guide'
 export function LabStage({ entry }: { entry: LabEntry }) {
@@ -44,7 +45,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
         s.lab = lab; e.tick = dt => { if (s.playing) lab!.update?.(dt * s.speed); lab!.frame?.(dt) }
         if (cam?.length === 6 && cam.every(Number.isFinite)) { e.camera.position.fromArray(cam); e.controls.target.fromArray(cam, 3); e.controls.update() }
         setBusy(null); setPlaying(x.autoplay !== false && x.plays !== false && !!lab.update); poll()
-        timer = window.setInterval(() => { if ((s.playing || lab!.frame) && !document.hidden) poll() }, 220)
+        if (route.query.get('guide') && x.guide) setTab('guide'); timer = window.setInterval(() => { if ((s.playing || lab!.frame) && !document.hidden) poll() }, 220)
         ;(window as any).__lab = { engine: e, lab, state: s }
       } catch (err) { console.error(err); if (!off) { setFail((err as Error).message || 'The laboratory could not start'); setBusy(null) } }
     })()
@@ -64,6 +65,9 @@ export function LabStage({ entry }: { entry: LabEntry }) {
   const record = () => attempt(async () => { setSaving(true); try { const r = await saveRun({ lab: entry.id, labTitle: entry.title, title: `${entry.title}, ${new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}`, params: { ...S.current.p }, readouts: lab!.readouts?.() ?? [], series: seriesNow(), thumb: eng!.thumbnail(), observation: '', annotations: [], seed: S.current.seed, engine: exp!.method.engine, method: { version: exp!.method.version, numerics: exp!.method.numerics, timestep: exp!.method.timestep, evidence: exp!.method.evidence }, time: lab!.time?.(), camera: camera() }); toast('Run recorded', 'info', { href: `#/workspace/${r.project}?run=${r.id}`, text: 'Add an observation' }) } finally { setSaving(false) } })
   const png = (width?: number) => attempt(async () => save(`${slug(entry.title)}${width ? '-4k' : ''}.png`, await eng!.screenshot({ width, caption: caption() })))
   const video = () => attempt(async () => { if (rec) { const b = await rec.stop(); setRec(null); save(`${slug(entry.title)}.${b.type.includes('mp4') ? 'mp4' : 'webm'}`, b) } else setRec(eng!.startRecording()) })
+  const paused = (what: string, f: (tick: () => void) => Promise<Blob>, name: string) => attempt(async () => { const was = S.current.playing; setPlaying(false); setBusy(what); await new Promise(r => setTimeout(r, 60)); try { save(name, await f(() => { lab!.update?.(S.current.speed / 30); lab!.frame?.(1 / 30) })) } finally { setBusy(null); setPlaying(was); poll() } })
+  const moving = () => paused('Recording six seconds of motion', t => toAnimatedGLB(lab!.exportRoot?.('glb') ?? eng!.root, t, { frames: 180, fps: 30 }), `${slug(entry.title)}-animated.glb`)
+  const frames = () => paused('Rendering 150 frames', t => toFrames(() => eng!.screenshot({ width: 1920, labels: true }), t, slug(entry.title), { frames: 150, fps: 30, progress: (i, n) => i % 5 === 0 && setBusy(`Rendering frame ${i} of ${n}`), note: { lab: entry.id, title: entry.title, parameters: S.current.p, seed: S.current.seed, method: exp!.method } }), `${slug(entry.title)}-frames.zip`)
   const csv = () => attempt(() => { const q = seriesNow(); if (!q.length) throw new Error('There is no graph data yet. Press play first.'); save(`${slug(entry.title)}.csv`, seriesCSV(q), 'text/csv') })
   const json = () => attempt(() => save(`${slug(entry.title)}-run.json`, JSON.stringify({ format: 'science-run', version: 1, lab: entry.id, title: entry.title, exported: new Date().toISOString(), parameters: S.current.p, seed: S.current.seed, readouts: lab!.readouts?.(), series: seriesNow(), method: exp!.method }, null, 2), 'application/json'))
   const share = () => attempt(async () => { const u = shareURL(entry.id, S.current.p, S.current.seed, camera()); if (navigator.share && phone) await navigator.share({ title: entry.title, url: u }); else { await navigator.clipboard.writeText(u); toast('Link copied. It reproduces this exact setup.') } })
@@ -89,7 +93,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
   const G = exp?.guide, gs = G?.[step]
   const guide = G && gs && <div className="dock-body guide"><p className="hint">Step {step + 1} of {G.length}</p><h3>{gs.title}</h3><p>{gs.text}</p>{gs.set && <Btn small onClick={() => { apply(gs.set!); if (gs.play !== undefined) setPlaying(gs.play) }}>Set this up</Btn>}{gs.check && <p className={`check ${gs.check.test(params, vals) ? 'done' : ''}`}><Icon name="check" size={16} />{gs.check.ask}{gs.check.test(params, vals) && <b>Done.</b>}</p>}<div className="actions"><Btn small tone="ghost" disabled={!step} onClick={() => setStep(step - 1)}>Previous</Btn><Btn small disabled={step === G.length - 1} onClick={() => setStep(step + 1)}>Next step</Btn></div></div>
   const cur: Tab = wide && tab === 'controls' ? 'readings' : tab, tabs: [Tab, string][] = [...(wide ? [] : [['controls', 'Controls']] as [Tab, string][]), ['readings', 'Readings'], ['method', 'Method'], ...(G ? [['guide', 'Guide']] as [Tab, string][] : [])]
-  useEffect(() => { if (!wide) setTab('controls') }, [wide])
+  useEffect(() => { if (!wide) setTab(route.query.get('guide') ? 'guide' : 'controls') }, [wide])
   const speeds = exp?.speeds ?? [0.25, 0.5, 1, 2, 4]
 
   return <div className={`lab ${wide ? 'wide' : ''} ${phone ? 'phone' : ''}`} ref={frame} style={{ '--accent': dept.accent } as React.CSSProperties}>
@@ -98,10 +102,11 @@ export function LabStage({ entry }: { entry: LabEntry }) {
       <div className="tags">{exp?.method.evidence.map(k => <EvidenceTag key={k} kind={k} />)}</div>
       <div className="lab-tools">{!busy && !fail && <>
         <Btn icon="save" tone="primary" disabled={saving} onClick={record}>Record run</Btn>
-        <Menu label={rec ? 'Recording' : 'Capture'} icon={rec ? 'record' : 'camera'}><button onClick={() => png()}>Image (PNG)</button><button onClick={() => png(3840)}>Image, 3840 px wide (PNG)</button><button onClick={video}>{rec ? 'Stop and save video' : 'Record video of the view'}</button></Menu>
-        <Menu label="Export" icon="export">{charts.length > 0 && <button onClick={csv}>Graph data (CSV)</button>}<button onClick={json}>Run with method (JSON)</button>{lab?.downloads?.map(d => <button key={d.label} onClick={() => attempt(async () => save(d.name, await d.make(), d.type))}>{d.label}</button>)}<button onClick={() => attempt(async () => save(`${slug(entry.title)}.glb`, await toGLB(lab?.exportRoot?.('glb') ?? eng!.root)))}>3D model (GLB)</button><button onClick={() => attempt(async () => save(`${slug(entry.title)}.stl`, await toSTL(lab?.exportRoot?.('stl') ?? eng!.root)))}>3D model for printing (STL)</button></Menu>
+        <Menu label={rec ? 'Recording' : 'Capture'} icon={rec ? 'record' : 'camera'}><button onClick={() => png()}>Image (PNG)</button><button onClick={() => png(3840)}>Image, 3840 px wide (PNG)</button><button onClick={video}>{rec ? 'Stop and save video' : 'Record video of the view'}</button>{lab?.update && exp?.plays !== false && <button onClick={frames}>Image sequence, 5 s at 30 fps (ZIP)</button>}</Menu>
+        <Menu label="Export" icon="export">{charts.length > 0 && <button onClick={csv}>Graph data (CSV)</button>}<button onClick={json}>Run with method (JSON)</button>{lab?.downloads?.map(d => <button key={d.label} onClick={() => attempt(async () => save(d.name, await d.make(), d.type))}>{d.label}</button>)}<button onClick={() => attempt(async () => save(`${slug(entry.title)}.glb`, await toGLB(lab?.exportRoot?.('glb') ?? eng!.root)))}>3D model (GLB)</button>{lab?.update && exp?.plays !== false && <button onClick={moving}>Animated 3D scene, 6 s (GLB)</button>}<button onClick={() => attempt(async () => save(`${slug(entry.title)}.stl`, await toSTL(lab?.exportRoot?.('stl') ?? eng!.root)))}>3D model for printing (STL)</button></Menu>
         <Btn icon="share" onClick={share}>Share</Btn></>}</div>
     </header>
+    <Trail params={params} reads={vals} />
     <div className="lab-main">
       <div className="stage" ref={host} onDragOver={e => { if (lab?.files) e.preventDefault() }} onDrop={e => { if (lab?.files) { e.preventDefault(); void open(e.dataTransfer.files[0]) } }}>
         {busy && <Loading>{busy}</Loading>}{fail && <div className="stage-fail" role="alert"><h2>This laboratory stopped</h2><p>{fail}</p><Btn onClick={() => location.reload()}>Reload</Btn></div>}
