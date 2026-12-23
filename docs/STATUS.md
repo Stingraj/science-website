@@ -107,11 +107,13 @@ A fourth AI reviewer read the new code and drove the finished site to break it. 
 - A link with a fractional mode number froze the page of the drum.
 - A tab left open during an update could not load the rest of the site. It now loads itself again.
 
-Not repaired: nothing from this list. Not checked: real voices, real phones, Safari and Firefox.
+Not checked: real voices, real phones, Safari and Firefox.
 
 ## Test address
 
-A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. On 23 December 2026 the home page, gravity, molecules, the Solar System and a Python notebook were opened there in Chromium and ran without errors. At that time it served commit `dbb9453`, the version before the films.
+A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. It serves commit `e9c061b`, the reviewed version with the hundred films. On 23 December 2026, 155 of its files were compared with the tested build and were identical. The list of films and two films, other worlds and the core of the Earth, were opened there in Chromium and ran without errors. The home page, three laboratories and a Python notebook were opened there earlier, with commit `dbb9453`.
+
+Vercel protects the address against robots. When an automated browser opened many pages in quick succession, Vercel put a security check in front of the site for that browser for some minutes. Whether many people behind one connection, such as a school, could meet the same check has not been tested.
 
 Every push to the working branch also makes a preview, which asks for a Vercel login. The preview of commit `ca1cc3a` served the same files as the tested build (page, embed client and Python file list compared by fingerprint).
 
