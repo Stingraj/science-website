@@ -6,7 +6,7 @@ export const light: Part = {
   id: 'fields', title: 'Fields and light', line: 'Empty space is not idle. It can push, pull and carry waves.',
   chapters: [
     { id: 'charge', title: 'Charge and field', line: 'Around every charge, space is changed. That change is the field.', needs: ['gravity'], film: 'read-electric-field', stand: 'tested',
-      see: x`Rub a balloon on your hair, and it pulls the hair towards it, without touching it. Some things have a property called electric charge. There are two kinds, plus and minus. Like kinds push each other away, unlike ones attract. The force is enormous: between two protons it is a million million million million million million times stronger than gravity. We rarely notice it, because plus and minus are almost everywhere mixed in equal parts: every atom has a heavy nucleus with plus and light electrons with minus around it.
+      see: x`Rub a balloon on your hair, and it pulls the hair towards it, without touching it. Some things have a property called electric charge. There are two kinds, plus and minus. Like kinds push each other away, unlike ones attract. The force is enormous: between two protons, the nuclei of hydrogen, it is a million million million million million million times stronger than gravity. We rarely notice it, because plus and minus are almost everywhere mixed in equal parts: every atom has a heavy nucleus with plus and light electrons with minus around it.
 
 But how does one charge know of the other? Michael Faraday, a bookbinder’s apprentice without much mathematics, had the saving idea: it does not have to know. The first charge changes the space around it. In every place there is now something like a slope. The second charge only feels the slope in the place where it is.
 
@@ -26,24 +26,24 @@ The field holds the energy $\tfrac12\varepsilon_0E^2$ in every unit of volume.`,
       ask: { q: 'A charge is suddenly moved. When does a charge one metre away notice?', a: ['At once', 'After about three thousand-millionths of a second', 'Never'], right: 1, why: 'The change of the field travels at the speed of light. The field is not just a way of counting; it is something of its own.' }, src: [S.phys2, S.feynman] },
 
     { id: 'magnetism', title: 'Magnetism', line: 'Moving charges make magnetic fields, and changing magnetic fields move charges.', needs: ['charge'], film: 'radiation-belts', stand: 'tested',
-      see: x`Magnetism seems to be something quite different from electricity. But in 1820 Hans Christian Ørsted noticed that a compass needle turns when a current flows nearby. A magnetic field is always made by moving charges. In a coil they run through the wire. In a fridge magnet it is the electrons themselves, each of them a tiny magnet.
+      see: x`Magnetism seems to be something quite different from electricity. But in 1820 Hans Christian Ørsted noticed that a compass needle turns when a current flows nearby. Moving charges make a magnetic field. In a coil they run through the wire. In a fridge magnet the electrons themselves are tiny magnets. In a coil they run through the wire. In a fridge magnet it is the electrons themselves, each of them a tiny magnet.
 
-A magnetic field also acts only on moving charges, and in an odd way: it pushes them sideways. So they run in circles and spirals. The Earth’s field catches particles from the Sun in this way and leads them to the poles, where they make the air glow.
+On a charge a magnetic field acts only while the charge moves, and in an odd way: it pushes it sideways. So they run in circles and spirals. The Earth’s field catches particles from the Sun in this way and leads them to the poles, where they make the air glow.
 
-Then Faraday found the way back. Move a magnet through a coil, and a current flows. Nothing touches. Practically all the electricity in your socket is made like this.
+Then Faraday found the way back. Move a magnet through a coil, and a current flows. Nothing touches. Most of the electricity in your socket is made like this.
 
 So a changing magnetic field makes an electric one. Would it not be nice if the opposite were true, too: a changing electric field that makes a magnetic one? Someone had this thought and followed it to the end.`,
       words: [['magnetic field', 'The field of moving charges. It pushes moving charges sideways.'], ['induction', 'A changing magnetic field makes an electric one.']],
       num: { eq: x`F=q\,v\,B,\qquad r=\frac{m v}{q B}`, say: x`$B$ is the magnetic field in tesla, $v$ the speed of the charge $q$ across it, $r$ the radius of the circle it runs in.`, work: x`A proton with a tenth of the speed of light meets the Earth’s field near the equator, about $3\times10^{-5}$ tesla. It runs in circles with a radius of {r:2} metres: about ten kilometres, small compared with the Earth. So the field shields us.`, v: () => ({ r: (1.6726e-27 * 0.1 * C) / (QE * 3e-5) }) },
       maths: x`The full force on a charge is $\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)$. Because the magnetic part is always at right angles to the motion, it does no work.
 
-Two more laws complete the picture for slow changes:
+Two more laws belong to this chapter. The one for the field that currents make comes in the next.
 
 $$\nabla\cdot\mathbf B=0,\qquad\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t}$$
 
 The first: there are no magnetic charges. Cut a magnet in half, and you have two magnets. The second is **Faraday’s law**: around a changing magnetic flux runs an electric field, and the voltage round a loop is $-d\Phi/dt$. The minus sign (Lenz) means that the current works against the change. Otherwise one would have a perpetual motion machine.
 
-Whether a force looks electric or magnetic depends on who is watching. Beside a wire with a current, a charge moving along with the electrons feels a purely electric force; for someone at rest it is magnetic. This was the riddle with which Einstein began his paper of 1905.`,
+Whether a force looks electric or magnetic depends on who is watching. Beside a wire with a current, a charge moving along with the electrons feels a purely electric force; for someone at rest it is magnetic. With a riddle of this kind, about a magnet and a coil, Einstein began his paper of 1905.`,
       how: 'Every electric motor and every generator is a daily test. Magnetic scanners in hospitals use fields about 50,000 times stronger than that of the Earth.', limits: 'Single magnetic poles have been looked for without success. Some theories expect them.',
       ask: { q: 'A magnet rests inside a coil. Does a current flow?', a: ['Yes, as long as the magnet is strong', 'No, only when something moves or changes', 'Only in the dark'], right: 1, why: 'Only a change of the magnetic field makes an electric one. Otherwise a resting magnet would supply energy for ever.' }, src: [S.phys2, S.feynman] },
 
@@ -67,9 +67,9 @@ $$\nabla^2\mathbf E=\mu_0\varepsilon_0\,\frac{\partial^2\mathbf E}{\partial t^2}
 
 That is the wave equation, with $c^2=1/\mu_0\varepsilon_0$. From $\nabla\cdot\mathbf E=0$ follows that $\mathbf E$ stands at right angles to the direction of travel, $\mathbf B$ stands at right angles to both, and $E=cB$.
 
-The wave carries energy, $\mathbf S=\mathbf E\times\mathbf B/\mu_0$, and momentum, the energy divided by $c$. Sunlight pushes with some 5 millionths of a newton on each square metre. It is little, but it blows the tails of comets away from the Sun.
+The wave carries energy, $\mathbf S=\mathbf E\times\mathbf B/\mu_0$, and momentum, the energy divided by $c$. Sunlight pushes with some 5 millionths of a newton on each square metre. It is little, but it pushes the dust tails of comets away from the Sun.
 
-A charge that moves steadily does not radiate; an accelerated one does, with a power $q^2a^2/6\pi\varepsilon_0c^3$ (Larmor). According to this the electron in an atom should radiate, lose energy and crash into the nucleus within a hundredth of a millionth of a millisecond. It does not. Keep this in mind.`,
+A charge that moves steadily does not radiate; an accelerated one does, with a power $q^2a^2/6\pi\varepsilon_0c^3$ (Larmor). According to this the electron in an atom should radiate, lose energy and crash into the nucleus in about a hundredth of a millionth of a millisecond. It does not. Keep this in mind.`,
       how: 'From radio to gamma rays, over more than twenty powers of ten in wavelength, all such waves have the same speed in empty space. Flashes from thousands of millions of light years away arrive together in all colours.', limits: 'Very faint light shows that something is still missing: it arrives in portions.',
       ask: { q: 'What is the difference between radio waves and visible light?', a: ['Radio waves need air', 'Only the wavelength', 'Light is faster'], right: 1, why: 'Same fields, same equations, same speed. Only our eyes make the difference.' }, src: [S.maxwell, S.phys2, S.feynman] },
 
@@ -92,7 +92,7 @@ $$P_\theta=\begin{pmatrix}\cos^2\theta&\sin\theta\cos\theta\\\sin\theta\cos\thet
 Projections have the property $P^2=P$: asking twice changes nothing. But $P_{0}P_{45}\ne P_{45}P_{0}$: the order matters. And $P_{90}P_0=0$, while $P_{90}P_{45}P_0\ne0$. That is the whole experiment in one line.
 
 For a beam of light, $|P\psi|^2$ is the brightness. For a single photon the same number is a probability. The mathematics of the most puzzling theory we have is nothing else than this, applied to everything.`,
-      how: 'You can try it with three filters for a few coins. Flat screens work in this way: tiny crystals turn the polarisation of the light in each point.', limits: 'The wave picture explains beams of light. What happens to a single portion needs quantum theory.',
+      how: 'You can try it with three filters for a few coins. LCD screens work in this way: tiny liquid crystals turn the polarisation of the light in each point.', limits: 'The wave picture explains beams of light. What happens to a single portion needs quantum theory.',
       ask: { q: 'Light has passed a filter at 30°. It meets another one, also at 30°. How much passes?', a: ['All of it (if the filter is perfect)', 'Three quarters', 'Half'], right: 0, why: 'After the first filter the light swings at 30°. The same question gets the same answer.' }, src: [S.phys3, S.feynman] },
   ],
 }
@@ -120,7 +120,7 @@ For small speeds it becomes the old $x'=x-vt$, $t'=t$. Three things follow.
 - **No common now**: because of the term $vx/c^2$, events that are simultaneous for one are not so for the other.
 
 Speeds no longer simply add up: $w=\dfrac{u+v}{1+uv/c^2}$. Set $u=c$ and you get $w=c$, always.`,
-      how: 'Muons in a storage ring lived 29 times longer than at rest, just as calculated. Particle colliders are built with these formulas; with the old ones they would not work.', limits: 'This holds where gravity plays no part. With gravity, one has to go on to the curved world of the next chapters.',
+      how: 'Muons, short-lived relatives of the electron, lived in a storage ring 29 times longer than at rest, just as calculated. Particle colliders are built with these formulas; with the old ones they would not work.', limits: 'This holds where gravity plays no part. With gravity, one has to go on to the curved world of the next chapters.',
       ask: { q: 'A spaceship flies towards you at half the speed of light and sends a flash ahead. How fast does the flash arrive?', a: ['One and a half times the speed of light', 'Exactly the speed of light', 'Half the speed of light'], right: 1, why: 'Light has the same speed for everyone, whatever the source does. Its colour changes, though: it looks bluer.' }, src: [S.sr, S.bailey, S.phys3] },
 
     { id: 'spacetime', title: 'Spacetime', line: 'Space and time are not a stage and a clock. They are one thing, seen from different sides.', needs: ['speed-of-light'], film: 'twins', stand: 'tested',
@@ -146,24 +146,24 @@ Quantities now come in fours. Energy and momentum belong together as time and sp
 $$E^2-(pc)^2=(mc^2)^2$$
 
 Likewise $\mathbf E$ and $\mathbf B$ are parts of one object, and what is electric to one is partly magnetic to another.`,
-      how: 'In 1971 atomic clocks were flown round the world. In 2010 two clocks showed the effect at the speed of a cyclist.', limits: 'The union holds as long as spacetime can be taken as flat. How spacetime behaves at the very smallest scale is not known.',
-      ask: { q: 'You see two lightning strikes, far apart, at the same instant. Is it certain that everyone finds them simultaneous?', a: ['Yes', 'No: someone who moves along the line between them finds one of them earlier', 'Only if they have good clocks'], right: 1, why: 'Simultaneous is not a property of the events alone. For distant events it depends on the motion of the observer.' }, src: [S.sr, S.hafele, S.chou] },
+      how: 'In 1971 atomic clocks were flown round the world. In 2010 two clocks showed the effect at the speed of a cyclist.', limits: 'The simple formula for $\\tau$ holds as long as spacetime can be taken as flat. How spacetime behaves at the very smallest scale is not known.',
+      ask: { q: 'For you, two lightning strikes, far apart, happen at the same instant. Is it certain that everyone finds them simultaneous?', a: ['Yes', 'No: someone who moves along the line between them finds one of them earlier', 'Only if they have good clocks'], right: 1, why: 'Simultaneous is not a property of the events alone. For distant events it depends on the motion of the observer.' }, src: [S.sr, S.hafele, S.chou] },
 
     { id: 'fast-view', title: 'Close to the speed of light', line: 'The sky crowds together ahead of you and turns blue.', needs: ['spacetime'], film: 'near-light-speed', stand: 'tested',
       see: x`What would you see through the window of a very fast ship? Not simply shorter houses, as is often said. Two other things are far more striking.
 
 First, everything moves forwards. Rain that falls straight down seems to come from ahead when you run. In the same way the light of the stars comes from ahead when you fly fast enough, even that of the stars beside and behind you. The whole sky crowds into a circle in front, and behind you it is dark.
 
-Second, the colours change. Ahead, the waves arrive in quicker succession: red becomes yellow, then blue, then invisible X-rays. The faint glow that fills the universe would become a searing beam.
+Second, the colours change. Ahead, the waves arrive in quicker succession: red becomes yellow, then blue, then invisible X-rays. The faint glow that fills the universe, left over from its hot beginning, would become a searing beam.
 
 Could one reach the speed of light itself? No. The faster you are, the more energy each further step costs, and the last step would cost infinitely much. Only what has no mass moves at the speed of light. And it can do nothing else.`,
       words: [['Doppler effect', 'Waves arrive in quicker succession when the source comes closer, and more slowly when it goes away.'], ['aberration', 'The directions from which light comes shift forwards when you move.']],
-      num: { eq: x`f'=f\,\sqrt{\frac{1+v/c}{1-v/c}}`, say: x`$f$ is the frequency of the light of a star straight ahead, $f'$ what you see when you fly towards it with the speed $v$.`, work: x`At 0.8 of the speed of light the root is {d:2}. Red light of 700 nanometres then arrives with $700/3$ = {l:3} nanometres: ultraviolet. You would no longer see the red star ahead, but another one that glows in infrared.`, v: () => ({ d: Math.sqrt(1.8 / 0.2), l: 700 / 3 }) },
+      num: { eq: x`f'=f\,\sqrt{\frac{1+v/c}{1-v/c}}`, say: x`$f$ is the frequency of the light of a star straight ahead, $f'$ what you see when you fly towards it with the speed $v$.`, work: x`At 0.8 of the speed of light the root is {d:2}. Red light of 700 nanometres then arrives with $700/3$ = {l:3} nanometres: ultraviolet. A red star ahead would look blue-white, for you would see it by what used to be its infrared light.`, v: () => ({ d: Math.sqrt(1.8 / 0.2), l: 700 / 3 }) },
       maths: x`A light ray that makes the angle $\theta$ with the direction of flight has for the traveller the angle
 
 $$\cos\theta'=\frac{\cos\theta+\beta}{1+\beta\cos\theta},\qquad\beta=v/c$$
 
-Half of the sky ($\theta<90°$) is squeezed into the cone $\cos\theta'>\beta$. At $\beta=0.99$ this cone has a half-angle of 8 degrees. The frequency changes by the factor $D=\gamma(1+\beta\cos\theta)$, the brightness of a point even with $D^4$.
+Half of the sky ($\theta<90°$) is squeezed into the cone $\cos\theta'>\beta$. At $\beta=0.99$ this cone has a half-angle of 8 degrees. The frequency changes by the factor $D=\gamma(1+\beta\cos\theta)$, the brightness of a patch of sky even with $D^4$ (all the light of a single star with $D^2$, since its image shrinks).
 
 The same effect makes jets from black holes seem one-sided: the jet that comes towards us is brightened enormously, the other one dimmed. And it makes electrons in a storage ring send out a narrow, intense beam ahead. This synchrotron light is one of the most important tools for studying materials.
 
@@ -181,7 +181,7 @@ The Sun lives on this. In its core four hydrogen nuclei become one of helium. Th
 And the other way round? If there is enough energy in one spot, new mass appears, new particles that were not there before. This is what happens in the great colliders. Things are not made for ever. What remains is the sum.`,
       words: [['rest energy', 'The energy a thing has just because it has mass.'], ['fusion', 'Light nuclei join, and a little mass becomes energy.']],
       num: { eq: x`E = m\,c^2`, say: x`$E$ is the energy that sits in the mass $m$. The factor $c^2$ is $9\times10^{16}$.`, work: x`One gram: $0.001\cdot(3\times10^{8})^2$ = {g:2} joules. The Sun shines with $3.83\times10^{26}$ watts. Divided by $c^2$, it loses {s:3} kilograms each second.`, v: () => ({ g: 0.001 * C * C, s: 3.828e26 / C ** 2 }) },
-      maths: x`From the previous chapters $E=\gamma mc^2$ and $\mathbf p=\gamma m\mathbf v$. Expand for small speeds:
+      maths: x`In relativity $E=\gamma mc^2$ and $\mathbf p=\gamma m\mathbf v$; one can check that they fit $E^2-(pc)^2=(mc^2)^2$. Expand for small speeds:
 
 $$E=mc^2+\tfrac12mv^2+\tfrac38\frac{mv^4}{c^2}+\dots$$
 
@@ -217,14 +217,14 @@ Making this as large as possible means making $\int(\tfrac12v^2-\Phi)\,dt$ as sm
       how: 'That all things fall equally fast has been tested in a satellite to about one part in a thousand million million. Clocks show the effect today over a height of a few millimetres.', limits: 'The equality holds in a small room. In a large one gravity gives itself away: two falling balls drift slowly towards each other, because both fall to the centre of the Earth. That is the curvature.',
       ask: { q: 'You stand on bathroom scales in a lift whose rope breaks. What do the scales show while it falls?', a: ['Your usual weight', 'Zero', 'Twice your weight'], right: 1, why: 'You and the scales fall together, so nothing presses on them. Falling means being weightless.' }, src: [S.pound, S.chou, S.ashby, S.will] },
 
-    { id: 'curvature', title: 'Curved spacetime', line: 'Matter tells spacetime how to bend. Spacetime tells matter how to move.', needs: ['falling', 'chaos'], film: 'light-bends', stand: 'tested',
+    { id: 'curvature', title: 'Curved spacetime', line: 'Matter tells spacetime how to bend. Spacetime tells matter how to move.', needs: ['falling', 'spacetime'], film: 'light-bends', stand: 'tested',
       see: x`Two people start at the equator, a kilometre apart, and both walk straight north. They never turn. And yet they come closer and closer, and at the pole they bump into each other. Did a mysterious force pull them together? No. They walked on something curved.
 
 This is Einstein’s explanation of gravity. Nothing pulls at the Earth. It goes straight on, as straight as it can. But the Sun has bent spacetime, and the straightest way through it is a circle, as we see it.
 
-The best test is light. It has no mass at which anything could pull. If it bends at the Sun, then it must be space and time themselves. In 1919 two expeditions measured it during an eclipse. It was as calculated.
+The best test is light. By Newton’s rule it should bend a little at the Sun, by Einstein’s twice as much, because space is curved as well as time. In 1919 two expeditions measured it during an eclipse. Einstein’s number was right.
 
-So the stage on which everything happens is no stage at all. It takes part. It can be bent, stretched and made to tremble, and it can tear. Gravity is not something *in* spacetime. Gravity is its shape.`,
+So the stage on which everything happens is no stage at all. It takes part. It can be bent, stretched and made to tremble. Gravity is not something *in* spacetime. Gravity is its shape.`,
       words: [['curvature', 'How much the geometry differs from a flat one.'], ['general relativity', 'Einstein’s theory of gravity: masses bend spacetime, and everything moves as straight as it can.']],
       num: { eq: x`r_s=\frac{2GM}{c^2}`, say: x`The *Schwarzschild radius* $r_s$ measures how strongly a mass $M$ bends spacetime. Where $r_s/r$ is small, so is the bending.`, work: x`For the Earth $r_s$ is {e:2} metres, for the Sun {s:3} metres. At the surface of the Sun $r_s/r$ = {q:2}: spacetime there is almost flat. Light that grazes it turns by $2r_s/R$, that is {a:3} seconds of arc.`, v: () => { const e = (2 * G * M_EARTH) / C ** 2, s = (2 * G * M_SUN) / C ** 2; return { e, s, q: s / R_SUN, a: ((2 * s) / R_SUN) * 206264.8 } } },
       maths: x`The geometry is held in the **metric** $g_{\mu\nu}(x)$, with $ds^2=g_{\mu\nu}dx^\mu dx^\nu$. Free bodies follow *geodesics*:
@@ -287,7 +287,7 @@ Inside, $r$ takes the role of time. The longest time anyone can have before the 
 
 Rotating holes were described by Roy Kerr in 1963. After it has settled, a black hole is fixed by mass, turning and charge alone. That all other details are gone will become a problem as soon as quantum theory joins in.
 
-In 1965 Penrose proved that a singularity must appear once a horizon has formed, whatever the shape of the collapse.`,
+In 1965 Penrose proved that a singularity must appear once even light sent outwards is forced inwards (a *trapped surface*), whatever the shape of the collapse.`,
       how: 'The orbits of stars at the centre of our galaxy, gravitational waves of colliding holes, and since 2019 the pictures of the Event Horizon Telescope.', limits: 'What happens at the centre and what becomes of the information that falls in are open questions.',
       ask: { q: 'You fall into a very large black hole. What do you notice when you cross the horizon?', a: ['A hard wall', 'Nothing special in that moment', 'Your watch stops'], right: 1, why: 'For very large holes the tides at the horizon are weak. The horizon is not a thing but a border in time: from here on there is no way out.' }, src: [S.eht, S.s2, S.will] },
 
@@ -298,7 +298,7 @@ It is unbelievably weak. If you wave your arms, you send out such waves, but nob
 
 Why is that so exciting? Until then we had only looked at the universe. Now we can also hear it. Black holes that meet give no light. Without this new sense nobody would ever have known.
 
-Since then hundreds of such collisions have been recorded. In 2017 two neutron stars were among them. Telescopes then saw how gold and other heavy elements were made there.`,
+Since then hundreds of such collisions have been recorded. In 2017 two neutron stars were among them: burnt-out stars squeezed to the size of a city. Telescopes then saw the glow of freshly made heavy elements, probably gold among them.`,
       words: [['gravitational wave', 'A tremor of space that runs at the speed of light.']],
       num: { eq: x`h=\frac{\Delta L}{L}`, say: x`$h$ is the share by which a length $L$ changes when the wave passes.`, work: x`The first wave had $h=10^{-21}$ at its peak. For an arm of 4 kilometres that is {d:1} metres, {p:2} of the width of a proton. For the distance to the nearest star, 4.2 light years, it would be {s:2} metres: about half a hair.`, v: () => ({ d: 4e-18, p: 4e-18 / 1.68e-15, s: 4.2 * 9.46e15 * 1e-21 }) },
       maths: x`Write $g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}$ with small $h$. Then Einstein’s equation in empty space becomes the wave equation
@@ -309,7 +309,7 @@ Two independent patterns remain: stretched along $x$ and squeezed along $y$ ($h_
 
 Because momentum is conserved, there is no simplest (dipole) radiation, only from the change of the *quadrupole* $Q$: $h\sim\dfrac{2G}{c^4r}\ddot Q$. The factor $G/c^4\approx10^{-44}$ explains why it needs whole stars.
 
-Two bodies lose energy in this way, and their distance shrinks as $\dot a=-\dfrac{64}{5}\dfrac{G^3m_1m_2(m_1+m_2)}{c^5a^3}$. Hulse and Taylor saw this from 1974 on for a pulsar with a companion. It agreed to better than one per cent, long before the waves were caught directly.`,
+Two bodies on circular orbits lose energy in this way, and their distance shrinks as $\dot a=-\dfrac{64}{5}\dfrac{G^3m_1m_2(m_1+m_2)}{c^5a^3}$. In 1974 Hulse and Taylor found a pulsar with a companion, and in the following years its orbit shrank as calculated (with a correction for its long ellipse). It agreed to better than one per cent, long before the waves were caught directly.`,
       how: 'LIGO’s arms compare lengths with laser light. A signal counts only if it appears in several detectors with the right delay and the right shape.', limits: 'Whether there are single portions of these waves, gravitons, nobody knows. Detecting one seems out of reach.',
       ask: { q: 'Why did two detectors have to see the wave?', a: ['One to measure, one to store', 'To rule out local disturbances and to find the direction', 'Because each measures only half of it'], right: 1, why: 'Lorries, wind and waves of the sea shake one detector, but not both in the same way within a hundredth of a second.' }, src: [S.ligo, S.will] },
   ],

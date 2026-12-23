@@ -68,7 +68,7 @@ Conservation of momentum has outlived Newton’s mechanics. It holds for light, 
       { title: 'A ball in a valley', say: 'A ball of one kilogram is let go at a height of {p.h} metres. It rolls down, climbs the other side and comes back, always to the same height.', reset: true, cam: { turn: 0.6, dist: 1 }, show: ['u'], holds: r => Math.abs(r.E - 15.69) < 0.05 },
       { title: 'Watch the bars', say: 'The blue bar is energy of height, the orange one energy of motion. When one shrinks, the other grows by exactly the same amount. The sum stays at {E:1} joules.', cam: { at: 'Energy bars', dist: 1.5 }, show: ['Ep', 'Ek', 'E'], holds: r => Math.abs(r.Ep + r.Ek + r.Q - r.E) < 1e-3 },
       { title: 'Now with drag', say: 'Some drag now takes part. The ball climbs less each time. It looks as if energy were lost, but look at the red bar: it is heat, in the ball, in the slope and in the air.', set: { loss: 0.2 }, reset: true, cam: { dist: 1.02 }, show: ['Ep', 'Ek', 'Q', 'E'], secs: 13, holds: r => r.Q > 1 && Math.abs(r.E - 15.69) < 0.05 },
-      { title: 'The books always balance', say: 'In the end the ball rests at the bottom and everything has become heat. The sum is still {E:1} joules. Nobody has ever seen this account fail.', skip: 25, cam: { at: 'Energy bars', dist: 1.6 }, show: ['Q', 'E'], holds: r => r.Q / r.E > 0.9 },
+      { title: 'The books always balance', say: 'In the end the ball rests at the bottom and everything has become heat. The sum is still {E:1} joules. In no laboratory has this account ever failed.', skip: 25, cam: { at: 'Energy bars', dist: 1.6 }, show: ['Q', 'E'], holds: r => r.Q / r.E > 0.9 },
     ],
     yours: { text: 'From which height must the ball start to reach 5 metres per second at the bottom, without drag?', keys: ['h', 'loss'], set: { loss: 0 } },
     deep: x`Energy is not a substance. It is a number that we can calculate for every state of a system, and that comes out the same before and after everything that happens. For the ball in the valley:
@@ -139,7 +139,7 @@ One question remained open. Speed is always measured against something. The spee
       { title: 'Crossed', say: 'The last filter is turned by a right angle. Upright light has no part that lies flat, so nothing passes. The wall stays dark.', cam: { az: 22, el: 12, dist: 0.95 }, show: ['n1', 'n3', 'law'], holds: r => r.n3 === 0 && r.law === 0 },
       { title: 'Add a third', say: 'Now slip another filter between them, turned by 45 degrees. It can only take light away. And yet: light reaches the wall.', set: { mid: true, a2: 45 }, reset: true, skip: 12, cam: { az: 40, el: 18, dist: 1 }, show: ['n0', 'n3', 'law'], secs: 12, holds: r => r.n3 > 0 && Math.abs(r.law - 12.5) < 0.01 },
       { title: 'What the filter does', say: 'The filter does not only sort, it changes. Light that has passed it swings along its lines and has forgotten what it did before. So a part of it can pass the last one.', cam: { az: 62, el: 26, dist: 0.7 }, show: ['law'], chart: 'malus', eq: 'P=\\cos^2\\!\\theta' },
-      { title: 'One portion at a time', say: 'Light comes in portions that cannot be split. A single photon at 45 degrees either passes or not, half and half, and nothing decides which. Here, in a pair of sunglasses, quantum theory begins.', cam: { az: 30, el: 30, dist: 0.9 }, show: ['n0', 'n1', 'n3', 'law'] },
+      { title: 'One portion at a time', say: 'Light comes in portions that cannot be split. A single photon at 45 degrees either passes or not, half and half, and as far as we know, nothing decides which. Here, in a pair of sunglasses, quantum theory begins.', cam: { az: 30, el: 30, dist: 0.9 }, show: ['n0', 'n1', 'n3', 'law'] },
     ],
     yours: { text: 'Turn the middle filter. At which angle does most light reach the wall?', keys: ['a2'], set: { mid: true, a2: 20 } },
     deep: x`The rule for a filter is old. Étienne-Louis Malus found it in 1809: of light that swings at an angle $\theta$ to the filter, the share $\cos^2\theta$ passes. At 0° all of it, at 90° nothing, at 45° half.
@@ -172,14 +172,14 @@ The first says where the hill of light has its top: at 5,772 K that is 502 nanom
 
 The shape of the hill was measured very precisely in Berlin around 1900, partly to compare light bulbs. And it was a riddle. The physics of that time could explain the right side of the hill but not why it comes down again on the left. According to the old theory every glowing stove should drown us in ultraviolet light. The solution was the first page of quantum theory.
 
-The whole sky shines in this way too: at 2.7 kelvin, in microwaves. It is the light of the young universe, cooled by thirteen thousand million years of stretching.`,
+The whole sky shines in this way too: at 2.7 kelvin, in microwaves. It is the light of the young universe, cooled by nearly fourteen thousand million years of stretching.`,
     ask: { q: 'Two stars have the same size. One is red, one is blue. Which one shines more?', a: ['The red one', 'The blue one', 'They shine equally'], right: 1, why: 'Blue means hotter, and the light grows with the fourth power of the temperature.' },
     src: [S.planck, S.phys3], also: ['energy-in-coins', 'sorting-the-stars', 'everything-moves-away'] },
 
-  { id: 'energy-in-coins', lab: 'glow', title: 'Energy comes in coins', level: 2, line: 'In 1900 physics predicted that every stove shines with endless light. Planck saved it with a trick that turned out to be true.',
+  { id: 'energy-in-coins', lab: 'glow', title: 'Energy comes in coins', level: 2, line: 'Taken strictly, the old physics says that every stove shines with endless light. Planck saved it with a trick that turned out to be true.',
     set: { view: 'body', T: 5000, old: true },
     shots: [
-      { title: 'The great failure', say: 'The white hill is what we measure. The red line is what physics expected before 1900. For short waves it shoots up without end. Every candle should burn us with X-rays.', cam: { at: 'Curve', dist: 1.35 }, show: ['T', 'peak'] },
+      { title: 'The great failure', say: 'The white hill is what we measure. The red line is what the old physics leads to. For short waves it shoots up without end. Every candle should burn us with X-rays.', cam: { at: 'Curve', dist: 1.35 }, show: ['T', 'peak'] },
       { title: 'Why the old law fails', say: 'Light in an oven can swing in many notes, slow and fast. The old rule gave each note the same share of energy, kT, here {kT:2} electronvolts. And there is no end of fast notes.', set: { view: 'coins', T: 3000, old: false }, cam: { turn: 1.5 }, show: ['kT'] },
       { title: 'Planck’s idea', say: 'Max Planck tried a strange rule: each note takes energy only in whole coins, and fast notes demand big coins. A coin of the slowest note costs {c1:2} electronvolts, one of the fastest {c12:2}.', cam: { at: 'Slow notes', az: 30, el: 24, dist: 1.5 }, show: ['kT', 'c1', 'c12'], eq: 'E = h f', holds: r => r.c12 > 10 * r.c1 },
       { title: 'Too expensive', say: 'The slow notes easily pay for their small coins. The fast ones can almost never afford a single one. So they stay silent, and the flood of ultraviolet light never comes.', cam: { az: -14, el: 20, dist: 1.05 }, show: ['c12', 'e12'], chart: 'share', secs: 11, holds: r => r.e12 < 0.1 * r.kT },
@@ -238,7 +238,7 @@ $$P = |\psi_1 + \psi_2|^2$$
 
 Where two crests meet, the chance is four times that of one slit. Where a crest meets a trough, it is zero. If one adds the chances instead of the waves, $|\psi_1|^2+|\psi_2|^2$, there are no stripes. That is what happens when only one slit is open at a time.
 
-The wave tells us everything that can be known in advance, and it gives only chances. Whether something deeper decides where each dot falls is a question that has been tested in another way: with Bell’s inequality.`,
+The wave tells us everything that can be known in advance, and it gives only chances. Does something deeper decide where each dot falls? Bell’s inequality has ruled out one large class of such causes: those that act only on the spot.`,
     ask: { q: 'What makes the stripes when the electrons come one by one?', a: ['The electrons push each other apart', 'The two parts of each electron’s own wave', 'Unevenness of the screen'], right: 1, why: 'There is never a second electron around that could push. The stripes appear even if hours pass between two electrons.' },
     src: [S.bach, S.tonomura, S.born], also: ['watching-spoils', 'why-footballs', 'one-electron-two-slits', 'every-path-at-once'] },
 
@@ -249,7 +249,7 @@ The wave tells us everything that can be known in advance, and it gives only cha
       { title: 'Put a watcher there', say: 'Now something at the slits notes which one the electron takes. The electrons still land as dots. But the stripes have vanished.', set: { know: 1 }, reset: true, skip: 5, cam: { at: 'Slits', az: 30, el: 18, dist: 1.6 }, show: ['V', 'mid', 'dark'], chart: 'hist', secs: 11, holds: r => r.V < 1e-6 && r.dark > r.mid / 2 },
       { title: 'It is not clumsiness', say: 'One might think the watcher bumps the electron. But it is enough that the information exists, anywhere, in a single atom that remembers. Nobody needs to read it.', cam: { az: 40, el: 24, dist: 0.9 }, show: ['V'] },
       { title: 'Half knowledge, half stripes', say: 'The watcher can also be unsure. At {p.know} of full knowledge, the contrast is still {V:1}. What you gain in knowledge about the way, you lose in stripes, by a strict rule.', set: { know: 0.6 }, reset: true, skip: 5, cam: { az: 66, el: 16, dist: 0.95 }, show: ['V', 'mid', 'dark'], chart: 'hist', eq: 'D^2+V^2\\le 1', holds: r => Math.abs(r.V - 0.8) < 1e-6 },
-      { title: 'Why the world looks solid', say: 'Air, light and warmth watch every large thing, all the time. They note where it is. That is why chairs never show stripes, and why the world we see looks so definite.', cam: { az: 50, el: 30, dist: 1.05, turn: 1 }, show: ['V'] },
+      { title: 'Why the world looks definite', say: 'Air, light and warmth watch every large thing, all the time. They note where it is. That is why chairs never show stripes, and why the world we see looks so definite.', cam: { az: 50, el: 30, dist: 1.05, turn: 1 }, show: ['V'] },
     ],
     yours: { text: 'How much may the watcher know if the contrast shall stay above one half?', keys: ['know'], set: { know: 0.5, rate: 1200 } },
     deep: x`Before the watcher there are two waves that add up. With the watcher, each way leaves a different trace somewhere else, for example an atom turned to the left or to the right. The state of electron and atom together is
@@ -332,8 +332,8 @@ $\Delta x$ is the spread of places, $\Delta p$ the spread of momenta, found if o
 
 It explains why atoms have a size. Pull the electron closer to the nucleus, and the electric energy falls. But a smaller region means a larger spread of momentum and so more energy of motion, which grows faster in the end. In between lies a lowest sum. For hydrogen it lies at 53 picometres and −13.6 electronvolts. Atoms are as large as they are because $h$ is as large as it is.
 
-The same trembling keeps helium liquid down to the lowest temperatures: at normal pressure it never freezes. Its atoms are so light that even at absolute zero they cannot sit still in a crystal.`,
-    ask: { q: 'An electron is squeezed into half the space. What happens to its spread of momentum, at the very least?', a: ['It halves', 'It stays the same', 'It doubles'], right: 2, why: 'The product may not fall below half of h-bar. Half the place means at least twice the momentum.' },
+The same trembling keeps helium liquid down to the lowest temperatures: at normal pressure it never freezes. Its atoms are so light, and attract each other so weakly, that even at absolute zero this trembling keeps them from forming a crystal.`,
+    ask: { q: 'An electron is squeezed into half the space. What happens to the smallest possible spread of its momentum?', a: ['It halves', 'It stays the same', 'It doubles'], right: 2, why: 'The product may not fall below half of h-bar. Half the place means at least twice the momentum.' },
     src: [S.heisenberg, S.kennard, S.phys3], also: ['steps-of-energy', 'atom-looks-like', 'through-a-wall'] },
 
   { id: 'thin-wall-sloshing', lab: 'well', title: 'To and fro through a wall', level: 2, line: 'An electron passes a wall that it cannot climb, there and back, like a clock.',
@@ -386,10 +386,10 @@ The gap also decides about colour. Glass is clear because a photon of visible li
     set: { view: 'magnets', a1: 0, second: false, third: false },
     shots: [
       { title: 'Little magnets', say: 'Silver atoms fly out of an oven. Each is a tiny magnet. The big magnet pulls them up or down, depending on how they point. They should point anywhere and spread out evenly.', reset: true, cam: { turn: 1 }, show: ['sent'] },
-      { title: 'Two spots', say: 'But the plate shows two spots. Every atom says up or down, and all say it equally loudly. Otto Stern and Walther Gerlach saw this in 1922 and could not explain it.', skip: 12, cam: { az: 60, el: 16, dist: 0.9 }, show: ['up', 'down', 'share'], secs: 10, holds: r => r.up > 5 && r.down > 5 },
+      { title: 'Two spots', say: 'But the plate shows two spots. Every atom says up or down, and all say it equally loudly. Otto Stern and Walther Gerlach saw this in 1922 and took it as proof of the atom as Bohr imagined it. The true reason was found three years later.', skip: 12, cam: { az: 60, el: 16, dist: 0.9 }, show: ['up', 'down', 'share'], secs: 10, holds: r => r.up > 5 && r.down > 5 },
       { title: 'Turn the question', say: 'Turn the magnet on its side. Were the atoms pointing up or down before? Now they say left or right, again with nothing in between. The answers depend on the question.', set: { a1: 90 }, reset: true, skip: 8, cam: { az: 40, el: 20, dist: 0.95 }, show: ['up', 'down'], secs: 10 },
       { title: 'Ask twice', say: 'Take only the atoms that said up, and ask them the same question again. All of them say up, every time. So the first answer was real, at least from then on.', set: { a1: 0, second: true, a2: 0 }, reset: true, skip: 14, cam: { az: 25, el: 18, dist: 1 }, show: ['up', 'down', 'share'], secs: 10, holds: r => r.down === 0 && r.up > 3 },
-      { title: 'A bit that is not a bit', say: 'This property is called spin. It is the simplest thing in quantum theory: one question, two answers. Every magnet on your fridge lives from it, and so do quantum computers.', cam: { az: 15, el: 22, dist: 1.05, turn: 1 }, show: ['share'] },
+      { title: 'A bit that is not a bit', say: 'This property is called spin. It is the simplest thing in quantum theory: one question, two answers. Every magnet on your fridge lives from it, and so do some quantum computers.', cam: { az: 15, el: 22, dist: 1.05, turn: 1 }, show: ['share'] },
     ],
     yours: { text: 'Turn the second magnet by 60 degrees. The rule says three quarters should still say up. Count.', keys: ['a2'], set: { second: true, a2: 60, a1: 0 } },
     deep: x`An electron carries a turning motion that cannot be stopped, speeded up or slowed down. It is called **spin**, and it makes the electron a small magnet. The name is a loan: nothing we know of is actually rotating. Measured along any direction, the spin has only two values, $+\hbar/2$ and $-\hbar/2$.
@@ -410,7 +410,7 @@ Everything that has exactly two answers follows the same mathematics: the spin o
       { title: 'Surely up', say: 'The first magnet lets only the atoms go on that said up. If we asked them the same again, they would all say up. We have checked that.', reset: true, cam: { turn: 0.8 }, show: ['sent'] },
       { title: 'Now ask sideways', say: 'The second magnet lies on its side. Half say left, half say right. We keep only one of the two groups. What do we know about these atoms? Up, and also sideways. Or do we?', skip: 12, cam: { az: 40, el: 18, dist: 0.95 }, show: ['up', 'down', 'law'], secs: 10, holds: r => Math.abs(r.law - 50) < 0.01 },
       { title: 'Ask the first question again', say: 'A third magnet stands upright, like the first. All these atoms had said up. Now half of them say down. The first answer is gone.', set: { third: true, a3: 0 }, reset: true, skip: 26, cam: { az: 28, el: 18, dist: 1 }, show: ['up', 'down', 'share', 'law'], secs: 12, holds: r => r.down > 2 && r.up > 2 && Math.abs(r.law - 50) < 0.01 },
-      { title: 'Not hidden, but absent', say: 'The atom does not carry two notes, one for each question. If it did, the first note would still be there. Being sure about one direction means that the other has no answer yet.', cam: { az: 55, el: 22, dist: 0.9 }, show: ['law'], eq: '[S_z,S_x]=i\\hbar S_y' },
+      { title: 'Not hidden, but absent', say: 'Quantum theory says: the atom does not carry two notes, one for each question. Being sure about one direction means that the other has no answer yet. Being sure about one direction means that the other has no answer yet.', cam: { az: 55, el: 22, dist: 0.9 }, show: ['law'], eq: '[S_z,S_x]=i\\hbar S_y' },
       { title: 'The order matters', say: 'Put on your shoes, then your socks: the order changes the result. So it is with quantum questions. This one fact, that two questions do not swap, is what sets the theory apart from all that came before.', cam: { az: 15, el: 24, dist: 1.05, turn: 1 } },
     ],
     yours: { text: 'Turn the middle magnet to 0 degrees and then slowly away. How does the last answer change?', keys: ['a2', 'a3'], set: { second: true, third: true, a2: 0, a3: 0 } },
@@ -420,7 +420,7 @@ $$|\text{up}\rangle=\tfrac{1}{\sqrt2}\big(|\text{left}\rangle+|\text{right}\rang
 
 If the second magnet finds *right*, the state from then on is $|\text{right}\rangle$. And *right* is in turn an equal combination of *up* and *down*. So the third magnet finds half and half. It is the same story as with the three filters.
 
-In the mathematics questions are tables of numbers, *matrices*, and multiplying matrices depends on the order. $S_z S_x$ is not the same as $S_x S_z$. Whenever two questions do not swap, no state has sharp answers to both. Place and momentum are such a pair, and that is where the uncertainty relation comes from.
+In the mathematics questions are tables of numbers, *matrices*, and multiplying matrices depends on the order. $S_z S_x$ is not the same as $S_x S_z$. When two questions do not swap, a sharp answer to one in general leaves the other open. For spin no state has sharp answers to both, nor for place and momentum. That is where the uncertainty relation comes from.
 
 Could the atom still carry secret notes that the magnets merely upset? For a single atom one can invent such a story. For two atoms that belong together it fails, and it can be shown in a laboratory. That is Bell’s discovery.`,
     ask: { q: 'After three magnets (upright, sideways, upright) an atom says up. What would a fourth, sideways magnet show?', a: ['The same as the second one', 'Half and half', 'Always the opposite of the second'], right: 1, why: 'The third question has wiped out the sideways answer, just as the second had wiped out the upright one.' },
@@ -448,7 +448,7 @@ Everything that leaves a single quantum bit intact is a turn of this ball. A mag
     ask: { q: 'Two states lie on opposite sides of the equator. Can one tell them apart?', a: ['No, both give up and down half and half', 'Yes, by asking sideways along that line', 'Only with a stronger magnet'], right: 1, why: 'They are the two certain answers to a sideways question. For upright questions they look the same, for that one they never do.' },
     src: [S.phys3, S.feynman], also: ['only-up-or-down', 'mix-twice', 'top-stays-up'] },
 
-  { id: 'same-question', lab: 'bell', title: 'Two that answer as one', level: 2, line: 'Two particles, far apart. Each answers by pure chance. And yet they never disagree by accident.',
+  { id: 'same-question', lab: 'bell', title: 'Two that answer together', level: 2, line: 'Two particles, far apart. Each answers by pure chance. And yet, asked the same, they always give opposite answers.',
     set: { model: 'quantum', rate: 4, free: false, a: 0, b: 0 },
     shots: [
       { title: 'A pair is born', say: 'A source sends out two particles, one to each side. On each side sits a device that asks a question and gets plus or minus. Look at one side alone: it is like tossing a coin.', reset: true, cam: { turn: 0.8 }, show: ['N', 'left'] },
@@ -474,27 +474,27 @@ It is a good argument. A red and a blue glove, posted in two boxes, behave exact
     set: { model: 'cards', rate: 2000, free: true, a: 0, a2: 90, b: 45, b2: 135 },
     shots: [
       { title: 'Two notes in the pocket', say: 'Suppose each particle carries a note with its answer to every question, written at the start. This model does so. Two questions are possible on each side, and they are picked at random.', reset: true, cam: { turn: 0.8 }, show: ['N', 'S'] },
-      { title: 'A number that cannot exceed two', say: 'From the four combinations one makes a single number, S. With notes in the pocket, however clever, S can never be larger than two. That is not physics but plain counting. Here it is {S:2}.', skip: 3, cam: { at: 'Bars', az: 12, el: 26, dist: 1.7 }, show: ['N', 'S', 'lim'], eq: 'S\\le 2', holds: r => r.N > 2000 && r.S < 2.15 },
+      { title: 'A number that cannot exceed two', say: 'From the four combinations one makes a single number, S. With notes in the pocket, however clever, S can never be larger than two, apart from a little scatter. That is not physics but plain counting. Here it is {S:2}.', skip: 3, cam: { at: 'Bars', az: 12, el: 26, dist: 1.7 }, show: ['N', 'S', 'lim'], eq: 'S\\le 2', holds: r => r.N > 2000 && r.S < 2.15 },
       { title: 'What nature does', say: 'Now the same bet with real quantum pairs. Same questions, same count. S climbs to {S:2}. Quantum theory expects 2.83. No notes in the pocket can do that.', set: { model: 'quantum' }, reset: true, skip: 4, cam: { at: 'Bars', az: 0, el: 22, dist: 1.8 }, show: ['N', 'S', 'q', 'lim'], secs: 11, holds: r => r.S > 2.5 },
       { title: 'It has been done', say: 'In 1982 in Paris, in 2015 in Delft with 1.3 kilometres between the two sides, too far for any signal to help in time. The result was always the same. The Nobel Prize of 2022 honoured this work.', cam: { az: 25, el: 22, dist: 1.05, turn: 1 }, show: ['S', 'lim'], holds: r => r.S > 2.5 },
-      { title: 'What has to go', say: 'One of two natural beliefs is wrong: that things have their answers before they are asked, or that what I do here cannot matter there at once. Which one must go is still debated.', cam: { az: -10, el: 16, dist: 1 }, show: ['S'] },
+      { title: 'What has to go', say: 'At least one natural belief is wrong: that things have their answers before they are asked, that what I do here cannot matter there at once, or something we take even more for granted. Which one must go is still debated.', cam: { az: -10, el: 16, dist: 1 }, show: ['S'] },
     ],
     yours: { text: 'Can you find four angles that bring S above 2.83? Try hard. Quantum theory says no.', keys: ['a', 'a2', 'b', 'b2'], set: { model: 'quantum', free: true, rate: 3000 } },
     deep: x`Let each particle carry answers $A, A'$ for the left questions and $B, B'$ for the right ones, each $+1$ or $-1$. Then for every single pair
 
 $$A(B-B')+A'(B+B')=\pm2$$
 
-because one of the two brackets is always zero and the other is $\pm2$. The average over many pairs can therefore never lie outside −2 and 2. This is the inequality of Clauser, Horne, Shimony and Holt, a practical form of Bell’s discovery of 1964. No physics went into it, only two assumptions: the answers exist before the question (or are settled by something carried along), and the choice on one side does not influence the other.
+because one of the two brackets is always zero and the other is $\pm2$. The average over many pairs can therefore never lie outside −2 and 2. This is the inequality of Clauser, Horne, Shimony and Holt, a practical form of Bell’s discovery of 1964. No physics went into it, only three assumptions: the answers exist before the question (or are settled by something carried along), the choice on one side does not influence the other, and the questions are chosen independently of the particles.
 
-Quantum theory gives $E=-\cos(\alpha-\beta)$ for each combination. With the angles 0°, 90°, 45° and 135° this adds up to $2\sqrt2\approx2.83$, and no other choice gives more.
+Quantum theory gives $E=-\cos(\alpha-\beta)$ for each combination. With the angles 0°, 90°, 45° and 135° this adds up to $-2\sqrt2$, in size about 2.83, and no other choice gives more.
 
 The experiments had to close every back door. The choice of question must come so late that no signal at the speed of light could tell the other side. And so many pairs must be caught that the lost ones cannot fake the result. Since 2015 both have been done together.
 
 This does not mean that signals run faster than light. It means that the world cannot be cut into parts that each carry their own complete description.`,
-    ask: { q: 'S = 2.83 has been measured. What follows for certain?', a: ['Messages can be sent faster than light', 'No theory with ready answers in each particle and no influence between the sides can be right', 'Quantum theory is the final theory'], right: 1, why: 'Bell’s proof rules out a whole class of theories, whatever their details. It does not prove quantum theory to be final.' },
+    ask: { q: 'S = 2.83 has been measured. What follows, if the questions were chosen freely?', a: ['Messages can be sent faster than light', 'No theory with ready answers in each particle and no influence between the sides can be right', 'Quantum theory is the final theory'], right: 1, why: 'Bell’s proof rules out a whole class of theories, whatever their details. It does not prove quantum theory to be final.' },
     src: [S.bell, S.chsh, S.aspect, S.hensen], also: ['same-question', 'forgotten-answer'] },
 
-  { id: 'never-two-alike', lab: 'crowds', title: 'Never two in one place', level: 2, line: 'One rule, and it gives us chemistry, solid ground and white dwarfs: no two electrons in the same state.',
+  { id: 'never-two-alike', lab: 'crowds', title: 'Never two in the same state', level: 2, line: 'One rule, and it gives us chemistry, solid ground and white dwarfs: no two electrons in the same state.',
     set: { kind: 'fermions', N: 35, T: 3 },
     shots: [
       { title: 'Shelves of energy', say: 'Particles in a trap have levels, drawn here as shelves. The higher the shelf, the more places it has. At this temperature, {p.N} particles are spread over many shelves.', cam: { turn: 1.5 }, show: ['E', 'top'], reset: true },
@@ -597,7 +597,7 @@ A few problems allow much larger gains. Peter Shor found in 1994 a method for sp
       { title: 'One of them flies past', say: 'Now the orange clock moves with {p.b} of the speed of light. Follow its flash: seen from here, it runs along a slanted line. The way is longer.', set: { b: 0.6 }, reset: true, cam: { az: 8, el: 14, dist: 1.05 }, show: ['g', 'path'], secs: 10, holds: r => Math.abs(r.g - 1.25) < 1e-6 },
       { title: 'The one fact', say: 'If the flash were a ball, it would simply be faster for us. But light has the same speed for everyone. This has been measured again and again. So a longer way takes more time, and the clock ticks more slowly.', cam: { az: 20, el: 20, dist: 0.95 }, show: ['g', 'path'], eq: '\\gamma=\\frac{1}{\\sqrt{1-v^2/c^2}}' },
       { title: 'Not only this clock', say: 'If another clock on board, or a heart, ran differently, the crew could notice that they are moving. That is impossible. So everything on board runs slowly: time itself.', cam: { az: 35, el: 26, dist: 1.05, turn: 0.8 }, show: ['n1', 'n2'] },
-      { title: 'Very fast', say: 'At {p.b} of the speed of light, the moving clock is {g:1} times slower, and it looks shortened to {short:0} per cent of its length. Seen from on board, our clock is the slow one.', set: { b: 0.95 }, reset: true, skip: 1, cam: { az: 5, el: 16, dist: 1.1 }, show: ['g', 'short'], chart: 'g', secs: 11, holds: r => r.g > 3.1 && r.g < 3.3 },
+      { title: 'Very fast', say: 'At {p.b} of the speed of light, the moving clock is {g:1} times slower, and by our measurement it is only {short:0} per cent as long. Seen from on board, our clock is the slow one.', set: { b: 0.95 }, reset: true, skip: 1, cam: { az: 5, el: 16, dist: 1.1 }, show: ['g', 'short'], chart: 'g', secs: 11, holds: r => r.g > 3.1 && r.g < 3.3 },
     ],
     yours: { text: 'At which speed does the moving clock run at exactly half the pace?', keys: ['b'], set: { b: 0.8 } },
     deep: x`Let the mirrors be one length $H$ apart. For someone on board, a tick up takes $t' = H/c$. For us the clock moves on by $vt$ during that time, and the flash runs along the long side of a right triangle:
@@ -608,7 +608,7 @@ That is all: Pythagoras, and one fact. The fact is that light has the same speed
 
 The effect has been measured in many ways. Muons, short-lived relatives of the electron, are made high up in the air by cosmic rays. They live two microseconds on average, enough for some 660 metres. Yet many reach the ground, because their clock runs slowly for us. In a storage ring at CERN muons at 99.94 per cent of the speed of light lived 29 times longer. In 1971 atomic clocks were flown round the world in airliners, and the differences came out as calculated.
 
-At everyday speeds nothing of this shows. In a jet at 900 kilometres per hour you gain one second in about ninety thousand years.`,
+At everyday speeds nothing of this shows. In a jet at 900 kilometres per hour the speed alone puts your clock back by one second in about ninety thousand years. (The height does the opposite, and more strongly.)`,
     ask: { q: 'You sit in the fast ship. What do you notice about your own clock?', a: ['It runs slowly', 'Nothing unusual at all', 'It stands still'], right: 1, why: 'Everything on board, your thoughts included, runs at the same pace. Only comparing with someone who moves differently shows it.' },
     src: [S.sr, S.bailey, S.hafele, S.phys3], also: ['twins', 'near-light-speed', 'clock-deep-down'] },
 
@@ -630,7 +630,7 @@ It looks like Pythagoras, but with a minus. For the twin at home $\Delta x=0$, a
 
 What about the view from the ship? On the way out, the traveller finds that the clock at home runs slowly, and rightly so. The same on the way back. The missing years are in the turning point: there the traveller changes from one steadily moving ship to another, and with it the answer to the question what is happening at home *right now*. For distant places *now* depends on how you move.
 
-This is not science fiction. The atomic clocks that were flown round the world in 1971 were twins of this kind. The largest difference any human has built up so far is about two hundredths of a second, gathered by cosmonauts who spent more than two years in orbit.`,
+This is not science fiction. The atomic clocks that were flown round the world in 1971 were twins of this kind. The largest difference any human has built up so far is nearly three hundredths of a second, gathered by a cosmonaut who spent more than three years in orbit.`,
     ask: { q: 'Both twins travel, in opposite directions, equally fast and equally far, and come back. Who is younger?', a: ['The one who left first', 'Neither: they have the same age', 'It cannot be known'], right: 1, why: 'Their ways through spacetime have the same length. Compared with everybody at home, both are younger.' },
     src: [S.sr, S.hafele, S.phys3], also: ['clock-of-light', 'near-light-speed', 'clock-deep-down'] },
 
@@ -639,9 +639,9 @@ This is not science fiction. The atomic clocks that were flown round the world i
     shots: [
       { title: 'Two clocks', say: 'One clock is far away from everything. The other stands on the ground of the Earth. It loses {lost} each year. That is little, but good clocks notice a thousand million times less.', reset: true, cam: { turn: 0.8 }, show: ['lost', 'step'] },
       { title: 'One metre is enough', say: 'Lift a clock by one metre, and it gains {step:1} nanoseconds in a year. In 2010 it was measured with a step of 33 centimetres, less than two stairs.', cam: { az: 25, el: 26, dist: 0.95 }, show: ['step'], holds: r => Math.abs(r.step - 3.45) < 0.05 },
-      { title: 'Your phone knows', say: 'The clocks of navigation satellites run ahead of ours by {gps:1} microseconds each day. If nobody corrected that, your position would drift by some ten kilometres a day.', cam: { az: -15, el: 34, dist: 1.05 }, show: ['gps'], holds: r => Math.abs(r.gps - 38.5) < 0.2 },
-      { title: 'On a neutron star', say: 'With the mass of the Sun and a half in a ball twelve kilometres across the radius, a clock on the ground runs at {rate:0} per cent of the pace. Someone there would see the universe age in fast motion.', set: { q: 0.345 }, reset: true, cam: { az: 10, el: 24, dist: 1 }, show: ['rate', 'lost'], secs: 11, holds: r => Math.abs(r.rate - 80.9) < 0.3 },
-      { title: 'Next to a black hole', say: 'Hover close to the edge of a black hole, and only {rate:0} per cent are left. At the edge itself, seen from afar, the clock stands still. That is all the edge is.', set: { q: 0.9 }, reset: true, cam: { az: 30, el: 18, dist: 0.95 }, show: ['rate', 'lost'], eq: '\\frac{\\tau}{t}=\\sqrt{1-\\frac{r_s}{r}}', holds: r => Math.abs(r.rate - 31.6) < 0.2 },
+      { title: 'Your phone knows', say: 'The clocks of navigation satellites run ahead of ours by {gps:1} microseconds each day. In that time light travels more than eleven kilometres. Without the correction the system would soon be useless.', cam: { az: -15, el: 34, dist: 1.05 }, show: ['gps'], holds: r => Math.abs(r.gps - 38.5) < 0.2 },
+      { title: 'On a neutron star', say: 'With the mass of the Sun and a half in a ball with a radius of twelve kilometres, a clock on the ground runs at {rate:0} per cent of the pace. Someone there would see the universe age in fast motion.', set: { q: 0.345 }, reset: true, cam: { az: 10, el: 24, dist: 1 }, show: ['rate', 'lost'], secs: 11, holds: r => Math.abs(r.rate - 80.9) < 0.3 },
+      { title: 'Next to a black hole', say: 'Hover close to the edge of a black hole, and only {rate:0} per cent are left. At the edge itself, seen from afar, the clock seems to stand still. And from beyond it nothing comes back.', set: { q: 0.9 }, reset: true, cam: { az: 30, el: 18, dist: 0.95 }, show: ['rate', 'lost'], eq: '\\frac{\\tau}{t}=\\sqrt{1-\\frac{r_s}{r}}', holds: r => Math.abs(r.rate - 31.6) < 0.2 },
     ],
     yours: { text: 'How deep must the clock sit to run at half the pace?', keys: ['q'], set: { q: 0.5 } },
     deep: x`Einstein called it the happiest thought of his life: someone who falls does not feel their own weight. In a falling lift everything floats, as if there were no gravity. And in a rocket that speeds up, everything presses to the floor, as if there were.
@@ -670,7 +670,7 @@ In general relativity the motion can be described by Newton’s formula plus one
 
 $$V(r)=-\frac{GM}{r}+\frac{L^2}{2r^2}-\frac{GM L^2}{c^2 r^3}$$
 
-The last term has no counterpart in Newton’s physics. It pulls more strongly close in, so the body turns farther before it gets out again. Below three Schwarzschild radii it wins: no stable circle exists there any more, and what comes closer falls in.
+The last term has no counterpart in Newton’s physics. It pulls more strongly close in, so the body turns farther before it gets out again. Below three Schwarzschild radii it wins: no stable circle exists there any more, and the slightest nudge can send a circling body in.
 
 When Einstein found that the 43 seconds came out without any adjusting, he wrote that he had been beside himself with joy for days. Today the same formula is tested with pulsars that circle each other in hours and turn by several degrees a year, and with the star S2 near the centre of the Milky Way.`,
     ask: { q: 'Why was Mercury, of all planets, the one that gave the hint?', a: ['It is the smallest planet', 'It is closest to the Sun, where spacetime is bent most', 'It has no moon'], right: 1, why: 'The effect grows quickly near the Sun, and Mercury’s long ellipse makes it easy to see the turning.' },
@@ -686,7 +686,7 @@ When Einstein found that the 43 seconds came out without any adjusting, he wrote
       { title: 'At the brink', say: 'Right beside a black hole, light can be turned back or run round in circles. Whole galaxies act as lenses, too: they show us distant objects enlarged, bent into arcs, and sometimes several times over.', set: { b: 2.7 }, cam: { at: 'Mass', az: 15, el: 44, dist: 2.6 }, show: ['turn'], holds: r => r.turn > 150 },
     ],
     yours: { text: 'Find the distance at which the light is turned by a right angle.', keys: ['b'], set: { b: 3.5 } },
-    deep: x`Newton, too, had wondered whether bodies act on light. If one treats light as a stream of very fast particles, one gets a bending of 0.875 seconds of arc at the edge of the Sun. Einstein got the same number in 1911, when he had understood only the bending of time. In the finished theory of 1915 the bending of space came on top, and it doubles the result:
+    deep: x`Newton, too, had wondered whether bodies act on light. If one treats light as a stream of very fast particles, one gets a bending of 0.875 seconds of arc at the edge of the Sun. Einstein got the same formula in 1911, when he had understood only the bending of time. In the finished theory of 1915 the bending of space came on top, and it doubles the result:
 
 $$\alpha=\frac{4GM}{c^2 b}=1.75''$$
 
@@ -736,7 +736,7 @@ To each path belongs a number, the **action**:
 
 $$S=\int_{t_1}^{t_2}\big(E_{\text{motion}}-E_{\text{height}}\big)\,dt$$
 
-The true path is the one near which $S$ does not change at first order: at the bottom of the bowl the ground is level. (For longer times it need not be the lowest point, only a level one.)
+The true path is the one near which $S$ does not change at first order: at the bottom of the bowl the ground is level. (With other forces, such as a spring, and for longer times it need not be the lowest point, only a level one.)
 
 A ball that wants a small sum has two wishes. It would like to be high up, because there the second part is large and is subtracted. But climbing quickly makes the first part large. The best compromise is the parabola.
 
@@ -838,7 +838,7 @@ Today we know that the force between nucleons is a remainder of a stronger one, 
     ask: { q: 'Gravity reaches across the whole universe. What does that suggest about its carrier, if there is one?', a: ['It is very heavy', 'It has no mass, or an extremely small one', 'It is charged'], right: 1, why: 'A mass would cut the force off at a certain distance. The graviton, if it exists, must have a mass of zero or extremely close to it.' },
     src: [S.yukawa, S.pion, S.pdg], also: ['particle-is-a-ripple', 'free-to-turn', 'uranium-to-lead', 'three-forces'] },
 
-  { id: 'free-to-turn', lab: 'field', title: 'Why there has to be light', level: 3, line: 'Demand that everyone may set their dial as they like. Then a force must exist, and it is electromagnetism.',
+  { id: 'free-to-turn', lab: 'field', title: 'Why there has to be light', level: 3, line: 'Demand that everyone may set their dial as they like. Then a field is needed that links the places. Its simplest law is electromagnetism.',
     set: { view: 'dials', turn: 0, links: false, flux: 0 },
     shots: [
       { title: 'A dial in every place', say: 'The wave of an electron has a direction in every place, like the hand of a dial. Only differences between neighbours matter. Turn all dials together, and nothing changes.', cam: { turn: 0.8 }, show: ['E'], holds: r => Math.abs(r.E) < 1e-9 },
@@ -856,19 +856,19 @@ $$\mathbf B=\nabla\times\mathbf A$$
 
 So electric and magnetic forces are the price of a freedom. Because a mass term for $A$ would violate the freedom, the photon has no mass.
 
-In 1954 Yang and Mills replaced the simple angle by turns in an inner space of two or three directions. Such turns do not swap, and so the carriers act on each other. With three directions, the *colours*, one gets the strong force and its eight gluons; with two, the weak force.
+In 1954 Yang and Mills replaced the simple angle by turns in an inner space with several directions. Such turns do not swap, and so the carriers act on each other. With three directions, the *colours*, one gets the strong force and its eight gluons; with two, the weak force.
 
 The laboratory shows the idea on a grid, just as it is done on supercomputers to calculate the mass of the proton.`,
     ask: { q: 'What part of the links can be measured?', a: ['Each link on its own', 'Only the twist round a closed loop', 'Nothing at all'], right: 1, why: 'A single link depends on how the dials are set. The twist round a loop does not. It is the magnetic field through the loop.' },
     src: [S.yangmills, S.ab, S.pdg], also: ['reach-of-a-force', 'read-electric-field', 'why-mass', 'round-dish'] },
 
-  { id: 'why-mass', lab: 'hat', title: 'Where mass comes from', level: 3, line: 'One field is not zero in empty space. Whatever feels it cannot run at the speed of light.',
+  { id: 'why-mass', lab: 'hat', title: 'Where the electron gets its mass', level: 3, line: 'One field is not zero in empty space. Whatever feels it cannot run at the speed of light.',
     set: { x: 1.3, kick: 'none' },
     shots: [
-      { title: 'The first moment', say: 'The height of this bowl shows the energy of the Higgs field, for every value it can have. In the first fraction of a second the universe was so hot that the field rested at zero. Nothing had mass.', reset: true, cam: { turn: 0.8 }, show: ['h', 'mt'], holds: r => r.h < 1 },
+      { title: 'The first moment', say: 'The height of this bowl shows the energy of the Higgs field, for every value it can have. In the first fraction of a second the universe was so hot that the field rested at zero. No electron and no quark had mass.', reset: true, cam: { turn: 0.8 }, show: ['h', 'mt'], holds: r => r.h < 1 },
       { title: 'It cools', say: 'As the universe cools, the bowl changes its shape. The middle rises, and zero is no longer the lowest point. The field must roll away, in some direction. Which one is pure chance.', ramp: { x: [1.3, 0] }, cam: { az: 20, el: 30, dist: 0.95 }, show: ['h', 'rest'], chart: 'cool', secs: 14 },
       { title: 'The field of today', say: 'Since then it has rested in the ring, with the value {rest:0} gigaelectronvolts, everywhere in the universe. Empty space is filled with it. We do not notice, just as fish may not notice the water.', set: { x: 0 }, reset: true, skip: 3, cam: { at: 'Ball', az: 30, el: 22, dist: 2.2 }, show: ['h', 'rest'], holds: r => Math.abs(r.rest - 246.2) < 0.5 },
-      { title: 'Mass is a coupling', say: 'Particles that feel the field strongly are heavy, those that feel it weakly are light, and those that do not feel it, like the photon, stay without mass. Mass is not a stuff. It is how strongly something feels.', cam: { at: 'Masses', az: 12, el: 14, dist: 1.7 }, show: ['mt', 'mw', 'me'], eq: 'm = g\\,\\frac{v}{\\sqrt2}', holds: r => r.mt > 150 },
+      { title: 'Mass is a coupling', say: 'Particles that feel the field strongly are heavy, those that feel it weakly are light, and those that do not feel it, like the photon, stay without mass. Mass is not a stuff. It is how strongly something feels.', cam: { at: 'Masses', az: 12, el: 14, dist: 1.7 }, show: ['mt', 'mw', 'me'], eq: 'm = y\\,\\frac{v}{\\sqrt2}', holds: r => r.mt > 150 },
       { title: 'Shake it', say: 'If the field is there, one should be able to shake it. The ripple up the slope is the Higgs particle, with {mh:0} gigaelectronvolts. In 2012 it was found at CERN, forty-eight years after it had been predicted.', set: { kick: 'up' }, reset: true, cam: { at: 'Ball', az: 15, el: 26, dist: 2.2 }, show: ['h', 'mh'], secs: 11, holds: r => Math.abs(r.mh - 125.2) < 0.3 },
     ],
     yours: { text: 'Warm the universe up slowly. At which temperature do the masses disappear?', keys: ['x'], set: { x: 0.6 } },
@@ -892,8 +892,8 @@ In the laboratory the change with temperature follows a simple formula that show
       { title: 'The table', say: 'This is the Standard Model: the seventeen kinds of particles from which, as far as we know, everything visible is made. The larger the ball, the heavier the particle.', cam: { turn: 0.5 }, show: ['n'], holds: r => r.n === 17 },
       { title: 'You need only three', say: 'For everything around you, the first column is enough. Up and down quarks make protons and neutrons. Add electrons, and you have atoms, and then the whole of chemistry.', cam: { at: 'First family', az: 8, el: 8, dist: 1.4 }, show: ['l'] },
       { title: 'And two copies', say: 'Then the first family appears twice more, heavier and short-lived. The heaviest, the top quark, weighs about as much as a whole atom of tungsten. Nobody knows why there are three.', set: { who: 't' }, cam: { at: 't', az: 10, el: 10, dist: 2.2 }, show: ['m', 'y'], holds: r => r.y === 1995 || r.y === '1995' },
-      { title: 'The carriers', say: 'The golden ones carry the forces: the photon light and magnetism, the gluons the strong force, W and Z the weak one. The purple one is the Higgs. Gravity is missing. It does not fit in yet.', set: { who: 'none' }, cam: { at: 'Carriers', az: 12, el: 8, dist: 1.5 }, show: ['n'] },
-      { title: 'A mirror image', say: 'Each particle of matter has an antiparticle with the same mass and the opposite charge. When the two meet, both are gone, and light remains. Why there is so much matter and so little antimatter is not known.', set: { anti: true }, cam: { az: 0, el: 8, dist: 1.03 }, show: ['n'] },
+      { title: 'The carriers', say: 'The golden ones carry the forces: the photon electricity and magnetism, the gluons the strong force, W and Z the weak one. The purple one is the Higgs. Gravity is missing. It does not fit in yet.', set: { who: 'none' }, cam: { at: 'Carriers', az: 12, el: 8, dist: 1.5 }, show: ['n'] },
+      { title: 'A mirror image', say: 'Each particle of matter has an antiparticle with the same mass and the opposite charge. When the two meet, both can vanish, and mostly light remains. Why there is so much matter and so little antimatter is not known.', set: { anti: true }, cam: { az: 0, el: 8, dist: 1.03 }, show: ['n'] },
     ],
     yours: { text: 'Look closer at the neutrinos. What is known about their mass?', keys: ['who'], set: { anti: false, who: 'ne' } },
     deep: x`The list grew for a hundred years: the electron in 1897, the top quark in 1995, the tau neutrino in 2000, the Higgs in 2012.
@@ -904,7 +904,7 @@ In the laboratory the change with temperature follows a simple formula that show
 
 **Bosons** carry the forces. Eight gluons count as one kind here, and the W exists with both charges.
 
-Is this the end? The theory agrees with every experiment on Earth, sometimes to ten digits and more. But it leaves out gravity. It says nothing about dark matter, which is five times as plentiful as all these particles together. It cannot say why the masses are what they are, why there are three families, or why matter was left over after the Big Bang. Whether the seventeen are made of something smaller is not known. Down to about $10^{-19}$ metres no sign of it has been seen.`,
+Is this the end? Once masses for the neutrinos are added, the theory agrees with nearly every experiment on Earth, sometimes to ten digits and more. But it leaves out gravity. It says nothing about dark matter, which is five times as plentiful as all these particles together. It cannot say why the masses are what they are, why there are three families, or why matter was left over after the Big Bang. Whether the seventeen are made of something smaller is not known. Down to about $10^{-19}$ metres no sign of it has been seen.`,
     ask: { q: 'What are you made of, in terms of this table?', a: ['Up quarks, down quarks, gluons and electrons', 'All seventeen kinds equally', 'Protons, which are on the table too'], right: 0, why: 'Protons and neutrons are not on the table because they are made of quarks and gluons.' },
     src: [S.pdg], also: ['what-may-happen', 'weight-of-a-proton', 'why-mass', 'particle-is-a-ripple'] },
 
@@ -912,7 +912,7 @@ Is this the end? The theory agrees with every experiment on Earth, sometimes to 
     set: { view: 'judge', re: 'beta' },
     shots: [
       { title: 'A neutron falls apart', say: 'A free neutron lives about fifteen minutes. Then it turns into a proton, an electron and an antineutrino. Look at the balance below: every account is the same before and after.', reset: true, skip: 1.5, cam: { turn: 0.4 }, show: ['ok', 'free'], holds: r => r.ok === 'allowed' },
-      { title: 'Leave out the neutrino', say: 'Without the antineutrino the electric charge would still fit. But the number of leptons does not, and the spin does not either. That is why Pauli proposed the particle in 1930, long before it was seen.', set: { re: 'beta0' }, reset: true, skip: 1.5, cam: { at: 'Balance', az: 8, el: 10, dist: 1.6 }, show: ['ok', 'why'], secs: 11, holds: r => r.ok !== 'allowed' },
+      { title: 'Leave out the neutrino', say: 'Without the antineutrino the electric charge would still fit. But the spin does not, nor does the number of leptons. And in the experiments energy was missing. That is why Pauli proposed the particle in 1930, long before it was seen.', set: { re: 'beta0' }, reset: true, skip: 1.5, cam: { at: 'Balance', az: 8, el: 10, dist: 1.6 }, show: ['ok', 'why'], secs: 11, holds: r => r.ok !== 'allowed' },
       { title: 'Why you do not fall apart', say: 'Could a proton turn into something lighter? Energy would allow it. But the number of quarks minus antiquarks would change, and that has never been seen. So atoms last, and so do you.', set: { re: 'proton' }, reset: true, skip: 1.5, cam: { az: 6, el: 14, dist: 1 }, show: ['ok', 'why'], holds: r => r.ok !== 'allowed' },
       { title: 'Matter meets antimatter', say: 'An electron and its antiparticle: charge zero, leptons zero. Everything is allowed to cancel. Two flashes of light fly off back to back. Hospitals use this every day to look into the body.', set: { re: 'annihilate' }, reset: true, cam: { at: 'Event', az: 5, el: 8, dist: 1.5 }, show: ['free'], eq: 'E = m c^2', holds: r => r.ok === 'allowed' && Math.abs(r.free - 1.022) < 0.001 },
       { title: 'And the way back', say: 'Light can turn into matter, too, if it brings at least 1.022 million electronvolts and a nucleus stands by to take the kick. Energy and mass are two names for one thing.', set: { re: 'pair' }, reset: true, cam: { at: 'Event', az: -5, el: 10, dist: 1.5 }, show: ['ok', 'free'], holds: r => r.ok === 'allowed' },
@@ -938,7 +938,7 @@ There used to be more rules. That mirror images behave alike was thought obvious
       { title: 'Inside a proton', say: 'A proton holds three quarks that count: two up and one down. Between them runs the strong force. This is a sketch: in truth it is a teeming crowd of quarks, antiquarks and gluons.', cam: { turn: 1.5 }, show: ['p'] },
       { title: 'Put them on the scales', say: 'The three quarks together weigh {q:1} million electronvolts. The proton weighs {p:0}. The quarks are only {share:1} per cent of it. The rest is not in any of the pieces.', cam: { at: 'Quarks', az: 10, el: 10, dist: 4 }, show: ['q', 'p', 'share'], holds: r => r.share > 0.8 && r.share < 1.2 },
       { title: 'Energy has weight', say: 'The quarks are locked into a tiny space and race about at nearly the speed of light. The field between them is full of energy. And energy is mass. That is what the scales show.', cam: { az: 20, el: 14, dist: 0.95 }, show: ['p'], eq: 'm=\\frac{E}{c^2}' },
-      { title: 'The cord that never lets go', say: 'Pull two quarks apart, and the force does not get weaker, as between magnets. It stays about as strong as the weight of a loaded lorry. The cord tears only by making new quarks at its ends.', cam: { az: -10, el: 18, dist: 0.9, turn: 1 } },
+      { title: 'The cord that never lets go', say: 'Magnets pull less when they are farther apart. The force between two quarks does not. It stays about as strong as the weight of a loaded lorry. The cord tears only by making new quarks at its ends.', cam: { az: -10, el: 18, dist: 0.9, turn: 1 } },
       { title: 'So what are you?', say: 'Almost all of your weight is motion and field, held in tiny knots by the strong force. The Higgs field gives you about one kilogram. The rest is Einstein’s formula, at work in each nucleus.', cam: { az: 8, el: 10, dist: 1.02 }, show: ['share'] },
     ],
     yours: { text: 'Turn the scene and compare the two parts of the column: the quarks themselves, and everything else.', keys: ['view'], set: { view: 'proton' } },
@@ -957,7 +957,7 @@ Another fact from this comparison: the neutron is 1.3 MeV heavier than the proto
     shots: [
       { title: 'Three strengths', say: 'The strong, the weak and the electromagnetic force differ in strength. The lines show one divided by the strength: the higher, the weaker. At the left edge, they are as we measure them.', cam: { turn: 0.4 }, show: ['a0', 'a1', 'a2'], holds: r => r.a0 > r.a1 && r.a1 > r.a2 },
       { title: 'They are not constant', say: 'Look closer, with more energy, and the strengths change. The strong force becomes weaker, the electromagnetic one stronger. This has been measured, inside the blue strip.', cam: { az: -15, el: 10, dist: 0.85 }, show: ['a0', 'a2'], eq: '\\alpha^{-1}(Q)=\\alpha^{-1}(Q_0)-\\frac{b}{2\\pi}\\ln\\frac{Q}{Q_0}' },
-      { title: 'Follow the lines', say: 'Now calculate on, to energies a million million times higher than any machine can reach. The three lines draw together. As if all three had been one single force at the beginning.', ramp: { lq: [2, 15] }, cam: { az: 10, el: 12, dist: 0.95 }, show: ['a0', 'a1', 'a2'], secs: 12 },
+      { title: 'Follow the lines', say: 'Now calculate on, to energies nearly a hundred thousand million times higher than any machine can reach. The three lines draw together. As if all three had been one single force at the beginning.', ramp: { lq: [2, 15] }, cam: { az: 10, el: 12, dist: 0.95 }, show: ['a0', 'a1', 'a2'], secs: 12 },
       { title: 'Almost', say: 'But they do not meet in one point. They miss each other by a little. Either there is no such unity, or there are particles we do not know yet that would bend the lines.', cam: { az: 25, el: 14, dist: 0.9 }, show: ['a0', 'a1', 'a2'], holds: r => Math.max(r.a0, r.a1, r.a2) - Math.min(r.a0, r.a1, r.a2) > 1 },
       { title: 'This is where knowledge ends', say: 'Everything to the right of the strip is calculation, not measurement. Between here and there lie thirteen powers of ten, about as many as between you and the orbit of Neptune.', cam: { az: 0, el: 8, dist: 1.03 } },
     ],

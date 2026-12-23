@@ -21,7 +21,7 @@ Every shot of every film is played by a test. In 352 of the 718 shots the test a
 
 Physics from the ground up, in 72 short chapters and nine parts: motion, waves and crowds, fields and light, space and time, how the quantum began, its rules, what it builds, the deepest level we know, and the edge of knowledge. A chapter uses only what earlier chapters have explained, and a map shows what rests on what. Pick anything, such as black holes or the Higgs field, and it lists the way there.
 
-Every chapter has three depths, and you choose how far to go: the idea in everyday words, an example with numbers, and the mathematics. It also has a film, tells how we know it and where the idea ends, and asks one question. Chapters are marked as well tested (62), partly open (7) or not tested yet (3). Each has an address such as `/theory/uncertainty.html` and can be read without JavaScript.
+Every chapter has three depths, and you choose how far to go: the idea in everyday words, an example with numbers, and the mathematics. It also has a film, tells how we know it and where the idea ends, and asks one question. Chapters are marked as well tested (62), partly open (8) or not tested yet (2). Each has an address such as `/theory/uncertainty.html` and can be read without JavaScript.
 
 ## The atlas
 

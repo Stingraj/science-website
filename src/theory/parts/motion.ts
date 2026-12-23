@@ -15,7 +15,7 @@ To compare numbers, people must agree on units. A metre, a second and a kilogram
 A measurement is never perfectly exact. So an honest number has two parts: the value, and how far it may be off.`,
       words: [['atom', 'The smallest piece of an element, about a ten-millionth of a millimetre across.'], ['unit', 'An agreed amount to compare with, such as the metre or the second.'], ['uncertainty', 'How far a measured number may be from the true one.']],
       num: { eq: x`c = 299\,792\,458\ \text{m/s}`, say: x`$c$ is the speed of light. Its value is exact, because the metre is defined by it.`, work: x`The Sun is 149.6 million kilometres away. Its light needs $1.496\times10^{11}\ \text{m} / c$ = {t:3} seconds, a little more than {m:1} minutes. You always see the Sun as it was then.`, v: () => ({ t: AU / 299792458, m: AU / 299792458 / 60 }) },
-      maths: x`Every equation in physics must have the same units on both sides. This simple check, *dimensional analysis*, can even guess laws. How long does a pendulum of length $\ell$ need for a swing? It can depend on $\ell$ (metres), on gravity $g$ (metres per second squared) and perhaps on the mass $m$ (kilograms). The only combination with the unit second is
+      maths: x`Every equation in physics must have the same units on both sides. This simple check, *dimensional analysis*, can even guess laws. How long does a pendulum of length $\ell$ need for a small swing? It can depend on $\ell$ (metres), on gravity $g$ (metres per second squared) and perhaps on the mass $m$ (kilograms). The only combination with the unit second is
 
 $$T \sim \sqrt{\ell/g}$$
 
@@ -37,11 +37,11 @@ This gives a ladder. Place. How fast the place changes: speed. How fast the spee
 
 $$v=\lim_{\Delta t\to0}\frac{x(t+\Delta t)-x(t)}{\Delta t}=\frac{dx}{dt},\qquad a=\frac{dv}{dt}=\frac{d^2x}{dt^2}$$
 
-This is the derivative, which Newton and Leibniz invented for exactly this purpose. The way back is the integral: the way covered is the area under the curve of speed. With constant $a$ the speed is a rising line, the area below it a triangle, and that is where the $\tfrac12$ comes from.
+This is the derivative, which Newton invented for this purpose and Leibniz found independently. The way back is the integral: the way covered is the area under the curve of speed. With constant $a$ the speed is a rising line, the area below it a triangle, and that is where the $\tfrac12$ comes from.
 
 In space, place and speed are arrows (*vectors*). On a circle of radius $r$ with the steady speed $v$, the arrow of the speed keeps its length but turns. Its change points to the centre and has the size $a=v^2/r$.`,
       how: 'Galileo let balls roll down slopes around 1604 and timed them with water running out of a vessel. The ways grew as 1, 4, 9, 16: with the square of the time.', limits: 'Adding speeds in the simple way (train plus passenger) holds only well below the speed of light.',
-      ask: { q: 'A car drives round a roundabout at a steady 30 kilometres per hour. Is it accelerating?', a: ['No, the speed is steady', 'Yes, because its direction keeps changing', 'Only when it leaves'], right: 1, why: 'You feel it: something presses you against the door. A change of direction is an acceleration towards the middle of the circle.' }, src: [S.phys1, S.feynman] },
+      ask: { q: 'A car drives round a roundabout at a steady 30 kilometres per hour. Is it accelerating?', a: ['No, the speed is steady', 'Yes, because its direction keeps changing', 'Only when it leaves'], right: 1, why: 'You feel it: the door presses against you and pushes you round the bend. A change of direction is an acceleration towards the middle of the circle.' }, src: [S.phys1, S.feynman] },
 
     { id: 'inertia', title: 'Left alone, things keep going', line: 'Steady motion needs no cause. Only a change does.', needs: ['speed'], film: 'keeps-moving', stand: 'tested',
       see: x`Push a book across a table, and it stops. So it seems natural that things come to rest when nobody moves them. For two thousand years clever people thought so.
@@ -52,7 +52,7 @@ This has a strange consequence. In a train that runs quite smoothly, with the cu
 
 Keep this in mind. Three hundred years after Galileo, Einstein took this one sentence completely seriously, and space and time became something new.`,
       words: [['inertia', 'The tendency of things to keep their speed and direction.'], ['frame of reference', 'The place and motion from which someone measures.']],
-      num: { eq: x`F = 0\ \Rightarrow\ v = \text{constant}`, say: x`$F$ is the sum of all forces on the body and $v$ its speed, with its direction.`, work: x`Voyager 1 has been coasting at about 17 kilometres per second since 1980, without an engine. In a year it covers $17\times3.156\times10^{7}$ = {km:3} kilometres, or {au:2} times the distance from the Earth to the Sun.`, v: () => ({ km: 17 * YEAR, au: (17000 * YEAR) / AU }) },
+      num: { eq: x`F = 0\ \Rightarrow\ v = \text{constant}`, say: x`$F$ is the sum of all forces on the body and $v$ its speed, with its direction.`, work: x`Voyager 1 has been coasting at about 17 kilometres per second since 1980, without an engine. In a year it covers $17\times3.1558\times10^{7}$ = {km:3} kilometres, or {au:2} times the distance from the Earth to the Sun.`, v: () => ({ km: 17 * YEAR, au: (17000 * YEAR) / AU }) },
       maths: x`Let a second observer move past with the steady speed $u$. Their coordinates are
 
 $$x' = x - ut,\qquad t'=t$$
@@ -84,13 +84,13 @@ Two numbers, the place and the speed at one instant, fix the whole solution. A f
 Most cases have no formula. Then one takes small steps: $v\to v+\tfrac Fm\Delta t$, $x\to x+v\,\Delta t$. Better recipes, such as leapfrog and Runge–Kutta, make the same idea far more exact. The laboratories here say which one they use.
 
 In terms of the momentum $p=mv$ the law is $F=dp/dt$. In this form it survives in relativity.`,
-      how: 'Space agencies steer probes over thousands of millions of kilometres with this law and arrive within a few kilometres.', limits: 'Close to the speed of light the momentum is no longer mass times speed. For things as small as electrons, the idea of a definite path itself fails.',
+      how: 'Space agencies steer probes over thousands of millions of kilometres with this law and arrive within a few kilometres, with small corrections on the way.', limits: 'Close to the speed of light the momentum is no longer mass times speed. For things as small as electrons, the idea of a definite path itself fails.',
       ask: { q: 'You push a full and an empty shopping trolley with the same force. Which one gains speed faster?', a: ['The full one', 'The empty one', 'Both equally'], right: 1, why: 'Same force, less mass, more acceleration.' }, src: [S.phys1, S.feynman] },
 
     { id: 'momentum', title: 'Pushing back', line: 'Every force has a twin. Because of it, the total momentum of the world never changes.', needs: ['force'], film: 'two-sledges', stand: 'tested',
       see: x`Try to push someone on ice without sliding back yourself. It cannot be done. Whatever you push pushes you, just as hard, the other way. That is not a weakness of ice. It is always so. When you walk, you push the ground back and the ground pushes you on.
 
-Now multiply the mass of a thing by its speed and call it momentum. A push gives one of the two as much of it as the other loses. Add up both, and nothing has changed. Add up everything in the world, and nothing has ever changed.
+Now multiply the mass of a thing by its speed, count one direction as plus and the opposite one as minus, and call it momentum. A push gives one of the two as much of it as the other loses. Add up both, and nothing has changed. Add up everything in the world, and nothing has ever changed.
 
 This is the first of the great *conservation laws*: there is a number that nature does not touch, whatever happens. A collision may bend metal, shatter glass and make a noise, but the momentum before is the momentum after. That is why the police can read from the skid marks how fast the cars were, and why physicists, when momentum is missing after a collision, say with confidence: something flew away that we did not see.`,
       words: [['momentum', 'Mass times speed, with its direction. The total never changes.'], ['conservation law', 'A rule saying that a certain sum stays the same whatever happens.']],
@@ -106,13 +106,13 @@ A rocket: it throws out the mass $-dm$ with the speed $u$ relative to itself. Fr
 $$\Delta v=u\ln\frac{m_{\text{start}}}{m_{\text{end}}}$$
 
 The logarithm is merciless. To reach three times the exhaust speed, $e^3\approx20$ kilograms must stand on the launch pad for each one that arrives.`,
-      how: 'Colliders check it in thousands of millions of collisions. Neutrinos give themselves away there only by the momentum that is missing.', limits: 'No violation is known. In a field, such as light, one must count the momentum of the field itself, too.',
+      how: 'Colliders check it in thousands of millions of collisions. Neutrinos, particles that pass through almost everything, usually show up there only as missing momentum.', limits: 'No violation is known. In a field, such as light, one must count the momentum of the field itself, too.',
       ask: { q: 'How can a rocket speed up in empty space, where there is nothing to push against?', a: ['It cannot', 'It pushes its own exhaust backwards and is pushed forwards by it', 'It pushes against gravity'], right: 1, why: 'The twin force acts between the rocket and its gas. No air is needed, it would only be in the way.' }, src: [S.phys1, S.feynman] },
 
     { id: 'energy', title: 'Energy', line: 'A sum with many names that always comes out the same.', needs: ['momentum'], film: 'energy-only-changes', stand: 'tested',
       see: x`Lift a stone, and you put something into it. Let it fall, and it gives it back: as speed, then as a bang, a dent and a little warmth. What is it that wanders from one form into the next? We call it energy.
 
-You cannot see energy. What you can do is calculate a number for every form it takes: one for height, one for speed, one for warmth, one for a stretched spring, one for the fuel in a tank. The miracle is that the sum of all these numbers never changes. Not by a little, not sometimes. Never, as far as anyone has ever seen.
+You cannot see energy. What you can do is calculate a number for every form it takes: one for height, one for speed, one for warmth, one for a stretched spring, one for the fuel in a tank. The miracle is that the sum of all these numbers never changes. Not by a little, not sometimes. Never, in any experiment on Earth.
 
 It is as if a child had 28 building blocks. In the evening there are only 25 in the room. Then you find two under the bed and see that the box is heavier by one. The comparison is Richard Feynman’s, and he added the important point: with energy, there are no blocks. There is only the sum.
 
@@ -125,7 +125,7 @@ $$\frac{d}{dt}\Big(\tfrac12mv^2+V(x)\Big)=0$$
 
 Near the ground $V=mgh$, for a spring $V=\tfrac12kx^2$, for gravity in space $V=-GMm/r$. Friction has no such landscape, because it always acts against the motion. Its energy goes into the disordered motion of atoms.
 
-A picture of $V(x)$ tells a lot without any calculation. Where $V>E$ a body can never get. In a valley it swings between the two points where $V=E$. On the ground of a valley it can rest. This way of thinking carries over directly to atoms and quarks.`,
+A picture of $V(x)$ tells a lot without any calculation. Where $V>E$ a body can never get. In a valley it swings between the two points where $V=E$. On the ground of a valley it can rest. This way of thinking helps with atoms and quarks, too, but there *never* becomes *seldom*.`,
       how: 'From Joule’s stirred water to the particle colliders, every balance has come out. When one did not, in radioactive decay, it led to the discovery of the neutrino.', limits: 'In the expanding universe the total energy cannot be defined in general. The light of the oldest galaxies has lost energy, and there is no account for it.',
       ask: { q: 'A ball rolls down a slope without friction and up another one that is less steep. How high does it get?', a: ['Less high', 'Just as high, but farther away', 'Higher'], right: 1, why: 'Only the height counts, not the way. All of the energy of motion becomes height again.' }, src: [S.phys1, S.joule, S.feynman] },
 
@@ -134,7 +134,7 @@ A picture of $V(x)$ tells a lot without any calculation. Where $V>E$ a body can 
 
 Besides momentum there is a second quantity that nature guards: the turning, called angular momentum. It counts the mass, the speed *and* the distance from the axis. When the arms come closer, the distance shrinks, so the speed must grow. That is why collapsing stars end as spinning tops that turn many times a second, and why the water in the drain swirls.
 
-Turning also has a direction, namely the axis. That, too, is kept. A bicycle wheel, a top and the Earth hold their axis stubbornly. The axis of the Earth points towards the Pole Star in winter and in summer, and that is why there are seasons.
+Turning also has a direction, namely the axis. That, too, is kept. A bicycle wheel, a top and the Earth hold their axis stubbornly. The axis of the Earth is tilted, and it points towards the Pole Star in winter and in summer. That is why there are seasons.
 
 Later you will meet particles that have such a turning, although nothing in them turns. It will be one of the strangest things on this path.`,
       words: [['angular momentum', 'The amount of turning: mass times speed times distance from the axis.']],
@@ -160,14 +160,16 @@ With this thought the sky became part of our world. Until then people had believ
 
 But *how* does the Sun reach across empty space and pull at us? Newton said honestly that he did not know. The answer had to wait for more than two hundred years, and it will turn this chapter upside down.`,
       words: [['gravity', 'The attraction between all masses.'], ['orbit', 'A fall that always misses.']],
-      num: { eq: x`F = G\,\frac{m_1 m_2}{r^2}`, say: x`$G=6.674\times10^{-11}$ is the constant of gravity, $m_1$ and $m_2$ are the masses and $r$ is the distance between their centres.`, work: x`How fast must something fly to circle the Earth just above the ground? Gravity must bend its path just enough: $v=\sqrt{GM/R}$ = {v:3} metres per second. One round takes {T:2} minutes. To get away for good, it needs $\sqrt2$ times as much, {e:3} metres per second.`, v: () => { const v = Math.sqrt((G * M_EARTH) / R_EARTH); return { v, T: (2 * Math.PI * R_EARTH) / v / 60, e: v * Math.SQRT2 } } },
+      num: { eq: x`F = G\,\frac{m_1 m_2}{r^2}`, say: x`$G=6.674\times10^{-11}\ \text{N m}^2/\text{kg}^2$ is the constant of gravity, $m_1$ and $m_2$ are the masses and $r$ is the distance between their centres.`, work: x`How fast must something fly to circle the Earth just above the ground? Gravity must bend its path just enough: $v=\sqrt{GM/R}$ = {v:3} metres per second. One round takes {T:2} minutes. To get away for good, it needs $\sqrt2$ times as much, {e:3} metres per second.`, v: () => { const v = Math.sqrt((G * M_EARTH) / R_EARTH); return { v, T: (2 * Math.PI * R_EARTH) / v / 60, e: v * Math.SQRT2 } } },
       maths: x`From $m\ddot{\mathbf r}=-GMm\,\mathbf r/r^3$ follow Kepler’s three laws. Since $L$ is constant, one can look at the radius alone, in the effective landscape
 
 $$V_{\text{eff}}(r)=-\frac{GMm}{r}+\frac{L^2}{2mr^2}$$
 
-The second part is a wall that keeps the planet away from the Sun as long as it turns at all. The solution is a conic section, $r(\varphi)=\dfrac{\ell}{1+e\cos\varphi}$: an ellipse for $E<0$, a parabola for $E=0$, a hyperbola for $E>0$. For ellipses
+The second part is a wall that keeps the planet away from the Sun as long as it turns at all. The solution is a conic section, $r(\varphi)=\dfrac{\ell}{1+e\cos\varphi}$, where $\varphi$ is the direction, $\ell$ sets the size and $e$ says how stretched the path is: an ellipse for $E<0$, a parabola for $E=0$, a hyperbola for $E>0$. For ellipses
 
-$$T^2=\frac{4\pi^2}{GM}\,a^3$$
+$$T^2=\frac{4\pi^2}{GM}\,a^3,$$
+
+where $a$ is half the long axis.
 
 With this formula one weighs stars, by watching what circles them.
 
@@ -192,7 +194,7 @@ The rate of stretching is the *Lyapunov exponent* $\lambda$. If it is positive, 
 $$t\approx\frac1\lambda\ln\frac{\Delta}{\delta_0}$$
 
 In two dimensions of continuous flow chaos is impossible, because orbits cannot cross (*Poincaré–Bendixson*). From three on it is the rule. For the planets of the Solar System $1/\lambda$ is about five million years.`,
-      how: 'Henri Poincaré discovered it in 1889 in the motion of three bodies. Edward Lorenz met it again in 1961, when he fed a weather model with rounded numbers.', limits: 'Chaos limits the prediction of single courses, not of averages. Nobody can forecast the weather in thirty years, but that July in Europe will be warmer than January.',
+      how: 'Henri Poincaré discovered it in 1889 in the motion of three bodies. Edward Lorenz met it again in 1961, when he fed a weather model with rounded numbers.', limits: 'Chaos limits the prediction of single courses, not of averages. Nobody can forecast the weather of a day thirty years ahead, but everybody can forecast that July in Europe will be warmer than January.',
       ask: { q: 'What makes a chaotic system unpredictable?', a: ['Its laws contain chance', 'Tiny unknown differences grow quickly', 'It is too large'], right: 1, why: 'The laws are strict. A pendulum with two joints is enough for chaos.' }, src: [S.phys1, S.feynman] },
   ],
 } satisfies Part

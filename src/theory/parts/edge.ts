@@ -5,7 +5,7 @@ const x = String.raw
 export default {
   id: 'edge', title: 'The edge of knowledge', line: 'What the sky tells us that no theory yet explains.',
   chapters: [
-    { id: 'big-bang', title: 'A hot beginning', line: 'The universe was once small, hot and nearly the same everywhere. We can still see its glow.', needs: ['curvature', 'standard-model', 'entropy'], film: 'everything-moves-away', stand: 'tested',
+    { id: 'big-bang', title: 'A hot beginning', line: 'The universe was once dense, hot and nearly the same everywhere. We can still see its glow.', needs: ['curvature', 'standard-model', 'entropy'], film: 'everything-moves-away', stand: 'tested',
       see: x`Einstein’s equation has a surprising consequence: a universe full of matter cannot stand still. It must grow or shrink. He did not like that and built in an extra term to stop it. Then it was seen that the distant galaxies are moving away from us, the farther the faster. Space is growing.
 
 Follow it backwards, and everything gets denser and hotter. The Big Bang was not an explosion *in* space. It was everywhere, also where you are sitting now. It means nothing more than: once it was hot and dense all over.
@@ -24,13 +24,13 @@ Matter thins out as $a^{-3}$, radiation as $a^{-4}$ (because its waves are stret
 After one second the weak force falls behind the expansion. The ratio of neutrons to protons freezes at about 1:6 and drops to 1:7 by decay. Nearly all neutrons end up in helium: mass share $2\cdot\frac17/(1+\frac17)=25$ per cent.
 
 The glow is the same in all directions to within 1 part in 100,000. How do regions know of each other that could never have exchanged light? **Inflation**, a very brief, enormous stretching at the start, would explain it, together with the tiny irregularities: they would be quantum fluctuations drawn large. Their pattern fits. But there is no direct proof of inflation.`,
-      how: 'Arno Penzias and Robert Wilson found the glow in 1965 as a noise in their antenna that would not go away. They had even suspected pigeon droppings.', limits: 'Two ways of measuring the expansion today give about 67 and 73. Whether that is an error or something new is being argued about.',
+      how: 'Arno Penzias and Robert Wilson found the glow in 1965 as a noise in their antenna that would not go away. They had even suspected pigeon droppings.', limits: 'Of lithium, the calculation gives about three times as much as is found in old stars. And two ways of measuring the expansion today give about 67 and 73. Whether that is an error or something new is being argued about.',
       ask: { q: 'Where did the Big Bang take place?', a: ['At the centre of the universe', 'Everywhere at once', 'In our galaxy'], right: 1, why: 'All of space was hot and dense. There is no centre from which everything flew apart.' }, src: [S.penzias, S.plancksat] },
 
     { id: 'structure', title: 'From ripples to galaxies', line: 'Tiny unevenness at the start, and gravity, which makes the rich richer.', needs: ['big-bang', 'chaos'], film: 'universe-grew-a-web', stand: 'tested',
       see: x`The young universe was almost perfectly smooth. In the glow one place differs from the next by only one part in a hundred thousand. Today there are galaxies here and yawning emptiness there. How did the one become the other?
 
-Gravity alone is enough. Where there was a trace more matter, it pulled a trace more strongly. So more came, and so it pulled still more. Over thousands of millions of years, a delicate pattern became a web: sheets, threads, and at the knots the clusters with their thousands of galaxies.
+Gravity did it, with the help of matter that nobody sees. Where there was a trace more matter, it pulled a trace more strongly. So more came, and so it pulled still more. Over thousands of millions of years, a delicate pattern became a web: sheets, threads, and at the knots the clusters with their thousands of galaxies.
 
 And where did the first ripples come from? Here is one of the boldest thoughts in science. Remember: fields tremble, even in empty space. If the universe was stretched enormously in its first moment, this trembling was stretched along with it, from far smaller than an atom to larger than a galaxy. Then all galaxies would be quantum fluctuations drawn large.
 
@@ -43,7 +43,7 @@ $$\ddot\delta+2H\dot\delta=4\pi G\bar\rho\,\delta$$
 
 Without expansion the growth would be exponential. The term $2H\dot\delta$ brakes it to a power, and in the matter era $\delta\propto a\propto t^{2/3}$.
 
-Before the glow, ordinary matter was bound to the light. The pressure drove sound waves through the plasma, with $c_s\approx c/\sqrt3$. When light and matter separated, they stood still. Their size, about 490 million light years today, is seen as a series of peaks in the pattern of the glow and as a slight preference in the distances of galaxies: a ruler laid across the whole sky.
+Before the glow, ordinary matter was bound to the light. The pressure drove sound waves through the plasma, with $c_s\approx c/\sqrt3$. When light and matter separated, they stood still. Their size, about 480 million light years today, is seen as a series of peaks in the pattern of the glow and as a slight preference in the distances of galaxies: a ruler laid across the whole sky.
 
 From the heights of the peaks one reads the mixture: 5 per cent ordinary matter, 27 dark matter, 68 dark energy.
 
@@ -70,7 +70,7 @@ In clusters three independent methods agree: the speeds of the galaxies (virial 
 The abundance is known from the glow: $\Omega_c h^2=0.120\pm0.001$. A particle that was once in balance with the rest and then separated would have this abundance for $\langle\sigma v\rangle\approx3\times10^{-26}$ cm³/s. That is just the strength of the weak force (the *WIMP miracle*). But detectors with several tonnes of liquid xenon have found nothing and exclude ever larger parts. Others look for **axions**, extremely light particles that would also solve the $\theta$ puzzle of the strong force.
 
 The rival: *MOND* (Milgrom 1983) changes the dynamics below an acceleration $a_0\approx1.2\times10^{-10}$ m/s². It predicts $v^4=GMa_0$, and galaxies follow that closely. Explaining the third peak of the glow and the clusters with it, however, has not succeeded without additional matter.`,
-      how: 'Rotation curves, clusters, gravitational lenses, the glow and the growth of the web: five independent ways lead to the same share.', limits: 'All the evidence comes from gravity. No particle has been detected.',
+      how: 'Rotation curves, clusters, gravitational lenses, the glow and the growth of the web: five independent ways point to unseen matter, and those that give its share in the whole universe agree.', limits: 'All the evidence comes from gravity. No particle has been detected.',
       ask: { q: 'What do we know about dark matter?', a: ['It consists of black holes', 'That its gravity acts, and roughly how much there is', 'It is antimatter'], right: 1, why: 'Its weight has been measured in several ways. What it is made of is one of the great open questions.' }, src: [S.rubin, S.clowe, S.plancksat] },
 
     { id: 'dark-energy', title: 'What drives space apart', line: 'The expansion is getting faster. The simplest explanation is off by some 120 powers of ten.', needs: ['dark-matter', 'vacuum'], film: 'everything-moves-away', at: 4, stand: 'open',
@@ -86,35 +86,35 @@ And empty space does tremble, as we have seen. That should have energy. So calcu
 
 We call it dark energy. It makes up two thirds of everything. The name says only that we do not know.`,
       words: [['dark energy', 'The unknown cause of the accelerating expansion.'], ['cosmological constant', 'Einstein’s extra term: an energy that belongs to empty space itself.']],
-      num: { eq: x`\rho_\Lambda\approx 0.68\cdot\frac{3H_0^2}{8\pi G}`, say: x`The density of dark energy: 68 per cent of the density at which space is flat.`, work: x`With $H_0=68$ that is {r:2} kilograms in each cubic metre, as much as {p:1} to 4 hydrogen atoms. In the volume of the Earth it is {e:1} grams. If one counts the trembling down to the smallest sensible length, one gets {q:1} kilograms per cubic metre instead.`, v: () => { const H0 = 68e3 / 3.0857e22, r = 0.68 * (3 * H0 * H0) / (8 * Math.PI * G); return { r, p: r / 1.6735e-27, e: r * 1.083e21 * 1000, q: C ** 5 / (HBAR * G * G) / (16 * Math.PI ** 2) } } },
+      num: { eq: x`\rho_\Lambda\approx 0.68\cdot\frac{3H_0^2}{8\pi G}`, say: x`The density of dark energy: 68 per cent of the density at which space is flat.`, work: x`With $H_0=68$ that is {r:2} kilograms in each cubic metre, as much as {p:2} hydrogen atoms. In the volume of the Earth it is {e:1} grams. If one counts the trembling down to the smallest sensible length, one gets {q:1} kilograms per cubic metre instead.`, v: () => { const H0 = 68e3 / 3.0857e22, r = 0.68 * (3 * H0 * H0) / (8 * Math.PI * G); return { r, p: r / 1.6735e-27, e: r * 1.083e21 * 1000, q: C ** 5 / (HBAR * G * G) / (16 * Math.PI ** 2) } } },
       maths: x`The second Friedmann equation reads
 
 $$\frac{\ddot a}{a}=-\frac{4\pi G}{3}\Big(\rho+\frac{3p}{c^2}\Big)$$
 
 Pressure has weight, too. What has $p<-\tfrac13\rho c^2$ drives apart. Energy that does not thin out when the volume grows must have $p=-\rho c^2$: the work $-p\,dV$ must just supply the new energy. This is what a constant $\Lambda$ does, and it is also the only form of vacuum energy that fits relativity.
 
-From quantum field theory one gets, with a cut-off at the momentum $k_{\max}$,
+From quantum field theory one gets, with a cut-off at the wave number $k_{\max}$,
 
 $$\rho c^2=\int^{k_{\max}}\!\frac{d^3k}{(2\pi)^3}\,\tfrac12\hbar ck=\frac{\hbar c\,k_{\max}^4}{16\pi^2}$$
 
-With the Planck length that is about 120 powers of ten too much; even with the energies that have been explored, more than 50. The number depends on the cut-off and is not a prediction in the strict sense. But it shows that something very basic is not understood. Weinberg argued in 1987 that with a much larger $\Lambda$ no galaxies would have formed, and that we therefore could not be surprised. Whether this counts as an explanation is disputed.
+With the Planck length that is about 120 powers of ten too much; even with the energies that have been explored, more than 50. The number depends on the cut-off and is not a prediction in the strict sense. But it shows that something very basic is not understood. Weinberg argued in 1987 that with a much larger $\Lambda$ no galaxies would have formed, and that we therefore need not be surprised to find it small. Whether this counts as an explanation is disputed.
 
 Is it really constant? One describes it by $w=p/\rho c^2$. Up to a few per cent $w=-1$. Since 2024 the DESI survey has given hints, not yet conclusive, that it changes with time.`,
       how: 'Supernovae, the sound ruler in the distribution of galaxies and the glow agree. The acceleration began about six thousand million years ago.', limits: 'Nobody knows what it is. Nor does anybody know why its density today is of the same order as that of matter.',
       ask: { q: 'What was the surprise of 1998?', a: ['The universe is shrinking', 'The expansion is speeding up instead of slowing down', 'There are more galaxies than expected'], right: 1, why: 'Gravity alone should brake it. Something works against it.' }, src: [S.riess, S.perlmutter, S.weinbergcc] },
 
-    { id: 'antimatter', title: 'Why is there anything?', line: 'In the beginning there should have been as much antimatter as matter. Then nothing would be left.', needs: ['big-bang', 'weak', 'standard-model'], film: 'seventeen-pieces', at: 4, stand: 'open',
+    { id: 'antimatter', title: 'Why is there anything?', line: 'In the beginning there should have been as much antimatter as matter. Then hardly anything but light would be left.', needs: ['big-bang', 'weak', 'standard-model'], film: 'seventeen-pieces', at: 4, stand: 'open',
       see: x`Whenever energy becomes matter, equally much antimatter arises. This has been seen in every collider, millions of times, without exception. In the hot beginning it must have been the same.
 
-But when the two meet, they destroy each other, and only light is left. So the universe should be a sea of light today, without stars, without us.
+But when the two meet, they destroy each other, and in the end hardly anything but light and neutrinos is left. So the universe should be a sea of light today, without stars, without us.
 
 It is not. We are here. So there must have been a tiny surplus: for a thousand million antiparticles, a thousand million and *one* particles. The thousand million destroyed each other. The one was left over. Everything you see is made of these remains.
 
-Where did the surplus come from? The laws must treat matter and antimatter a little differently. They do: in the weak force such a difference was found in 1964. But it is far too small, by many powers of ten.
+Where did the surplus come from? The laws must treat matter and antimatter a little differently. They do: in the weak force such a difference was found in 1964, and in 2025 for the first time in relatives of the proton. But it is far too small, by many powers of ten.
 
 So something is missing. Perhaps the neutrinos have to do with it. Perhaps heavy particles that existed only in the first moment. People are looking for it, with beams of neutrinos that are sent through hundreds of kilometres of rock.
 
-The question *why is there something and not nothing* has become an experiment.`,
+The question *why was any matter left over* has become an experiment.`,
       words: [['antimatter', 'Matter made of antiparticles. It looks the same and is destroyed when it meets matter.']],
       num: { eq: x`\eta=\frac{n_{\text{matter}}}{n_{\text{photons}}}\approx6\times10^{-10}`, say: x`The number of nucleons for each photon of the glow. It measures the surplus.`, work: x`In a cubic metre of the universe there are on average {g:3} photons of the glow and only {b:2} nucleons, one in four cubic metres. So the surplus was about one in {r:2}.`, v: () => { const g = (2 * 1.2020569 / Math.PI ** 2) * ((KB * 2.7255) / (HBAR * C)) ** 3; return { g, b: g * 6.1e-10, r: 1 / 6.1e-10 } } },
       maths: x`Andrei Sakharov named the three conditions in 1967:
@@ -134,7 +134,7 @@ The Standard Model has a little of all three. Baryon number is violated by quant
 
 The common picture, a pair of particles one of which falls in, is only a crutch, as Hawking himself said. What matters is this: what counts as *empty* depends on how one moves. For someone who falls in, space is empty. For someone far away, it is not.
 
-The glow is incredibly weak. A black hole as heavy as the Sun is colder than anything we know. It takes in more from the glow of the universe than it gives. But if one waits long enough, it shrinks, gets hotter and vanishes at last in a flash.
+The glow is incredibly weak. A black hole as heavy as the Sun is colder than anything in nature that we know. Only a few laboratories get colder. It takes in more from the glow of the universe than it gives. But if one waits long enough, it shrinks, gets hotter and vanishes at last in a flash.
 
 And now the contradiction. The glow is pure warmth, without a message. If the hole is gone, where is the information about all that fell in? Quantum theory says: information never gets lost. Gravity seems to say: it does.
 
@@ -155,18 +155,18 @@ If the evaporation is to be reversible, the entropy of the radiation must first 
       how: 'It has not been observed. In flowing cold atoms something similar has been seen for sound, which supports the calculation but not the statement about real black holes.', limits: 'Everything here is theory, though several independent derivations lead to it.',
       ask: { q: 'Has Hawking radiation been observed from a black hole?', a: ['Yes, in 2019', 'No, it would be far too faint', 'Yes, by gravitational waves'], right: 1, why: 'For black holes made from stars it is a thousand million million times too weak and more. Hope rests only on tiny, very old ones, if there are any.' }, src: [S.hawking] },
 
-    { id: 'quantum-gravity', title: 'Two theories that do not fit', line: 'The theory of the large and the theory of the small are both right. And they contradict each other.', needs: ['hawking', 'curvature', 'gauge'], film: 'empty-space-trembles', at: 2, stand: 'open',
+    { id: 'quantum-gravity', title: 'Two theories that do not fit', line: 'The theory of the large and the theory of the small have both passed every test. And they contradict each other.', needs: ['hawking', 'curvature', 'gauge'], film: 'empty-space-trembles', at: 2, stand: 'open',
       see: x`We have two great theories. Einstein’s describes gravity, space and time. Quantum theory describes everything else. Each has passed every test. But they speak different languages.
 
 For Einstein, spacetime is a smooth cloth, definite in every place. For quantum theory nothing is definite. Everything trembles, and the closer one looks, the more. So spacetime should tremble as well. But what does that mean? If distances themselves are uncertain, what does *here* mean? If times are uncertain, what does *before* mean?
 
 If one treats gravity like the other forces, it works for a while. At large distances one gets sensible, tiny corrections. But for small distances infinities appear, which cannot be removed.
 
-One can say where that happens. From the three constants of nature, a length can be built: the Planck length. It is to an atom as a tree is to the whole visible universe. Down there our notion of space and time probably ends.
+One can say where that happens. From the three constants of nature, a length can be built: the Planck length. It is to an atom as a football pitch is to the whole visible universe. Down there our notion of space and time probably ends.
 
 Practically nothing can be measured there. That is the real problem. Not that there are no ideas: that nature does not tell us which one is right.`,
       words: [['Planck length', 'About 1.6 × 10⁻³⁵ metres: the scale at which quantum theory and gravity become equally important.'], ['quantum gravity', 'The theory we lack, which would join both.']],
-      num: { eq: x`\ell_P=\sqrt{\frac{\hbar G}{c^3}}`, say: x`The only length that can be made from $\hbar$, $G$ and $c$.`, work: x`It is {l:3} metres. To look that closely one needs waves this short, and so {e:2} gigaelectronvolts in one particle. The largest collider reaches 6,800 for each. A collider of the same kind would have to be {r:1} times larger, bigger than our galaxy.`, v: () => { const l = Math.sqrt((HBAR * G) / C ** 3), e = (Math.sqrt((HBAR * C ** 5) / G) / QE) / 1e9; return { l, e, r: e / 6800 } } },
+      num: { eq: x`\ell_P=\sqrt{\frac{\hbar G}{c^3}}`, say: x`The only length that can be made from $\hbar$, $G$ and $c$.`, work: x`It is {l:3} metres. To look that closely one needs waves this short, and so {e:2} gigaelectronvolts in one particle. The largest collider reaches 6,800 for each. A collider of the same kind would have to be {r:1} times larger: a ring some 5,000 light years round.`, v: () => { const l = Math.sqrt((HBAR * G) / C ** 3), e = (Math.sqrt((HBAR * C ** 5) / G) / QE) / 1e9; return { l, e, r: e / 6800 } } },
       maths: x`Why just there? To resolve $\Delta x$ one needs the energy $E\sim\hbar c/\Delta x$. This has the Schwarzschild radius $r_s=2GE/c^4\sim2G\hbar/c^3\Delta x$. If $r_s\sim\Delta x$, a black hole forms and swallows what one wanted to see. That happens at $\Delta x\sim\ell_P$.
 
 Treat $g_{\mu\nu}=\eta_{\mu\nu}+\sqrt{32\pi G}\,h_{\mu\nu}$ as a quantum field: one gets a particle without mass with spin 2, the *graviton*. The coupling has the dimension $1/M_P$, so each further order brings $(E/M_P)^2$ and new infinities that need new constants. The theory is **not renormalisable**. As an approximation for $E\ll M_P$ it is nevertheless perfectly good. For example the potential between two masses gets the correction
@@ -203,12 +203,12 @@ Against it: the six rolled-up dimensions can have perhaps $10^{500}$ shapes, eac
 
 **Loop quantum gravity** starts from Einstein’s theory in the form of a gauge theory (Ashtekar). Areas get the spectrum $A=8\pi\gamma\ell_P^2\sum_i\sqrt{j_i(j_i+1)}$. Other approaches are asymptotic safety, causal sets and the idea that spacetime arises from entanglement (Ryu and Takayanagi: $S=A/4G\hbar$).`,
       how: 'There is no confirmation by experiment for any of these ideas.', limits: 'That is the subject of this chapter. A theory that fits everything explains nothing; whether these ideas can ever be tested is something that physicists argue about.',
-      ask: { q: 'What would have to happen for string theory to count as confirmed?', a: ['Enough physicists would have to be convinced', 'It would have to predict something new that is then measured', 'It would have to be proved mathematically'], right: 1, why: 'Beauty and consistency are good signs. But physics is decided by measurement. That was the first chapter.' }, src: [S.pdg, S.hawking] },
+      ask: { q: 'What would have to happen for string theory to count as confirmed?', a: ['Enough physicists would have to be convinced', 'It would have to predict something new that is then measured', 'It would have to be proved mathematically'], right: 1, why: 'Beauty and consistency are good signs. But physics is decided by measurement. That was the first chapter.' }, src: [S.strominger, S.hawking, S.pdg] },
 
     { id: 'open', title: 'What we do not know', line: 'An honest list. And why it is the best part.', needs: ['untested', 'antimatter', 'dark-energy', 'meaning'], film: 'orion-is-not-a-picture', stand: 'open',
       see: x`You have come a long way. From a book sliding over a table to the trembling of empty space. Look back for a moment at how little was needed.
 
-*Nobody can say who is at rest.* From this follow relativity, and E = mc². *Whatever is locked in has only certain notes.* From this follow atoms. *Everything takes all ways, and nearly all of them cancel.* From this follow Newton’s laws. *Everybody may choose their own zero.* From this follow the forces. *What is balanced must decide.* From this follows mass.
+*Nobody can say who is at rest, and light is equally fast for all.* From this follow relativity, and E = mc². *Whatever is locked in has only certain notes.* From this follow atoms. *Everything takes all ways, and nearly all of them cancel.* From this follow Newton’s laws. *Everybody may choose their own zero.* From this follow the forces. *What is balanced must decide.* From this follows the mass of the electron and of the quarks.
 
 And here is what nobody knows today:
 
@@ -235,7 +235,7 @@ $$\mathcal L=-\tfrac14F^2+i\bar\psi\gamma^\mu D_\mu\psi+(\bar\psi y\Phi\psi+\tex
 
 $$S=k\ln W$$
 
-Around 26 numbers must be measured and put in: the parameters of the Standard Model with neutrinos, together with $G$ and $\Lambda$ (depending on how one counts). A complete theory should explain them, or explain why they cannot be explained.
+Around 28 numbers must be measured and put in: the parameters of the Standard Model with neutrinos, together with $G$ and $\Lambda$ (depending on how one counts). A complete theory should explain them, or explain why they cannot be explained.
 
 If you want to go on: the free textbooks and Feynman’s lectures below carry you through the first two levels of this path. After that come classical mechanics with Lagrange and Hamilton, linear algebra, quantum mechanics, and then field theory and general relativity. It takes some years. Nobody has ever regretted understanding the world a little better.`,
       how: 'Each of these questions is being worked on right now: with telescopes, colliders, tanks of xenon deep under the ground, and paper and pencil.', limits: 'This list is itself incomplete. The most interesting questions are perhaps the ones that nobody has asked yet.',

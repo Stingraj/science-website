@@ -6,7 +6,7 @@ export default {
   id: 'quantum-builds', title: 'What quantum theory builds', line: 'Atoms, bonds, metals, lasers and a new kind of computer, all from the same few rules.',
   chapters: [
     { id: 'atom', title: 'The atom', line: 'An electron round a nucleus is a standing wave. Its shapes are the alphabet of the world.', needs: ['schrodinger', 'uncertainty', 'spin', 'lines'], film: 'atom-looks-like', stand: 'tested',
-      see: x`Forget the little solar system. In an atom nothing circles. The electron is a standing wave round the nucleus, and the wave has a shape. The lowest one is a round, soft ball. The next ones have two lobes, or four, or a ring. If one looks for the electron, one finds it somewhere in this cloud, more often where it is dense.
+      see: x`Forget the little solar system. In an atom no little ball circles. The electron is a standing wave round the nucleus, and the wave has a shape. The lowest one is a round, soft ball. The next ones have two lobes, or four, or a ring. If one looks for the electron, one finds it somewhere in this cloud, more often where it is dense.
 
 Why does the electron not fall into the nucleus? You know the answer. A wave squeezed into a small place has a high energy. The nucleus pulls it in, being locked in pushes it out, and the balance between the two is the size of the atom.
 
@@ -17,9 +17,9 @@ The shapes come from nothing but the equation and the roundness of space. They d
       num: { eq: x`a_0=\frac{4\pi\varepsilon_0\hbar^2}{m\,e^2}`, say: x`$a_0$ is the Bohr radius: the distance from the nucleus at which the electron of hydrogen is found most often.`, work: x`$a_0$ = {a:3} picometres. The proton in the middle has a radius of 0.84 femtometres. So the atom is {r:2} times wider than its nucleus. If the nucleus were a pea of 8 millimetres, the cloud would be {s:3} metres across.`, v: () => { const r = A0 / 0.84e-15; return { a: A0 * 1e12, r, s: 0.008 * r } } },
       maths: x`In spherical coordinates $\psi=R_{n\ell}(r)\,Y_{\ell m}(\theta,\varphi)$. The angular part belongs to the angular momentum, $L^2=\hbar^2\ell(\ell+1)$ and $L_z=\hbar m$ with $m=-\ell\dots\ell$. The radial part $u=rR$ obeys a one-dimensional equation with the landscape
 
-$$V_{\text{eff}}=-\frac{e^2}{4\pi\varepsilon_0r}+\frac{\hbar^2\ell(\ell+1)}{2mr^2}$$
+$$V_{\text{eff}}=-\frac{e^2}{4\pi\varepsilon_0r}+\frac{\hbar^2\ell(\ell+1)}{2m_er^2}$$
 
-The solutions end only for $E_n=-13.6\,\text{eV}/n^2$ with $\ell\le n-1$. That gives $n^2$ shapes for each $n$, and $2n^2$ with the two spin states.
+with $m_e$ as the mass of the electron. The solutions die out far away only for $E_n=-13.6\,\text{eV}/n^2$ with $\ell\le n-1$. That gives $n^2$ shapes for each $n$, and $2n^2$ with the two spin states.
 
 The ground state is $\psi=e^{-r/a_0}/\sqrt{\pi a_0^3}$. It is densest at the nucleus itself, but the chance per *shell*, $4\pi r^2|\psi|^2$, peaks at $a_0$. Its angular momentum is zero.
 
@@ -30,13 +30,13 @@ That $E$ does not depend on $\ell$ is special to the pure $1/r$ force. Small cor
     { id: 'exclusion', title: 'Never two alike', line: 'Two electrons can never do exactly the same thing. That is why there is chemistry, and why you do not fall through the floor.', needs: ['atom', 'entanglement'], film: 'never-two-alike', stand: 'tested',
       see: x`All electrons are perfectly alike. Not like two eggs, which one could still tell apart with a magnifying glass. Really the same, without any mark. If you swap two of them, nothing has happened.
 
-From this follows something enormous. For things that cannot be told apart, quantum theory allows just two kinds of behaviour. The one kind likes to do the same as the others. The other kind refuses: where one is, no second one can be. Electrons belong to the second kind.
+From this follows something enormous. For things that cannot be told apart, quantum theory allows just two kinds of behaviour. The one kind likes to do the same as the others. The other kind refuses: what one does, no second one can do. Electrons belong to the second kind.
 
 So in an atom they cannot all sit on the lowest step. Two have room there, one with spin up and one with spin down. The third must go higher. This fills shell after shell, and each time a new one begins, the chemistry repeats itself. That is the periodic table.
 
-And you? You consist mostly of light clouds, and so does the chair. Why do you not sink into each other? The charges play a part. But the main reason is that the electrons would have to share the same place and refuse. You sit on a law of quantum theory.`,
+And you? You consist mostly of light clouds, and so does the chair. Why do you not sink into each other? The charges play a part. But the main reason is that the electrons would have to share the same states, and they refuse. You sit on a law of quantum theory.`,
       words: [['Pauli principle', 'Two electrons can never be in the same state.'], ['fermion', 'A particle that keeps others of its kind away, such as the electron, proton or neutron.'], ['boson', 'A particle that likes to do what others of its kind do, such as the photon.']],
-      num: { eq: x`N_n=2\,n^2`, say: x`So many electrons fit into the shell with the number $n$: $n^2$ shapes, each with two spins.`, work: x`The first shell holds {a:1} electrons, the second {b:1}, the third {c:2}. Neon with 10 electrons has two full shells and does not react with anything. Sodium has one more, and it gives this one away at the first opportunity.`, v: () => ({ a: 2, b: 8, c: 18 }) },
+      num: { eq: x`N_n=2\,n^2`, say: x`So many electrons fit into the shell with the number $n$: $n^2$ shapes, each with two spins.`, work: x`The first shell holds {a:1} electrons, the second {b:1}, the third {c:2}. (The fourth begins before the third is full. That is why the third row of the table has only 8 elements.) Neon with 10 electrons has two full shells and does not react with anything. Sodium has one more, and it gives this one away at the first opportunity.`, v: () => ({ a: 2, b: 8, c: 18 }) },
       maths: x`If two particles cannot be told apart, $|\psi(1,2)|^2=|\psi(2,1)|^2$. In three dimensions there are then only two possibilities, since swapping twice changes nothing:
 
 $$\psi(2,1)=\pm\,\psi(1,2)$$
@@ -62,7 +62,7 @@ If the waves meet with opposite signs, there is a gap between the nuclei, and th
 
 This is all of chemistry in one sentence: *waves of electrons that look for a better place together*. The shape of the molecule in the film, its smell, its colour and what it does in your body follow from it.`,
       words: [['chemical bond', 'Atoms held together by electrons whose waves spread over both.']],
-      num: { eq: x`E_\pm = E_0 \pm t`, say: x`Two equal steps $E_0$ that touch become two new ones. The deeper one binds, the higher one drives apart. $t$ says how strongly the waves overlap.`, work: x`For hydrogen the bond is worth 4.52 electronvolts. The warmth of a room, $kT$, is {k:2} electronvolts, {r:2} times less. That is why molecules do not fall apart by themselves, but do so in the heat of the Sun, where $kT$ at the surface is already {s:2}.`, v: () => { const k = (KB * 293) / QE; return { k, r: 4.52 / k, s: (KB * 5772) / QE } } },
+      num: { eq: x`E_\pm = E_0 \pm t`, say: x`Two equal steps $E_0$ that touch become two new ones. The deeper one binds, the higher one drives apart. $t$ says how strongly the waves overlap.`, work: x`For hydrogen the bond is worth 4.48 electronvolts. The warmth of a room, $kT$, is {k:2} electronvolts, {r:2} times less. That is why molecules do not fall apart by themselves, but do so in the heat of the Sun, where $kT$ at the surface is already {s:2}.`, v: () => { const k = (KB * 293) / QE; return { k, r: 4.48 / k, s: (KB * 5772) / QE } } },
       maths: x`Take one state $|A\rangle$ at each atom. In the space of both, the energy is a small matrix
 
 $$H=\begin{pmatrix}E_0&-t\\-t&E_0\end{pmatrix}\ \Rightarrow\ E_\pm=E_0\pm t,\quad\psi_\mp=\frac{|A\rangle\pm|B\rangle}{\sqrt2}$$
@@ -84,7 +84,7 @@ Now fill in the electrons, two for each place, from below. If the top band is on
 
 If the last band is just full, there is no free place without a big jump over the gap. Then nothing moves. That is an insulator, such as glass or diamond.
 
-And if the gap is small? Then heat or light can lift a few electrons over. That is a semiconductor, such as silicon. Add one foreign atom to a million, and it conducts a thousand times better. One can control it, switch it and stack it. All computers live on this gap.
+And if the gap is small? Then heat or light can lift a few electrons over. That is a semiconductor, such as silicon. Add one foreign atom to a million, and it conducts about a million times better. One can control it, switch it and stack it. All computers live on this gap.
 
 The strange thing is: an electron in a perfect crystal hits nothing. Its wave runs through millions of atoms as if they were not there.`,
       words: [['energy band', 'Very many steps lying so close together that they form a continuous range.'], ['band gap', 'A range of energies that no electron in the crystal can have.'], ['semiconductor', 'A material with a small gap, whose conductivity can be controlled.']],
@@ -122,7 +122,7 @@ Einstein could derive this without knowing quantum mechanics. In the language of
 Light grows on its way if $N_2>N_1$ (*population inversion*). With two steps one never gets that, because absorption and emission are equally strong. One needs a third or fourth step from which the atoms fall quickly to a long-lived upper one.
 
 The factor $f^3$ explains why X-ray lasers are so hard: spontaneous emission always comes first.`,
-      how: 'It is in every barcode scanner. The best lasers keep step for longer than it takes light to go to the Moon and back.', limits: 'A laser does not make energy. Of what is pumped in, only part comes out, from a few per cent to more than half.',
+      how: 'It is in many of the scanners at supermarket tills. The best lasers keep step for longer than it takes light to go to the Moon and back.', limits: 'A laser does not make energy. Of what is pumped in, only part comes out, from less than a thousandth to more than half.',
       ask: { q: 'What is special about the photon from stimulated emission?', a: ['It is faster', 'It is exactly like the one that caused it', 'It has more energy'], right: 1, why: 'Same colour, same direction, same phase. That is why laser light stays together over great distances.' }, src: [S.maiman, S.phys3] },
 
     { id: 'condensates', title: 'When all are one', line: 'In great cold very many particles can share a single wave. Then quantum theory becomes visible.', needs: ['laser', 'solids'], film: 'atoms-that-gather', stand: 'tested',
@@ -132,11 +132,11 @@ Einstein predicted it in 1925. Seventy years later it was done with rubidium, at
 
 Helium does something like this at 2 degrees above zero. Then it flows without any friction. It creeps up the walls of the vessel and over the rim.
 
-And electrons? They are fermions and avoid each other. But in some metals, in the cold, they form pairs, held together by a gentle deformation of the crystal. A pair counts as a boson. All pairs fall into one common state, and the current flows without resistance, for years, without a battery. This is a superconductor. In every hospital scanner there is a coil of it.
+And electrons? They are fermions and avoid each other. But in some metals, in the cold, they form pairs, held together by a gentle deformation of the crystal. A pair counts as a boson. All pairs fall into one common state, and the current flows without resistance, for years, without a battery. This is a superconductor. In most magnetic scanners in hospitals there is a coil of it.
 
 Usually quantum theory hides in the small. Here one can hold it in one’s hand.`,
       words: [['Bose–Einstein condensate', 'Very many atoms that share one wave.'], ['superfluid', 'A liquid that flows without friction.'], ['superconductor', 'A material that carries current without any resistance.']],
-      num: { eq: x`\lambda_{\text{th}}=\frac{h}{\sqrt{2\pi mkT}}`, say: x`The average wavelength of atoms with the mass $m$ at the temperature $T$. When it gets as large as the distance between the atoms, the condensate forms.`, work: x`Rubidium atoms ($1.44\times10^{-25}$ kilograms) at 293 kelvin have {a:2} metres, much less than the atom itself. At 100 billionths of a kelvin it is {b:2} metres, thousands of times the size of an atom.`, v: () => { const l = (T: number) => H / Math.sqrt(2 * Math.PI * 1.443e-25 * KB * T); return { a: l(293), b: l(1e-7) } } },
+      num: { eq: x`\lambda_{\text{th}}=\frac{h}{\sqrt{2\pi mkT}}`, say: x`The average wavelength of atoms with the mass $m$ at the temperature $T$. When it gets as large as the distance between the atoms, the condensate forms.`, work: x`Rubidium atoms ($1.44\times10^{-25}$ kilograms) at 293 kelvin have {a:2} metres, much less than the atom itself. At 100 billionths of a kelvin it is {b:2} metres, about a thousand times the size of an atom.`, v: () => { const l = (T: number) => H / Math.sqrt(2 * Math.PI * 1.443e-25 * KB * T); return { a: l(293), b: l(1e-7) } } },
       maths: x`Bosons follow $n(E)=1/(e^{(E-\mu)/kT}-1)$ with $\mu\le0$. Summed over all *excited* states of a free gas, at most
 
 $$n_{\max}=\frac{\zeta(3/2)}{\lambda_{\text{th}}^3},\quad\zeta(3/2)=2.612$$
@@ -150,7 +150,7 @@ In superconductors (Bardeen, Cooper, Schrieffer 1957) vibrations bind electrons 
       ask: { q: 'Why can a current in a superconductor flow for years?', a: ['The metal is very pure', 'All pairs share one state, and there is no small step by which it could slow down', 'It is recharged by the cold'], right: 1, why: 'To brake, the whole state would have to change by a large step, and at low temperature there is no energy for that.' }, src: [S.bec, S.bcs, S.phys3] },
 
     { id: 'computing', title: 'Computing with waves', line: 'A quantum computer does not try all answers at once. It makes the wrong ones cancel.', needs: ['entanglement', 'phase', 'watching'], film: 'eight-boxes', stand: 'open',
-      see: x`Three ordinary bits hold one of eight numbers. Three qubits can be in a mixture of all eight. With 50 qubits it is a million billion numbers. Does the machine then calculate with all of them at once?
+      see: x`Three ordinary bits hold one of eight numbers. Three qubits can be in a superposition of all eight. With 50 qubits it is a million billion numbers. Does the machine then calculate with all of them at once?
 
 One often reads that, and it is only half the truth. For if you look, you find *one* answer, by chance. The rest is gone. Trying everything and then reading off the best one does not work.
 
@@ -163,9 +163,9 @@ And building it is hard. Every trace that leaks out destroys the play of the pha
       num: { eq: x`P_k=\sin^2\!\big((2k+1)\,\theta\big),\qquad \sin\theta=\frac{1}{\sqrt N}`, say: x`The chance $P_k$ of finding the marked box among $N$ after $k$ rounds of Grover’s search.`, work: x`With 8 boxes: at the start {a:3}, after one round {b:3}, after two {c:3}, after three only {d:2}. One can overdo it. For a million boxes one needs about {n:3} rounds instead of 500,000 tries on average.`, v: () => { const t = Math.asin(1 / Math.sqrt(8)), P = (k: number) => Math.sin((2 * k + 1) * t) ** 2; return { a: P(0), b: P(1), c: P(2), d: P(3), n: (Math.PI / 4) * 1000 } } },
       maths: x`A calculation is a unitary matrix $U$ on $2^n$ dimensions, put together from gates. It is reversible until one measures.
 
-**Grover**: start with the equal mixture $|s\rangle$. Each round consists of two mirrorings: one flips the sign of the marked state, the other mirrors all amplitudes at their average. Two mirrorings make a rotation, by $2\theta$ in the plane of $|s\rangle$ and the marked state. That gives the formula above and $\frac\pi4\sqrt N$ rounds. It has been proved that it cannot be done faster.
+**Grover**: start with the equal superposition $|s\rangle$. Each round consists of two mirrorings: one flips the sign of the marked state, the other mirrors all amplitudes at their average. Two mirrorings make a rotation, by $2\theta$ in the plane of $|s\rangle$ and the marked state. That gives the formula above and $\frac\pi4\sqrt N$ rounds. It has been proved that it cannot be done faster.
 
-**Shor**: to factor $N$ one looks for the period $r$ of $a^x\bmod N$. A mixture of all $x$, together with the function, is a state with this period. The quantum Fourier transform makes a peak at multiples of $1/r$. The number of steps grows about as $(\log N)^3$, while the best known ordinary method grows almost exponentially.
+**Shor**: to factor $N$ one looks for the period $r$ of $a^x\bmod N$. A superposition of all $x$, together with the function, is a state with this period. The quantum Fourier transform makes a peak at multiples of $1/r$. The number of steps grows about as $(\log N)^3$, while the best known ordinary method grows almost exponentially.
 
 **Errors**: one cannot copy a qubit, but one can entangle it with others, so that *questions about the errors* do not touch the information. If the error rate of the gates lies below a threshold (about 1 per cent for the surface code), longer codes make the errors as small as one wishes.`,
       how: 'Search and factoring have been shown with a few qubits. In 2024 a larger code was for the first time clearly better than a smaller one, on a chip with about a hundred qubits.', limits: 'Whether there will be large, reliable machines, and when, is open. That there is no fast ordinary method for factoring is a guess, not a proof.',

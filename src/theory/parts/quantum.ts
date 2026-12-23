@@ -8,11 +8,11 @@ export const begin: Part = {
     { id: 'coins', title: 'Energy comes in portions', line: 'Nature gives light only in whole coins. The coin for blue is larger than the one for red.', needs: ['heat', 'light'], film: 'energy-in-coins', stand: 'tested',
       see: x`Around 1900 physics seemed nearly finished. Only a few small clouds were left. One of them was the light of a hot stove.
 
-Everything that is hot glows: first red, then yellow, then white. When people calculated how much light of each colour there should be, they got nonsense. For blue it was too much, for ultraviolet far too much, and the sum was infinite. Every open fire should have burnt the onlookers to death.
+Everything that is hot glows: first red, then yellow, then white. When people calculate with the old physics how much light of each colour there should be, they get nonsense. For blue it was too much, for ultraviolet far too much, and the sum was infinite. Every open fire should have burnt the onlookers to death.
 
-Max Planck found a way out that he himself did not like. Suppose light is not given off in any amount but only in portions, like coins. And suppose the portion for fast swings is larger than for slow ones. Then a stove at a thousand degrees can easily pay for red, seldom for yellow, and practically never for ultraviolet. The nonsense disappears, and the calculated curve fits the measured one perfectly.
+Max Planck found a way out that he himself did not like. Suppose light is not given off in any amount but only in portions, like coins. And suppose the portion for fast swings is larger than for slow ones. Then a stove at a thousand degrees can easily pay for invisible heat rays, seldom for red, hardly ever for blue, and practically never for ultraviolet. The nonsense disappears, and the calculated curve fits the measured one perfectly.
 
-The constant that says how large the coins are is called $h$. It is so small that we never notice. A candle gives off some hundred million million million portions a second. This is why light seems to flow. It is really a hail.`,
+The constant that says how large the coins are is called $h$. It is so small that we never notice. A candle gives off some hundred thousand million million portions of visible light a second. This is why light seems to flow. It is really a hail.`,
       words: [['quantum', 'The smallest portion of something. The plural is quanta.'], ['Planck’s constant', 'The number h that says how large the portions of nature are.']],
       num: { eq: x`E = h f = \frac{hc}{\lambda}`, say: x`$E$ is the energy of one portion, $f$ the frequency and $\lambda$ the wavelength of the light. $h=6.626\times10^{-34}$ joule seconds.`, work: x`Green light of 550 nanometres: one portion has {e:3} joules, or {v:3} electronvolts (the handy unit for atoms). At 1,000 kelvin the heat offers each swing about $kT$ = {k:2} electronvolts on average. That is {r:2} times too little.`, v: () => { const e = (H * C) / 550e-9, k = (KB * 1000) / QE; return { e, v: e / QE, k, r: e / QE / k } } },
       maths: x`Count the standing waves of light in a box: for each volume there are $8\pi f^2/c^3$ per interval of frequency. If each held $kT$, the energy would be $\int f^2df=\infty$.
@@ -32,7 +32,7 @@ The unit $eV$: the energy an electron gains when it passes through one volt, $1.
       ask: { q: 'Which portion of light has the most energy?', a: ['One of red light', 'One of blue light', 'One of radio waves'], right: 1, why: 'Blue swings faster than red, and the energy grows with the frequency. That is why ultraviolet light burns the skin and red light does not.' }, src: [S.planck, S.codata, S.phys3] },
 
     { id: 'photons', title: 'Light in pieces', line: 'Light also arrives in portions. Each one hits a single electron.', needs: ['coins'], film: 'red-light-fails', stand: 'tested',
-      see: x`Shine light on a metal, and electrons can jump out. With waves one would expect: more light, more shaking, faster electrons. And with weak light one would have to wait a while until enough has gathered.
+      see: x`Shine light on a metal such as potassium, and electrons can jump out. With waves one would expect: more light, more shaking, faster electrons. And with weak light one would have to wait a while until enough has gathered.
 
 Nothing of this is true. Red light does nothing, no matter how bright. Violet light works at once, however faint. More light gives more electrons, but no faster ones.
 
@@ -72,7 +72,7 @@ $$r_n=n^2a_0,\quad a_0=\frac{4\pi\varepsilon_0\hbar^2}{me^2}=52.9\ \text{pm},\qq
 The number 13.6 eV is built from constants of nature alone. The speed on the first orbit is $v/c=\alpha=e^2/4\pi\varepsilon_0\hbar c\approx1/137$. This pure number, the *fine-structure constant*, measures the strength of electromagnetism. Nobody knows why it has this value.
 
 The picture with orbits is wrong, as we shall see. An electron has no path. In the ground state its angular momentum is not $\hbar$ but zero. That the energies come out right is due to a hidden symmetry of the $1/r$ force. For helium the model already fails.`,
-      how: 'The lines of hydrogen have been measured to 15 digits. In 1914 Franck and Hertz showed the steps in another way: electrons that fly through mercury vapour lose energy only in fixed amounts.', limits: 'Bohr’s model was a half-way house. It explains hydrogen but neither other atoms nor why some lines are brighter than others.',
+      how: 'One line of hydrogen has been measured to 15 digits. In 1914 Franck and Hertz showed the steps in another way: electrons that fly through mercury vapour lose energy only in fixed amounts.', limits: 'Bohr’s model was a half-way house. It explains hydrogen but neither other atoms nor why some lines are brighter than others.',
       ask: { q: 'A gas lamp shows a few sharp lines, a light bulb a full rainbow. Why?', a: ['The bulb is brighter', 'In the thin gas single atoms with fixed steps shine; in the hot wire countless atoms shine together', 'The gas is colder'], right: 1, why: 'In a solid the steps of the many atoms merge into broad bands. Single atoms keep their sharp ones.' }, src: [S.bohr, S.phys3] },
 
     { id: 'matter-waves', title: 'Matter is a wave, too', line: 'If light can be a hail, electrons can be a wave. And so can you.', needs: ['lines', 'interference'], film: 'why-footballs', stand: 'tested',
@@ -96,7 +96,7 @@ That is just the speed of the particle. In the relativistic case, too: from $E^2
 If one bends the wave into a circle and demands that it closes, $2\pi r=n\lambda$, one gets $mvr=n\hbar$: Bohr’s rule. In truth the wave is not a line but fills space, and its three-dimensional notes are the orbitals.
 
 For electrons at 100,000 volts, with the relativistic momentum, $\lambda=3.7$ pm. With this one sees single atoms.`,
-      how: 'Electrons, neutrons, whole atoms and molecules of more than 2,000 atoms have shown interference.', limits: 'What is it that waves? De Broglie did not know. The answer in the next chapter was a shock.',
+      how: 'Electrons, neutrons, whole atoms and molecules of up to 2,000 atoms have shown interference.', limits: 'What is it that waves? De Broglie did not know. The answer in the next chapter was a shock.',
       ask: { q: 'Why does an electron microscope show finer details than a light microscope?', a: ['Electrons are smaller than photons', 'The waves of fast electrons are far shorter than light waves', 'It has better lenses'], right: 1, why: 'No wave can show details much finer than its wavelength. For light that is some hundred nanometres, for electrons a few picometres. Its lenses are in fact worse.' }, src: [S.debroglie, S.davisson, S.arndt, S.fein] },
   ],
 }
@@ -108,22 +108,22 @@ export const rules: Part = {
 
 What, then, is this wave? Is the electron smeared out? No, nobody has ever found half an electron. In 1926 Max Born saw what the wave tells us: chances. Where it is strong, the electron often turns up. Where it is zero, never.
 
-That sounds harmless, like the weather forecast. But there is a huge difference. When we say *30 per cent chance of rain*, we mean that we do not know enough. Here, as far as anyone knows, there is nothing more to know. Two electrons prepared in exactly the same way land in different places, for no reason at all.
+That sounds harmless, like the weather forecast. But there is a huge difference. When we say *30 per cent chance of rain*, we mean that we do not know enough. Here, as far as anyone knows, there is nothing more to know. Two electrons prepared in exactly the same way land in different places, for no reason that anyone has found.
 
-And it is not simply chance either. Chances only add up. The *waves* of chance can cancel each other: there are places where no electron lands although two ways lead there. Einstein never accepted that. He does not play dice, he said of God. The experiments say: he does. But by strict rules.`,
+And it is not simply chance either. Chances only add up. The *waves* of chance can cancel each other: there are places where no electron lands although two ways lead there. Einstein never accepted that chance should be the last word. He does not play dice, he said of God. But the experiments have given him no help so far: nobody has found anything that decides the single case. But by strict rules.`,
       words: [['wave function', 'The wave that holds everything that can be known about a quantum system. Written ψ, “psi”.'], ['probability', 'How often something happens if it is repeated very many times.']],
       num: { eq: x`P=|\psi_1+\psi_2|^2`, say: x`$\psi_1$ and $\psi_2$ are the waves of the two ways. Add first, then square. $P$ is the chance.`, work: x`At a certain place each slit alone would give a chance of 1 in 100, so each wave has the size $0.1$. Where the crests meet: $(0.1+0.1)^2$ = {a:2}, four times as much as one slit. Where a crest meets a trough: $(0.1-0.1)^2$ = {b:1}. On average it is {c:2}, twice as much as one slit, as it should be.`, v: () => ({ a: 0.04, b: 0, c: 0.02 }) },
       maths: x`The wave function $\psi(\mathbf r,t)$ is a complex number in every place. **Born’s rule**: the probability of finding the particle in the volume $dV$ is $|\psi|^2dV$. Since it must be somewhere,
 
 $$\int|\psi|^2\,dV=1$$
 
-A measured value is an average over many equal experiments, $\langle x\rangle=\int\psi^*x\,\psi\,dV$.
+Each measurement gives one value. The average over many equal experiments is $\langle x\rangle=\int\psi^*x\,\psi\,dV$.
 
 A common factor $e^{i\alpha}$ changes nothing. But the *difference* of phase between two parts is real and shows up as interference:
 
 $$|\psi_1+\psi_2|^2=|\psi_1|^2+|\psi_2|^2+2\,\text{Re}(\psi_1^*\psi_2)$$
 
-The third term is all of quantum theory. The numbers must be complex: a theory with real numbers only cannot give the same predictions for certain experiments with several entangled pairs (shown in 2021 and tested soon after).
+This third term is what sets waves of chance apart from ordinary chances. If one keeps the usual rule for putting systems together, the numbers must be complex: a theory with real numbers only cannot give the same predictions for certain experiments with several entangled pairs (shown in 2021 and tested soon after).
 
 For two particles $\psi(\mathbf r_1,\mathbf r_2)$ lives in six dimensions. So it is not a wave in ordinary space like sound. What it *is*, is still debated.`,
       how: 'The build-up dot by dot was filmed in 1989. The rule has been tested with three slits, too: there is no extra term beyond pairs, to better than one per cent.', limits: 'The theory gives the chances and says nothing about what decides the single case. Most physicists think that nothing does.',
@@ -145,7 +145,7 @@ $$i\hbar\,\frac{\partial\psi}{\partial t}=\hat H\psi=-\frac{\hbar^2}{2m}\nabla^2
 
 One cannot derive it, but one can make it plausible: for $e^{i(kx-\omega t)}$ it gives $\hbar\omega=\hbar^2k^2/2m+V$, that is $E=p^2/2m+V$.
 
-The equation is linear and keeps $\int|\psi|^2$ constant. If the energy is sharp, $\psi=\phi(x)e^{-iEt/\hbar}$, and $\hat H\phi=E\phi$ remains. Then $|\psi|^2$ does not change in time. This is why an atom on a step does not radiate: nothing moves. A mixture of two steps swings with $\omega=(E_2-E_1)/\hbar$, exactly the frequency of the light that it gives off.
+The equation is linear and keeps $\int|\psi|^2$ constant. If the energy is sharp, $\psi=\phi(x)e^{-iEt/\hbar}$, and $\hat H\phi=E\phi$ remains. Then $|\psi|^2$ does not change in time. The cloud of charge stands still, and so it does not radiate. (Why an atom on a higher step falls after a while is told in the chapter *Light in step*.) A sum of two steps swings with $\omega=(E_2-E_1)/\hbar$, exactly the frequency of the light that it gives off.
 
 For the bowl $V=\tfrac12m\omega^2x^2$ one gets $E_n=\hbar\omega(n+\tfrac12)$. For $V=-e^2/4\pi\varepsilon_0r$ one gets $E_n=-13.6\,\text{eV}/n^2$.
 
@@ -153,7 +153,7 @@ Heisenberg had found the same theory a few months earlier in a quite different f
       how: 'For hydrogen and helium the calculated steps agree with the measured ones to many digits (with small corrections from relativity).', limits: 'The equation holds for slow particles. For fast ones Dirac’s equation takes its place, and where particles are created, quantum field theory does.',
       ask: { q: 'Where do the steps of energy come from?', a: ['Schrödinger put them in', 'They appear because a locked-in wave fits only at certain energies', 'They come from the measuring device'], right: 1, why: 'A free electron has no steps. Only being locked in makes them.' }, src: [S.schrodinger, S.phys3] },
 
-    { id: 'uncertainty', title: 'What cannot be known together', line: 'A sharp place and a sharp speed exclude each other. Not for us, but for nature.', needs: ['schrodinger'], film: 'never-at-rest', stand: 'tested',
+    { id: 'uncertainty', title: 'What cannot be known together', line: 'A sharp place and a sharp speed exclude each other. Not only for us: in nature itself.', needs: ['schrodinger'], film: 'never-at-rest', stand: 'tested',
       see: x`Sing a long, steady note. Everybody can say how high it is, but not *when* it was, because it lasted. Now clap your hands. The time is perfectly clear, but which note was it? None, or all at once.
 
 It is the same with every wave. A short wave train has no clear wavelength. To make it short one has to add up many different ones. And a wave with a clear wavelength is long.
@@ -184,7 +184,7 @@ For energy and time there is a similar relation, but with another meaning: a sta
 
 You already know why. At the wall, the wave does not end at once. It fades away, quickly but not immediately. If the wall is thin, a little of it is left at the back. And a little wave means: a little chance.
 
-We call it tunnelling, although nobody digs a tunnel. It is no rare curiosity. The Sun lives on it: its protons are far too slow to get over the electric wall between them. They get through it, very seldom, and that is why the Sun burns slowly instead of exploding. Some atomic nuclei throw out a part of themselves in this way, after seconds or after thousands of millions of years. And the memory in your phone stores its data by letting electrons tunnel through a thin layer.
+We call it tunnelling, although nobody digs a tunnel. It is no rare curiosity. The Sun lives on it: its protons are far too slow to get over the electric wall between them. They get through it, very seldom, and even then they hardly ever stay together, because one of them must turn into a neutron at that very moment. That is why the Sun burns so slowly. Some atomic nuclei throw out a part of themselves in this way, after seconds or after thousands of millions of years. And the memory in your phone stores its data by letting electrons tunnel through a thin layer.
 
 For large things the chance is not zero either. But you would have to run against a wall for much longer than the universe has existed.`,
       words: [['tunnelling', 'Passing through a wall for which the energy is not enough.']],
@@ -201,16 +201,16 @@ With two wells side by side, the levels split by $\Delta E\sim e^{-\kappa d}$, a
       how: 'The tunnelling microscope shows single atoms on surfaces. The laws of alpha decay were explained in 1928, the first success of quantum theory with nuclei.', limits: 'How long the passage itself takes is surprisingly hard to say and is still a matter of debate, because it depends on what one calls time here.',
       ask: { q: 'You make the wall twice as thick. What happens to the chance of getting through?', a: ['It halves', 'It is squared: from 1 in 1,000 to about 1 in 1,000,000', 'It stays the same'], right: 1, why: 'The wave shrinks by the same factor in each layer. Two layers multiply.' }, src: [S.gamow, S.ammonia, S.phys3] },
 
-    { id: 'superposition', title: 'Both at once', line: 'If two states are possible, their mixture is possible, too. It is a state of its own.', needs: ['chance'], film: 'mix-twice', stand: 'tested',
+    { id: 'superposition', title: 'Both at once', line: 'If two states are possible, their sum is possible, too. It is a state of its own.', needs: ['chance'], film: 'mix-twice', stand: 'tested',
       see: x`Waves can be added. If one wave goes through the left slit and the other through the right one, then the sum of both is also a wave. So if *left* is possible and *right* is possible, then *left plus right* is possible. This is called superposition, and it is the heart of the matter.
 
 What does it mean? Not that the electron is here and we do not know it. Not that it is half here and half there either. It is a new kind of state for which our language has no word, because nothing we can touch behaves like this.
 
-How do we know that it is not simply a lack of knowledge? Look at the film. A quantum bit is mixed: 0 and 1 are equally likely. If it were secretly already one of the two, a second mixing would again give pure chance. But it gives 0, every time. The two parts were *both* there, and they cancelled each other at 1.
+How do we know that it is not simply a lack of knowledge? Look at the film. A quantum bit is a thing with just two states, called 0 and 1. A short pulse turns a sure 0 into *0 plus 1*, and both are equally likely. If it were secretly already one of the two, a second pulse of the same kind would again give pure chance. But it gives 0, every time. The two parts were *both* there, and they cancelled each other at 1.
 
 So here is the test: whoever has merely forgotten something gets no interference. Whoever gets interference has not merely forgotten something.`,
       words: [['superposition', 'A sum of states that is itself a state.'], ['qubit', 'The smallest quantum thing: a system with two states, and all superpositions of them.']],
-      num: { eq: x`|\psi\rangle=a\,|0\rangle+b\,|1\rangle`, say: x`$a$ and $b$ are the sizes of the two waves, with $a^2+b^2=1$. The chance of finding 0 is $a^2$.`, work: x`With $a=0.6$ and $b=0.8$ one finds 0 in {p:2} and 1 in {q:2} of all cases. After one mixing, $a'=(a+b)/\sqrt2$ and $b'=(a-b)/\sqrt2$: the chance of 0 is now {r:2}. If the qubit had already been 0 or 1, it would be exactly 0.5.`, v: () => ({ p: 0.36, q: 0.64, r: 1.4 ** 2 / 2 }) },
+      num: { eq: x`|\psi\rangle=a\,|0\rangle+b\,|1\rangle`, say: x`$a$ and $b$ are the sizes of the two waves, with $a^2+b^2=1$. The chance of finding 0 is $a^2$.`, work: x`With $a=0.6$ and $b=0.8$ one finds 0 in {p:2} and 1 in {q:2} of all cases. After one such pulse, $a'=(a+b)/\sqrt2$ and $b'=(a-b)/\sqrt2$: the chance of 0 is now {r:2}. If the qubit had already been 0 or 1, it would be exactly 0.5.`, v: () => ({ p: 0.36, q: 0.64, r: 1.4 ** 2 / 2 }) },
       maths: x`The states of a system form a **vector space** with an inner product, a Hilbert space. $|\psi\rangle$ is a vector of length 1. Quantities that can be measured are Hermitian operators, their eigenvalues are the possible results, and the chance of the result $a_n$ is $|\langle a_n|\psi\rangle|^2$.
 
 The wave function is just one way of writing the vector: $\psi(x)=\langle x|\psi\rangle$. In another basis the same state looks quite different. *Whether something is a superposition depends on the question*: $|0\rangle$ is not one with regard to 0 and 1, but with regard to $|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2$ it is.
@@ -244,7 +244,7 @@ $$|\mathbf n\rangle=\cos\tfrac\theta2\,|{\uparrow}\rangle+e^{i\varphi}\sin\tfrac
 A turn by the angle $\alpha$ is $e^{-i\alpha\sigma/2}$. At $\alpha=360°$ this is $-1$: the state changes its sign. Only after 720° is everything as before. In 1975 this was seen with neutrons, by turning one of two interfering beams.
 
 In general spin comes in the steps $0,\tfrac12,1,\tfrac32\dots$ with $2s+1$ answers. That there are such half steps follows from the geometry of rotations in three dimensions. In Dirac’s equation the spin of the electron comes out by itself.`,
-      how: 'Stern and Gerlach saw the two spots in 1922. The strength of the electron’s magnetism is one of the most precisely measured numbers of all: 13 digits agree with the theory.', limits: 'The picture of a turning ball is only a help. A ball the size of an electron would have to turn faster than light at its edge.',
+      how: 'Stern and Gerlach saw the two spots in 1922. The strength of the electron’s magnetism is one of the most precisely measured numbers of all: about 12 digits agree with the theory.', limits: 'The picture of a turning ball is only a help. A ball the size of an electron would have to turn faster than light at its edge.',
       ask: { q: 'An electron was found up. Now it is asked by a magnet that stands on its head (180°). What does it answer?', a: ['Up or down, half and half', 'Certainly down', 'Certainly up'], right: 1, why: 'Up seen from below is down. Here the answer is certain. Only for directions in between does chance come in.' }, src: [S.stern, S.phys3, S.feynman] },
 
     { id: 'measurement', title: 'To ask is to change', line: 'A measurement does not simply read off. Afterwards the thing is what the answer said.', needs: ['spin', 'polarisation'], film: 'forgotten-answer', stand: 'tested',
@@ -257,13 +257,13 @@ Then ask again whether it is up. And it says: down. Or up, half and half. The fi
 So it was not *up and right*. When it became *right*, it ceased to be *up*. The two properties cannot exist together. It is not that we are clumsy. There is no state in which both are fixed, just as no sound is both a short click and a pure note.
 
 This is the greatest difference between the quantum world and ours: **questions do not leave the world as it is, and their order matters.** Physicists say: measuring takes the state to one of the possible answers. How this happens, whether something really jumps there, is something they have been arguing about for a hundred years.`,
-      words: [['measurement', 'A question put to a quantum system. It gives one of the possible answers, and the system is changed.'], ['collapse', 'The jump from a superposition to the state that fits the answer.']],
+      words: [['measurement', 'A question put to a quantum system. It gives one of the possible answers, and in general the system is changed.'], ['collapse', 'The jump from a superposition to the state that fits the answer.']],
       num: { eq: x`P=\tfrac12\cdot\tfrac12`, say: x`Behind an *up* magnet and a sideways one that lets only *right* pass, the chance of finding *down* is ½ (for right) times ½ (for down).`, work: x`Of 1,000 atoms that are up, none passes a *down* test: {a:1}. Put the sideways question in between, and {b:3} get through. If you ask in many small steps instead, each turned by 180°/10, $\cos^2(9°)$ to the power of 10 makes it {c:3}: with gentle questions one can lead a state round.`, v: () => ({ a: 0, b: 250, c: 1000 * Math.cos((9 * Math.PI) / 180) ** 20 }) },
       maths: x`The textbook rule (von Neumann, Lüders): if the result $a_n$ is found, then
 
 $$|\psi\rangle\ \to\ \frac{P_n|\psi\rangle}{\sqrt{\langle\psi|P_n|\psi\rangle}}$$
 
-with $P_n$ as the projection onto the states with this answer. Two quantities can be sharp together if and only if their operators commute. For spin, $[\sigma_x,\sigma_z]=-2i\sigma_y\ne0$.
+with $P_n$ as the projection onto the states with this answer. Two quantities can be sharp together in every one of their answers if and only if their operators commute. For spin, $[\sigma_x,\sigma_z]=-2i\sigma_y\ne0$.
 
 So there are two rules for how states change. Between measurements: Schrödinger’s equation, smooth, reversible, without chance. During a measurement: a jump, with chance, irreversible. But the measuring device consists of atoms, too, and should follow the first rule. If one applies it, no jump comes out but a superposition of *device shows up* and *device shows down*. This contradiction is the **measurement problem**.
 
@@ -282,7 +282,7 @@ All states of a qubit can be drawn on a ball. How far up or down the arrow point
 
 This hidden hand is no trifle. It is what makes the stripes. It is what a quantum computer calculates with. And at the very end of this path you will see that all the forces of nature hang on it.`,
       words: [['relative phase', 'How two parts of a wave stand to each other. It shows only when they meet.']],
-      num: { eq: x`P_0=\cos^2\frac{\varphi}{2}`, say: x`Two equal waves meet with the phase difference $\varphi$. $P_0$ is the chance of finding 0 after a mixing.`, work: x`In step ($\varphi=0$): {a:1}. A quarter turn off: {b:2}. Opposite: {c:1}. All three had the same chances before the mixing. A clock of this kind (caesium, 9,192,631,770 turns of the phase a second) defines the second.`, v: () => ({ a: 1, b: 0.5, c: 0 }) },
+      num: { eq: x`P_0=\cos^2\frac{\varphi}{2}`, say: x`Two equal waves meet with the phase difference $\varphi$. $P_0$ is the chance of finding 0 after a further pulse.`, work: x`In step ($\varphi=0$): {a:1}. A quarter turn off: {b:2}. Opposite: {c:1}. All three had the same chances before the pulse. A clock of this kind (caesium, 9,192,631,770 turns of the phase a second) defines the second.`, v: () => ({ a: 1, b: 0.5, c: 0 }) },
       maths: x`A step with the energy $E$ turns its phase as $e^{-iEt/\hbar}$. In a superposition of two steps the relative phase therefore grows by
 
 $$\varphi(t)=\frac{(E_1-E_0)\,t}{\hbar}$$
@@ -293,14 +293,14 @@ Pulses that turn the ball are the gates of the quantum computer: $X=\sigma_x$ a 
 
 A phase can also arise from geometry. If the arrow is led round a closed loop, the state picks up half the area enclosed (*Berry’s phase*).`,
       how: 'Atomic clocks compare phases with an accuracy of 18 digits. Magnetic resonance scanners read the phase of the protons in your body.', limits: 'The phase of a whole system cannot be seen even in principle. Only differences have a meaning. We shall take this very seriously later.',
-      ask: { q: 'Two states give 0 and 1 half and half. Can they still be completely different?', a: ['No', 'Yes, if their phases are different', 'Only if they are of different size'], right: 1, why: 'A further mixing can turn the one into certainly 0 and the other into certainly 1.' }, src: [S.phys3, S.feynman] },
+      ask: { q: 'Two states give 0 and 1 half and half. Can they still be completely different?', a: ['No', 'Yes, if their phases are different', 'Only if they are of different size'], right: 1, why: 'A further pulse can turn the one into certainly 0 and the other into certainly 1.' }, src: [S.phys3, S.feynman] },
 
-    { id: 'watching', title: 'When the world looks', line: 'Everything that leaves a trace destroys the interference. That is why the world looks solid.', needs: ['phase', 'entropy'], film: 'watching-spoils', stand: 'tested',
+    { id: 'watching', title: 'When the world looks', line: 'Everything that leaves a trace destroys the interference. That is why the world looks definite.', needs: ['phase', 'entropy'], film: 'watching-spoils', stand: 'tested',
       see: x`If you watch at the slits which way the electron goes, the stripes vanish. It sounds as if the electron noticed that it was being watched. But no consciousness is needed for that. A single photon that bounces off is enough. As soon as there is a trace *anywhere* of which way it was, the two parts can no longer cancel.
 
-Now think of a chair. Every second it is hit by countless photons and air molecules. Each carries off a trace: the chair is here. A superposition of *here* and *there* would be betrayed in an unimaginably short time. This is called decoherence. It answers the old question why we do not see any strange things in everyday life. The quantum world does not stop at a certain size. It is only that large things cannot keep secrets.
+Now think of a chair. Every second it is hit by countless photons and air molecules. Each carries off a trace: the chair is here. A superposition of *here* and *there* would be betrayed in an unimaginably short time. This is called decoherence. It answers the old question why we do not see any strange things in everyday life. As far as anyone knows, the quantum world does not stop at a certain size. It is only that large things cannot keep secrets.
 
-So was Schrödinger’s cat, which was to be both dead and alive, a joke? It was a warning. Decoherence explains why we never see the mixture. But why do we find *one* of the two, and this one? On that the answer is silent.`,
+In 1935 Schrödinger imagined a cat in a box whose life hangs on one radioactive atom. If the atom has both decayed and not decayed, is the cat both dead and alive? It was meant as a warning. Decoherence explains why we never see such a cat. But why do we find *one* of the two, and this one? On that the answer is silent.`,
       words: [['decoherence', 'The loss of interference because the surroundings learn something about the system.']],
       num: { eq: x`D^2+V^2\le1`, say: x`$D$ says how surely one can tell the way (0 to 1), $V$ how clear the stripes are (0 to 1).`, work: x`If one can tell the way with $D=0.6$, at most $V$ = {a:2} is left. With $D=0.99$ it is only {b:2}. If each of 100 air molecules betrays only a little, so that $V$ falls to 0.9 each time, $0.9^{100}$ = {c:1} remains.`, v: () => ({ a: 0.8, b: Math.sqrt(1 - 0.99 ** 2), c: 0.9 ** 100 }) },
       maths: x`System and surroundings become entangled:
@@ -311,11 +311,11 @@ If one looks at the system alone, one has to sum over the states of the surround
 
 $$\rho=\begin{pmatrix}|a|^2&ab^*\langle e_R|e_L\rangle\\a^*b\langle e_L|e_R\rangle&|b|^2\end{pmatrix}$$
 
-The more different the traces, the smaller $\langle e_R|e_L\rangle$, and the off-diagonal terms vanish. For things that scatter many photons or molecules this happens with the rate $\Lambda(\Delta x)^2$. Joos and Zeh estimated in 1985 for a grain of dust of 10 micrometres in ordinary air $\Lambda\sim10^{36}$ per second and square metre. For $\Delta x$ of one micrometre that leaves $10^{-24}$ seconds.
+The more different the traces, the smaller $\langle e_R|e_L\rangle$, and the off-diagonal terms vanish. For things that scatter many photons or molecules this happens with the rate $\Lambda(\Delta x)^2$. Joos and Zeh estimated in 1985 for a grain of dust of 10 micrometres in ordinary air $\Lambda\sim10^{36}$ per second and square centimetre. This holds as long as $\Delta x$ is smaller than the wavelength of the molecules, some $10^{-11}$ metres. Farther apart, a single hit is enough, and there are about $10^{18}$ a second. That leaves $10^{-18}$ seconds.
 
 Which states survive? Those that the surroundings *measure*: usually places, because forces depend on the place. The surroundings make many copies of this information. So all of us see the same chair (*quantum Darwinism*).
 
-But $\rho$ now looks like a mixture without being one. The whole is still a superposition.`,
+But $\rho$ now looks like mere ignorance (a *mixed state*) without being it. The whole is still a superposition.`,
       how: 'In 1996 Haroche’s group in Paris watched a small “cat” of a few photons lose its interference, step by step, as calculated. The hotter the molecules in the Vienna experiment, the weaker their stripes.', limits: 'Decoherence turns *and* into something that looks like *or*. Why one result becomes real is the open rest of the measurement problem.',
       ask: { q: 'Which is easier to keep in a superposition?', a: ['A single atom in a good vacuum', 'A grain of dust in the air', 'A cat'], right: 0, why: 'The fewer traces it leaves, the longer it lasts. Single ions have kept a superposition for more than an hour.' }, src: [S.zurek, S.bach, S.arndt] },
 
@@ -324,7 +324,7 @@ But $\rho$ now looks like a mixture without being one. The whole is still a supe
 
 With coins this does not exist. With electrons and photons it does. If two of them come from the same source, they can have a state *together* in which only this is fixed: they are opposite. What each of them is on its own is not fixed. Not unknown: not fixed.
 
-This is called entanglement. If one of them is asked, both have an answer at once, however far apart they are. Does something fly from one to the other, faster than light? Nothing that could be used. Each side sees only chance. Only when both compare their lists, by telephone, do they see the connection.
+This is called entanglement. If both are asked, their answers fit together, however far apart they are and whichever is asked first. Does something fly from one to the other, faster than light? Nothing that could be used. Each side sees only chance. Only when both compare their lists, by telephone, do they see the connection.
 
 Einstein found this unbearable and spoke of spooky action at a distance. He was convinced: the coins were agreed from the start. Each carries its answer secretly with it. That sounds entirely reasonable. In the next chapter we shall put it to the test.`,
       words: [['entangled', 'Two or more things that share one state, although none has a state of its own.']],
@@ -335,12 +335,12 @@ $$|\Psi^-\rangle=\tfrac1{\sqrt2}\big(|{\uparrow\downarrow}\rangle-|{\downarrow\u
 
 It looks the same in every direction: whatever axis one takes, the answers are opposite. For one particle alone $\rho_A=\tfrac12\mathbb 1$ remains: complete ignorance, although everything is known about the whole. The entropy of the part, $S=-\text{Tr}\,\rho_A\log_2\rho_A=1$ bit, measures the entanglement.
 
-**No messages.** Whatever A does acts as $U\otimes\mathbb1$ and does not change $\rho_B$. This is a theorem.
+**No messages.** Whatever A does, turning or measuring, acts only on A’s part. As long as B does not know the results of A, $\rho_B$ stays the same. This is a theorem.
 
 **No copies.** A machine that copies any state, $|\psi\rangle|0\rangle\to|\psi\rangle|\psi\rangle$, cannot exist, because the left side is linear in $\psi$ and the right side is not. If it could, one could send messages with entangled pairs after all. The theory protects itself.
 
 For $n$ qubits the state needs $2^n$ numbers. With 300 of them that is more than there are atoms in the visible universe.`,
-      how: 'Entangled photons have been sent over 1,200 kilometres from a satellite to two ground stations. The answers were linked as calculated.', limits: 'Entanglement is easily destroyed: every contact with the surroundings entangles these, too, and the pair loses its secret.',
+      how: 'A satellite has sent entangled photons to two ground stations 1,200 kilometres apart. The answers were linked as calculated.', limits: 'Entanglement is easily destroyed: every contact with the surroundings entangles these, too, and the pair loses its secret.',
       ask: { q: 'Can one use an entangled pair to send news instantly?', a: ['Yes, by choosing one’s own answer', 'No, because nobody can choose the answer', 'Yes, but only over short distances'], right: 1, why: 'Each side gets pure chance. The connection shows only when both lists are compared, and for that one needs an ordinary message.' }, src: [S.epr, S.phys3] },
 
     { id: 'bell', title: 'The proof that nothing was agreed', line: 'A simple bet decides between Einstein and quantum theory. Nature has decided.', needs: ['entanglement'], film: 'bells-bet', stand: 'tested',
@@ -350,7 +350,7 @@ Then, in 1964, John Bell, who worked at CERN on accelerators and thought about s
 
 It is like an exam. Two pupils are asked in separate rooms. If they are always asked the same, they can agree on answers beforehand. But if the questions differ and are chosen only at the last moment, then no agreement however clever gets beyond a certain score. Pure counting, no physics needed. In the usual version the limit is 2.
 
-Quantum theory predicts 2.83. It has been measured many times, with ever fewer excuses left. The result is 2.8.
+Quantum theory predicts 2.83. It has been measured many times, with ever fewer excuses left. The result is always above 2, and in the best experiments 2.8.
 
 So there was no agreement. The world is not made of things that each carry their properties with them, quite independent of the rest. This is perhaps the deepest thing that physics has found out about the world.`,
       words: [['Bell’s inequality', 'A limit that no agreement made beforehand can exceed. Quantum theory exceeds it.'], ['hidden variables', 'Imagined secret notes in each particle that fix its answers.']],
@@ -366,7 +366,7 @@ In quantum theory $|S|\le2\sqrt2$ (**Tsirelson’s** bound). Why not more? One c
 What must one give up? *Locality*, as in Bohm’s theory; or that measurements have one definite result, as in the many-worlds view; or the independence of the settings from $\lambda$, which would mean that everything, including the choice of the experimenters, was fixed in a conspiracy. In the usual reading one gives up that properties exist before they are measured.
 
 The same proof is of practical use: a key for secret messages whose security rests on $S>2$.`,
-      how: 'Freedman and Clauser 1972, Aspect 1982, and in 2015 three groups without the last loopholes. In 2018 more than 100,000 people around the world supplied the random settings by playing a game.', limits: 'Bell excludes all *local* theories with fixed answers. Which of the remaining views is right, experiments have not been able to decide.',
+      how: 'Freedman and Clauser 1972, Aspect 1982, and in 2015 three groups without the last loopholes. In 2016 more than 100,000 people around the world supplied the random settings by playing a game.', limits: 'Bell excludes all *local* theories in which something the particles carry fixes the answers, or even just their chances. Which of the remaining views is right, experiments have not been able to decide.',
       ask: { q: 'Why must the questions be chosen only at the last moment?', a: ['To make it more exciting', 'So that no signal can tell one side what is asked on the other', 'Because the devices are slow'], right: 1, why: 'Otherwise one could say that the two sides had arranged themselves secretly. In 2015 there was no time for that, even at the speed of light.' }, src: [S.bell, S.chsh, S.aspect, S.hensen] },
 
     { id: 'meaning', title: 'What does it all mean?', line: 'Everyone calculates in the same way. What it says about the world, they do not agree on.', needs: ['bell'], film: 'one-electron-two-slits', stand: 'open',
@@ -380,9 +380,9 @@ The same proof is of practical use: a key for secret messages whose security res
 
 **The equation is not quite right.** Large things really do jump, by themselves. This one can be tested, and it is being tested.
 
-Which is right? Honest answer: we do not know. All of them give the same numbers for everything measured so far, or nearly so. When somebody says that it has long been settled, be sceptical.`,
+Which is right? Nearly everything speaks for unseen matter, but nobody has caught it. All of them give the same numbers for everything measured so far, or nearly so. When somebody says that it has long been settled, be sceptical.`,
       words: [['interpretation', 'A view of what the mathematics of a theory says about the world.'], ['many worlds', 'The view that all results of a measurement happen, in branches that do not notice each other.']],
-      num: { eq: x`\psi_{\text{before}}\ \xrightarrow{\ ?\ }\ \text{one result}`, say: x`The first arrow is calculated in the same way by all. The question mark is what the views differ on.`, work: x`Theories with real jumps assume a rate of about $10^{-16}$ per second for each particle. A single one then jumps once in {a:1} years: never noticed. A thing with $10^{23}$ particles jumps {b:1} times a second. So between an atom and a cat there would be a border, and one can look for it.`, v: () => ({ a: 1e16 / 3.156e7, b: 1e7 }) },
+      num: { eq: x`\psi_{\text{before}}\ \xrightarrow{\ ?\ }\ \text{one result}`, say: x`The wave before the measurement is calculated in the same way by all. The arrow with the question mark is what the views differ on. The question mark is what the views differ on.`, work: x`Theories with real jumps assume a rate of about $10^{-16}$ per second for each particle. A single one then jumps once in {a:1} years: never noticed. A thing with $10^{23}$ particles jumps {b:1} times a second. So between an atom and a cat there would be a border, and one can look for it.`, v: () => ({ a: 1e16 / 3.156e7, b: 1e7 }) },
       maths: x`The core of the problem in three statements that cannot all be true (Maudlin 1995):
 
 1. The wave function is a complete description of a system.

@@ -69,6 +69,7 @@ export const S = {
   englert: d('Englert and Brout 1964, Broken symmetry and the mass of gauge vector mesons, Physical Review Letters 13, 321', '10.1103/PhysRevLett.13.321'),
   atlas: d('ATLAS Collaboration 2012, Observation of a new particle in the search for the Standard Model Higgs boson, Physics Letters B 716, 1', '10.1016/j.physletb.2012.08.020'),
   cms: d('CMS Collaboration 2012, Observation of a new boson at a mass of 125 GeV, Physics Letters B 716, 30', '10.1016/j.physletb.2012.08.021'),
+  strominger: d('Strominger and Vafa 1996, Microscopic origin of the Bekenstein–Hawking entropy, Physics Letters B 379, 99', '10.1016/0370-2693(96)00345-0'),
   pdg: d('Particle Data Group 2024, Review of particle physics, Physical Review D 110, 030001', '10.1103/PhysRevD.110.030001'),
   bmw: d('Dürr and others 2008, Ab initio determination of light hadron masses, Science 322, 1224', '10.1126/science.1163233'),
   gross: d('Gross and Wilczek 1973, Ultraviolet behavior of non-Abelian gauge theories, Physical Review Letters 30, 1343', '10.1103/PhysRevLett.30.1343'),

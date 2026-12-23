@@ -10,7 +10,7 @@ const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), K = 1
 const seat = (i: number, k: number): [number, number] => { let row = 0, r = i; while (r > row) { r -= row + 1; row++ } const s = 0.3; return [(r - row / 2) * s, (row - (2 * k) / 3) * s * 0.87] }
 export default {
   params: [
-    { key: 'kind', label: 'What is in the trap', type: 'select', value: 'fermions', group: 'Crowd', options: [['fermions', 'Fermions: never two in one place'], ['bosons', 'Bosons: they like company'], ['marbles', 'Marbles: they do not care']] },
+    { key: 'kind', label: 'What is in the trap', type: 'select', value: 'fermions', group: 'Crowd', options: [['fermions', 'Fermions: never two in the same state'], ['bosons', 'Bosons: they like company'], ['marbles', 'Marbles: they do not care']] },
     { key: 'N', label: 'How many', type: 'range', value: 35, min: 5, max: 84, step: 1, group: 'Crowd' },
     { key: 'T', label: 'Temperature', symbol: 'T', type: 'range', value: 3, min: 0.05, max: 6, step: 0.05, unit: 'steps', group: 'Crowd', help: 'Measured in steps from one shelf to the next.' },
   ],
