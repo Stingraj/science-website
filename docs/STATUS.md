@@ -6,8 +6,8 @@ State on 23 December 2026. Three words are used strictly: **works** means a test
 
 | Suite | Result | Where |
 | --- | --- | --- |
-| Calculations | 149 of 149 pass | `tests/unit`, `npm test` |
-| Finished site in a browser | 184 of 184 pass, in one run | `tests/e2e`, `npm run test:e2e` |
+| Calculations | 296 of 296 pass | `tests/unit`, `npm test` |
+| Finished site in a browser | 311 of 311 pass, in one run | `tests/e2e`, `npm run test:e2e` |
 | Clean clone: install, build, unit tests | Pass | Done by hand |
 | Known vulnerabilities in what ships | None | `npm audit --omit=dev` |
 
@@ -18,7 +18,7 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 - **One engine.** Chromium 159 only. Firefox and Safari have not been tried.
 - **No real graphics card.** Tests draw in software. Looks were judged from screenshots; smoothness on real devices is unmeasured.
 - **Phones are emulated**, not real.
-- **Accessibility was checked by machine** (axe-core, WCAG 2.2 A and AA rules, 28 pages) and with the keyboard. Nobody has used it with a screen reader.
+- **Accessibility was checked by machine** (axe-core, WCAG 2.2 A and AA rules, 31 pages) and with the keyboard. Nobody has used it with a screen reader.
 - **No specialist has reviewed the science.** It was checked against published numbers and other software, as listed below. The films' texts were written with the help of an AI assistant. All 137 papers they and the laboratories cite were looked up in the Crossref register, and author, year and title or journal match. Twelve of the hundred web links were opened. The papers themselves were not reread against each sentence.
 
 ## Acceptance criteria
@@ -26,6 +26,7 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 | Criterion | State | Evidence |
 | --- | --- | --- |
 | One hundred films | Works | `films`: every shot of every film is played and what the narrator claims is read from the instruments. Playing, stopping, jumping, taking the camera, captions, shot list, embedding, reduced motion |
+| Sixty-eight laboratories | Works | `labs`: each one opens, draws, and records a run |
 | Four department entrances | Works | `features`: every link leads somewhere. `access`, `phone` |
 | Unified workspace | Works | `workspace`: record, describe, reproduce, compare, report, export, delete, import |
 | Five showcase experiences | Works | Solar System, molecules, cell, gravity and graphs, in `labs`, `exports`, `access`, `phone` |
@@ -33,9 +34,9 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 | Simulation controls | Works | `features`: stop, step, start |
 | Mathematical graphing | Works | `labs`, `exports`; unit tests of the formula parser |
 | Real calculations | Works | Next table |
-| Import and export | Works | `exports` downloads and checks the files of 22 laboratories and the 3D models of 6 more; Excel, CSV, molecule, notebook and project import |
+| Import and export | Works | `exports` downloads and checks the files of 23 laboratories and the 3D models of 6 more; Excel, CSV, molecule, notebook and project import |
 | Saved projects, documentation | Works | `workspace`: notes, hypotheses, references, history |
-| Responsive layouts | Works | `phone`: 23 pages without sideways scrolling, and 7 at 360 pixels |
+| Responsive layouts | Works | `phone`: 28 pages without sideways scrolling, and 7 at 360 pixels |
 | Accessibility fundamentals | Works, by machine | `access` |
 | Error handling | Works | Damaged links, foreign and damaged files, missing WebGL, endless Python loops, missing packages |
 | Loading states | Works | Every laboratory test waits for them to finish |
@@ -75,20 +76,26 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 | Neural network | Finite differences | Gradients agree |
 | Notebook | Four example books run from top to bottom | No errors |
 
+## Test address
+
+A test version is on Vercel at https://science-website-beta.vercel.app. Every push to the working branch also makes a preview. The preview of commit `ca1cc3a` served the same files, byte for byte, as the build that passed the tests above (page, embed client and Python file list compared by fingerprint). Not yet done: opening the published address in a browser, and checking whether visitors without a Vercel login can open it.
+
 ## Page weight and paint
 
 Measured on the build machine without network delay, so read the kilobytes, not the seconds. Sizes are compressed, as sent.
 
 | Page | Sent in 5 seconds | Largest paint |
 | --- | --- | --- |
-| Home, with the 3D scene and planet images | 4.5 MB | 0.4 s |
-| Department | 0.46 MB | 0.4 s |
+| Home, with the 3D scene, planet and film pictures | 5.1 MB | 0.4 s |
+| Topics, one hundred films | 1.4 MB | 0.4 s |
+| A film, orbits | 0.8 MB | 1.9 s |
+| Department | 0.91 MB | 0.4 s |
 | Workspace | 0.22 MB | 0.4 s |
 | Gravity | 0.46 MB | 0.4 s |
-| Molecules, with RDKit | 3.7 MB | 1.5 s |
+| Molecules, with RDKit | 3.7 MB | 1.6 s |
 | Solar System, with fifteen spacecraft | 4.3 MB | 0.6 s |
 
-The layout does not jump while loading (shift at most 0.005).
+The layout does not jump while loading (shift at most 0.006).
 
 ## Partly done
 
