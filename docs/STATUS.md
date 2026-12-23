@@ -78,7 +78,9 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 
 ## Test address
 
-A test version is on Vercel at https://science-website-beta.vercel.app. Every push to the working branch also makes a preview. The preview of commit `ca1cc3a` served the same files, byte for byte, as the build that passed the tests above (page, embed client and Python file list compared by fingerprint). Not yet done: opening the published address in a browser, and checking whether visitors without a Vercel login can open it.
+A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. On 23 December 2026 the home page, gravity, molecules, the Solar System and a Python notebook were opened there in Chromium and ran without errors. At that time it served commit `dbb9453`, the version before the films.
+
+Every push to the working branch also makes a preview, which asks for a Vercel login. The preview of commit `ca1cc3a` served the same files as the tested build (page, embed client and Python file list compared by fingerprint).
 
 ## Page weight and paint
 
