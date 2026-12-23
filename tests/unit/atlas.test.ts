@@ -1,7 +1,10 @@
 import fs from 'node:fs'
-import { beforeAll, describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { KINDS } from '@/atlas'
 import type { Get, PageText, Thing } from '@/atlas/types'
+import * as print from '@/atlas/print'
+import { search } from '@/atlas/ui/find'
+import { FAME } from '@/atlas/ui/fame'
 import { LABS } from '@/catalog'
 import { constellation as signs } from './helpers/astro'
 
@@ -79,4 +82,43 @@ describe('atlas: list for the map of sizes', () => {
     const list = JSON.stringify({ about: 'Every object of the atlas: address, name, and size as the logarithm (base ten) of its diameter in metres. No size where the data have none.', kinds: Object.fromEntries([...all].map(([k, L]) => [k, L.map(t => (t.size ? [t.id, t.name, Math.round(Math.log10(t.size) * 1000) / 1000] : [t.id, t.name]))])) }), f = dir + 'atlas/index.json'
     if (process.env.UPDATE) fs.writeFileSync(f, list); expect(fs.existsSync(f) && fs.readFileSync(f, 'utf8') === list, 'npm run atlas').toBe(true)
   })
+
+  it('names every kind for menus and search (UPDATE=1 writes the list)', () => {
+    const f = new URL('../../src/atlas/names.ts', import.meta.url).pathname, old = fs.readFileSync(f, 'utf8'), q = (s: string) => `'${s.replace(/'/g, "\\'")}'`, text = `${old.slice(0, old.indexOf(' = [\n'))} = [\n${KINDS.map(k => `  { id: ${q(k.id)}, one: ${q(k.one)}, many: ${q(k.many)}, dept: ${q(k.dept)}, color: ${q(k.color)}, n: ${all.get(k.id)!.length}, line: ${q(k.line)} },`).join('\n')}\n]\nexport const TOTAL = ATLAS.reduce((a, k) => a + k.n, 0)\n`
+    if (process.env.UPDATE) fs.writeFileSync(f, text); expect(old === text || !!process.env.UPDATE, 'UPDATE=1 npx vitest run tests/unit/atlas.test.ts').toBe(true)
+  })
+})
+
+describe('the way from the atlas into the laboratories', () => {
+  it('sets only controls and values that exist', async () => {
+    vi.stubGlobal('localStorage', { getItem: () => null, setItem() {}, removeItem() {} })
+    const sets = new Map<string, Set<string>>(); for (const p of pages.values()) for (const [k, v] of Object.entries(p.visit.set ?? {})) { const L = `${p.visit.lab}|${k}`; (sets.get(L) ?? sets.set(L, new Set()).get(L)!).add(JSON.stringify(v)) } const out: string[] = []
+    for (const [L, V] of sets) { const [id, k] = L.split('|'), x = (await LABS.find(l => l.id === id)!.load()).default, d = x.params?.find((q: any) => q.key === k); if (x.initial && k in x.initial) { if ([...V].some(j => typeof JSON.parse(j) !== typeof x.initial[k])) out.push(`${L} has another type`); continue } if (!d) { out.push(`${id} has no control ${k}`); continue } for (const j of V) { const v = JSON.parse(j); if (d.type === 'select' && !d.options.some((o: any) => o[0] === v)) out.push(`${L} has no choice ${j}`); if (d.type === 'range' && !(v >= d.min && v <= d.max)) out.push(`${L}: ${j} is outside ${d.min} to ${d.max}`); if (d.type === 'toggle' && typeof v !== 'boolean') out.push(`${L}: ${j}`) } }
+    expect(out).toEqual([])
+  })
+})
+
+describe('the printed pages', () => {
+  const shell = '<!doctype html><html><head>\n<title>SCIENCE</title><meta name="description" content="x" /></head><body><div id="root"></div><noscript>x</noscript></body></html>'
+  it('hold the whole text, safely written, for every object', () => {
+    const plain = (h: string) => h.replace(/<[^>]*>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'), kinds = new Map(KINDS.map(k => [k.id, k]))
+    expect(bad((t, p) => { const h = print.thing(kinds.get(t.kind)!, t, p), x = plain(h); for (const s of [p.title, p.line, ...p.about, ...p.unknown, ...p.how, ...p.facts.map(f => f.value)]) if (!x.includes(s)) return `lost: ${s.slice(0, 60)}`; return /undefined|NaN|\[object/.test(h) ? 'broken value' : '' })).toEqual([])
+  })
+  it('are put into the shell with their own title, address and base', () => {
+    const h = print.dress(shell, { base: '../../', title: 'A & B', about: 'word '.repeat(90), body: '<main data-paper>$& $1</main>', at: 'atlas/x/a.html', site: 'https://example.org' })
+    expect(h).toContain('<base href="../../" />'); expect(h.indexOf('<base')).toBeLessThan(h.indexOf('<title')); expect(h).toContain('<title>A &amp; B</title>'); expect(h).toContain('href="https://example.org/atlas/x/a.html"'); expect(h).toContain('$& $1</main>'); expect(/description" content="([^"]*)"/.exec(h)![1].length).toBeLessThanOrEqual(302); expect(() => print.dress('<html></html>', { base: './', title: '', about: '', body: '', at: '' })).toThrow()
+  })
+})
+
+describe('search', () => {
+  beforeAll(() => { vi.stubGlobal('fetch', async (u: string) => { const b = fs.readFileSync(dir + u.replace('./data/', '')); return { ok: true, json: async () => JSON.parse(b.toString()) } }) })
+  it('finds what people type', async () => {
+    const first = async (q: string) => { const h = (await search(q)).hits[0]; return h && `${h.kind}/${h.id}` }
+    expect(await first('bootes')).toBe('constellation/bootes'); expect(await first('BOÖTES')).toBe('constellation/bootes'); expect(await first('halley')).toBe('comet/1p-halley'); expect(await first('67p')).toMatch(/^comet\/67p/); expect(await first('uranium 238')).toBe('nucleus/uranium-238'); expect(await first('io')).toBe('moon/io'); expect(await first('gold')).toBe('element/gold'); expect(await first('trappist 1e')).toBe('exoplanet/trappist-1-e'); expect(await first('voyager')).toBe('mission/voyager-1'); expect(await first('sirius')).toBe('star/sirius'); expect((await search('qqqqzz')).n).toBe(0); expect((await search('  ')).n).toBe(0)
+  })
+})
+
+it('every place named on the pages of the atlas exists', () => {
+  for (const f of ['pages/Atlas.tsx', 'pages/Home.tsx']) { const s = fs.readFileSync(new URL(`../../src/${f}`, import.meta.url), 'utf8'), L = [...s.matchAll(/['/]((?:planet|moon|asteroid|comet|exoplanet|star|constellation|mission|element|nucleus|molecule)\/[a-z0-9-]+)'/g)].map(m => m[1]); expect(L.length).toBeGreaterThan(2); expect(L.filter(q => !pages.has(q)), f).toEqual([]) }
+  for (const [k, L] of Object.entries(FAME)) for (const id of L) expect(pages.has(`${k}/${id}`), `${k}/${id}`).toBe(true)
 })

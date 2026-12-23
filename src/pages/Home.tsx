@@ -5,6 +5,9 @@ import { fmt } from '@/core/units'
 import { topic, TOPICS } from '@/topics'
 import { useWorkspace } from '@/workspace/store'
 import { Page } from '@/ui/Site'
+import { TOTAL } from '@/atlas/names'
+import { whole } from '@/atlas/text'
+import { address } from '@/router'
 import { useLearned } from '@/ui/Trail'
 import { Hero } from './Hero'
 import { OrbitToy } from './OrbitToy'
@@ -50,6 +53,7 @@ export default function Home() {
     <Hero />
     <section className="gates" aria-label="Departments">{DEPARTMENTS.map(d => <a key={d.id} href={`#/dept/${d.id}`} style={{ '--accent': d.accent } as React.CSSProperties}><Shot id={GATE[d.id]} eager /><div><h2>{d.name}</h2><p>{d.line}</p><small>{LABS.filter(l => l.dept === d.id).length} laboratories</small></div></a>)}</section>
     <section className="band home-films"><header><h2>One hundred things worth seeing</h2><p>Short films shot live inside the laboratories. The camera moves, a voice explains if you like, and the numbers are read from the running experiment. Stop at any moment and take the controls. <a href="#/topics">All {TOPICS.length} topics</a></p></header><ul className="sheet">{FILMS.map(topic).map(t => t && <li key={t.id}><TopicCard t={t} done={done.has(`topic.${t.id}`)} /></li>)}</ul></section>
+    <section className="band home-atlas"><header><h2>{whole(TOTAL)} real things, from nuclei to giant stars</h2><p>Planets of other suns, comets, moons, elements. Each has a page, a flight around it and its measured values, and what nobody knows is left open. Every dot is one of them, placed by size.</p></header><a href={address('/atlas')} className="frame"><img src="./shots/atlas.webp" alt="Map of sizes: clouds of dots for atomic nuclei, elements, asteroids, planets and stars" width="2400" height="900" loading="lazy" /></a><p className="links"><a href={address('/atlas')}>Open the atlas</a><a href={address('/atlas/exoplanet')}>Planets of other stars</a><a href={address('/atlas/comet/1p-halley')}>Halley’s comet</a><a href={address('/atlas/star/betelgeuse')}>Betelgeuse</a><a href={address('/atlas/element/gold')}>Gold</a></p></section>
     <section className="band try"><header><h2>Give a planet a push</h2><p>Drag the white handle, or use the sliders. The dotted line is the forecast, and the planet is being computed as you watch.</p></header><OrbitToy />
       <ul className="tries-list">{TRY.map(([id, pre, t, s]) => <li key={id}><a href={`#/lab/${id}?preset=${pre}`}><Shot id={id} /><span><b>{t}</b><small>{s}</small></span></a></li>)}</ul></section>
     <section className="band sky-now"><header><h2>Above you at this moment</h2></header><Now /></section>

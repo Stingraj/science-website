@@ -10,4 +10,4 @@ export function seriesCSV(s: { name: string; x: string; y: string; xs: ArrayLike
 const b64 = (u: Uint8Array) => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 export const encodeState = (o: unknown) => b64(deflateSync(strToU8(JSON.stringify(o)), { level: 9 }))
 export function decodeState(s: string): any { if (s.length > 12000) throw new Error('This link is too long to be a SCIENCE share link'); const u = Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); const out = inflateSync(u, { out: new Uint8Array(200000) }); return JSON.parse(strFromU8(out)) }
-export const shareURL = (lab: string, params: Params, seed: number, camera?: number[]) => `${location.href.split('#')[0]}#/lab/${lab}?s=${encodeState({ p: params, n: seed, c: camera?.map(v => +v.toPrecision(5)) })}`
+export const shareURL = (lab: string, params: Params, seed: number, camera?: number[]) => `${document.querySelector('base') ? document.baseURI + location.search : location.href.split('#')[0]}#/lab/${lab}?s=${encodeState({ p: params, n: seed, c: camera?.map(v => +v.toPrecision(5)) })}`

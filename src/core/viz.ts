@@ -101,6 +101,11 @@ export async function starSphere(radius: number, limit = 6.5, rot?: THREE.Matrix
   for (let i = 0; i < n; i++) { const m = buf[i * 6 + 3]; if (m > limit || m < -20) continue; v.set(buf[i * 6], buf[i * 6 + 1], buf[i * 6 + 2]).normalize().multiplyScalar(radius); if (rot) v.applyMatrix4(rot); P.push(v.x, v.z, -v.y); const c = blackbody(bvToT(Math.max(-0.35, Math.min(2, buf[i * 6 + 5] || 0.6)))), b = Math.min(1, 0.22 + 0.78 * 10 ** (-0.16 * m)); C.push(c[0] * b, c[1] * b, c[2] * b); S.push(Math.max(1.1, 4.6 - 0.62 * m)) }
   const o = points(Float32Array.from(P), Float32Array.from(C), Float32Array.from(S), { soft: 0.35 }); o.frustumCulled = false; o.renderOrder = -10; return o
 }
+/** The panorama of the Milky Way on a sphere, in the frame of the star catalogue. It has the Large Magellanic Cloud above the plane, so its top is the south galactic pole. */
+export async function milkyWay(radius: number, opacity: number) {
+  const map = await texture('milkyway'), o = new THREE.Mesh(new THREE.SphereGeometry(radius, 48, 32), new THREE.MeshBasicMaterial({ map, side: THREE.BackSide, transparent: true, opacity, depthWrite: false })); o.renderOrder = -20
+  const gp = new THREE.Vector3(-0.8676, 0.4560, 0.1981), gc = new THREE.Vector3(-0.0549, -0.4838, 0.8734), y = gp.normalize().negate(), x = gc.addScaledVector(y, -gc.dot(y)).normalize(), z = new THREE.Vector3().crossVectors(x, y); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); return o
+}
 let stars: Promise<Float32Array> | null = null
 export const starData = () => (stars ??= fetch('./data/stars.bin').then(r => { if (!r.ok) throw new Error('The star catalogue could not be loaded'); return r.arrayBuffer() }).then(b => new Float32Array(b)))
 export async function loadGLB(url: string) { const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([import('three/examples/jsm/loaders/GLTFLoader.js'), import('three/examples/jsm/libs/meshopt_decoder.module.js')]); const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); const g = await l.loadAsync(url); g.scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && inwardNormals(m.geometry)) { m.geometry.deleteAttribute('normal'); m.geometry.computeVertexNormals() } }); return g }

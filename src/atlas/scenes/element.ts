@@ -1,0 +1,49 @@
+import * as THREE from 'three'
+import type { Experiment } from '@/core/experiment'
+import { line, setSphere, spheres } from '@/core/viz'
+import { rng } from '@/science/rng'
+import { things } from '../get'
+import type { ElementScene, Row } from '../types'
+import { frameRow, heap } from './kit'
+
+export const FAMILY: Record<string, string> = { Nonmetals: '#3fb9d8', 'Noble gases': '#8f7bf0', 'Alkali metals': '#e08a4a', 'Alkaline earth metals': '#d3a94a', Metalloids: '#54b98f', Halogens: '#5f8df5', 'Poor metals': '#7f9bb8', 'Transition metals': '#5f7bd0', Lanthanides: '#c56fa8', Actinides: '#b8607c' }
+/** What the height of the table can show. */
+const HEIGHT: Record<string, [string, (r: Row) => number | null | undefined, boolean]> = { crust: ['Share of the Earth’s crust', r => r.cr, true], dense: ['Density', r => r.dens, true], weight: ['Weight of the atoms', r => r.w, false], melt: ['Melting point', r => r.melt, false], wide: ['Width of the atoms', r => r.rc, false], pull: ['Pull on shared electrons', r => r.en, false] }
+export const elementLab = (s: ElementScene): Experiment => ({
+  params: [
+    { key: 'view', label: 'Show', type: 'select', value: 'atom', options: [['atom', 'The atom'], ['table', 'The table of all elements'], ['size', 'The size of the atom']], group: 'View' },
+    { key: 'by', label: 'Height shows', type: 'select', value: 'none', options: [['none', 'Nothing'], ...Object.entries(HEIGHT).map(([k, h]) => [k, h[0]] as [string, string])], group: 'View', when: p => p.view === 'table' },
+    { key: 'rise', label: 'Height', type: 'range', value: 0, min: 0, max: 1, step: 0.01, group: 'View', format: v => `${Math.round(v * 100)}%`, when: p => p.view === 'table' && p.by !== 'none' },
+  ],
+  autoplay: true, speeds: [0.5, 1, 2],
+  method: { version: '1.0', engine: 'SCIENCE table of elements', numerics: 'Heights are published values. The share of the crust and the density are drawn in steps of ten.', evidence: ['published', 'illustrative'], evidenceNote: 'Counts, sizes and heights are published values. Rings, nucleus and speeds of the electrons are drawn to count them, not as they are.', assumptions: ['The size of an atom is taken from the length of its bonds'], limitations: ['Electrons do not run on rings; they are blurred clouds', 'The nucleus is drawn many thousand times too large'], references: [] },
+  async create({ engine: e, params: p }) {
+    e.studio(0.7, 1.5); e.background('#0b1533', '#03060f'); e.setBloom(0.4, 0.8, 0.6); const all = await things('element'), me = all[s.z - 1], r = me.row, own = r.own as { A: number; ab: number }[], mass = own.some(q => q.ab) ? own.reduce((a, b) => (b.ab > a.ab ? b : a)).A : Math.round(r.w), G = new THREE.Group(), T = new THREE.Group(), S = new THREE.Group(); e.root.add(G, T, S); const c = new THREE.Color()
+
+    /* The atom */
+    const h = heap(mass, rng(s.z * 5 + 1)), R = rng(s.z), ord = Array.from({ length: mass }, (_, i) => i); for (let i = mass - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [ord[i], ord[j]] = [ord[j], ord[i]] } const core = spheres(mass, mass > 120 ? 2 : 3, { roughness: 0.4 }), k0 = 0.12 + 0.17 * Math.cbrt(mass / 250), red = new Set(ord.slice(0, s.z)); for (let i = 0; i < mass; i++) { setSphere(core, i, h.P[i * 3] * k0, h.P[i * 3 + 1] * k0, h.P[i * 3 + 2] * k0, h.r * k0); core.setColorAt(i, c.set(red.has(i) ? '#ff6a5c' : '#5a8bff')) } G.add(core)
+    const sh = r.sh as number[], rOf = (i: number) => 0.62 + ((i + 1) / sh.length) * 1.95, planes = sh.map((_, i) => new THREE.Euler(0.16 * Math.sin(i * 2.1 + 0.6), 0, 0.16 * Math.cos(i * 1.7))), ele = spheres(s.z, 3, { emissive: '#ffd38a', emissiveIntensity: 0.9, color: '#ffd38a', roughness: 0.4 }); G.add(ele); for (let i = 0; i < s.z; i++) ele.setColorAt(i, c.set('#ffffff'))
+    sh.forEach((_, i) => { const q: number[] = []; for (let j = 0; j <= 128; j++) { const v = new THREE.Vector3(rOf(i) * Math.cos((j / 128) * 2 * Math.PI), 0, rOf(i) * Math.sin((j / 128) * 2 * Math.PI)).applyEuler(planes[i]); q.push(v.x, v.y, v.z) } G.add(line(q, i === sh.length - 1 ? '#7fe9ff' : '#6f8fd0', i === sh.length - 1 ? 1.8 : 1.2, { opacity: i === sh.length - 1 ? 0.85 : 0.5 })) }); const count = sh.map((n, i) => e.label(String(n), new THREE.Vector3(rOf(i) * Math.cos(-0.9), 0, rOf(i) * Math.sin(-0.9)).applyEuler(planes[i]), { cls: 'faint', priority: 2 }))
+    const v = new THREE.Vector3(), whirl = (t: number) => { let n = 0; sh.forEach((m, i) => { for (let j = 0; j < m; j++) { const a = (j / m) * 2 * Math.PI + (t * 0.9) / (i + 1.6); v.set(rOf(i) * Math.cos(a), 0, rOf(i) * Math.sin(a)).applyEuler(planes[i]); setSphere(ele, n++, v.x, v.y, v.z, s.z > 60 ? 0.042 : 0.052) } }); ele.instanceMatrix.needsUpdate = true }
+
+    /* The table, one column for every element, its letter on top */
+    const seat = (q: Row): [number, number] => [((q.g ?? q.z - (q.p === 6 ? 57 : 89) + 3) - 9.5) * 0.4, ((q.g ? q.p : q.p + 2.6) - 5.1) * 0.42], cols = new THREE.InstancedMesh(new THREE.BoxGeometry(0.37, 1, 0.39).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ roughness: 0.55 }), all.length), M = new THREE.Matrix4(); cols.frustumCulled = false; T.add(cols)
+    const cv = document.createElement('canvas'), CELL = 96; cv.width = CELL * 16; cv.height = CELL * 8; const g2 = cv.getContext('2d')!; g2.textAlign = 'center'; g2.fillStyle = '#ffffff'; all.forEach((q, i) => { const x = (i % 16) * CELL, y = Math.floor(i / 16) * CELL; g2.font = '600 46px "Source Sans 3", sans-serif'; g2.fillText(q.row.s, x + CELL / 2, y + 66); g2.font = '22px "Source Sans 3", sans-serif'; g2.fillText(String(q.row.z), x + CELL / 2, y + 27) }); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8
+    const top = new THREE.BufferGeometry(), tp = new Float32Array(all.length * 12), uv = new Float32Array(all.length * 8), ix: number[] = []; all.forEach((q, i) => { const [x, z] = seat(q.row), a = 0.17, b = 0.18; tp.set([x - a, 0, z + b, x + a, 0, z + b, x + a, 0, z - b, x - a, 0, z - b], i * 12); const U = (i % 16) / 16, W = 1 - Math.floor(i / 16) / 8; uv.set([U, W - 1 / 8, U + 1 / 16, W - 1 / 8, U + 1 / 16, W, U, W], i * 8); ix.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3) }); top.setAttribute('position', new THREE.BufferAttribute(tp, 3)); top.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); top.setIndex(ix); const caps = new THREE.Mesh(top, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); caps.frustumCulled = false; T.add(caps)
+    const here = new THREE.Vector3(), above = new THREE.Vector3(), tag = e.label(me.name, above, { priority: 9 }), frame = line([-0.2, 0, -0.21, 0.2, 0, -0.21, 0.2, 0, 0.21, -0.2, 0, 0.21, -0.2, 0, -0.21], '#ffe7b0', 3); T.add(frame)
+    const lift = () => { const H = HEIGHT[p.by], val = (q: Row) => { const w = H?.[1](q); return w === null || w === undefined || !(w > 0) ? null : H[2] ? Math.log10(w) : w }, ok = H ? (all.map(q => val(q.row)).filter(w => w !== null) as number[]) : [], lo = H?.[2] ? Math.min(...ok) : 0, hi = Math.max(...ok); all.forEach((q, i) => { const w = H ? val(q.row) : null, y = 0.07 + (w === null ? 0 : ((w - lo) / (hi - lo)) * 1.9 * p.rise), [x, z] = seat(q.row); M.makeScale(1, y, 1); M.setPosition(x, 0, z); cols.setMatrixAt(i, M); c.set(FAMILY[q.row.c] ?? '#7f9bb8').multiplyScalar(i === s.z - 1 ? 1.1 : H && p.rise > 0.02 && w === null ? 0.16 : 0.5); cols.setColorAt(i, c); for (let j = 0; j < 4; j++) tp[i * 12 + j * 3 + 1] = y + 0.006; if (i === s.z - 1) { here.set(x, y, z); above.set(x, y + 0.24, z); frame.position.set(x, y + 0.012, z) } }); cols.instanceMatrix.needsUpdate = true; cols.instanceColor!.needsUpdate = true; top.attributes.position.needsUpdate = true; e.wake() }
+
+    /* Three atoms at one scale */
+    const three = [...new Set([0, s.z - 1, 54])].filter(i => all[i].row.rc).map(i => all[i]), big = Math.max(...three.map(q => q.row.rc)), row: { name: string; at: THREE.Vector3; r: number; l: ReturnType<typeof e.label> }[] = []; let x = 0; three.forEach((q, i) => { const a = q.row.rc / big; if (i) x += 0.34 + a; const o = new THREE.Mesh(new THREE.SphereGeometry(a, 64, 48), new THREE.MeshPhysicalMaterial({ color: FAMILY[q.row.c], roughness: 0.25, clearcoat: 0.6, transparent: true, opacity: 0.9 })); o.position.x = x; S.add(o); const at = o.position; row.push({ name: q.name, at, r: a, l: e.label(q.name, new THREE.Vector3(), { cls: 'below', priority: 8 }) }); x += a }); const mid = (x - row[0].r) / 2, W = (x + row[0].r) / 2; for (const q of row) { q.at.x -= mid; (q.l.at as THREE.Vector3).set(q.at.x, -q.r - 0.07, 0) }
+
+    let t = 0; whirl(0)
+    const view = () => { const w = p.view; G.visible = w === 'atom'; T.visible = w === 'table'; S.visible = w === 'size'; tag.visible = w === 'table'; for (const l of count) l.visible = w === 'atom'; for (const q of row) q.l.visible = w === 'size'; if (w === 'table') { lift(); e.fit(frameRow(e, 3.95, 2.35), new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 1.4, 1)) } else if (w === 'size') e.fit(frameRow(e, W * 1.1, 1.2), new THREE.Vector3(), new THREE.Vector3(0, 0.18, 1)); else e.fit(2.75, new THREE.Vector3(), new THREE.Vector3(0.35, 0.5, 1)); e.wake() }
+    view()
+    return {
+      update(dt) { t += dt; if (G.visible) { whirl(t); core.rotation.y = t * 0.12 } }, param(k) { if (k === 'view') view(); else if (p.view === 'table') lift() }, reset() { t = 0; whirl(0) },
+      spot: n => { if (p.view === 'table' && n === me.name) return { at: here.clone() }; const q = p.view === 'size' ? row.find(z => z.name === n) : null; return q ? { at: q.at.clone(), r: q.r } : null }, time: () => '',
+      readouts: () => [{ key: 'e', label: 'Electrons', value: sh.reduce((a, b) => a + b, 0), digits: 3 }, ...(r.rc ? [{ key: 'wide', label: 'Width of the atom', value: 2 * r.rc, unit: 'pm', digits: 3 }] : [])],
+      downloads: [],
+    }
+  },
+})
