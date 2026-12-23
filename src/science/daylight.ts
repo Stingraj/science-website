@@ -16,7 +16,7 @@ export function hidden(rs: number, rm: number, d: number) { if (d >= rs + rm) re
 /** Share of the Sun that the Moon hides from a point on the Earth. */
 export function eclipsed(q: V, s: Sky) { const m = s.moon.map((v, i) => v - q[i]) as V, u = s.sun.map((v, i) => v - q[i]) as V; if (dot(u, q) < 0) return 0; const lm = len(m), lu = len(u), c = Math.min(1, dot(m, u) / (lm * lu)); return hidden(Math.asin(SUN / lu), Math.asin(MOON / lm), Math.acos(c)) }
 /** Where the axis of the Moon’s shadow meets the Earth, if it does. */
-export function shadowPoint(s: Sky): V | null { const d = s.moon.map((v, i) => v - s.sun[i]) as V, l = len(d); for (let i = 0; i < 3; i++) d[i] /= l; const b = dot(s.moon, d), c = dot(s.moon, s.moon) - 1, D = b * b - c; if (D < 0) return null; const t = -b - Math.sqrt(D); return s.moon.map((v, i) => v + d[i] * t) as V }
+export function shadowPoint(s: Sky): V | null { const d = s.moon.map((v, i) => v - s.sun[i]) as V, l = len(d); for (let i = 0; i < 3; i++) d[i] /= l; const b = dot(s.moon, d), c = dot(s.moon, s.moon) - 1, D = b * b - c; if (D < 0) return null; const t = -b - Math.sqrt(D); if (t < 0) return null /* the Moon is behind the Earth, and its shadow points away */; return s.moon.map((v, i) => v + d[i] * t) as V }
 /** Height of the still-water tide in metres at a direction from the centre: Moon and Sun, before coasts and depth shape it. */
 export function tide(q: V, s: Sky) { const f = (b: V, k: number, d0: number) => { const l = len(b), c = dot(q, b) / l; return k * (d0 / l) ** 3 * (1.5 * c * c - 0.5) }; return { moon: f(s.moon, 0.358, 60.268), sun: f(s.sun, 0.164, KM_AU / ERAD) } }
 export const nextSolar = (d: Date) => A.SearchGlobalSolarEclipse(d), nextLunar = (d: Date) => A.SearchLunarEclipse(d)

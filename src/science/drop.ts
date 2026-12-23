@@ -1,6 +1,8 @@
 /** Light through a round drop of water. */
+/** Density of water in g/cm³ at normal pressure, 0 to 100 °C (Kell 1975). */
+export const dense = (C: number) => (0.99983952 + C * (0.016945176 + C * (-7.9870401e-6 + C * (-4.6170461e-8 + C * (1.0556302e-10 - C * 2.8054253e-13))))) / (1 + 0.01687985 * C)
 /** Refractive index of water after the IAPWS release of 1997, for a wavelength in nanometres and a temperature in °C. */
-export function water(nm: number, C = 20) { const l = nm / 589, L = l * l, T = (C + 273.15) / 273.15, r = 0.9982, U = 0.229202 ** 2, R = 5.432937 ** 2, k = r * (0.244257733 + 0.00974634476 * r - 0.00373234996 * T + 0.000268678472 * L * T + 0.0015892057 / L + 0.00245934259 / (L - U) + 0.90070492 / (L - R) - 0.0166626219 * r * r); return Math.sqrt((1 + 2 * k) / (1 - k)) }
+export function water(nm: number, C = 20) { const l = nm / 589, L = l * l, T = (C + 273.15) / 273.15, r = dense(C), U = 0.229202 ** 2, R = 5.432937 ** 2, k = r * (0.244257733 + 0.00974634476 * r - 0.00373234996 * T + 0.000268678472 * L * T + 0.0015892057 / L + 0.00245934259 / (L - U) + 0.90070492 / (L - R) - 0.0166626219 * r * r); return Math.sqrt((1 + 2 * k) / (1 - k)) }
 /** Turn of a ray that enters at b (0 centre, 1 edge) and is reflected k times inside, in degrees. */
 export const deviation = (b: number, n: number, k = 1) => { const i = Math.asin(b), r = Math.asin(b / n); return ((2 * (i - r) + k * (Math.PI - 2 * r)) * 180) / Math.PI }
 /** Angle between the leaving ray and the point opposite the Sun. */

@@ -6,8 +6,8 @@ State on 23 December 2026. Three words are used strictly: **works** means a test
 
 | Suite | Result | Where |
 | --- | --- | --- |
-| Calculations | 296 of 296 pass | `tests/unit`, `npm test` |
-| Finished site in a browser | 311 of 311 pass, in one run | `tests/e2e`, `npm run test:e2e` |
+| Calculations | 308 of 308 pass | `tests/unit`, `npm test` |
+| Finished site in a browser | 331 of 331 pass, in one run | `tests/e2e`, `npm run test:e2e` |
 | Clean clone: install, build, unit tests | Pass | Done by hand |
 | Known vulnerabilities in what ships | None | `npm audit --omit=dev` |
 
@@ -91,6 +91,23 @@ After the films were finished, three AI reviewers who had not written them read 
 Mistakes were also planted on purpose in the calculations, 34 in all, to see whether the unit tests notice. Four of the first 24 went unnoticed; the tests that were missing were added, and now all are caught. All 39 half-lives agree with the ICRP 107 tables within 1.6%.
 
 This was a review by software, not by scientists. It lowers the number of errors; it does not show that none are left.
+
+## Review of the code
+
+A fourth AI reviewer read the new code and drove the finished site to break it. It reported 30 faults, 28 of them reproduced. All are repaired. `tests/e2e/player.spec.ts`, `tests/e2e/phone.spec.ts` and `tests/unit/review.test.ts` hold the tests; the browser tests were first seen to fail on the version before the repair. The ones that mattered most:
+
+- The first commands to an embedded film were lost, because it said it was ready too early.
+- After the end of a film the model stood still for everyone who had paused it or prefers less motion.
+- A second click on “Record this film” started two recordings, and one never stopped.
+- On phones a swipe over the picture stopped the film instead of scrolling the page.
+- Saved captions held numbers from the wrong moment. Shots not yet watched now have … in place of a number.
+- The earthquake laboratory said “none” at some distances where waves do arrive. It also names the weak wave that reaches the silent belt by way of the inner core now.
+- Hot water was given the density of cold water, which moved its rainbow by more than a degree.
+- Times such as 120 days were written as 12 days.
+- A link with a fractional mode number froze the page of the drum.
+- A tab left open during an update could not load the rest of the site. It now loads itself again.
+
+Not repaired: nothing from this list. Not checked: real voices, real phones, Safari and Firefox.
 
 ## Test address
 

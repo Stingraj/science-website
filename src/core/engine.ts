@@ -11,7 +11,8 @@ export interface Label { el: HTMLElement; at: THREE.Vector3 | THREE.Object3D; of
 export interface Stats { fps: number; ms: number; calls: number; triangles: number; points: number; dpr: number; tier: string; renderer: string }
 
 const V = new THREE.Vector3(), reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-export const webglAvailable = () => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } }
+let gl2: boolean | undefined /* asked once, because every question costs a graphics context */
+export const webglAvailable = () => { try { return (gl2 ??= !!document.createElement('canvas').getContext('webgl2')) } catch { return (gl2 = false) } }
 
 /**
  * Universe Engine: the one 3D runtime shared by every laboratory. It owns the renderer, camera, labels, picking,

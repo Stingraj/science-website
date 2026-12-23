@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { DEPARTMENTS, LABS, type DeptId } from '@/catalog'
 import { LEVEL, TOPICS } from '@/topics'
 import { useRoute } from '@/router'
@@ -8,6 +8,7 @@ import { TopicCard } from './Topic'
 
 export default function Topics() {
   const r = useRoute(), [q, setQ] = useState(''), [dept, setDept] = useState<DeptId | ''>((r.query.get('in') as DeptId) ?? ''), [level, setLevel] = useState(0), done = useLearned(), seen = TOPICS.filter(t => done.has(`topic.${t.id}`)).length
+  const to = (r.query.get('in') as DeptId) ?? ''; useEffect(() => setDept(to), [to])
   const key = useMemo(() => new Map(TOPICS.map(t => { const l = LABS.find(x => x.id === t.lab)!; return [t.id, `${t.title} ${t.line} ${l.title} ${l.tags} ${l.group}`.toLowerCase()] })), [])
   const w = q.toLowerCase().split(/\s+/).filter(Boolean), hit = TOPICS.filter(t => (!dept || t.dept === dept) && (!level || t.level === level) && w.every(v => key.get(t.id)!.includes(v)))
   return <Page className="topics"><section className="plain-top"><h1>{TOPICS.length} things worth seeing</h1><p>Each topic is a short film shot live inside a laboratory. The camera moves, the experiment runs, and the numbers you hear are read from it. Stop anywhere, turn the scene yourself, then take the controls.{seen > 0 && ` You have watched ${seen}.`}</p></section>

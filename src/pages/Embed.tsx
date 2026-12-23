@@ -37,7 +37,7 @@ export default function Embed({ entry }: { entry: LabEntry }) {
       }
       listen = async ev => { const m = ev.data; if (!m || typeof m !== 'object' || m.science !== PROTOCOL || typeof m.do !== 'string' || ev.source !== parentWin) return; const back = (o: object) => (ev.source as Window).postMessage({ science: PROTOCOL, id: m.id, ...o }, { targetOrigin: ev.origin === 'null' ? '*' : ev.origin }); try { if (!Object.hasOwn(does, m.do)) throw new Error(`SCIENCE does not know the command ${m.do}`); back({ ok: true, result: (await does[m.do](m)) ?? null }) } catch (err) { back({ ok: false, error: (err as Error).message }) } }
       addEventListener('message', listen); setBusy(null); play(x.autoplay !== false && x.plays !== false && !!lab.update && r.query.get('play') !== '0'); setLink(`#/lab/${entry.id}${q ? `?s=${q}` : pre ? `?preset=${pre}` : ''}`); (window as any).__lab = { engine: e, lab, state: s }; say({ event: 'ready', lab: entry.id, protocol: PROTOCOL })
-    })().catch(err => { setFail((err as Error).message); setBusy(null) })
+    })().catch(err => { if (!lab) e?.dispose(); setFail((err as Error).message); setBusy(null) })
     return () => { off = true; removeEventListener('message', listen); lab?.dispose?.(); if (lab) e?.dispose() }
   }, [entry.id])
   return <main className="embed" style={{ '--accent': DEPARTMENTS.find(d => d.id === entry.dept)!.accent } as React.CSSProperties}><div className="stage" ref={host}>{busy && !bare && <Loading>{busy}</Loading>}{fail && <p className="stage-fail" role="alert">{fail}</p>}</div>{!bare && <footer><h1>{entry.title}</h1>{entry.evidence.map(k => <EvidenceTag key={k} kind={k} />)}<a href={link} target="_blank" rel="noreferrer">Open in SCIENCE</a></footer>}</main>

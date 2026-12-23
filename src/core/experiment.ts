@@ -74,7 +74,7 @@ export const defaults = (e: Experiment): Params => Object.fromEntries(e.params.m
 export function sanitize(e: Experiment, raw: unknown): Params {
   const out = defaults(e); if (!raw || typeof raw !== 'object') return out
   for (const d of e.params) { const v = (raw as Params)[d.key]; if (v === undefined) continue
-    if (d.type === 'range') { const n = Number(v); if (Number.isFinite(n)) out[d.key] = Math.min(d.max ?? n, Math.max(d.min ?? n, n)) } else if (d.type === 'toggle') out[d.key] = !!v
+    if (d.type === 'range') { const n = Number(v); if (Number.isFinite(n)) { const q = Math.min(d.max ?? n, Math.max(d.min ?? n, n)); out[d.key] = Number.isInteger(d.step) ? Math.round(q) : q /* half a planet or half an overtone makes no sense */ } } else if (d.type === 'toggle') out[d.key] = !!v
     else if (d.type === 'select') { if (d.options!.some(o => o[0] === String(v))) out[d.key] = String(v) } else out[d.key] = String(v).slice(0, 4000) }
   return out
 }

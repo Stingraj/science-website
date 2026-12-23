@@ -23,3 +23,13 @@ export function shoot(a: number, wave: 'P' | 'S', depth = 0): Ray {
   }
   return { p, delta: th * deg, time: t, pts, end: 'surface', deepest }
 }
+/** How deep a ray went: 0 it ended at the liquid core, 1 mantle, 2 outer core, 3 inner core. */
+const branch = (q: Ray) => (q.end === 'core' ? 0 : q.deepest > CMB ? 1 : q.deepest > ICB ? 2 : 3)
+/** A fan of rays for reading arrival times. It is made finer wherever neighbours come out far apart, down to the last ray before the core. */
+export function arrivals(wave: 'P' | 'S', depth = 0): Ray[] {
+  const at = (a: number) => shoot(a, wave, depth), out: Ray[] = [], top = depth ? 178 : 89.9
+  const between = (a: number, p: Ray, b: number, q: Ray) => { if (b - a < 1e-6 || (branch(p) === branch(q) && Math.abs(p.delta - q.delta) < 0.8)) return; const m = (a + b) / 2, r = at(m); between(a, p, m, r); out.push(r); between(m, r, b, q) }
+  let a = 0, q = at(0); out.push(q); while (a < top) { const b = Math.min(top, a + (a < 30 ? 0.3 : a < 90 ? 0.7 : 4)), r = at(b); between(a, q, b, r); out.push(r); a = b; q = r } return out
+}
+/** Seconds until the first wave of the fan reaches a station at this angle. Infinity where none comes. */
+export function arrive(fan: Ray[], st: number) { let s = Infinity; for (let i = 1; i < fan.length; i++) { const x = fan[i - 1], y = fan[i], b = branch(x); if (!b || b !== branch(y)) continue; const w = y.delta - x.delta, f = w ? (st - x.delta) / w : st === x.delta ? 0 : -1; if (f >= -1e-9 && f <= 1 + 1e-9) s = Math.min(s, x.time + (y.time - x.time) * f) } return s }

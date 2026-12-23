@@ -115,9 +115,9 @@ A film is a laboratory with a camera script, a narrator and a list of claims. Na
 | `describe()` | Title, laboratory, sources, and every shot with its narration, length and camera |
 | `get()` | Shot on screen, whether it plays, the experiment's settings and readings |
 | `play()`, `pause()` | |
-| `shot(number)` | Jumps to a shot, counted from 1. The experiment is first run up to that moment |
+| `shot(number)` | Jumps to a shot, counted from 1. The experiment is first run up to that moment, and the answer comes when the shot is on the screen |
 
-Events: `ready`, `shot` with its `number`, and `end`. A film takes only these commands. To change the experiment itself, embed its laboratory.
+Events: `ready`, `shot` with its `number`, and `end`. `embed` returns the film once its first shot is on the screen, so commands sent after that are never lost. A film takes only these commands. To change the experiment itself, embed its laboratory.
 
 From a film's own page, "More" saves three files for other tools: captions as WebVTT; the shot list as JSON (`format: "science-shots"`), with the start and end of each shot, narration, settings and camera; and a video of the running film (MP4 or WebM, whichever the browser can record), made in real time.
 

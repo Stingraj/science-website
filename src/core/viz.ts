@@ -30,6 +30,8 @@ export function line(points: ArrayLike<number>, color: THREE.ColorRepresentation
   const m = new LineMaterial({ color: o.colors ? 0xffffff : color, linewidth: width, transparent: true, opacity: o.opacity ?? 1, vertexColors: !!o.colors, dashed: !!o.dashed, dashSize: 0.1, gapSize: 0.08, depthWrite: false, blending: o.additive ? THREE.AdditiveBlending : THREE.NormalBlending })
   const l = new Line2(g, m); if (o.dashed) l.computeLineDistances(); return l
 }
+/** Show a line whose number of points changes from frame to frame, always in a buffer of the same size. */
+export function feedLine(l: Line2, points: number[], most: number) { const n = Math.min(most, points.length / 3), a = new Float32Array(most * 3); for (let i = 0; i < most; i++) for (let k = 0; k < 3; k++) a[i * 3 + k] = points[Math.min(i, n - 1) * 3 + k]; l.geometry.setPositions(a); l.geometry.instanceCount = Math.max(0, n - 1) }
 export function setLine(l: Line2, points: ArrayLike<number>, colors?: ArrayLike<number>) { l.geometry.dispose(); const g = new LineGeometry(); g.setPositions(points as number[]); if (colors) g.setColors(colors as number[]); l.geometry = g; if ((l.material as LineMaterial).dashed) l.computeLineDistances() }
 export const ring = (r: number, color: THREE.ColorRepresentation, width = 1, opacity = 0.5, seg = 128) => { const p: number[] = []; for (let i = 0; i <= seg; i++) { const a = (i / seg) * 2 * Math.PI; p.push(r * Math.cos(a), 0, r * Math.sin(a)) } return line(p, color, width, { opacity }) }
 

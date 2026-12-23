@@ -31,7 +31,7 @@ export function between(a: Pose, b: Pose, x: number): Pose {
 /** Flies the camera through a laboratory. The laboratory keeps running and may still move its own framing; the director stays relative to it. */
 export class Director {
   private e: UniverseEngine; private spot: (n: string) => { at: THREE.Vector3; r?: number } | null
-  home: Pose; private from: Pose; private now: Pose; private cam: Cam = {}; private secs = 8; private t = 0; private aim: THREE.Vector3 | null = null; private seen = 0
+  home: Pose; private from: Pose; private now: Pose; private cam: Cam = {}; private secs = 8; private t = 0; private way = 0; private aim: THREE.Vector3 | null = null; private seen = 0
   private lt = new THREE.Vector3(); private lp = new THREE.Vector3(); private tags: { l: ReturnType<UniverseEngine['label']>; at: Cam['at'] }[] = []; rate = 1
   constructor(e: UniverseEngine, spot?: (n: string) => { at: THREE.Vector3; r?: number } | null) { this.e = e; this.spot = spot ?? (() => null); this.home = poseOf(e.camera.position, e.controls.target); this.from = this.now = { ...this.home, t: this.home.t.clone() }; this.seen = e.goal.n }
   get on() { return this.e.director !== null }
@@ -41,21 +41,21 @@ export class Director {
   private want(): Pose {
     const c = this.cam, w = this.where(c.at); let t = this.home.t, r = this.home.r
     if (w) { if (!this.aim) this.aim = w.at.clone(); t = this.aim; if (w.r) { const { l, r: ri, t: tp, b } = this.e.room, f = Math.tan((this.e.camera.fov * D) / 2); r = (w.r * 1.12) / Math.min(f * Math.max(0.3, (this.e.height - tp - b) / this.e.height), f * this.e.camera.aspect * Math.max(0.25, (this.e.width - l - ri) / this.e.width)) } }
-    const k = still() ? 0 : this.t * this.rate, u = still() ? 0 : Math.min(1, this.t / this.secs)
+    const k = still() ? 0 : this.way, u = still() ? 0 : Math.min(1, this.t / this.secs)
     return { t: t.clone(), r: r * (c.dist ?? 1) * (c.push ?? 1) ** ease(u * 0.9 + 0.05), az: (c.az ?? this.home.az) + (c.turn ?? 1.2) * k, el: Math.max(-88, Math.min(88, (c.el ?? this.home.el) + (c.rise ?? 0) * k)) }
   }
   /** Begin a shot. */
   shot(cam: Cam, secs: number, tags: [string, NonNullable<Cam['at']>][] = []) {
-    this.follow(); this.relearn(); this.from = { ...this.now, t: this.now.t.clone() }; this.cam = cam; this.secs = secs; this.t = 0; this.aim = null
+    this.follow(); this.relearn(); this.from = { ...this.now, t: this.now.t.clone() }; this.cam = cam; this.secs = secs; this.t = this.way = 0; this.aim = null
     this.tags.forEach(q => q.l.remove()); this.tags = tags.map(([text, at]) => { const w = this.where(at); return { at, l: this.e.label(text, w?.at ?? new THREE.Vector3(1e9, 0, 0), { cls: 'callout', priority: 20 }) } })
     if (cam.cut || still()) this.from = this.want()
   }
   /** Take the camera. It starts from wherever the visitor left it. */
-  take() { this.relearn(); this.now = poseOf(this.e.camera.position, this.e.controls.target); this.from = { ...this.now, t: this.now.t.clone() }; this.lt.copy(this.e.controls.target); this.lp.copy(this.e.camera.position); this.e.director = dt => this.step(dt); this.e.wake() }
+  take() { this.relearn(); this.now = poseOf(this.e.camera.position, this.e.controls.target); this.from = { ...this.now, t: this.now.t.clone() }; this.lt.copy(this.e.controls.target); this.lp.copy(this.e.camera.position); this.e.director = dt => this.step(dt); this.e.canvas.style.touchAction = 'pan-y'; this.e.wake() }
   /** Give the camera back. */
-  release() { this.e.director = null; this.e.controls.update() }
+  release() { this.e.director = null; this.e.canvas.style.touchAction = 'none'; this.e.controls.update() }
   /** Carry on with the present shot from where the camera is now. */
-  resume() { this.take(); this.t = 0 }
+  resume() { this.take(); this.t = this.way = 0 }
   /** When the laboratory has moved its own framing since the last frame, go along with it. */
   private follow() {
     const T = this.e.controls.target, P = this.e.camera.position, s = T.clone().sub(this.lt), eps = this.now.r * 1e-6
@@ -65,7 +65,7 @@ export class Director {
   paused = false
   step(dt: number) {
     const e = this.e, T = e.controls.target, P = e.camera.position; this.follow()
-    this.relearn(); if (!this.paused) this.t += dt
+    this.relearn(); if (!this.paused) { this.t += dt; this.way += dt * this.rate }
     const w = this.where(this.cam.at); if (w && this.aim) this.aim.lerp(w.at, 1 - Math.exp(-dt * 9)); for (const q of this.tags) { const f = this.where(q.at); if (f && q.l.at instanceof THREE.Vector3) q.l.at.copy(f.at) }
     const goal = this.want(), m = this.cam.cut || still() ? 0 : (this.cam.move ?? 3.2), x = m ? ease(this.t / m) : 1
     this.now = x >= 1 ? goal : between(this.from, goal, x); placeOf(this.now, P); T.copy(this.now.t); e.camera.lookAt(T); this.lt.copy(T); this.lp.copy(P)

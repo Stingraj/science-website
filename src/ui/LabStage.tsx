@@ -48,7 +48,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
         setBusy(null); setPlaying(x.autoplay !== false && x.plays !== false && !!lab.update); poll()
         if (route.query.get('guide')) setTab('guide'); timer = window.setInterval(() => { if ((s.playing || lab!.frame) && !document.hidden) poll() }, 220)
         ;(window as any).__lab = { engine: e, lab, state: s }
-      } catch (err) { console.error(err); if (!off) { setFail((err as Error).message || 'The laboratory could not start'); setBusy(null) } }
+      } catch (err) { console.error(err); if (!lab) { e?.dispose(); s.e = undefined } if (!off) { setFail((err as Error).message || 'The laboratory could not start'); setBusy(null) } }
     })()
     const lost = () => setFail('The graphics device was reset. Reload the page to continue; saved runs are not affected.'); host.current?.addEventListener('contextlost', lost)
     return () => { off = true; clearInterval(timer); s.lab = undefined; lab?.dispose?.(); if (lab) e?.dispose(); s.e = undefined; setInfo(null) }
