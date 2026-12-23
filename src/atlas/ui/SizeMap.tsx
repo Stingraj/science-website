@@ -3,7 +3,7 @@ import { LABS } from '@/catalog'
 import { ATLAS } from '@/atlas/names'
 import { FAME } from './fame'
 import { fmt } from '@/core/units'
-import { address, go } from '@/router'
+import { address, go, useMedia } from '@/router'
 import { Btn } from '@/ui/kit'
 
 export type Index = Record<string, [id: string, name: string, size?: number][]>
@@ -25,6 +25,7 @@ export function dots(index: Index): Dot[] {
 }
 
 export function SizeMap({ index, at }: { index: Index; at?: string | null }) {
+  const touch = useMedia('(hover: none)')
   const cv = useRef<HTMLCanvasElement>(null), view = useRef({ a: LO, b: HI }), goal = useRef<{ a: number; b: number } | null>(null), D = useRef<Dot[]>([]), [tip, setTip] = useState<{ d: Dot; x: number; y: number } | null>(null), [span, setSpan] = useState({ a: LO, b: HI }), pick = useRef<Dot | null>(null), raf = useRef(0), moved = useRef(false)
   const X = (x: number, w: number) => ((x - view.current.a) / (view.current.b - view.current.a)) * w
   const draw = useCallback(() => {
@@ -72,6 +73,6 @@ export function SizeMap({ index, at }: { index: Index; at?: string | null }) {
     <div className="map-box"><canvas ref={cv} tabIndex={0} role="application" aria-label="Map of sizes. Left and right move, plus and minus zoom, up and down step from object to object, Enter opens the page." aria-describedby="map-said" onKeyDown={key} onFocus={() => { if (!pick.current) return; ask() }} />
       {tip && <a className="map-tip" href={address(`/atlas/${ATLAS[tip.d.k].id}/${tip.d.id}`)} tabIndex={-1} style={{ left: tip.x, top: tip.y, '--c': ATLAS[tip.d.k].color } as React.CSSProperties}><b>{tip.d.name}</b><span>{ATLAS[tip.d.k].one}, {metres(tip.d.x, 3)}</span></a>}
       <div className="map-act"><Btn icon="plus" aria-label="Zoom in" onClick={() => zoom(0.4)} /><Btn icon="minus" aria-label="Zoom out" onClick={() => zoom(2.5)} /></div></div>
-    <p className="hint" id="map-said" role="status">{said || `From ${metres(span.a, 1)} to ${metres(span.b, 1)}. Drag to move, double-click or hold Ctrl and turn the wheel to zoom, click a dot to open its page. Each vertical line is a step in size.`}</p>
+    <p className="hint" id="map-said" role="status">{said || `From ${metres(span.a, 1)} to ${metres(span.b, 1)}. ${touch ? 'Drag sideways to move, spread two fingers to zoom, tap a dot for its name and again for its page.' : 'Drag to move, double-click or hold Ctrl and turn the wheel to zoom, click a dot to open its page.'} The short ticks at the bottom are the laboratories.`}</p>
   </div>
 }
