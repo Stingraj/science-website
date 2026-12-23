@@ -6,7 +6,7 @@ State on 23 December 2026. Three words are used strictly: **works** means a test
 
 | Suite | Result | Where |
 | --- | --- | --- |
-| Calculations | 308 of 308 pass | `tests/unit`, `npm test` |
+| Calculations | 339 of 339 pass | `tests/unit`, `npm test` |
 | Finished site in a browser | 331 of 331 pass, in one run | `tests/e2e`, `npm run test:e2e` |
 | Clean clone: install, build, unit tests | Pass | Done by hand |
 | Known vulnerabilities in what ships | None | `npm audit --omit=dev` |
@@ -42,6 +42,46 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 | Loading states | Works | Every laboratory test waits for them to finish |
 | Performance monitoring | Works | Frame rate, frame time and automatic quality in every 3D laboratory |
 | Licence documentation | Works | `npm run licenses -- --check` compares the register with the installed packages |
+
+## The atlas
+
+15,574 real objects of eleven kinds, each with a page, a flight, its place among its kind, its sources and an address of its own.
+
+| Kind | Objects | Where the numbers come from |
+| --- | --- | --- |
+| Asteroids and dwarf planets | 5,314 | NASA/JPL Small-Body Database |
+| Planets of other stars | 5,288 | Open Exoplanet Catalogue |
+| Atomic nuclei | 3,338 | NUBASE2020 |
+| Comets | 506 | NASA/JPL Small-Body Database |
+| Moons | 460 | NASA/JPL Solar System Dynamics |
+| Stars with a name | 427 | HYG 4.1; sizes are estimated |
+| Chemical elements | 118 | mendeleev, NUBASE2020 |
+| Constellations | 88 | d3-celestial, HYG 4.1 |
+| Spacecraft | 15 | JPL Horizons |
+| Molecules of life | 12 | Protein Data Bank |
+| Planets | 8 | NASA/JPL |
+
+**What is checked for all 15,574.** The text of every page is generated in a test and searched for gaps, broken sentences, wrong plurals and links that lead nowhere. Every film is built, and its shots, controls and readings must exist in the scene it uses. The rank of every object is recalculated. All 15,586 pages are written as files and read back.
+
+**What is checked for a sample.** 88 objects, eight of each kind with the extremes among them, are opened in a browser and every shot is played. At the end of every shot of 14 extreme objects a test looks whether the camera is inside a ball. The AI assistant that wrote the generator and the reviewers below read a sample of the finished pages. Nobody has read all of them.
+
+**What a page says about itself.** Unknown values are named as unknown. Distant planets are drawn as plain balls with a grid, because nobody has seen them. Values that were calculated or estimated are marked.
+
+### Review of the atlas
+
+Three AI reviewers who had not built it examined it before it was published. Two read the texts, searched all pages by script and reported 75 points. They worked from their own knowledge and calculations, without looking things up; before a correction was made, it was compared with a table or paper where one could be reached. One read the code and drove the finished site, and reported 14 faults. All points were worked through and the errors corrected. The worst were:
+
+- The nuclear table used first gave lower limits as if they were half-lives, called nuclei stable whose decay has been seen, such as xenon-136, and did not say how a nucleus decays. The atlas now uses the official table, NUBASE2020, which has 400 more nuclei.
+- Some planets had a radius that was a guess from their mass, presented as a measurement. They are marked as guesses now.
+- A few star temperatures had slipped into the wrong column of the source. They are no longer used.
+- Eris and Haumea had outdated sizes. Newer measurements are used and cited.
+- Three constellations were credited with a bright star of a neighbour without a word about it, and nine moons of Uranus were said to run against its turning, which their measured paths do not show.
+- In the picture of a planet in front of its star the planet was drawn too large. It now covers exactly the share that the graph shows, and a test measures it.
+- The camera ended inside the Earth beside the smallest planets.
+- Searching for “moon”, “iron” or “uranium” did not put the obvious object first.
+- Sorting and place in a long list were lost on the way back.
+
+The melting points of tin, sulfur and selenium in the element data belonged to other forms of these elements. They were corrected for the whole site, the periodic table included.
 
 ## How the science was checked
 

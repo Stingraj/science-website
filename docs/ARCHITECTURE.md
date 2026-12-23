@@ -69,7 +69,7 @@ One file in `src/atlas/kinds` describes a kind of object:
 - `scripts/atlas-pages.mjs` runs after the build and writes one HTML file per object with its text, so that it can be read without JavaScript and found by search engines. It stops the build if a link leads nowhere. Each file names the root of the site in a `<base>` element, so the site still works from any folder.
 - `src/router.ts` joins two kinds of address: real ones for the atlas, and the older ones after `#` for everything else. The development server has no files for the atlas and uses `#/atlas/…`.
 
-To add a kind, write its file, add it to `src/atlas/index.ts`, and run `UPDATE=1 npx vitest run tests/unit/atlas.test.ts` to refresh the lists for search and menus. Data come from `scripts/assets/build_atlas.mjs` (NASA/JPL and ENDF) and `build_atlas_local.mjs` (files already in the project).
+To add a kind, write its file, add it to `src/atlas/index.ts`, and run `UPDATE=1 npx vitest run tests/unit/atlas.test.ts` to refresh the lists for search and menus. Data come from `scripts/assets/build_atlas.mjs` (NASA/JPL), `build_nubase.mjs` (the nuclear table NUBASE2020) and `build_atlas_local.mjs` (files already in the project).
 
 ## Scientific integrity
 

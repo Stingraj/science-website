@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 Foundation | Done | |
 | 2 Visual exploration | Done: all five showcases, and [one hundred films](TOPICS.md) | |
-| 2b Atlas | Done: 15,174 real objects, each with a page and a flight | More kinds, see below |
+| 2b Atlas | Done: 15,574 real objects, each with a page and a flight | More kinds, see below |
 | 3 Scientific laboratories | Done for a first version: 68 laboratories | Listed gaps below |
 | 4 Computational science | Done in the browser | Heavier jobs need hosted computing |
 | 5 Research workspace | Done on one device | Accounts, online storage, working together |
