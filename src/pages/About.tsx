@@ -1,4 +1,6 @@
 import { TOTAL } from '@/atlas/names'
+import { CHAPTERS } from '@/theory'
+import { TOPICS } from '@/topics'
 import { whole } from '@/atlas/text'
 import { address } from '@/router'
 import { Fragment, useEffect, useState } from 'react'
@@ -20,7 +22,7 @@ function Labels() {
 }
 
 function Status() {
-  return <><h1>What works and what does not</h1><p className="lead">{LABS.length} laboratories and <a href="#/topics">100 films</a> run today, in your browser, without an account, together with an <a href={address('/atlas')}>atlas of {whole(TOTAL)} real things</a>. This page lists the gaps.</p>
+  return <><h1>What works and what does not</h1><p className="lead">{LABS.length} laboratories and <a href="#/topics">{TOPICS.length} films</a> run today, in your browser, without an account, together with an <a href={address('/atlas')}>atlas of {whole(TOTAL)} real things</a> and <a href={address('/theory')}>{CHAPTERS.length} chapters of theory</a>. This page lists the gaps.</p>
     {DEPARTMENTS.map(d => <section key={d.id} className="st-dept" style={{ '--accent': d.accent } as React.CSSProperties}><h2>{d.name}</h2><p>{LABS.filter(l => l.dept === d.id).map((l: LabEntry, i, a) => <Fragment key={l.id}><a href={`#/lab/${l.id}`}>{l.title}</a>{i < a.length - 1 ? ', ' : ''}</Fragment>)}</p></section>)}
     <h2>Not built</h2><dl className="gap-list">
       <div><dt>AI Research Studio</dt><dd>It needs a language model, an account to pay for it, and a server to hold the key. None of these exist yet, so there is no button for it. No text in SCIENCE is written by an AI on request.</dd></div>
@@ -59,7 +61,7 @@ function Connect() {
     <h2>Place a film in a page</h2><Code>{`const film = await embed('#here', { film: 'why-seasons', play: false })
 film.on('shot', e => console.log('now showing shot', e.number))
 await film.shot(3)
-await film.play()`}</Code><p>Each of the <a href="#/topics">hundred films</a> can be placed like this. The name is the last part of its address. A film knows describe(), get(), play(), pause() and shot(n). From a film’s own page you can save its captions, its shot list with camera positions, and a video.</p>
+await film.play()`}</Code><p>Each of the <a href="#/topics">films</a> can be placed like this. The name is the last part of its address. A film knows describe(), get(), play(), pause() and shot(n). From a film’s own page you can save its captions, its shot list with camera positions, and a video.</p>
     <h2>Calls to a laboratory</h2>
     <div className="cmp-scroll"><table className="cred"><thead><tr><th scope="col">Call</th><th scope="col">What it does</th></tr></thead><tbody>{([['describe()', 'Every setting with its range and unit, the starting points, and the method'], ['set({…}), preset(name)', 'Change settings or load a starting point'], ['play(), pause(), reset(), step(n), speed(x)', 'Control time'], ['get(), series()', 'Read the instruments and the graph data'], ['image({ width })', 'A PNG up to 7680 pixels wide'], ['model({ format })', 'The scene as GLB or STL'], ['animation({ frames, fps })', 'The moving scene as an animated GLB'], ['on(event, fn)', 'Listen for change, select and notice']] as const).map(([a, b]) => <tr key={a}><th scope="row"><code>{a}</code></th><td>{b}</td></tr>)}</tbody></table></div>
     <h2>Files for the other products</h2><p>None of the seven companion products had an address to connect to when this was built, so there are no buttons with their names. These files are what each kind of program opens.</p>

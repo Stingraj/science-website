@@ -3,18 +3,19 @@ import { describe, expect, it } from 'vitest'
 import { DEPARTMENTS, LABS } from '@/catalog'
 import { lasts, minutes, settings, type Topic } from '@/topics/types'
 import research from '@/topics/research'
-import physics from '@/topics/physics'
+import classic from '@/topics/physics'
+import foundations from '@/topics/foundations'
 import space from '@/topics/space'
 import computing from '@/topics/computing'
 
-const parts: Record<string, Topic[]> = { research, physics, space, computing }, all = Object.values(parts).flat(), FILE = 'src/topics/library.json'
+const physics: Topic[] = [...classic, ...foundations], parts: Record<string, Topic[]> = { research, physics, space, computing }, all = Object.values(parts).flat(), FILE = 'src/topics/library.json'
 const index = DEPARTMENTS.flatMap(d => parts[d.id].map(t => ({ id: t.id, lab: t.lab, dept: d.id, title: t.title, line: t.line, level: t.level, mins: +minutes(t).toFixed(1), shots: t.shots.length })))
 // `UPDATE=1 npx vitest run tests/unit/topics.test.ts` rewrites the library index after a topic changes.
 if (process.env.UPDATE) writeFileSync(FILE, '[\n' + index.map(q => JSON.stringify(q)).join(',\n') + '\n]\n')
 
 describe('the topics', () => {
   it('match the library index', () => { expect(JSON.parse(readFileSync(FILE, 'utf8'))).toEqual(index) })
-  it('number one hundred, each with its own name', () => { expect(all.length).toBe(100); expect(new Set(all.map(t => t.id)).size).toBe(100); expect(new Set(all.map(t => t.title)).size).toBe(100) })
+  it('number one hundred and forty-three, each with its own name', () => { expect(all.length).toBe(143); expect(new Set(all.map(t => t.id)).size).toBe(143); expect(new Set(all.map(t => t.title)).size).toBe(143) })
   it.each(all.map(t => [t.id, t] as const))('%s is complete', (_id, t) => {
     const l = LABS.find(q => q.id === t.lab); expect(l?.kind, 'filmed in a laboratory with a 3D view').toBe('stage'); expect(parts[l!.dept]).toContain(t)
     expect(t.shots.length).toBeGreaterThanOrEqual(4); expect(t.shots.length).toBeLessThanOrEqual(7); expect(t.line.length).toBeLessThan(150); expect(t.title.length).toBeLessThan(48)

@@ -4,9 +4,10 @@ import { EVIDENCE, defaults, sanitize, type Experiment, type Info, type LabInsta
 import { decodeState, save, seriesCSV, shareURL, slug, toAnimatedGLB, toFrames, toGLB, toSTL } from '@/core/export'
 import { fmt } from '@/core/units'
 import { filmsOf } from '@/topics'
+import { taughtBy } from '@/theory'
 import { getRun, saveRun, useWorkspace, type SavedSeries } from '@/workspace/store'
 import { DEPARTMENTS, type LabEntry } from '@/catalog'
-import { useMedia, useRoute } from '@/router'
+import { address, useMedia, useRoute } from '@/router'
 import { Btn, EvidenceTag, Icon, Loading, Menu, ParamPanel, ScaleRuler, Sub, Tabs } from './kit'
 import { Plot } from './Plot'
 import { MethodPanel } from './Method'
@@ -92,8 +93,8 @@ export function LabStage({ entry }: { entry: LabEntry }) {
     {!info && !reads.length && !charts.length && <p className="hint">Select something in the view to read about it.</p>}
   </div>
   const G = exp?.guide, gs = G?.[step]
-  const films = filmsOf(entry.id)
-  const guide = (gs || films.length > 0) && <div className="dock-body guide">{G && gs && <><p className="hint">Step {step + 1} of {G.length}</p><h3>{gs.title}</h3><p>{gs.text}</p>{gs.set && <Btn small onClick={() => { apply(gs.set!); if (gs.play !== undefined) setPlaying(gs.play) }}>Set this up</Btn>}{gs.check && <p className={`check ${gs.check.test(params, vals) ? 'done' : ''}`}><Icon name="check" size={16} />{gs.check.ask}{gs.check.test(params, vals) && <b>Done.</b>}</p>}<div className="actions"><Btn small tone="ghost" disabled={!step} onClick={() => setStep(step - 1)}>Previous</Btn><Btn small disabled={step === G.length - 1} onClick={() => setStep(step + 1)}>Next step</Btn></div></>}{films.length > 0 && <section className="guide-films"><h3>{films.length > 1 ? 'Films shot here' : 'A film shot here'}</h3><ul>{films.map(t => <li key={t.id}><a href={`#/topic/${t.id}`}>{t.title}</a><small>{t.line}</small></li>)}</ul></section>}</div>
+  const films = filmsOf(entry.id), theory = films.flatMap(t => taughtBy(t.id))
+  const guide = (gs || films.length > 0) && <div className="dock-body guide">{G && gs && <><p className="hint">Step {step + 1} of {G.length}</p><h3>{gs.title}</h3><p>{gs.text}</p>{gs.set && <Btn small onClick={() => { apply(gs.set!); if (gs.play !== undefined) setPlaying(gs.play) }}>Set this up</Btn>}{gs.check && <p className={`check ${gs.check.test(params, vals) ? 'done' : ''}`}><Icon name="check" size={16} />{gs.check.ask}{gs.check.test(params, vals) && <b>Done.</b>}</p>}<div className="actions"><Btn small tone="ghost" disabled={!step} onClick={() => setStep(step - 1)}>Previous</Btn><Btn small disabled={step === G.length - 1} onClick={() => setStep(step + 1)}>Next step</Btn></div></>}{films.length > 0 && <section className="guide-films"><h3>{films.length > 1 ? 'Films shot here' : 'A film shot here'}</h3><ul>{films.map(t => <li key={t.id}><a href={`#/topic/${t.id}`}>{t.title}</a><small>{t.line}</small></li>)}</ul></section>}{theory.length > 0 && <section className="guide-films"><h3>The theory behind it</h3><ul>{theory.map(c => <li key={c.id}><a href={address(`/theory/${c.id}`)}>{c.title}</a><small>{c.line}</small></li>)}</ul></section>}</div>
   const cur: Tab = wide && tab === 'controls' ? 'readings' : tab, tabs: [Tab, string][] = [...(wide ? [] : [['controls', 'Controls']] as [Tab, string][]), ['readings', 'Readings'], ['method', 'Method'], ...(G || films.length ? [['guide', 'Guide']] as [Tab, string][] : [])]
   useEffect(() => { if (!wide) setTab(route.query.get('guide') ? 'guide' : 'controls') }, [wide])
   const speeds = exp?.speeds ?? [0.25, 0.5, 1, 2, 4]

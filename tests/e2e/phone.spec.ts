@@ -19,3 +19,7 @@ test('a finger that moves up the picture scrolls the page, one that moves sidewa
   const now = () => page.evaluate(() => ({ y: Math.round(scrollY), run: (window as any).__lab.state.run as boolean, mine: (window as any).__lab.engine.director === null })); const a = await now(); await swipe(0, -160); const up = await now(); expect(up.y - a.y).toBeGreaterThan(60); expect(up).toMatchObject({ run: true, mine: false })
   await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(200); await swipe(120, 4); expect(await now()).toMatchObject({ run: false, mine: true }); await expect(page.getByText('You have the camera.')).toBeVisible()
 })
+for (const u of ['theory.html', 'theory/bell.html', 'theory/standard-model.html']) test(`theory fits a phone: ${u}`, async ({ page }) => {
+  test.slow(); await page.addInitScript(() => localStorage.setItem('science.depth', '3')); await page.goto(`/${u}?quality=low`); await expect(page.locator('main:not([data-paper]) h1')).toBeVisible(); if (u.includes('/')) { await page.waitForFunction(() => (window as any).__film, null, { timeout: 60_000 }); await expect(page.locator('.film-play')).toBeInViewport() } else await expect(page.locator('.th-map')).toHaveCount(0)
+  expect(await wide(page)).toBeLessThanOrEqual(0); const small = await page.locator('main button:visible, main select:visible, main input:visible').evaluateAll(L => L.map(b => b.getBoundingClientRect()).filter(b => b.height < 24 || b.width < 18).length); expect(small, 'targets are large enough to tap').toBe(0)
+})

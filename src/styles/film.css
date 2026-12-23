@@ -25,3 +25,4 @@
 @media (max-width:719px){.embed-film .film{overflow:hidden} .embed-film .film>.stage{height:auto;flex:1 1 0;min-height:0} .embed-film .film-say,.embed-film .film-yours{flex:none;min-height:0;padding-top:10px} .embed-film .film-yours{max-height:60%;overflow:auto} .embed-film .film-side{display:none}}
 @media (prefers-reduced-motion:reduce){.film-say{animation:none}}
 .embed-film{--gut:clamp(14px,3vw,36px)} .embed-film .film{flex:1;height:auto;min-height:0;border:0} .guide-films{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)} .guide-films ul{display:grid;gap:12px;margin-top:10px} .guide-films small{display:block;margin-top:2px;color:var(--haze);font-size:.88rem;line-height:1.4} .guide-films:first-child{margin-top:0;padding-top:0;border:0}
+.t-theory{margin-top:14px;max-width:84ch;color:var(--haze)}

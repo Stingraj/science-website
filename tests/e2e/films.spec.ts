@@ -16,7 +16,7 @@ for (const t of topics) test(`film: ${t.title}`, async ({ page }) => {
 })
 
 test('the library can be searched and narrowed', async ({ page }) => {
-  await page.goto('/#/topics'); await expect(page.locator('main h1')).toContainText('100'); const cards = page.locator('.t-card'); await expect(cards).toHaveCount(100)
+  await page.goto('/#/topics'); await expect(page.locator('main h1')).toContainText(String(topics.length)); const cards = page.locator('.t-card'); await expect(cards).toHaveCount(topics.length)
   await page.getByRole('searchbox', { name: 'Search the topics' }).fill('rainbow'); await expect(cards).toHaveCount(topics.filter(t => t.lab === 'rainbow').length); await page.getByRole('searchbox').fill('zzzz'); await expect(cards).toHaveCount(0); await page.getByRole('button', { name: 'show all topics' }).click(); await expect(cards).toHaveCount(100)
   await page.getByRole('button', { name: 'Space & Astronomy' }).click(); await expect(cards).toHaveCount(28); await page.getByRole('button', { name: 'Start here' }).click(); expect(await cards.count()).toBeLessThan(28); await cards.first().click(); await expect(page).toHaveURL(/#\/topic\//); await opened(page)
 })

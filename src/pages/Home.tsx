@@ -6,6 +6,7 @@ import { topic, TOPICS } from '@/topics'
 import { useWorkspace } from '@/workspace/store'
 import { Page } from '@/ui/Site'
 import { TOTAL } from '@/atlas/names'
+import { CHAPTERS } from '@/theory'
 import { whole } from '@/atlas/text'
 import { address } from '@/router'
 import { useLearned } from '@/ui/Trail'
@@ -27,7 +28,7 @@ const WALL: [string, string, string, string][] = [
   ['magnet', 'inner-belt-protons', 'Protons trapped by Earth', ''], ['turing', '', 'Spots from two chemicals', ''], ['ml', 'untangle-two-spirals', 'What a neural network thinks', 'wide'], ['pendulum', 'a-ribbon-tears-itself-apart', 'Order tearing into chaos', ''],
 ]
 /** One film from each corner of the library, with something for every taste. */
-const FILMS = ['black-hole-looks', 'nerve-fires', 'rainbow-at-42', 'butterfly', 'falling-to-the-sun', 'heart-loses-rhythm', 'wingnut-flips', 'near-light-speed']
+const FILMS = ['black-hole-looks', 'nerve-fires', 'rainbow-at-42', 'butterfly', 'falling-to-the-sun', 'heart-loses-rhythm', 'wingnut-flips', 'dot-by-dot']
 
 function Now() {
   const [s, setS] = useState<{ T: typeof import('@/science/tonight'); at: Date } | null>(null); useEffect(() => { let live = true; void import('@/science/tonight').then(T => live && setS({ T, at: new Date() })); const t = setInterval(() => setS(q => q && { ...q, at: new Date() }), 60000); return () => { live = false; clearInterval(t) } }, [])
@@ -52,7 +53,8 @@ export default function Home() {
   return <Page over className="home">
     <Hero />
     <section className="gates" aria-label="Departments">{DEPARTMENTS.map(d => <a key={d.id} href={`#/dept/${d.id}`} style={{ '--accent': d.accent } as React.CSSProperties}><Shot id={GATE[d.id]} eager /><div><h2>{d.name}</h2><p>{d.line}</p><small>{LABS.filter(l => l.dept === d.id).length} laboratories</small></div></a>)}</section>
-    <section className="band home-films"><header><h2>One hundred things worth seeing</h2><p>Short films shot live inside the laboratories. The camera moves, a voice explains if you like, and the numbers are read from the running experiment. Stop at any moment and take the controls. <a href="#/topics">All {TOPICS.length} topics</a></p></header><ul className="sheet">{FILMS.map(topic).map(t => t && <li key={t.id}><TopicCard t={t} done={done.has(`topic.${t.id}`)} /></li>)}</ul></section>
+    <section className="band home-films"><header><h2>{TOPICS.length} things worth seeing</h2><p>Short films shot live inside the laboratories. The camera moves, a voice explains if you like, and the numbers are read from the running experiment. Stop at any moment and take the controls. <a href="#/topics">All {TOPICS.length} topics</a></p></header><ul className="sheet">{FILMS.map(topic).map(t => t && <li key={t.id}><TopicCard t={t} done={done.has(`topic.${t.id}`)} /></li>)}</ul></section>
+    <section className="band home-atlas home-theory"><header><h2>Physics, understood from the ground up</h2><p>{CHAPTERS.length} short chapters lead from a sliding book to quantum theory, curved spacetime and the questions nobody can answer yet. Each builds only on earlier ones, with a film, an example in numbers and the mathematics for those who want it.</p></header><a href={address('/theory')} className="frame"><img src="./shots/theory.webp" alt="Map of the chapters: threads lead from simple motion through waves and light to Bell’s proof about entangled particles" width="2400" height="1128" loading="lazy" /></a><p className="links"><a href={address(`/theory/${CHAPTERS[0].id}`)}>Start at the beginning</a><a href={address('/theory/coins')}>Go straight to quantum theory</a><a href={address('/theory/open')}>What we do not know</a></p></section>
     <section className="band home-atlas"><header><h2>{whole(TOTAL)} real things, from nuclei to giant stars</h2><p>Planets of other suns, comets, moons, elements. Each has a page, a flight around it and its measured values, and what nobody knows is left open. Every dot is one of them, placed by size.</p></header><a href={address('/atlas')} className="frame"><img src="./shots/atlas.webp" alt="Map of sizes: clouds of dots for atomic nuclei, elements, asteroids, planets and stars" width="2400" height="900" loading="lazy" /></a><p className="links"><a href={address('/atlas')}>Open the atlas</a><a href={address('/atlas/exoplanet')}>Planets of other stars</a><a href={address('/atlas/comet/1p-halley')}>Halley’s comet</a><a href={address('/atlas/star/betelgeuse')}>Betelgeuse</a><a href={address('/atlas/element/gold')}>Gold</a></p></section>
     <section className="band try"><header><h2>Give a planet a push</h2><p>Drag the white handle, or use the sliders. The dotted line is the forecast, and the planet is being computed as you watch.</p></header><OrbitToy />
       <ul className="tries-list">{TRY.map(([id, pre, t, s]) => <li key={id}><a href={`#/lab/${id}?preset=${pre}`}><Shot id={id} /><span><b>{t}</b><small>{s}</small></span></a></li>)}</ul></section>

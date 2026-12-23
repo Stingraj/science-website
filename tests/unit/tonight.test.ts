@@ -15,7 +15,7 @@ describe('the sky at one moment', () => {
 describe('journeys and challenges', () => {
   const src = fs.readFileSync('src/catalog.ts', 'utf8'), ids = new Set([...src.matchAll(/^  L\('\w+', '[^']+', '(\w+)'/gm)].map(m => m[1])), slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
   const presets = (id: string) => { const f = ['ts', 'tsx'].map(e => `src/labs/${id}.${e}`).find(fs.existsSync)!; return new Set([...fs.readFileSync(f, 'utf8').matchAll(/name: '((?:[^'\\]|\\.)*)'/g)].map(m => slug(m[1]))) }
-  it('knows every laboratory', () => { expect(ids.size).toBe(68) })
+  it('knows every laboratory', () => { expect(ids.size).toBe(84) })
   it.each([...JOURNEYS.flatMap(j => j.steps.map(s => [j.id, s.lab, s.preset] as const)), ...CHALLENGES.map(c => [c.id, c.lab, c.preset] as const)])('%s points at a real starting point in %s (%s)', (_i, lab, preset) => { expect(ids.has(lab)).toBe(true); if (preset) expect(presets(lab).has(preset)).toBe(true) })
 })
 describe('times in words', () => { it('uses the singular for one and leaves short units alone', () => { expect(duration(86400)).toBe('1 day'); expect(duration(3.15576e7)).toBe('1 year'); expect(duration(172800)).toBe('2 days'); expect(duration(1)).toBe('1 s'); expect(duration(1e-3)).toBe('1 ms'); expect(duration(3.15576e13)).toBe('1 million years') }) })

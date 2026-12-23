@@ -5,13 +5,14 @@ import { plain, search, type Hit } from '@/atlas/ui/find'
 import { whole } from '@/atlas/text'
 import { go } from '@/router'
 import { TOPICS } from '@/topics'
+import { CHAPTERS } from '@/theory'
 import { useWorkspace } from '@/workspace/store'
 import { Icon } from './kit'
 
 let show: (() => void) | null = null
 export const openPalette = () => show?.()
-const PAGES = [['Home', '/'], ['Atlas: every object on one map', '/atlas'], ['Topics: one hundred films', '/topics'], ['Learn: guided explorations', '/learn'], ['Workspace', '/workspace'], ['Compare runs', '/compare'], ['About the evidence labels', '/about'], ['Credits and licences', '/about/credits']]
-/** Search over laboratories, films, objects of the atlas, projects and pages. Opens with Ctrl or Command K, or the slash key. */
+const PAGES = [['Home', '/'], ['Atlas: every object on one map', '/atlas'], ['Theory: physics from the ground up', '/theory'], [`Topics: ${TOPICS.length} films`, '/topics'], ['Learn: guided explorations', '/learn'], ['Workspace', '/workspace'], ['Compare runs', '/compare'], ['About the evidence labels', '/about'], ['Credits and licences', '/about/credits']]
+/** Search over laboratories, films, chapters, objects of the atlas, projects and pages. Opens with Ctrl or Command K, or the slash key. */
 export function Palette() {
   const [open, setOpen] = useState(false), [q, setQ] = useState(''), [i, setI] = useState(0), d = useRef<HTMLDialogElement>(null), list = useRef<HTMLUListElement>(null), projects = useWorkspace(s => s.projects)
   show = () => { setQ(''); setI(0); setOpen(true) }
@@ -19,7 +20,7 @@ export function Palette() {
   useEffect(() => { if (open) d.current?.showModal(); else d.current?.close() }, [open])
   const [things, setThings] = useState<{ q: string; L: Hit[] }>({ q: '', L: [] }); useEffect(() => { if (!open || plain(q).length < 2) return; let live = true; void search(q, 24).then(r => live && setThings({ q, L: r.hits })).catch(() => {}); return () => { live = false } }, [q, open])
   const hits = useMemo(() => {
-    const w = q.toLowerCase().split(/\s+/).filter(Boolean), items = [...LABS.map(l => ({ t: l.title, s: DEPARTMENTS.find(x => x.id === l.dept)!.name, to: `/lab/${l.id}`, k: `${l.title} ${l.group} ${l.tags} ${l.blurb}`.toLowerCase(), c: DEPARTMENTS.find(x => x.id === l.dept)!.accent })), ...TOPICS.map(t => ({ t: t.title, s: 'Film', to: `/topic/${t.id}`, k: `${t.title} ${t.line}`.toLowerCase(), c: DEPARTMENTS.find(x => x.id === t.dept)!.accent })), ...DEPARTMENTS.map(x => ({ t: x.name, s: 'Department', to: `/dept/${x.id}`, k: x.name.toLowerCase(), c: x.accent })), ...PAGES.map(([t, to]) => ({ t, s: 'Page', to, k: t.toLowerCase(), c: '' })), ...projects.map(p => ({ t: p.name, s: 'Your project', to: `/workspace/${p.id}`, k: p.name.toLowerCase(), c: '' }))]
+    const w = q.toLowerCase().split(/\s+/).filter(Boolean), items = [...LABS.map(l => ({ t: l.title, s: DEPARTMENTS.find(x => x.id === l.dept)!.name, to: `/lab/${l.id}`, k: `${l.title} ${l.group} ${l.tags} ${l.blurb}`.toLowerCase(), c: DEPARTMENTS.find(x => x.id === l.dept)!.accent })), ...TOPICS.map(t => ({ t: t.title, s: 'Film', to: `/topic/${t.id}`, k: `${t.title} ${t.line}`.toLowerCase(), c: DEPARTMENTS.find(x => x.id === t.dept)!.accent })), ...CHAPTERS.map(c => ({ t: c.title, s: 'Theory', to: `/theory/${c.id}`, k: `${c.title} ${c.line} ${c.words.map(q => q[0]).join(' ')}`.toLowerCase(), c: '#5b95ff' })), ...DEPARTMENTS.map(x => ({ t: x.name, s: 'Department', to: `/dept/${x.id}`, k: x.name.toLowerCase(), c: x.accent })), ...PAGES.map(([t, to]) => ({ t, s: 'Page', to, k: t.toLowerCase(), c: '' })), ...projects.map(p => ({ t: p.name, s: 'Your project', to: `/workspace/${p.id}`, k: p.name.toLowerCase(), c: '' }))]
     const own = items.map(x => ({ x, n: w.every(v => x.k.includes(v)) ? w.reduce((n, v) => n + (x.t.toLowerCase().startsWith(v) ? 4 : x.t.toLowerCase().includes(v) ? 2 : 1), 1) : 0 })).filter(h => h.n).sort((a, b) => b.n - a.n).map(h => h.x), me = plain(q), real = me.length < 2 || things.q !== q ? [] : things.L.map(h => ({ t: h.name, s: h.one, to: `/atlas/${h.kind}/${h.id}`, k: '', c: h.color, same: plain(h.name) === me }))
     return [...real.filter(h => h.same), ...own.slice(0, real.length ? 16 : 40), ...real.filter(h => !h.same)]
   }, [q, projects, things])
