@@ -1,0 +1,9 @@
+node_modules
+dist
+public/pyodide
+public/rdkit
+public/openchemlib
+test-results
+playwright-report
+.vercel
+*.log
