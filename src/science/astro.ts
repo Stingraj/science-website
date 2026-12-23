@@ -30,10 +30,12 @@ export function blackbody(T: number): [number, number, number] {
   const X = x / y, Z = (1 - x - y) / y, c = [3.2406 * X - 1.5372 - 0.4986 * Z, -0.9689 * X + 1.8758 + 0.0415 * Z, 0.0557 * X - 0.204 + 1.057 * Z].map(v => Math.max(0, v)), m = Math.max(...c)
   return c.map(v => v / m) as [number, number, number]
 }
+/** Time a star spends burning hydrogen, in Gyr: the fit of Hurley, Pols and Tout 2000 (MNRAS 315, 543, eq. 4 and 5) to detailed models, for a metal content of 0.014. The simple rule 10·m/L gives heavy stars half the time they have. */
+export const hydrogenLife = (m: number) => (0.95e-3 * (1304.548 + 2490.544 * m ** 4 + 161.2761 * m ** 5.5 + m ** 7)) / (0.03503768 * m * m + 0.3426349 * m ** 7)
 /** Main-sequence scalings: piecewise mass–luminosity (Salaris & Cassisi; Duric), radius and lifetime. Solar units, Gyr, K. */
 export function mainSequence(m: number) {
   const L = m < 0.43 ? 0.23 * m ** 2.3 : m < 2 ? m ** 4 : m < 55 ? 1.4 * m ** 3.5 : 32000 * m
-  const R = m < 1 ? m ** 0.8 : m ** 0.57, T = 5772 * (L / R ** 2) ** 0.25, life = (10 * m) / L
+  const R = m < 1 ? m ** 0.8 : m ** 0.57, T = 5772 * (L / R ** 2) ** 0.25, life = hydrogenLife(m)
   const cls = T > 30000 ? 'O' : T > 10000 ? 'B' : T > 7500 ? 'A' : T > 6000 ? 'F' : T > 5200 ? 'G' : T > 3700 ? 'K' : 'M'
   const end = m < 0.08 ? 'Brown dwarf: hydrogen fusion never stabilises' : m < 0.5 ? 'Helium white dwarf (longer than the age of the Universe)' : m < 8 ? 'Planetary nebula and carbon–oxygen white dwarf' : m < 20 ? 'Core-collapse supernova and neutron star' : 'Core collapse to a black hole, sometimes without a bright supernova'
   return { L, R, T, life, cls, end }

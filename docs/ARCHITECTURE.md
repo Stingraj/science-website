@@ -46,7 +46,7 @@ A film is a laboratory plus a script. A script is data, not code that draws:
 ```
 
 - `{day}` in the narration is the laboratory's own reading at that moment. A script cannot print a number the laboratory does not have.
-- `holds` is what the sentence claims, as a test. `tests/e2e/films.spec.ts` plays every shot and checks it.
+- `holds` is what the sentence claims, as a test, where the laboratory can measure it: 218 of 507 shots have one. `tests/e2e/films.spec.ts` plays every shot, checks `holds`, and checks that the readings, places and graphs the shot asks for exist.
 - The camera is described relative to the laboratory's framing or to a named thing in it, so the same script works on any screen. `src/core/director.ts` turns it into motion.
 - `scripts/film-check.mjs` does the same without the test runner, makes contact sheets, and with `--stills` takes the library pictures.
 

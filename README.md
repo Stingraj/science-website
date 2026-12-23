@@ -15,7 +15,7 @@ SCIENCE is a scientific observatory that runs in a web browser: 68 laboratories 
 
 A film is not a recording. The laboratory runs live while a camera is flown through it and a narrator says what to look at. The numbers in the narration are read from the running experiment. You can stop anywhere, turn the scene, open the laboratory at that moment, or read the whole film as text. Each one ends by handing you the controls and asking a question. [docs/TOPICS.md](docs/TOPICS.md) lists all hundred.
 
-What the narrator claims is tested: every shot of every film is played, and the claim is checked against the instruments.
+Every shot of every film is played by a test. In 218 of the 507 shots the test also checks what the narrator claims against the instruments. The other 289 state facts that no instrument in the scene can show; those were read against sources in a separate review.
 
 ## Evidence
 

@@ -10,3 +10,6 @@ test('a phone can change settings and turn the view by touch', async ({ page }) 
   await page.getByRole('button', { name: 'Open menu' }).count(); await page.getByRole('tab', { name: 'Readings' }).tap(); await expect(page.locator('.reads').first()).toBeVisible()
 })
 test('the menu opens on a phone', async ({ page }) => { await page.goto('/#/learn'); await page.getByRole('button', { name: 'Open menu' }).tap(); await page.getByRole('link', { name: 'Space & Astronomy' }).first().tap(); await expect(page).toHaveURL(/dept\/space/) })
+test('the controls of a film stay on the screen, however many readings a shot has', async ({ page }) => {
+  test.slow(); for (const h of ['atoms-glow?play=0', 'how-a-star-explodes?play=0', 'rainbow-at-42?play=0&shot=4', 'ocean-under-ice?play=0&shot=5']) { await page.goto('about:blank'); await page.goto(`/#/topic/${h}`); await page.waitForFunction(() => (window as any).__film && (window as any).__lab?.state.busy === false, null, { timeout: 60_000 }); await expect(page.locator('.film-side')).toBeVisible(); for (const n of ['Play', 'Next shot', 'Finish']) { const b = page.locator('.film-bar').getByRole('button', { name: n, exact: true }); if (await b.count()) await expect(b, `${n} in ${h}`).toBeInViewport({ ratio: 1 }) } }
+})

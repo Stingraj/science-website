@@ -19,13 +19,13 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 - **No real graphics card.** Tests draw in software. Looks were judged from screenshots; smoothness on real devices is unmeasured.
 - **Phones are emulated**, not real.
 - **Accessibility was checked by machine** (axe-core, WCAG 2.2 A and AA rules, 31 pages) and with the keyboard. Nobody has used it with a screen reader.
-- **No specialist has reviewed the science.** It was checked against published numbers and other software, as listed below. The films' texts were written with the help of an AI assistant. All 137 papers they and the laboratories cite were looked up in the Crossref register, and author, year and title or journal match. Twelve of the hundred web links were opened. The papers themselves were not reread against each sentence.
+- **No specialist has reviewed the science.** It was checked against published numbers and other software, as listed below. The films' texts were written with the help of an AI assistant. All 138 papers they and the laboratories cite were looked up in the Crossref register, and author, year and title or journal match. Twelve of the hundred web links were opened. The papers themselves were not reread against each sentence. AI reviewers read all hundred films a second time, see [the review](#review-of-the-films).
 
 ## Acceptance criteria
 
 | Criterion | State | Evidence |
 | --- | --- | --- |
-| One hundred films | Works | `films`: every shot of every film is played and what the narrator claims is read from the instruments. Playing, stopping, jumping, taking the camera, captions, shot list, embedding, reduced motion |
+| One hundred films | Works | `films`: every one of the 507 shots is played. In 218 of them the narrator's claim is checked against the instruments; in the other 289 the test only confirms that the shot runs and that its readings, places and graph exist. Playing, stopping, jumping, taking the camera, captions, shot list, embedding, reduced motion |
 | Sixty-eight laboratories | Works | `labs`: each one opens, draws, and records a run |
 | Four department entrances | Works | `features`: every link leads somewhere. `access`, `phone` |
 | Unified workspace | Works | `workspace`: record, describe, reproduce, compare, report, export, delete, import |
@@ -75,6 +75,22 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 | Sequences | Biopython; protein P01308 | Same scores; insulin found |
 | Neural network | Finite differences | Gradients agree |
 | Notebook | Four example books run from top to bottom | No errors |
+
+## Review of the films
+
+After the films were finished, three AI reviewers who had not written them read every sentence, recalculated numbers with the laboratories' own code and looked up claims. They reported about 150 points: 51 as wrong, the rest as misleading or imprecise. Each correction was checked against the code, the data or a source where that was possible. Nearly all were adopted. The worst were:
+
+- The film on other worlds opened with an empty picture, because no planet known in 1994 has a measured size. It now starts with their masses.
+- The life of heavy stars was half as long as detailed models say. The laboratory now uses the fit by Hurley, Pols and Tout (2000): 8.6 million years for 20 Suns instead of 4.0.
+- The spinning top fell over in the scene that said it circles faster. The bridge film showed a falling number while the voice said it tripled.
+- The camera looked at a potassium channel from the side while the voice said it looks down the hole.
+- The artery to the lungs was red and the vein from them blue, the wrong way round.
+- A dot in the cosmic web was called several hundred galaxies. It is about one Milky Way.
+- Two exercises could not be solved with the controls given.
+
+Mistakes were also planted on purpose in the calculations, 34 in all, to see whether the unit tests notice. Four of the first 24 went unnoticed; the tests that were missing were added, and now all are caught. All 39 half-lives agree with the ICRP 107 tables within 1.6%.
+
+This was a review by software, not by scientists. It lowers the number of errors; it does not show that none are left.
 
 ## Test address
 

@@ -17,7 +17,7 @@ Every topic has the same parts:
 ## Rules that keep it honest
 
 - Numbers in the narration are of two kinds. Those that belong to the experiment are read from the running laboratory while the sentence is on screen, and are marked. Those that come from the world have a source in the list below the film.
-- A sentence that claims something happens ("the wing stalls") carries a test. The browser tests play every shot of every topic and check it.
+- A sentence that claims something the instruments can show ("the wing stalls") should carry a test. 218 of the 507 shots have one. The browser tests play every shot of every topic and check it. Everything else needs a source and a reader.
 - The evidence labels of the laboratory stay in view. A drawing is never called a measurement.
 - Films obey "reduce motion": no flight, only cuts, and nothing starts by itself.
 - Every film can be read instead of watched. The whole narration is on the page as text, and jumps to its shot.

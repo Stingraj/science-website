@@ -25,6 +25,7 @@ export default {
     const setup = () => {
       const d = SPACING[p.res], L = p.len, fill = (x: number, y: number) => p.scene === 'dam' ? x < 0.42 && y < 0.62 : p.scene === 'two' ? (x < 0.32 || x > L - 0.32) && y < 0.56 : p.scene === 'drop' ? y < 0.16 || (Math.abs(x - L / 2) < 0.18 && y > 0.45 && y < 0.8) : y < 0.3
       F = new SPH(d, [L, H, W], fill, 9000); F.g = p.g; F.viscosity = p.mu; F.tilt = (p.tilt * Math.PI) / 180; acc = 0; tr.clear()
+      const top = p.scene === 'dam' ? 0.62 : p.scene === 'two' ? 0.56 : p.scene === 'slosh' ? 0.3 : 0; for (let i = 0; i < F.n; i++) F.p[i] = 1000 * p.g * Math.max(0, top - F.x[i * 3 + 1]) // standing water, until the first step works the pressure out
       g.clear(); if (M) { M.dispose(); M.geometry.dispose() } M = spheres(F.n, 2, { roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.12 }); g.add(M)
       tank = new THREE.Group(); const b = new THREE.BoxGeometry(L * S, H * S, W * S); tank.add(new THREE.LineSegments(new THREE.EdgesGeometry(b), new THREE.LineBasicMaterial({ color: 0x9fc0ff, transparent: true, opacity: 0.55 })), new THREE.Mesh(b, new THREE.MeshPhysicalMaterial({ color: 0x86b8ff, transparent: true, opacity: 0.05, roughness: 0.05, side: THREE.BackSide, depthWrite: false }))); const floor = new THREE.Mesh(new THREE.BoxGeometry(L * S + 0.1, 0.05, W * S + 0.1), new THREE.MeshStandardMaterial({ color: 0x1a2748, roughness: 0.5, metalness: 0.4 })); floor.position.y = -(H * S) / 2 - 0.03; tank.add(floor); g.add(tank); draw()
     }

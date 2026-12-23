@@ -7,7 +7,7 @@ const W = 8
 export default {
   params: [
     { key: 'fibre', label: 'Fibre', type: 'select', value: 'bare', group: 'Nerve fibre', options: [['bare', 'Bare, like the squid’s giant axon'], ['wrapped', 'Wrapped in myelin, like yours']] },
-    { key: 'd', label: 'Diameter of a bare fibre', symbol: 'd', type: 'range', value: 476, min: 10, max: 1000, log: true, unit: 'µm', group: 'Nerve fibre', when: p => p.fibre === 'bare' },
+    { key: 'd', label: 'Diameter of a bare fibre', symbol: 'd', type: 'range', value: 476, min: 10, max: 2000, log: true, unit: 'µm', group: 'Nerve fibre', when: p => p.fibre === 'bare' },
     { key: 'dw', label: 'Diameter of a wrapped fibre', symbol: 'd', type: 'range', value: 10, min: 2, max: 20, step: 0.5, unit: 'µm', group: 'Nerve fibre', when: p => p.fibre === 'wrapped' },
     { key: 'T', label: 'Temperature', symbol: 'T', type: 'range', value: 18.5, min: 5, max: 26, step: 0.5, unit: '°C', group: 'Nerve fibre' },
     { key: 'na', label: 'Working sodium channels', type: 'range', value: 100, min: 0, max: 100, step: 1, unit: '%', group: 'Channels', help: 'Local anaesthetics and the pufferfish poison tetrodotoxin block these.' },

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { Axon } from '@/science/nerve'
-import { Sheet } from '@/science/excitable'
+import { MS, Sheet } from '@/science/excitable'
 import { CRYSTALS, density, neighbours, powder } from '@/science/crystal'
 import { Rigid, turn } from '@/science/rigid'
 import { bow, deviation, strength, water } from '@/science/drop'
@@ -24,6 +24,9 @@ describe('a nerve', () => {
 describe('heart muscle', () => {
   it('carries a beat across and falls quiet again', () => { const s = new Sheet(120, 40); s.spark(x => x < 4); let far = 0; for (let i = 0; i < 1000; i++) { s.step(); far = Math.max(far, s.u[20 * 120 + 100]) } expect(far).toBeGreaterThan(0.85); for (let i = 0; i < 6000; i++) s.step(); expect(s.excited()).toBe(0) })
   it('keeps a spiral turning by itself after a badly timed second beat', () => { const s = new Sheet(160, 160); s.spark(x => x < 4); let i = 0; for (; i < 4000; i++) { s.step(); if (s.t > 40 && s.u[80 * 160 + 80] < 0.1 && s.u[80 * 160 + 130] < 0.95 && s.t > 60) break } s.spark((x, y) => x < 80 && y < 80); for (let k = 0; k < 6000; k++) s.step(); expect(s.tips().length).toBeGreaterThan(0); expect(s.excited()).toBeGreaterThan(0.05) })
+})
+describe('one beat', () => {
+  it('keeps a piece of heart muscle active for about 330 ms, the length its time scale was fitted to', () => { const s = new Sheet(60, 3); s.spark(x => x < 4); let on = 0, off = 0; for (let i = 0; i < 6000 && !off; i++) { s.step(); const u = s.u[60 + 30]; if (!on && u > 0.1) on = s.t; else if (on && s.t > on + 5 && u < 0.1) off = s.t } expect((off - on) * MS).toBeGreaterThan(315); expect((off - on) * MS).toBeLessThan(345) })
 })
 describe('crystals', () => {
   it.each(Object.entries(CRYSTALS))('%s has its measured density', (_k, s) => { expect(density(s) / s.density).toBeGreaterThan(0.985); expect(density(s) / s.density).toBeLessThan(1.015) })
@@ -69,7 +72,18 @@ describe('evolution', () => {
   it('moves as the Price equation predicts, plus chance', () => { let p = 0, m = 0; const q = new Population(3000, 'one', 3, 0.02, [-0.6, 0.6], 0.1, rng(3)); for (let i = 0; i < 40; i++) { q.step(); p += q.price; m += q.moved } expect(m / p).toBeGreaterThan(0.9); expect(m / p).toBeLessThan(1.1); expect(q.mean().h).toBeGreaterThan(0.5) })
   it('loses every family line but one by chance alone', () => { const q = new Population(30, 'flat', 0, 0.01, [0, 0], 0.1, rng(8)); for (let i = 0; i < 600; i++) q.step(); expect(q.lines()).toBe(1) })
 })
+describe('loudness of the overtones', () => {
+  it('of a plucked string add up to the shape it was pulled into', () => { const s = 0.2, M = stringModes(110, s, 400), y = (x: number) => M.reduce((t, q) => t + q.amp * Math.sin(q.n * Math.PI * x), 0); expect(y(s)).toBeCloseTo(1, 2); expect(y(0.1)).toBeCloseTo(0.5, 2); expect(y(0.6)).toBeCloseTo(0.5, 2) })
+  it('of a struck drum follow from the area each pattern covers', () => {
+    // A blow at s gives each pattern a speed J(zs) over its mean square on the skin. Its swing is that over its frequency.
+    const s = 0.4, area = (m: number, z: number) => { let t = 0; for (let i = 0; i < 2000; i++) { const x = (i + 0.5) / 2000; t += (besselJ(m, z * x) ** 2 * x) / 2000 } return t * (m ? Math.PI : 2 * Math.PI) }
+    const k = drumModes(100, s, 3, 3).map(q => (q.amp * area(q.m, q.z) * q.z) / besselJ(q.m, q.z * s)); for (const v of k) expect(v / k[0]).toBeCloseTo(1, 3) })
+})
 describe('nuclei', () => {
+  it('that throw out alpha particles live as long as their energy says', () => {
+    // The rule of Viola and Seaborg for even numbers of both particles, with the constants of Sobiczewski, Patyk and Cwiok (1989). It holds within a factor of four over 24 powers of ten.
+    // Polonium-210 is left out: its 126 neutrons fill a shell, and it lives about forty times longer than the rule says.
+    let n = 0; for (const c of Object.values(CHAINS)) for (const l of c.links) if (l[3] === 'α' && l[0] % 2 === 0 && l[1] % 2 === 0 && l[1] !== 126) { n++; const want = (1.66175 * l[0] - 8.5166) / Math.sqrt(nu.q(l)) - 0.20228 * l[0] - 33.9069; expect(Math.abs(Math.log10(l[2]) - want), `${l[0]}, ${l[1]}`).toBeLessThan(0.6) } expect(n).toBeGreaterThan(11) })
   const nu = new Nuclides(JSON.parse(readFileSync('public/data/nuclides.json', 'utf8')))
   it('hold their measured energies', () => { expect(nu.per(26, 30)).toBeCloseTo(8.79, 2); expect(nu.total(2, 2)).toBeCloseTo(28.296, 2); expect(drop(26, 30)).toBeCloseTo(8.79, 0) })
   it('release the measured energy along the uranium chain', () => { const L = CHAINS.u238.links; expect(nu.q(L[0])).toBeCloseTo(4.27, 2); expect(L.reduce((s, l) => s + nu.q(l), 0)).toBeCloseTo(51.7, 0) })
