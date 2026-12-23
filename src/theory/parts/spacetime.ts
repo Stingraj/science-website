@@ -26,9 +26,9 @@ The field holds the energy $\tfrac12\varepsilon_0E^2$ in every unit of volume.`,
       ask: { q: 'A charge is suddenly moved. When does a charge one metre away notice?', a: ['At once', 'After about three thousand-millionths of a second', 'Never'], right: 1, why: 'The change of the field travels at the speed of light. The field is not just a way of counting; it is something of its own.' }, src: [S.phys2, S.feynman] },
 
     { id: 'magnetism', title: 'Magnetism', line: 'Moving charges make magnetic fields, and changing magnetic fields move charges.', needs: ['charge'], film: 'radiation-belts', stand: 'tested',
-      see: x`Magnetism seems to be something quite different from electricity. But in 1820 Hans Christian Ørsted noticed that a compass needle turns when a current flows nearby. Moving charges make a magnetic field. In a coil they run through the wire. In a fridge magnet the electrons themselves are tiny magnets. In a coil they run through the wire. In a fridge magnet it is the electrons themselves, each of them a tiny magnet.
+      see: x`Magnetism seems to be something quite different from electricity. But in 1820 Hans Christian Ørsted noticed that a compass needle turns when a current flows nearby. Moving charges make a magnetic field. In a coil they run through the wire. In a fridge magnet it is the electrons themselves, each of them a tiny magnet.
 
-On a charge a magnetic field acts only while the charge moves, and in an odd way: it pushes it sideways. So they run in circles and spirals. The Earth’s field catches particles from the Sun in this way and leads them to the poles, where they make the air glow.
+On a charge a magnetic field acts only while the charge moves, and in an odd way: it pushes it sideways. So flying charges run in circles and spirals. The Earth’s field catches particles from the Sun in this way and leads them to the poles, where they make the air glow.
 
 Then Faraday found the way back. Move a magnet through a coil, and a current flows. Nothing touches. Most of the electricity in your socket is made like this.
 

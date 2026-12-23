@@ -51,7 +51,7 @@ The original spectrum of the ripples is $P(k)\propto k^{n_s}$ with $n_s=0.965\pm
       how: 'The map of the glow by the satellites COBE, WMAP and Planck, together with maps of millions of galaxies. A simulation that starts with the one ends with something like the other.', limits: 'How single galaxies form, with stars, explosions and black holes, can be calculated only roughly.',
       ask: { q: 'What made galaxies out of a nearly smooth gas?', a: ['Explosions', 'Gravity, which made small differences larger', 'The rotation of the universe'], right: 1, why: 'A little more matter attracts more matter. All it needs is a beginning and time.' }, src: [S.plancksat] },
 
-    { id: 'dark-matter', title: 'What nobody sees', line: 'Five sixths of all matter gives no light. We know that it is there and not what it is.', needs: ['structure', 'gravity'], film: 'weight-nobody-sees', stand: 'open',
+    { id: 'dark-matter', title: 'What nobody sees', line: 'Five sixths of all matter gives no light. We see it pull, and nobody knows what it is.', needs: ['structure', 'gravity'], film: 'weight-nobody-sees', stand: 'open',
       see: x`One can weigh a galaxy by watching how fast its stars go round. The outer ones should be slow, as Neptune is slower than the Earth. They are not. They are so fast that the galaxy ought to fly apart. Something holds it together that nobody sees.
 
 It is not only one kind of evidence. Clusters of galaxies bend light far more strongly than their stars and gas could. The ripples of the young universe could not have grown to galaxies without help. And in 2006 two clusters were caught that had run through each other. The gas had got stuck in the middle, but the weight had flown on.
@@ -60,7 +60,7 @@ All of it fits a simple picture: there is matter that does not shine, does not h
 
 What is it made of? None of the seventeen particles will do. People have been looking for forty years, deep in mountains, in colliders, in the sky. Nothing.
 
-Or do we have the law of gravity wrong? That has been tried, too. For single galaxies it works astonishingly well; for clusters and the glow it does not, so far. Honest answer: we do not know.`,
+Or do we have the law of gravity wrong? That has been tried, too. For single galaxies it works astonishingly well; for clusters and the glow it does not, so far. So nearly everything speaks for unseen matter, but nobody has caught it.`,
       words: [['dark matter', 'Matter that gives no light and shows itself only by its gravity. Nobody knows what it is.']],
       num: { eq: x`M(r)=\frac{v^2 r}{G}`, say: x`From the speed $v$ of a star on a circle of radius $r$ follows the mass $M$ inside it.`, work: x`In the Milky Way, gas at 20,000 parsecs ($6.17\times10^{20}$ metres) still goes round with about 210 kilometres per second. That means {m:2} solar masses. All the stars and the gas together make about $6\times10^{10}$. So {p:2} per cent of the weight inside is missing.`, v: () => { const m = (210e3 ** 2 * 6.171e20) / G / M_SUN; return { m, p: (1 - 6e10 / m) * 100 } } },
       maths: x`For a flat curve, $v=$ const, $M(r)\propto r$ and hence $\rho\propto1/r^2$, though the light falls off exponentially. Simulations of cold dark matter give halos with the profile $\rho\propto\dfrac{1}{(r/r_s)(1+r/r_s)^2}$ (Navarro, Frenk, White).
@@ -155,7 +155,7 @@ If the evaporation is to be reversible, the entropy of the radiation must first 
       how: 'It has not been observed. In flowing cold atoms something similar has been seen for sound, which supports the calculation but not the statement about real black holes.', limits: 'Everything here is theory, though several independent derivations lead to it.',
       ask: { q: 'Has Hawking radiation been observed from a black hole?', a: ['Yes, in 2019', 'No, it would be far too faint', 'Yes, by gravitational waves'], right: 1, why: 'For black holes made from stars it is a thousand million million times too weak and more. Hope rests only on tiny, very old ones, if there are any.' }, src: [S.hawking] },
 
-    { id: 'quantum-gravity', title: 'Two theories that do not fit', line: 'The theory of the large and the theory of the small have both passed every test. And they contradict each other.', needs: ['hawking', 'curvature', 'gauge'], film: 'empty-space-trembles', at: 2, stand: 'open',
+    { id: 'quantum-gravity', title: 'Two theories that do not fit', line: 'The theory of the large and the theory of the small have both passed every test. And yet they contradict each other.', needs: ['hawking', 'curvature', 'gauge'], film: 'empty-space-trembles', at: 2, stand: 'open',
       see: x`We have two great theories. Einstein’s describes gravity, space and time. Quantum theory describes everything else. Each has passed every test. But they speak different languages.
 
 For Einstein, spacetime is a smooth cloth, definite in every place. For quantum theory nothing is definite. Everything trembles, and the closer one looks, the more. So spacetime should tremble as well. But what does that mean? If distances themselves are uncertain, what does *here* mean? If times are uncertain, what does *before* mean?
@@ -208,7 +208,7 @@ Against it: the six rolled-up dimensions can have perhaps $10^{500}$ shapes, eac
     { id: 'open', title: 'What we do not know', line: 'An honest list. And why it is the best part.', needs: ['untested', 'antimatter', 'dark-energy', 'meaning'], film: 'orion-is-not-a-picture', stand: 'open',
       see: x`You have come a long way. From a book sliding over a table to the trembling of empty space. Look back for a moment at how little was needed.
 
-*Nobody can say who is at rest, and light is equally fast for all.* From this follow relativity, and E = mc². *Whatever is locked in has only certain notes.* From this follow atoms. *Everything takes all ways, and nearly all of them cancel.* From this follow Newton’s laws. *Everybody may choose their own zero.* From this follow the forces. *What is balanced must decide.* From this follows the mass of the electron and of the quarks.
+*Nobody can say who is at rest, and light is equally fast for all.* From this follow relativity, and E = mc². *Whatever is locked in has only certain notes.* From this follow atoms. *All ways count, and nearly all of them cancel.* From this follow Newton’s laws. *Everybody may choose their own zero.* From this follow the forces. *What is balanced must decide.* From this follows the mass of the electron and of the quarks.
 
 And here is what nobody knows today:
 

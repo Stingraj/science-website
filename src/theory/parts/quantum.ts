@@ -8,9 +8,9 @@ export const begin: Part = {
     { id: 'coins', title: 'Energy comes in portions', line: 'Nature gives light only in whole coins. The coin for blue is larger than the one for red.', needs: ['heat', 'light'], film: 'energy-in-coins', stand: 'tested',
       see: x`Around 1900 physics seemed nearly finished. Only a few small clouds were left. One of them was the light of a hot stove.
 
-Everything that is hot glows: first red, then yellow, then white. When people calculate with the old physics how much light of each colour there should be, they get nonsense. For blue it was too much, for ultraviolet far too much, and the sum was infinite. Every open fire should have burnt the onlookers to death.
+Everything that is hot glows: first red, then yellow, then white. When people calculate with the old physics how much light of each colour there should be, they get nonsense: too much for blue, far too much for ultraviolet, and in total an infinite amount. Every open fire should burn the onlookers to death.
 
-Max Planck found a way out that he himself did not like. Suppose light is not given off in any amount but only in portions, like coins. And suppose the portion for fast swings is larger than for slow ones. Then a stove at a thousand degrees can easily pay for invisible heat rays, seldom for red, hardly ever for blue, and practically never for ultraviolet. The nonsense disappears, and the calculated curve fits the measured one perfectly.
+In 1900 Max Planck found the formula that fits. But it worked only with an idea that he himself did not like. Suppose light is not given off in any amount but only in portions, like coins. And suppose the portion for fast swings is larger than for slow ones. Then a stove at a thousand degrees can easily pay for invisible heat rays, seldom for red, hardly ever for blue, and practically never for ultraviolet. The nonsense disappears, and the calculated curve fits the measured one perfectly.
 
 The constant that says how large the coins are is called $h$. It is so small that we never notice. A candle gives off some hundred thousand million million portions of visible light a second. This is why light seems to flow. It is really a hail.`,
       words: [['quantum', 'The smallest portion of something. The plural is quanta.'], ['Planck’s constant', 'The number h that says how large the portions of nature are.']],
@@ -110,7 +110,9 @@ What, then, is this wave? Is the electron smeared out? No, nobody has ever found
 
 That sounds harmless, like the weather forecast. But there is a huge difference. When we say *30 per cent chance of rain*, we mean that we do not know enough. Here, as far as anyone knows, there is nothing more to know. Two electrons prepared in exactly the same way land in different places, for no reason that anyone has found.
 
-And it is not simply chance either. Chances only add up. The *waves* of chance can cancel each other: there are places where no electron lands although two ways lead there. Einstein never accepted that chance should be the last word. He does not play dice, he said of God. But the experiments have given him no help so far: nobody has found anything that decides the single case. But by strict rules.`,
+And it is not simply chance either. Chances only add up. The *waves* of chance can cancel each other: there are places where no electron lands although two ways lead there.
+
+Einstein never accepted that chance should be the last word. God does not play dice, he said. So far the experiments have given him no help: nobody has found anything that decides the single case. But the chances themselves follow strict rules.`,
       words: [['wave function', 'The wave that holds everything that can be known about a quantum system. Written ψ, “psi”.'], ['probability', 'How often something happens if it is repeated very many times.']],
       num: { eq: x`P=|\psi_1+\psi_2|^2`, say: x`$\psi_1$ and $\psi_2$ are the waves of the two ways. Add first, then square. $P$ is the chance.`, work: x`At a certain place each slit alone would give a chance of 1 in 100, so each wave has the size $0.1$. Where the crests meet: $(0.1+0.1)^2$ = {a:2}, four times as much as one slit. Where a crest meets a trough: $(0.1-0.1)^2$ = {b:1}. On average it is {c:2}, twice as much as one slit, as it should be.`, v: () => ({ a: 0.04, b: 0, c: 0.02 }) },
       maths: x`The wave function $\psi(\mathbf r,t)$ is a complex number in every place. **Born’s rule**: the probability of finding the particle in the volume $dV$ is $|\psi|^2dV$. Since it must be somewhere,
@@ -380,9 +382,9 @@ The same proof is of practical use: a key for secret messages whose security res
 
 **The equation is not quite right.** Large things really do jump, by themselves. This one can be tested, and it is being tested.
 
-Which is right? Nearly everything speaks for unseen matter, but nobody has caught it. All of them give the same numbers for everything measured so far, or nearly so. When somebody says that it has long been settled, be sceptical.`,
+Which is right? Honest answer: we do not know. All of them give the same numbers for everything measured so far, or nearly so. When somebody says that it has long been settled, be sceptical.`,
       words: [['interpretation', 'A view of what the mathematics of a theory says about the world.'], ['many worlds', 'The view that all results of a measurement happen, in branches that do not notice each other.']],
-      num: { eq: x`\psi_{\text{before}}\ \xrightarrow{\ ?\ }\ \text{one result}`, say: x`The wave before the measurement is calculated in the same way by all. The arrow with the question mark is what the views differ on. The question mark is what the views differ on.`, work: x`Theories with real jumps assume a rate of about $10^{-16}$ per second for each particle. A single one then jumps once in {a:1} years: never noticed. A thing with $10^{23}$ particles jumps {b:1} times a second. So between an atom and a cat there would be a border, and one can look for it.`, v: () => ({ a: 1e16 / 3.156e7, b: 1e7 }) },
+      num: { eq: x`\psi_{\text{before}}\ \xrightarrow{\ ?\ }\ \text{one result}`, say: x`The wave before the measurement is calculated in the same way by all. The arrow with the question mark is what the views differ on.`, work: x`Theories with real jumps assume a rate of about $10^{-16}$ per second for each particle. A single one then jumps once in {a:1} years: never noticed. A thing with $10^{23}$ particles jumps {b:1} times a second. So between an atom and a cat there would be a border, and one can look for it.`, v: () => ({ a: 1e16 / 3.156e7, b: 1e7 }) },
       maths: x`The core of the problem in three statements that cannot all be true (Maudlin 1995):
 
 1. The wave function is a complete description of a system.

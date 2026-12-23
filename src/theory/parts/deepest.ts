@@ -77,7 +77,7 @@ For one short step this gives back Schrödinger’s equation, so both descriptio
 
 For $S\gg\hbar$ the *stationary phase* counts: only paths with $\delta S=0$ remain, within about $\delta x\sim\sqrt{\hbar t/m}$. That is classical mechanics as a limit, and with it the riddle of the goal is solved.
 
-A magnetic field adds $q\int\mathbf A\cdot d\mathbf x$ to the action. Two paths round a coil then differ by $q\Phi/\hbar$, even if the field is zero all along both paths (**Aharonov–Bohm**).
+A magnetic field adds $q\int\mathbf A\cdot d\mathbf x$ to the action. The arrows of two paths round a coil then differ by the angle $q\Phi/\hbar$, even if the field is zero all along both paths (**Aharonov–Bohm**).
 
 If one replaces $t$ by $-i\tau$, the arrows become real weights $e^{-S/\hbar}$. Then it is the same sum as in statistical physics, $e^{-E/kT}$, with one dimension more. On this rests the calculation of the proton’s mass on computers. The typical paths, by the way, are infinitely jagged.`,
       how: 'The Aharonov–Bohm effect has been seen with electrons round tiny, fully shielded magnets. The predictions of particle physics can all be derived in this way.', limits: 'With the arrows, the sum over infinitely many ways is not strictly defined in general mathematically. The calculations work, but part of the proofs is missing. And whether the particle really takes all the ways, no experiment decides.',
