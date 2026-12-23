@@ -48,6 +48,8 @@ export class LJ {
 /** Hard-sphere gas in a box: free flight with pairwise elastic collisions found on a uniform grid. SI-like internal units with k_B = 1. */
 export class HardGas {
   n: number; x: Float32Array; v: Float32Array; m: number; r: number; size: [number, number, number]; impulse = 0; t = 0; collisions = 0; private tP = 0; pressure = 0; piston = 0
+  /** Called for each approaching pair with the kinetic energy along the line of centres. Return the energy released (negative if absorbed). */
+  react: ((i: number, j: number, energy: number) => number) | null = null
   constructor(n: number, T: number, size: [number, number, number], r: number, m = 1, seed = 1) {
     this.n = n; this.m = m; this.r = r; this.size = [...size]; const R = rng(seed)
     this.x = new Float32Array(n * 3); this.v = new Float32Array(n * 3)
@@ -70,10 +72,14 @@ export class HardGas {
       for (let da = -1; da <= 1; da++) for (let db = -1; db <= 1; db++) for (let dc = -1; dc <= 1; dc++) {
         const L = grid.get(key(a + da, b + db, c + dc)); if (!L) continue
         for (const j of L) {
-          const dx = x[i * 3] - x[j * 3], dy = x[i * 3 + 1] - x[j * 3 + 1], dz = x[i * 3 + 2] - x[j * 3 + 2], r2 = dx * dx + dy * dy + dz * dz
+          let dx = x[i * 3] - x[j * 3], dy = x[i * 3 + 1] - x[j * 3 + 1], dz = x[i * 3 + 2] - x[j * 3 + 2], r2 = dx * dx + dy * dy + dz * dz
           if (r2 >= D2 || r2 === 0) continue
-          const s = ((v[i * 3] - v[j * 3]) * dx + (v[i * 3 + 1] - v[j * 3 + 1]) * dy + (v[i * 3 + 2] - v[j * 3 + 2]) * dz) / r2
-          if (s < 0) { v[i * 3] -= s * dx; v[i * 3 + 1] -= s * dy; v[i * 3 + 2] -= s * dz; v[j * 3] += s * dx; v[j * 3 + 1] += s * dy; v[j * 3 + 2] += s * dz; this.collisions++ }
+          const ux = v[i * 3] - v[j * 3], uy = v[i * 3 + 1] - v[j * 3 + 1], uz = v[i * 3 + 2] - v[j * 3 + 2], b = ux * dx + uy * dy + uz * dz, u2 = ux * ux + uy * uy + uz * uz
+          if (b >= 0) continue
+          // Go back to the moment of contact, so the direction of the blow does not depend on the time step.
+          const back = Math.min(dt, (b + Math.sqrt(Math.max(0, b * b + u2 * (D2 - r2)))) / u2); dx -= ux * back; dy -= uy * back; dz -= uz * back; r2 = dx * dx + dy * dy + dz * dz
+          let s = (ux * dx + uy * dy + uz * dz) / r2
+          if (s < 0) { if (this.react) { const E = (m / 4) * s * s * r2, Q = this.react(i, j, E); if (Q) s = (s - Math.sqrt(Math.max(0, s * s + (4 * Q) / (m * r2)))) / 2 } const jx = s * dx, jy = s * dy, jz = s * dz; v[i * 3] -= jx; v[i * 3 + 1] -= jy; v[i * 3 + 2] -= jz; v[j * 3] += jx; v[j * 3 + 1] += jy; v[j * 3 + 2] += jz; x[i * 3] -= jx * back; x[i * 3 + 1] -= jy * back; x[i * 3 + 2] -= jz * back; x[j * 3] += jx * back; x[j * 3 + 1] += jy * back; x[j * 3 + 2] += jz * back; this.collisions++ }
         }
       }
       const k = key(a, b, c), L = grid.get(k); if (L) L.push(i); else grid.set(k, [i])

@@ -58,3 +58,12 @@ export function sampleOrbital(n: number, l: number, m: number, Z: number, count:
 }
 /** Vacuum wavelength in nm of the n2 → n1 transition (infinite nuclear mass). */
 export const transitionNm = (n1: number, n2: number, Z = 1) => 1239.841984 / (13.605693122990 * Z * Z * (1 / n1 ** 2 - 1 / n2 ** 2))
+
+export interface Subshell { n: number; l: number; count: number; Zeff: number }
+const NOBLE: Record<string, string> = { He: '1s2', Ne: '[He] 2s2 2p6', Ar: '[Ne] 3s2 3p6', Kr: '[Ar] 3d10 4s2 4p6', Xe: '[Kr] 4d10 5s2 5p6', Rn: '[Xe] 4f14 5d10 6s2 6p6' }
+/** Expand a configuration such as "[Ar] 3d6 4s2" and give each subshell its effective nuclear charge by Slater's rules (Slater 1930). */
+export function slater(config: string, Z: number): Subshell[] {
+  let c = config; for (let k = 0; k < 8 && /\[/.test(c); k++) c = c.replace(/\[(\w+)\]/, (_, s) => NOBLE[s] ?? '')
+  const S = [...c.matchAll(/(\d)([spdf])(\d*)/g)].map(m => ({ n: +m[1], l: 'spdf'.indexOf(m[2]), count: m[3] ? +m[3] : 1 })), grp = (q: { n: number; l: number }) => q.n * 10 + (q.l < 2 ? 0 : q.l)
+  return S.map(q => { let s = 0; for (const o of S) { const same = grp(o) === grp(q), k = o.count - (o.n === q.n && o.l === q.l ? 1 : 0); if (same) s += k * (q.n === 1 ? 0.3 : 0.35); else if (q.l >= 2) { if (grp(o) < grp(q)) s += o.count } else if (o.n === q.n - 1) s += 0.85 * o.count; else if (o.n < q.n - 1) s += o.count } return { ...q, Zeff: Z - s } })
+}
