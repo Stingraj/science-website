@@ -187,7 +187,9 @@ Not checked: real voices, real phones, Safari and Firefox.
 
 ## Test address
 
-A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. It serves commit `fc24c86`, the reviewed version with the atlas. On 23 December 2026, 102 of its files, picked at random and including 45 pages of the atlas, were compared with the build made here from the same commit and were identical. The entrance of the atlas, the pages of TRAPPIST-1 e and uranium-238, and the film on other worlds were opened there in Chromium and ran without errors. The sitemap lists 15,587 addresses. Other films were opened there with the version before. The home page, three laboratories and a Python notebook were opened there earlier, with commit `dbb9453`.
+A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. It serves commit `4a42faa`, the reviewed version with the theory. On 23 December 2026, 62 of its files, picked at random and including 25 chapters and 10 pages of the atlas, were compared with the build made here from the same commit and were identical. The map of the theory, four chapters, the Bell test laboratory and the page of TRAPPIST-1 e ran there in Chromium without errors.
+
+**One open question.** Within about half a minute of that version going live, the address refused its main script twice (status 403) to the test browser. Those two pages showed their text, but no film and no menu. All later visits, more than ten, went through. The cause is not known: the records that would show it are not part of the present Vercel plan.
 
 Vercel protects the address against robots. When an automated browser opened many pages in quick succession, Vercel put a security check in front of the site for that browser for some minutes. It happened again after a hundred file requests and two pages, and was over ten minutes later. Whether many people behind one connection, such as a school, could meet the same check has not been tested.
 
