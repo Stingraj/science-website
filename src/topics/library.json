@@ -1,0 +1,4 @@
+[
+{"id":"orbits-are-ellipses","lab":"gravity","dept":"physics","title":"Why orbits are ellipses","line":"A planet is always falling towards its star, and always missing.","level":1,"mins":1.1,"shots":5},
+{"id":"wing-stalls","lab":"windtunnel","dept":"physics","title":"When a wing lets go","line":"Tilt a wing too far and the air can no longer follow it.","level":2,"mins":0.9,"shots":4}
+]

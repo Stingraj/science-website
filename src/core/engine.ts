@@ -23,11 +23,15 @@ export class UniverseEngine {
   private layer: HTMLElement; private composer: EffectComposer; private bloom: UnrealBloomPass; private labels = new Set<Label>()
   private raf = 0; private last = 0; private awakeUntil = 0; private ro: ResizeObserver; private ray = new THREE.Raycaster()
   private slow = 0; private frames = 0; private acc = 0; private scale = 1; private flight: ((dt: number) => boolean) | null = null
-  private insets = { l: 0, r: 0, t: 0, b: 0 }; private bloomWanted = 0; readonly software: boolean
+  private insets = { l: 0, r: 0, t: 0, b: 0 }; get room() { return this.insets }; private bloomWanted = 0; readonly software: boolean
   quality: Quality = 'auto'; running = false; tick: ((dt: number) => void) | null = null; onStats: ((s: Stats) => void) | null = null
   pickables: THREE.Object3D[] = []; onPick: ((p: Pick | null) => void) | null = null; onKey: ((e: KeyboardEvent) => boolean) | null = null
   stats: Stats = { fps: 0, ms: 0, calls: 0, triangles: 0, points: 0, dpr: 1, tier: 'high', renderer: '' }
   width = 1; height = 1; recording: MediaRecorder | null = null; private dead = false
+  /** Takes the camera over from the visitor and the laboratory while a film plays. Called after the laboratory has moved, with the real time passed in seconds. */
+  director: ((dt: number) => void) | null = null
+  /** Where the laboratory last asked the camera to go. */
+  goal: { position: THREE.Vector3; target: THREE.Vector3; n: number } = { position: new THREE.Vector3(0, 2, 8), target: new THREE.Vector3(), n: 0 }
 
   constructor(container: HTMLElement, quality: Quality = 'auto') {
     this.container = container
@@ -63,7 +67,7 @@ export class UniverseEngine {
     if (!this.running && !this.flight && now > this.awakeUntil && !this.recording) { this.frames = 0; this.acc = 0; return }
     const t0 = performance.now()
     if (this.flight && this.flight(dt)) this.flight = null
-    this.tick?.(dt); this.controls.update(dt); this.render()
+    this.tick?.(dt); if (this.director) this.director(Math.min(0.25, raw / 1000 || 0.016)); else this.controls.update(dt); this.render()
     const ms = performance.now() - t0; this.frames++; this.acc += raw
     if (this.acc > 500) {
       const s = this.stats, i = this.renderer.info.render
@@ -112,6 +116,11 @@ export class UniverseEngine {
     const el = document.createElement('span'); el.className = 'tag ' + (o.cls ?? ''); this.layer.append(el)
     const l: Label = { el, at, offset: new THREE.Vector3(...(o.offset ?? [0, 0, 0])), radius: o.radius ?? 0, priority: o.priority ?? 0, visible: true, w: 0, h: 0, set: (s: string) => { if (el.textContent !== s) { el.textContent = s; l.w = 0 } this.wake() }, remove: () => { el.remove(); this.labels.delete(l) } }
     l.set(text); this.labels.add(l); return l
+  }
+  /** Where a label with this text, or an object with this name, is now. */
+  find(name: string): THREE.Vector3 | null {
+    for (const l of this.labels) if (l.el.textContent === name && !l.el.classList.contains('callout')) return (l.at instanceof THREE.Object3D ? l.at.getWorldPosition(new THREE.Vector3()) : l.at.clone()).add(l.offset)
+    const o = this.root.getObjectByName(name); return o ? o.getWorldPosition(new THREE.Vector3()) : null
   }
   clearLabels() { for (const l of [...this.labels]) l.remove() }
   private placeLabels() {
@@ -164,6 +173,7 @@ export class UniverseEngine {
 
   /** Smooth camera move; instant when the viewer prefers reduced motion. */
   flyTo(position: THREE.Vector3, target: THREE.Vector3, seconds = 1.4) {
+    this.goal = { position: position.clone(), target: target.clone(), n: this.goal.n + 1 }; if (this.director) { this.flight = null; this.wake(); return }
     if (reduced() || seconds <= 0) { this.camera.position.copy(position); this.controls.target.copy(target); this.controls.update(); this.flight = null; this.wake(); return }
     const p0 = this.camera.position.clone(), t0 = this.controls.target.clone(), a = position.clone(), b = target.clone(); let t = 0
     const r0 = Math.max(1e-6, p0.distanceTo(t0)), r1 = Math.max(1e-6, a.distanceTo(b)), d0 = p0.sub(t0).normalize(), d1 = a.sub(b).normalize()

@@ -12,7 +12,7 @@ export function SiteHeader({ over }: { over?: boolean }) {
   const on = (p: string, id?: string) => (r.path[0] === p && (!id || r.path[1] === id) ? { 'aria-current': 'page' as const } : {})
   return <header className={`site ${over ? 'over' : ''} ${solid || open ? 'solid' : ''}`}><a className="skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
     <a className="wordmark" href="#/" aria-label="SCIENCE, home"><Mark />SCIENCE</a>
-    <nav id="site-nav" className={open ? 'open' : ''} aria-label="Main">{DEPARTMENTS.map(d => <a key={d.id} href={`#/dept/${d.id}`} style={{ '--accent': d.accent } as React.CSSProperties} {...on('dept', d.id)}>{d.name}</a>)}<span className="gap" /><a href="#/learn" {...on('learn')}>Learn</a><a href="#/workspace" {...on('workspace')}>Workspace</a><a href="#/about" {...on('about')}>About</a></nav>
+    <nav id="site-nav" className={open ? 'open' : ''} aria-label="Main">{DEPARTMENTS.map(d => <a key={d.id} href={`#/dept/${d.id}`} style={{ '--accent': d.accent } as React.CSSProperties} {...on('dept', d.id)}>{d.name}</a>)}<span className="gap" /><a href="#/topics" {...(r.path[0] === 'topic' ? { 'aria-current': 'page' as const } : on('topics'))}>Topics</a><a href="#/learn" {...on('learn')}>Learn</a><a href="#/workspace" {...on('workspace')}>Workspace</a><a href="#/about" {...on('about')}>About</a></nav>
     <Btn icon="search" className="find" aria-label="Find a laboratory" aria-keyshortcuts="Control+K Meta+K" onClick={openPalette}><span>Find</span></Btn><Btn icon={open ? 'close' : 'menu'} className="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)} />
   </header>
 }
