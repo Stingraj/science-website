@@ -20,7 +20,7 @@
 1. **Try it on real devices.** Everything so far was tested in one browser engine with software graphics.
 2. **Settle the open licence questions** in [DEPENDENCY_AUDIT.md](../DEPENDENCY_AUDIT.md#open-questions).
 3. **Have specialists read the laboratories**, starting with anatomy, cell biology and chemistry, and the chapters of the theory.
-4. **Accounts and shared projects**, using the present project file as the payload.
+4. **Classes without accounts, then accounts and shared projects**, using the present project file as the payload. Steps, costs and data: [plan for stage 4](superpowers/specs/2026-12-24-together-design.md).
 5. **Hosted computing** with a queue, containers and limits. First candidates: LAMMPS and OpenFOAM as separate programs.
 6. **AI Research Studio**, once there is a server to hold a key and enforce limits.
 
@@ -29,7 +29,7 @@
 1. **Atlas: wide.** Done. Every real object the open tables hold gets a page. Next candidates, each with an open licence: earthquakes and volcanoes (USGS), minerals, living species, Moon and Mars places with a name (IAU gazetteer), comets without a permanent number.
 2. **Depth.** Done for physics and for the laboratories: 72 chapters, each with the idea, an example in numbers and the mathematics, and a course in every laboratory with five levels: see, measure, calculate, derive, research. Still to come: chapters for chemistry, biology and astronomy like those for physics.
 3. **Great journeys.** Done. One hundred films that each lead one idea through two to five laboratories, every shot with a claim that a browser tests, every number with an origin, and read by reviewers who had not written them. They are listed in [CONNECTIONS.md](CONNECTIONS.md). In the interface they are called Connections.
-4. **Together.** Accounts, classes, shared projects, hosted computing and an assistant. This needs a server with running costs and a separate decision.
+4. **Together.** Accounts, classes, shared projects, hosted computing and an assistant. This needs a server with running costs and a separate decision. Planned on 24 December 2026, not started: [five steps, costs and stored data](superpowers/specs/2026-12-24-together-design.md).
 
 ## Ideas for more films
 

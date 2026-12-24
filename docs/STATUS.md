@@ -258,7 +258,7 @@ Not checked: real voices, real phones, Safari and Firefox.
 
 A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. It serves the main branch and is updated by itself with every change there. On 23 December 2026, 62 files of the version with the theory, picked at random and including 25 chapters and 10 pages of the atlas, were compared with the build made here from the same commit and were identical. Two chapters and the Bell test laboratory ran there in Chromium without errors. The map of the theory, two more chapters and the page of TRAPPIST-1 e started and no request was refused; script errors were not recorded for these.
 
-Since 24 December 2026 it serves commit `c473045`, the version with the courses. The courses could not be clicked through there by the test browser, because Vercel's check for robots stopped it.
+Since 24 December 2026 it serves commit `6016f8b`, the version with the 100 connecting films. Four files (the start page, the Connections page, the page of one film and the sitemap) were compared with the build made here and were identical. In Chromium, part of the film "From an atom to a star" ran there, including the step into the second laboratory, and in the pendulum course the laboratory took its readings and filled the table, both without errors. For the version before it (`c473045`), Vercel's check for robots had stopped the test browser.
 
 **Refused files explained.** Twice the address refused its main script to the test browser (status 403). The reply names the cause: `x-vercel-mitigated: challenge`, the same check for robots. It is not a fault of the site, and it was not worked around.
 
