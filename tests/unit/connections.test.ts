@@ -1,9 +1,10 @@
-import { existsSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { LABS } from '@/catalog'
 import { CONNECTIONS } from '@/connections'
 import { agrees, numbersIn } from '@/connections/numbers'
 import { SOURCES } from '@/connections/sources'
+import { S as THEORY } from '@/theory/sources'
 import { THEMES, length, script, wording, type Connection } from '@/connections/types'
 import { TOPICS } from '@/topics'
 import { crossing, lasts, legAt, legsOf, settings, until } from '@/topics/types'
@@ -38,6 +39,7 @@ describe('connections', () => {
   })
   it('use plain words', () => { const bad = films.flatMap(c => wording(c).flatMap(t => [/[→·—]/, /'\w/, /\b(delve|tapestry|testament|unlock|journey)\b/i, /\s{2}\S/].filter(r => r.test(t.replace(/\s+/g, ' '))).map(r => `${c.id}: ${r} ${t.slice(0, 60)}`))); expect(bad).toEqual([]) })
   it('have a picture of every laboratory', () => { expect(films.flatMap(c => c.acts.map((_, i) => `public/shots/connections/${c.id}.${i + 1}.webp`)).filter(f => !existsSync(f))).toEqual([]) })
+  it('name no source that already exists in the theory', () => { const own = [...readFileSync('src/connections/sources.ts', 'utf8').matchAll(/^  (\w+): [dw]\(/gm)].map(m => m[1]); expect(own.length).toBeGreaterThan(50); expect(own.filter((k, i) => k in THEORY || own.indexOf(k) !== i)).toEqual([]) })
   it('keep time over the crossings', () => {
     const t = script(films[0]), L = legsOf(t); expect(L[0].from).toBe(0); expect(legAt(t, L[1].from - 1)).toBe(0); expect(legAt(t, L[1].from)).toBe(1)
     expect(until(t, L[1].from)).toBeCloseTo(t.shots.slice(0, L[1].from).reduce((a, s) => a + lasts(s), 0) + crossing(L[1]), 6); expect(until(t)).toBeCloseTo(length(films[0]) * 60, 6)
