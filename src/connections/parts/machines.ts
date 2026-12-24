@@ -97,7 +97,7 @@ For a long time textbooks said that the bridge at Tacoma was destroyed in just t
 There is good fluttering as well. Your vocal cords open and close in the stream of air from the lungs, a hundred to several hundred times a second. The reed of a clarinet does the same.`,
     ask: { q: 'You want the same wire to sing a higher tone in the wind. What helps?', a: ['A thicker wire', 'More wind', 'A longer wire'], right: 1, why: 'The whirls come off more often the faster the wind and the thinner the wire. Length plays no part in the beat of the whirls.' },
     src: ['strouhal', 'billah', 'phys1'],
-    sums: [['in 1940', 'billah'], ['five millimetres', 5], ['400 times a second', (0.2 * 10) / 0.005], ['68 kilometres', 'billah'], ['an hour it', 'billah'], ['1940', 'billah'], ['1878', 'strouhal'], ['once a second', 'billah'], ['five seconds', 'billah'], ['a hundred to', 'phys1'], ['several hundred', 'phys1']],
+    sums: [['10 metres', 10], ['in 1940', 'billah'], ['five millimetres', 5], ['400 times a second', (0.2 * 10) / 0.005], ['68 kilometres', 'billah'], ['an hour it', 'billah'], ['1940', 'billah'], ['1878', 'strouhal'], ['once a second', 'billah'], ['five seconds', 'billah'], ['a hundred to', 'phys1'], ['several hundred', 'phys1']],
     also: ['wires-sing', 'string-sounds', 'bridges-of-triangles'],
   },
   {
@@ -267,7 +267,7 @@ And the energy: training the largest language models takes hundreds of gigawatt 
 The inspiration also went back. Networks for images developed layers that react to edges, much like cells in the visual cortex. This was not built in, it arose by learning. So the copies have become a tool for asking questions about the original.`,
     ask: { q: 'What do artificial and real networks have in common?', a: ['They work with chemical messengers', 'They learn by changing the strength of connections', 'They need equally much energy'], right: 1, why: 'The basic idea was taken over: knowledge sits in the strength of the connections. Structure, energy and learning are very different.' },
     src: ['azevedo', 'mcculloch', 'rosenblatt', 'body', 'bio', 'epoch'],
-    sums: [['86 billion nerve cells on', 'azevedo'], ['one and a half kilograms', 'azevedo'], ['86 billion nerve cells, many', 'azevedo'], ['thousands of others', 'bio'], ['about 20 watts, less', 'body'], ['20 watts.', 'body'], ['two to', 'body'], ['four millimetres', 'body'], ['1943', 'mcculloch'], ['1943 a', 'mcculloch'], ['1958', 'rosenblatt'], ['dozens of messenger', 'bio'], ['hundreds of gigawatt', 'epoch'], ['about 20 watts, which', 'body'], ['some 3.5 megawatt', (20 * 20 * 8766) / 1e6], ['twenty years', 20]],
+    sums: [['Two dozen', 2 * 12], ['86 billion nerve cells on', 'azevedo'], ['one and a half kilograms', 'azevedo'], ['86 billion nerve cells, many', 'azevedo'], ['thousands of others', 'bio'], ['about 20 watts, less', 'body'], ['20 watts.', 'body'], ['two to', 'body'], ['four millimetres', 'body'], ['1943', 'mcculloch'], ['1943 a', 'mcculloch'], ['1958', 'rosenblatt'], ['dozens of messenger', 'bio'], ['hundreds of gigawatt', 'epoch'], ['about 20 watts, which', 'body'], ['some 3.5 megawatt', (20 * 20 * 8766) / 1e6], ['twenty years', 20]],
     also: ['nerve-fires', 'network-learns', 'brain-taken-apart'],
   },
   {

@@ -104,7 +104,7 @@ For the galaxy MoM-z14 the James Webb telescope measured $z = 14.44$. Its light 
 Even further back there is a wall of light: the afterglow of the time when the universe became transparent, about 380,000 years after the beginning. Behind it nothing can be seen with light. Perhaps one day with gravitational waves.`,
     ask: { q: 'A star is 500 light-years away. It explodes tonight. When will it be seen on Earth?', a: ['Tonight', 'In 500 years', 'Never'], right: 1, why: 'The light still has to travel the whole way. If we see an explosion tonight, it happened 500 years ago.' },
     src: ['momz14', 'plancksat', 'hyg', 'planets', 'romer', 'astro'],
-    sums: [['more than eight minutes old', K.AU / K.c / 60], ['more than eight minutes to', K.AU / K.c / 60], ['about four hours', (30 * K.AU) / K.c / 3600], ['centuries', 'hyg'], ['over thirteen billion', 'momz14'], ['2026', 'momz14'], ['280 million', 'momz14'], ['about fifteen times', 15.44], ['1676', 'romer'], ['about 9.5 trillion', K.ly / 1e3], ['4.2 light-years', 4.2465], ['2.5 million', 'astro'], ['about 13.5 billion', 'momz14'], ['380,000 years', 'plancksat'], ['500 light-years', 500], ['In 500 years', 500], ['500 years ago', 500]],
+    sums: [['14.44', 'momz14'], ['more than eight minutes old', K.AU / K.c / 60], ['more than eight minutes to', K.AU / K.c / 60], ['about four hours', (30 * K.AU) / K.c / 3600], ['centuries', 'hyg'], ['over thirteen billion', 'momz14'], ['2026', 'momz14'], ['280 million', 'momz14'], ['about fifteen times', 15.44], ['1676', 'romer'], ['about 9.5 trillion', K.ly / 1e3], ['4.2 light-years', 4.2465], ['2.5 million', 'astro'], ['about 13.5 billion', 'momz14'], ['380,000 years', 'plancksat'], ['500 light-years', 500], ['In 500 years', 500], ['500 years ago', 500]],
     also: ['solar-system-is-empty', 'orion-is-not-a-picture', 'everything-moves-away'],
   },
   {
@@ -172,7 +172,7 @@ For distant galaxies the redshift means something different. The expansion of sp
 The Belgian priest and physicist Georges Lemaître had explained the connection already in 1927, two years before Hubble’s famous diagram. And Vesto Slipher had measured the first shifts from 1912 on. How fast the universe expands today is still being argued about: two good methods give 67 and 73 kilometres per second for each megaparsec, and nobody knows why they differ.`,
     ask: { q: 'Why is the light of distant galaxies redder?', a: ['They consist of red stars', 'Space has grown while the light was on its way', 'Dust colours it red'], right: 1, why: 'Together with space the waves have become longer. Dust makes light redder as well, but it does not shift the lines of the atoms.' },
     src: ['hubble', 'lemaitre', 'mayor', 'doppler', 'plancksat', 'shoes', 'espresso'],
-    sums: [['half the speed of light', 0.5], ['1995', 'mayor'], ['12 metres per second', 1e3 * kms(K.sun.M, 5.2044 * K.AU) * (K.jupiter.M / K.sun.M)], ['9 centimetres', 1e5 * kms(K.sun.M, K.AU) * (K.earth.M / K.sun.M)], ['many light-years', 'espresso'], ['1929', 'hubble'], ['1842', 'doppler'], ['50 kilometres an hour', 50], ['about 4 percent', (50 / 3.6 / 343) * 100], ['46 parts in a billion', (50 / 3.6 / K.c) * 1e9], ['1927', 'lemaitre'], ['1912', 'hubble'], ['67 and', 'plancksat'], ['73 kilometres', 'shoes']],
+    sums: [['half the speed of light', 0.5], ['1995', 'mayor'], ['12 metres per second', 1e3 * kms(K.sun.M, 5.2044 * K.AU) * (K.jupiter.M / K.sun.M)], ['9 centimetres', 1e5 * kms(K.sun.M, K.AU) * (K.earth.M / K.sun.M)], ['many light-years', 'espresso'], ['1929', 'hubble'], ['1842', 'doppler'], ['50 kilometres an hour', 50], ['about 4 percent', (50 / 3.6 / 343) * 100], ['46 parts', (50 / 3.6 / K.c) * 1e9], ['parts in a billion', 1e9], ['1927', 'lemaitre'], ['1912', 'hubble'], ['67 and', 'plancksat'], ['73 kilometres', 'shoes']],
     also: ['near-light-speed', 'everything-moves-away', 'other-worlds'],
   },
   {
@@ -209,7 +209,7 @@ Today there are several independent hints: the hot gas in clusters, the bending 
 There are also attempts to change the law of gravity instead. For single galaxies this works surprisingly well, for clusters and for the early universe badly so far. As long as nobody has caught a dark particle, the question remains open. That is worth saying honestly: we know how much it weighs, not what it is.`,
     ask: { q: 'What first gave dark matter away?', a: ['Dark spots in photographs', 'Stars and galaxies that move too fast for the visible mass', 'A signal from an underground detector'], right: 1, why: 'All the evidence so far comes from gravity. A direct signal of a particle is still missing.' },
     src: ['rubin', 'zwicky', 'plancksat', 'lz', 'planets', 'pdg'],
-    sums: [['thirty times further', 30.07], ['For decades', 'lz'], ['1933', 'zwicky'], ['1970s', 'rubin'], ['about five times', 0.265 / 0.0493]],
+    sums: [['Five sixths', 0.12 / (0.12 + 0.02237)], ['thirty times further', 30.07], ['For decades', 'lz'], ['1933', 'zwicky'], ['1970s', 'rubin'], ['about five times', 0.265 / 0.0493]],
     also: ['weight-nobody-sees', 'universe-grew-a-web', 'seventeen-pieces'],
   },
   {
@@ -283,7 +283,7 @@ The same trick weighs almost everything in the sky: the Sun by the Earth, Jupite
     thread: 'Up to iron building nuclei gives energy, beyond it costs energy. For gold it takes a catastrophe.',
     acts: [
       { lab: 'atom', set: { mode: 'element', el: 79, cut: true, count: 60000, axes: false }, here: 'Gold: 79 protons in one nucleus.', shots: [
-        { title: 'An atom of gold', say: 'An atom of gold. In its centre sit {p.el} protons, all of which repel each other. You cannot make it in any fire or with any acid. The alchemists had no chance.', cam: { az: 20, el: 20, dist: 0.32, turn: 3 }, show: ['el', 'ro'], holds: (r, p) => +p.el === 79 && /Gold/.test(String(r.el)) },
+        { title: 'An atom of gold', say: 'An atom of gold. In its centre sit {p.el} protons, all of which repel each other. You cannot make it in any fire or with any acid. The alchemists had no chance.', cam: { az: 20, el: 20, dist: 0.24, turn: 3 }, show: ['el', 'ro'], holds: (r, p) => +p.el === 79 && /Gold/.test(String(r.el)) },
       ] },
       { lab: 'nuclei', set: { view: 'valley', chain: 'none', up: 'bind', stable: true, pace: 0.25 }, here: 'Iron lies at the top. Beyond it goes downhill.', over: 'So who can put so many protons together? Look at the landscape of all nuclei.', shots: [
         { title: 'The iron summit', say: 'The higher, the more tightly a nucleus is bound. Stars climb this mountain from the left and live on what is set free. At iron, with {fe:3}, they are at the top. Going on would cost energy instead of giving it.', cam: { at: 'Iron-56', az: 30, el: 26, dist: 0.7, turn: 3 }, show: ['fe', 'he'], chart: 'be', holds: r => +r.fe > 8.7 && +r.fe > +r.u },

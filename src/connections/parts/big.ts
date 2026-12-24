@@ -110,7 +110,7 @@ And what do the scales really show? Not your mass, but the push with which the f
 Why the electron is linked to the field so weakly and the top quark 340 thousand times as strongly, nobody knows. These numbers have to be measured. No theory so far can calculate them.`,
     ask: { q: 'Where does most of your mass come from?', a: ['From the Higgs field', 'From the energy of quarks and gluons in the protons and neutrons', 'From the electrons'], right: 1, why: 'The Higgs field gives only about one percent. The rest is the energy with which quarks and gluons are locked up in the proton.' },
     src: ['emc2', 'bmw', 'atlas', 'cms', 'pdg', 'jiprl'],
-    sums: [['Seventy kilograms. But', 70], ['Seventy kilograms', 70], ['70 kilograms. Bones', 70], ['about 20 grams', 70 * 0.55 * (K.me / K.u) * 1e3], ['give 70', 70], ['one hundredth', 0.0095], ['99 percent', 99], ['2012', 'atlas'], ['1905', 'emc2'], ['2008', 'bmw'], ['340 thousand', 172.6e9 / 0.511e6]],
+    sums: [['One percent', ((2 * 2.16 + 4.7) / 938.272) * 100], ['one percent', ((2 * 2.16 + 4.7) / 938.272) * 100], ['about 9 percent', 'jiprl'], ['Seventy kilograms. But', 70], ['Seventy kilograms', 70], ['70 kilograms. Bones', 70], ['about 20 grams', 70 * 0.55 * (K.me / K.u) * 1e3], ['give 70', 70], ['one hundredth', 0.0095], ['99 percent', 99], ['2012', 'atlas'], ['1905', 'emc2'], ['2008', 'bmw'], ['340 thousand', 172.6e9 / 0.511e6]],
     also: ['weight-of-a-proton', 'why-mass', 'seventeen-pieces'],
   },
   {

@@ -239,6 +239,8 @@ export const SOURCES = {
   lineweaver: d('Davis and Lineweaver 2004, Expanding confusion: common misconceptions of cosmological horizons and the superluminal expansion of the universe, Publications of the Astronomical Society of Australia 21, 97', '10.1071/AS03040'),
   perrinbook: w('The Nobel Prize in Physics 1926: Jean Perrin, Nobel lecture', 'https://www.nobelprize.org/prizes/physics/1926/perrin/lecture/'),
   leverrier: w('Encyclopaedia Britannica, Urbain-Jean-Joseph Le Verrier', 'https://www.britannica.com/biography/Urbain-Jean-Joseph-Le-Verrier'),
+  coulombtest: w('OpenStax, College Physics, 2nd edition, section 18.3, Coulomb’s law', 'https://openstax.org/books/college-physics-2e/pages/18-3-coulombs-law'),
+  iron: w('Institute of Medicine 2001, Dietary Reference Intakes, chapter on iron', 'https://www.ncbi.nlm.nih.gov/books/NBK222309/'),
   kola: w('Guinness World Records, Deepest penetration into the Earth’s crust', 'https://www.guinnessworldrecords.com/world-records/66177-deepest-penetration-into-the-earths-crust'),
   klotz: d('Klotz 2015, The gravity tunnel in a non-uniform Earth, American Journal of Physics 83, 231', '10.1119/1.4898780'),
   lewis: d('Lewis and Kwan 2007, No way back: maximizing survival time below the Schwarzschild event horizon, Publications of the Astronomical Society of Australia 24, 46', '10.1071/AS07012'),

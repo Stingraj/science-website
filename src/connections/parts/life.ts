@@ -69,10 +69,10 @@ One part comes from the voltage, the other from the crowding. In the power stati
 
 How strong is the storm? A single hit carries on average about 8 percent of the energy that a carrier of ATP delivers. So the machines work with only about 13 times the noise around them. That is why they sometimes also take a step backwards.
 
-The motor of the bacteria consists of some two dozen kinds of parts. If one of them is missing, it usually no longer turns. This has been used as an argument that it cannot have come about step by step. But many of the parts also occur alone elsewhere, for example in a kind of syringe with which bacteria inject poison. Evolution takes what is there and uses it for something new.`,
+The motor of the bacteria with its propeller needs some two dozen kinds of parts. If one of them is missing, it usually no longer turns. This has been used as an argument that it cannot have come about step by step. But many of the parts also occur alone elsewhere, for example in a kind of syringe with which bacteria inject poison. Evolution takes what is there and uses it for something new.`,
     ask: { q: 'What drives the motor of a bacterium?', a: ['The flow of charged particles through its skin', 'Sugar that burns in the motor', 'The beat of the water'], right: 0, why: 'On one side of the skin it is more crowded than on the other. The flow back turns the rotor, as water turns a turbine.' },
     src: ['bergmotor', 'noji', 'yasuda', 'boyer', 'bio', 'numbers', 'pallen'],
-    sums: [['45 millionths', 'bergmotor'], ['more than a hundred turns', 'bergmotor'], ['ten millionths', 'bio'], ['three carriers', 'bio'], ['1997', 'noji'], ['120 degrees', 'yasuda'], ['nearly 200 thousandths', 'bio'], ['about 8 percent', ((1.5 * K.kB * 310) / (50e3 / K.NA)) * 100], ['about 13 times', 50e3 / K.NA / (1.5 * K.kB * 310)]],
+    sums: [['some two dozen', 'pallen'], ['45 millionths', 'bergmotor'], ['more than a hundred turns', 'bergmotor'], ['ten millionths', 'bio'], ['three carriers', 'bio'], ['1997', 'noji'], ['120 degrees', 'yasuda'], ['nearly 200 thousandths', 'bio'], ['about 8 percent', ((1.5 * K.kB * 310) / (50e3 / K.NA)) * 100], ['about 13 times', 50e3 / K.NA / (1.5 * K.kB * 310)]],
     also: ['blind-cell-finds-food', 'cell-battery', 'what-is-pressure'],
   },
   {

@@ -165,7 +165,7 @@ Today we know the picture is a little too simple. The struts do not follow the l
 Bone is a clever mixture. The mineral alone would be as brittle as a plate, the protein alone as soft as a tendon. Together they are, for their weight, as strong as ordinary steel.`,
     ask: { q: 'Why is the shaft of a thigh bone hollow?', a: ['To save calcium in childhood', 'Because in bending the material near the middle carries hardly anything', 'So that it can float'], right: 1, why: 'When a rod bends, the outside is stretched and pressed. The middle is hardly loaded, so it can be left out almost without loss.' },
     src: ['body', 'skedros', 'phys1', 'iss'],
-    sums: [['In 1866 a bridge', 'skedros'], ['several times', 'body'], ['5 to 10 percent', 'body'], ['10 percent', 'body'], ['about one percent', 'iss'], ['Zurich in 1866', 'skedros'], ['In 1866 he', 'skedros'], ['1892', 'skedros']],
+    sums: [['forty tonnes', 40], ['In 1866 a bridge', 'skedros'], ['several times', 'body'], ['5 to 10 percent', 'body'], ['10 percent', 'body'], ['about one percent', 'iss'], ['Zurich in 1866', 'skedros'], ['In 1866 he', 'skedros'], ['1892', 'skedros']],
     also: ['bridges-of-triangles', 'frame-that-carries-you'],
   },
   {
@@ -200,7 +200,7 @@ Most muscles in animals are built like this. Muscle fibres can shorten only by a
 In gears the ratio of the teeth does the same as the ratio of the lever arms. In this sense every gear is a lever that never comes to an end.`,
     ask: { q: 'A gear makes a shaft turn three times slower. What happens to its strength, without friction?', a: ['It becomes three times larger', 'It stays the same', 'It becomes three times smaller'], right: 0, why: 'Power is strength times speed and stays the same. A third of the speed gives three times the strength.' },
     src: ['phys1', 'body'],
-    sums: [['80 kilograms', 80], ['the force of almost nine', 35 / 4], ['four centimetres', 'phys1'], ['some thirty-five', 'phys1'], ['almost nine times as hard as', 35 / 4], ['almost nine. That', 35 / 4], ['about 8.8 times', 35 / 4], ['nearly nine times as hard', 35 / 4], ['nearly nine times shorter', 35 / 4], ['about a third', 'body']],
+    sums: [['35 centimetres', 'phys1'], ['4 centimetres', 'phys1'], ['80 kilograms', 80], ['the force of almost nine', 35 / 4], ['four centimetres', 'phys1'], ['some thirty-five', 'phys1'], ['almost nine times as hard as', 35 / 4], ['almost nine. That', 35 / 4], ['about 8.8 times', 35 / 4], ['nearly nine times as hard', 35 / 4], ['nearly nine times shorter', 35 / 4], ['about a third', 'body']],
     also: ['speed-for-strength', 'robot-finds-elbow'],
   },
   {

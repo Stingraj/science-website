@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { LABS } from '@/catalog'
 import { CONNECTIONS } from '@/connections'
-import { agrees, numbersIn } from '@/connections/numbers'
+import { agrees, numbersIn, read } from '@/connections/numbers'
 import { SOURCES } from '@/connections/sources'
 import { S as THEORY } from '@/theory/sources'
 import { THEMES, length, script, wording, type Connection } from '@/connections/types'
@@ -45,4 +45,12 @@ describe('connections', () => {
     expect(until(t, L[1].from)).toBeCloseTo(t.shots.slice(0, L[1].from).reduce((a, s) => a + lasts(s), 0) + crossing(L[1]), 6); expect(until(t)).toBeCloseTo(length(films[0]) * 60, 6)
   })
   it('do not carry settings from one laboratory into the next', () => { const t = { ...script(films[0]), legs: [{ from: 0, lab: 'a', set: { x: 1 } }, { from: 1, lab: 'b', set: { y: 2 } }], shots: [{ title: '', say: '', set: { x: 5 } }, { title: '', say: '', set: { z: 3 } }] }; expect(settings(t, { q: 0 }, 1)).toEqual({ q: 0, y: 2, z: 3 }) })
+})
+
+describe('the check of the numbers', () => {
+  it.each([['forty-five thousand', 45e3], ['twenty-one million', 21e6], ['ninety percent', 90], ['two and a half million', 2.5e6], ['a quarter of a million', 0.25e6], ['a hundred thousand', 1e5], ['a ten-thousandth', 1e-4], ['two dozen', 24], ['a dozen', 12], ['two thirds', 2 / 3], ['nine tenths', 0.9], ['5 kilometres', 5], ['one percent', 1], ['3.2 × 10⁵', 3.2e5], ['1,453', 1453], ['tens of thousands', 1e4]] as [string, number][])('reads “%s”', (t, v) => { const f = numbersIn(`There are ${t} of them.`); expect(f).toHaveLength(1); expect(f[0].value / v).toBeCloseTo(1, 9) })
+  it.each(['iron-56', 'in 3 places', 'one of them', 'the two sides'])('leaves “%s” alone', t => expect(numbersIn(`Look at ${t} here.`)).toEqual([]))
+  it.each([['about 100 metres', 110], ['a thousand times', 1100], ['more than ten thousand', 13513], ['several hundred', 700], ['hundreds of years', 640], ['almost nine', 8.75], ['less than a ten-thousandth', 6e-5], ['two thirds', 0.68], ['a million', 0.93e6], ['about a third', 0.32], ['two and a half million', 2.52e6]] as [string, number][])('lets “%s” stand for %f', (t, v) => expect(agrees(t, v)).toBe(true))
+  it.each([['100 metres', 149], ['a thousand times', 1499], ['a thousand times', 510], ['several hundred', 99e3], ['hundreds of years', 1200], ['more than ten thousand', 9e3], ['almost nine', 9.4], ['two and a half million', 3e6], ['a quarter of a million', 1e6], ['two thirds', 0.75], ['3,600 is 60 times 60', 3600], ['a million steps a thousand', 1e6], ['no number at all', 1]] as [string, number][])('does not let “%s” stand for %f', (t, v) => expect(agrees(t, v)).toBe(false))
+  it.each([['the shift is $z = 14.44$ here', '14.44'], ['with $r_2 \\approx 35$ centimetres', '35 centimetres'], ['that is $8.5\\cdot 10^{28}$ of them', '8.5 × 10²⁸'], ['$N_A \\approx 6 \\cdot 10^{23}$', '6 × 10²³'], ['to one part in $10^{16}$', '10¹⁶'], ['about $1/137$', '137']])('hears the value in “%s”', (t, v) => { expect(read(t)).toContain(v); expect(numbersIn(read(t)).length).toBeGreaterThan(0) })
 })

@@ -3,7 +3,7 @@ import type { Connection } from '../types'
 export default [
   {
     id: 'atom-to-star', theme: 'sizes', title: 'From an atom to a star', level: 1,
-    line: 'Why a ball of gas a million kilometres wide lives and dies by what happens in the smallest place we know.',
+    line: 'Why a ball of gas more than a million kilometres wide lives and dies by what happens in the smallest place we know.',
     thread: 'Things that hold together firmly weigh a little less than their parts, and the missing weight is the light of the stars.',
     acts: [
       {
@@ -38,12 +38,12 @@ $$E = mc^2$$
 
 The Sun shines with $3.83\\times10^{26}$ watts. Divide by $c^2$ and you get about 4.3 million tonnes per second. That sounds like a lot, but the Sun weighs $2\\times10^{27}$ tonnes, and only the inner tenth of it ever gets hot enough. The result is a life of about ten billion years.
 
-Why are nuclei bound a million times more firmly than electrons? Two reasons work together. The strong force between protons and neutrons is much stronger than the electric force, and the nucleus is tens of thousands of times smaller. Squeezing something into a smaller space needs more energy of motion, and the force has to match it.
+Why are nuclei bound half a million times more firmly than electrons? Two reasons work together. The strong force between protons and neutrons is much stronger than the electric force, and the nucleus is tens of thousands of times smaller. Squeezing something into a smaller space needs more energy of motion, and the force has to match it.
 
 The curve in the second laboratory explains the rest. It rises steeply at the light side, is highest near iron and nickel, and falls gently towards uranium. That is why light nuclei give energy when they join, and very heavy ones when they split. Strictly, nickel-62 is bound a little more firmly than iron-56.`,
     ask: { q: 'Why can a star not live on iron?', a: ['Iron is too heavy to move', 'Joining iron nuclei costs energy and gives none', 'There is too little iron', 'Iron does not burn in air'], right: 1, why: 'Iron sits near the top of the curve. Every step away from it, up or down in size, needs energy from outside. The core then has nothing left to hold it up.' },
     src: ['codata', 'ame', 'astro', 'bio'],
-sums: [['a million kilometres', 2 * K.sun.R / 1e3], ['four million', K.sun.L / K.c ** 2 / 1e3], ['tens of thousands of times', K.a0 / 0.84e-15], ['a million times', 7.074e6 / K.Ry], ['half a million times', 7.074e6 / K.Ry], ['0.7 percent', (1 - 4.002602 / (4 * 1.00782503)) * 100], ['3.83 × 10²⁶', K.sun.L], ['4.3 million', K.sun.L / K.c ** 2 / 1e3], ['2 × 10²⁷', K.sun.M / 1e3], ['20 Suns', 20], ['ten billion years', (0.1 * 0.0071 * K.sun.M * K.c ** 2) / K.sun.L / K.year]],
+sums: [['more than a million kilometres', 2 * K.sun.R / 1e3], ['four million', K.sun.L / K.c ** 2 / 1e3], ['tens of thousands of times', K.a0 / 0.84e-15], ['About three quarters', 'astro'], ['half a million times', 7.074e6 / K.Ry], ['0.7 percent', (1 - 4.002602 / (4 * 1.00782503)) * 100], ['3.83 × 10²⁶', K.sun.L], ['4.3 million', K.sun.L / K.c ** 2 / 1e3], ['2 × 10²⁷', K.sun.M / 1e3], ['20 Suns', 20], ['ten billion years', (0.1 * 0.0071 * K.sun.M * K.c ** 2) / K.sun.L / K.year]],
     also: ['why-stars-shine', 'how-a-star-explodes'],
   },
   {
@@ -70,14 +70,14 @@ sums: [['a million kilometres', 2 * K.sun.R / 1e3], ['four million', K.sun.L / K
       ] },
     ],
     yours: { text: 'Run the age of the universe back and forth. When do you first see the web?', keys: ['age', 'box', 'slab'] },
-    deep: `You need surprisingly few steps to cross everything. From a person to the Earth it is a factor of about ten million. From the Earth to the orbit of Neptune it is a factor of several hundred thousand, and from there to the width of the Milky Way a hundred million. The part of the universe we can see is then only about a million times larger than our galaxy.
+    deep: `You need surprisingly few steps to cross everything. From a person to the Earth it is a factor of about seven million. From the Earth to the orbit of Neptune it is a factor of several hundred thousand, and from there to the width of the Milky Way a hundred million. The part of the universe we can see is then only about a million times larger than our galaxy.
 
 Along the way, one force takes over. The electric force is enormously stronger than gravity, but it has two signs, and in large bodies the plus and the minus cancel almost perfectly. Gravity only adds up. So a stone keeps the shape it was broken into, while everything above a few hundred kilometres is pulled into a ball, and everything larger still is arranged by gravity alone.
 
 The edge is an edge in time. Light travels at a fixed speed and the universe has an age, so there is a farthest place from which light can have reached us. What lies behind it we do not know. Nothing we have measured suggests that the universe stops there.`,
     ask: { q: 'Why does gravity shape galaxies although the electric force is far stronger?', a: ['The electric force does not act in empty space', 'Plus and minus cancel in large bodies, but gravity only adds up', 'Galaxies are too cold for electricity'], right: 1, why: 'Every large body holds nearly equal amounts of positive and negative charge. There is no negative mass to cancel gravity.' },
     src: ['planets', 'astro', 'plancksat', 'rubin'],
-    sums: [['millions of years', 'astro'], ['more than a hundred billion stars', 'astro'], ['A hundred billion stars', 'astro'], ['ten million', 2 * K.earth.R / 1.7], ['several hundred thousand', (2 * 30.07 * K.AU) / (2 * K.earth.R)], ['a hundred million', (1e5 * K.ly) / (2 * 30.07 * K.AU)], ['a million times larger', 93e9 / 1e5], ['a few hundred kilometres', 'astro']],
+    sums: [['millions of years', 'astro'], ['more than a hundred billion stars', 'astro'], ['A hundred billion stars', 'astro'], ['about seven million', 2 * K.earth.R / 1.7], ['several hundred thousand', (2 * 30.07 * K.AU) / (2 * K.earth.R)], ['a hundred million', (1e5 * K.ly) / (2 * 30.07 * K.AU)], ['a million times larger', 93e9 / 1e5], ['a few hundred kilometres', 'astro']],
     also: ['solar-system-is-empty', 'universe-grew-a-web'],
   },
   {
@@ -97,7 +97,7 @@ The edge is an edge in time. Light travels at a fixed speed and the universe has
       ] },
       { lab: 'particles', set: { view: 'proton', anti: false, who: 'none' }, here: 'Quarks, held by the strong force.', over: 'And now into a single proton.', shots: [
         { title: 'Three in a crowd', say: 'Shoot fast electrons at a proton and some bounce back hard. There are smaller things in it: quarks. They weigh only {share:2} percent of the proton. The rest is energy of motion and of the force between them.', cam: { at: 'Quarks', az: 10, el: 10, dist: 3, turn: 1 }, show: ['q', 'p', 'share'], holds: r => +r.share > 0.8 && +r.share < 1.2 },
-        { title: 'The last page, so far', say: 'These are the pieces nobody has been able to split. Electrons and quarks have been tested down to a ten-thousandth of the size of a proton. That does not prove that they are the end.', set: { view: 'table' }, cam: { az: 6, el: 8, dist: 1.02, turn: 0.5 }, show: ['n'], holds: r => +r.n === 17 },
+        { title: 'The last page, so far', say: 'These are the pieces nobody has been able to split. Electrons and quarks have been tested down to less than a ten-thousandth of the size of a proton. That does not prove that they are the end.', set: { view: 'table' }, cam: { az: 6, el: 8, dist: 1.02, turn: 0.5 }, show: ['n'], holds: r => +r.n === 17 },
       ] },
     ],
     yours: { text: 'Touch a particle in the table and see who found it, when, and what it does.', keys: ['who', 'anti'] },
@@ -112,7 +112,7 @@ Two of these doors were opened by the same surprise. In 1911 Ernest Rutherford e
 The story may go on, or it may stop here. In our best theory electrons and quarks are points without a size. Experiments agree down to about $10^{-19}$ metres. Below that, nobody has looked.`,
     ask: { q: 'Why do we need huge machines to see the smallest things?', a: ['Small things need more room', 'Only fast particles have waves short enough', 'Large machines are more precise'], right: 1, why: 'The wavelength of a particle shrinks as its momentum grows. Without a wave shorter than the object, nothing about its shape comes back.' },
     src: ['pdg', 'chem', 'ame', 'debroglie', 'feynman'],
-    sums: [['99.97 percent', (1 - (8 * K.me) / (15.9949 * K.u)) * 100], ['a ten-thousandth', 1e-19 / (2 * 0.84e-15)], ['500 nanometres', 'chem'], ['more than a thousand times', 500e-9 / 4e-10], ['many million', 'pdg'], ['thousands of millions', 'pdg'], ['1911', 'pdg'], ['1960s', 'pdg'], ['10⁻¹⁹', 'pdg']],
+    sums: [['99.97 percent', (1 - (8 * K.me) / (15.9949 * K.u)) * 100], ['less than a ten-thousandth', 1e-19 / (2 * 0.84e-15)], ['500 nanometres', 'chem'], ['more than a thousand times', 500e-9 / 4e-10], ['many million', 'pdg'], ['thousands of millions', 'pdg'], ['1911', 'pdg'], ['1960s', 'pdg'], ['10⁻¹⁹', 'pdg']],
     also: ['seventeen-pieces', 'weight-of-a-proton'],
   },
   {
@@ -172,7 +172,7 @@ Put in the numbers. Ten micrometres take oxygen well under a tenth of a second. 
 For the Earth, with $L$ of 6,371 kilometres, warmth alone would need about a thousand billion years. The mantle does move, which speeds things up a great deal. Even so the Earth has kept a good part of the heat of its birth, and radioactive atoms add new heat all the time.`,
     ask: { q: 'A cell grows three times as wide. How much longer does oxygen need to its centre?', a: ['Three times', 'Nine times', 'Twenty-seven times'], right: 1, why: 'The time grows with the square of the way: three times three is nine.' },
     src: ['numbers', 'bio', 'planets', 'phys2'],
-    sums: [['a hundred times as long', 100], ['a thousand times more', 1000], ['a hundred times more skin', 100], ['After a hundred steps', 100], ['2 × 10⁻⁹', 'numbers'], ['10⁻⁶', 'phys2'], ['two months', 'numbers'], ['6,371 kilometres', K.earth.R / 1e3], ['about a thousand billion years', K.earth.R ** 2 / 1e-6 / K.year]],
+    sums: [['Twenty-seven times', 3 ** 3], ['a hundred times as long', 100], ['a thousand times more', 1000], ['a hundred times more skin', 100], ['After a hundred steps', 100], ['2 × 10⁻⁹', 'numbers'], ['10⁻⁶', 'phys2'], ['two months', 'numbers'], ['6,371 kilometres', K.earth.R / 1e3], ['about a thousand billion years', K.earth.R ** 2 / 1e-6 / K.year]],
     also: ['why-cells-are-small', 'metal-feels-cold'],
   },
   {
@@ -322,9 +322,9 @@ Iron reaches space in two ways. Heavy stars collapse at the end and blow their o
 The clouds from which the Sun formed 4.6 billion years ago had already been enriched by many generations of stars. Part of the iron sank into the centre of the Earth, a little stayed in the rocks, plants took it up, and you ate it. An adult carries about four grams, enough for a small nail. About two thirds of it sit in haemoglobin.
 
 So the sentence that we are made of star dust is not poetry. Only your hydrogen, about ten percent of your weight, is older than the stars.`,
-    ask: { q: 'Why can no chemical reaction turn another element into iron?', a: ['It would take too long', 'Reactions move electrons and leave the nucleus alone', 'Iron is too heavy'], right: 1, why: 'The number of protons in the nucleus decides the element. Chemistry only rearranges electrons, with a million times less energy than a nucleus would need.' },
-    src: ['body', 'fermi', 'astro', 'pdg'],
-    sums: [['26 electrons', 26], ['26 protons', 26], ['several billion degrees', 'astro'], ['about 350 years', 'astro'], ['4.6 billion years', 'astro'], ['ten percent', 'body'], ['a million times less', 8.79e6 / 7]],
+    ask: { q: 'Why can no chemical reaction turn another element into iron?', a: ['It would take too long', 'Reactions move electrons and leave the nucleus alone', 'Iron is too heavy'], right: 1, why: 'The number of protons in the nucleus decides the element. Chemistry only rearranges electrons, with more than a million times less energy than a nucleus would need.' },
+    src: ['iron', 'body', 'fermi', 'astro', 'pdg'],
+    sums: [['Twenty-six electrons', 26], ['About two thirds', 'iron'], ['26 electrons', 26], ['26 protons', 26], ['several billion degrees', 'astro'], ['about 350 years', 'astro'], ['4.6 billion years', 'astro'], ['ten percent', 'body'], ['more than a million times less', 8.79e6 / 7]],
     also: ['blood-carries-oxygen', 'how-a-star-explodes'],
   },
 ] satisfies Connection[] as Connection[]

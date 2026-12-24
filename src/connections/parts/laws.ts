@@ -31,7 +31,7 @@ The idea was enormous. For almost two thousand years people had thought that thi
 In our model the smaller body has the mass of the Moon compared with the larger one, but the distance is not that of the real Moon. The shape of the motion is the same.`,
     ask: { q: 'Why does the Moon not hit the Earth although it falls?', a: ['There is no gravity out there', 'It moves sideways so fast that it always misses', 'The Sun holds it back'], right: 1, why: 'Without its sideways speed the Moon would fall down in about five days. With it, the path just bends around the Earth.' },
     src: ['planets', 'feynman', 'phys1'],
-    sums: [['60 times further', K.moon.d / K.earth.R], ['1.36 millimetres', ((2 * Math.PI ** 2 * K.moon.d) / (27.3217 * 86400) ** 2) * 1e3], ['about 2,200 kilometres', (Math.acos((1 - (0.49 * 6771) / 6371) / 0.51) * 6371)], ['3,600 times less', (K.moon.d / K.earth.R) ** 2], ['3,600 is 60 times 60', 3600], ['4.9 metres', K.g / 2], ['27.3 days', 'planets'], ['384,000 kilometres', K.moon.d / 1e3], ['about 3,600', K.g / ((K.G * K.earth.M) / K.moon.d ** 2)], ['The Moon is 60 times as far', K.moon.d / K.earth.R], ['60 times 60 is 3,600', 60], ['two thousand years', 'feynman'], ['1687', 'phys1']],
+    sums: [['60 times further', K.moon.d / K.earth.R], ['1.36 millimetres', ((2 * Math.PI ** 2 * K.moon.d) / (27.3217 * 86400) ** 2) * 1e3], ['about 2,200 kilometres', (Math.acos((1 - (0.49 * 6771) / 6371) / 0.51) * 6371)], ['3,600 times less', (K.moon.d / K.earth.R) ** 2], ['and 3,600', 60 ** 2], ['is 60 times', K.moon.d / K.earth.R], ['times 60.', K.moon.d / K.earth.R], ['sixty times further', K.moon.d / K.earth.R], ['4.9 metres', K.g / 2], ['27.3 days', 'planets'], ['384,000 kilometres', K.moon.d / 1e3], ['about 3,600', K.g / ((K.G * K.earth.M) / K.moon.d ** 2)], ['The Moon is 60 times as far', K.moon.d / K.earth.R], ['and 60 times', K.moon.d / K.earth.R], ['times 60 is', K.moon.d / K.earth.R], ['is 3,600', 60 ** 2], ['two thousand years', 'feynman'], ['1687', 'phys1']],
     also: ['falling-round-earth', 'orbits-are-ellipses'],
   },
   {
@@ -57,12 +57,12 @@ In our model the smaller body has the mass of the Moon compared with the larger 
 
 This is why such different things share one law: the pull between charges, the pull of gravity, the brightness of stars, the strength of a sound in the open air.
 
-For electric forces the rule has been tested with great care, because a deviation would mean that light has a mass. None has been found. At everyday distances the exponent is 2 to more than fifteen decimal places.
+For electric forces the rule has been tested with great care, because a deviation would mean that light has a mass. None has been found. In the laboratory the exponent is 2 to one part in $10^{16}$.
 
 Inside the nucleus it is different. In 1935 Hideki Yukawa argued that the force between protons and neutrons must have heavy carriers, because it reaches so short a way. Twelve years later the particle was found: the pion.`,
     ask: { q: 'A lamp is moved from one metre to three metres away. How much of its light reaches your book?', a: ['A third', 'A sixth', 'A ninth'], right: 2, why: 'At three times the distance the light covers a surface nine times as large.' },
-    src: ['feynman', 'astro', 'yukawa', 'pion', 'pdg'],
-    sums: [['1935', 'yukawa']],
+    src: ['coulombtest', 'feynman', 'astro', 'yukawa', 'pion', 'pdg'],
+    sums: [['10¹⁶', 'coulombtest'], ['1935', 'yukawa']],
     also: ['read-electric-field', 'reach-of-a-force'],
   },
   {
@@ -95,7 +95,7 @@ In an atom there are no walls. The electric pull gets weaker outwards, so the wa
 There is a difference to a real drum, and it matters. On a drum the skin moves up and down. In the atom nothing visible swings. The height of the wave tells how likely it is to find the electron at that place. What exactly this wave is, physicists still discuss. That its patterns give the right colours has been checked to many decimal places.`,
     ask: { q: 'Why can an electron in an atom not have just any energy?', a: ['Someone would have to push it', 'Only waves with whole patterns fit', 'Electrons are too heavy for small steps'], right: 1, why: 'A wave that is held in place must fit. Each allowed pattern has its own energy, and there is none between them.' },
     src: ['schrodinger', 'debroglie', 'feynman', 'codata'],
-    sums: [['a billionth of a metre', 1e-9], ['1924', 'debroglie']],
+    sums: [['sixteen times as much', 4 ** 2], ['a billionth of a metre', 1e-9], ['1924', 'debroglie']],
     also: ['string-sounds', 'steps-of-energy', 'atom-looks-like'],
   },
   {
@@ -190,7 +190,7 @@ In the Sun a second rare event is needed: one of the two protons must turn into 
 Tunnelling also works for us. A scanning tunnelling microscope feels single atoms with it.`,
     ask: { q: 'What would happen if protons could not tunnel?', a: ['The Sun would explode', 'Its hydrogen would hardly burn', 'Nothing would change'], right: 1, why: 'At the temperature inside the Sun almost no proton has enough energy to get over the wall. The Sun would have used up its heat long ago. Without tunnelling there would be practically no fusion.' },
     src: ['gamow', 'astro', 'stm', 'phys3', 'nubase'],
-    sums: [['a hundred thousand times smaller', 'phys3'], ['hundreds of times hotter', (1.44 / 1.7) * 1e6 / (1.5 * (K.kB / K.e) * 15.7e6)], ['billions of years', 'astro'], ['15.7 million degrees', 'astro'], ['several hundred thousand electronvolts', (1.44 / 1.7) * 1e6], ['about two thousand', 1.5 * (K.kB / K.e) * 15.7e6], ['1928', 'gamow']],
+    sums: [['only two thirds', 0.3 / 0.45], ['a hundred thousand times smaller', 'phys3'], ['hundreds of times hotter', (1.44 / 1.7) * 1e6 / (1.5 * (K.kB / K.e) * 15.7e6)], ['billions of years', 'astro'], ['15.7 million degrees', 'astro'], ['several hundred thousand electronvolts', (1.44 / 1.7) * 1e6], ['about two thousand', 1.5 * (K.kB / K.e) * 15.7e6], ['1928', 'gamow']],
     also: ['through-a-wall', 'uranium-to-lead'],
   },
   {
@@ -285,7 +285,7 @@ In air a molecule flies on average about 70 millionths of a millimetre between t
 Inside the Sun it is not one single ray that goes the whole way. Light is swallowed and sent out again in many weaker portions, and in the outer third hot gas rises and carries the energy. The estimates for the time go from about a hundred thousand to a million years, depending on how you count.`,
     ask: { q: 'A random walker is ten steps away after a hundred steps. How far after ten thousand?', a: ['A hundred steps', 'A thousand steps', 'Ten thousand steps'], right: 0, why: 'The distance grows with the square root of the number of steps, and the square root of ten thousand is a hundred.' },
     src: ['perrin', 'berg', 'astro', 'phys2', 'planets'],
-    sums: [['billions of times each second', 467 / 68e-9], ['After a hundred such steps', 100], ['After ten thousand, a hundred', 1e4], ['a hundred thousand years', 'astro'], ['8.3 minutes', K.AU / K.c / 60], ['A hundred steps', 100], ['a million steps a thousand', 1e6], ['about 70 millionths', 68e-6], ['about a hundred thousand to a million years', 'astro'], ['a hundred steps', 100], ['ten thousand?', 1e4], ['A thousand steps', 1e3], ['Ten thousand steps', 1e4], ['ten thousand is a hundred', 1e4]],
+    sums: [['billions of times each second', 467 / 68e-9], ['After a hundred such steps', 100], ['After ten thousand', 1e4], [', a hundred', Math.sqrt(1e4)], ['a hundred thousand years', 'astro'], ['8.3 minutes', K.AU / K.c / 60], ['A hundred steps', 100], ['a million steps', 1e6], ['steps a thousand', Math.sqrt(1e6)], ['about 70 millionths', 68e-6], ['about a hundred thousand to a million years', 'astro'], ['a hundred steps', 100], ['ten thousand?', 1e4], ['A thousand steps', 1e3], ['Ten thousand steps', 1e4], ['root of ten thousand', 1e4], ['is a hundred', Math.sqrt(1e4)]],
     also: ['blind-cell-finds-food', 'what-is-pressure'],
   },
   {

@@ -1,34 +1,54 @@
 /** Finds the numbers in a sentence and compares them with worked-out values, so that no figure enters a film by memory alone. */
-const SMALL: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, half: 0.5, 'half a': 0.5, 'tens of': 10, 'hundreds of': 100 }
+const ONES = 'one|two|three|four|five|six|seven|eight|nine', TEENS = 'ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen', TENS = 'twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety'
+const SMALL: Record<string, number> = { a: 1, an: 1, dozen: 12, 'half a': 0.5, 'tens of': 10, 'hundreds of': 100, 'a quarter of a': 0.25, 'three quarters of a': 0.75, 'two thirds of a': 2 / 3 }
+ONES.split('|').forEach((w, i) => { SMALL[w] = i + 1 }); TEENS.split('|').forEach((w, i) => { SMALL[w] = i + 10 }); TENS.split('|').forEach((t, i) => { SMALL[t] = (i + 2) * 10; ONES.split('|').forEach((o, j) => { SMALL[`${t}-${o}`] = SMALL[`${t} ${o}`] = (i + 2) * 10 + j + 1 }) })
 const BIG: Record<string, number> = { hundred: 1e2, thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 }
+const PARTS: Record<string, number> = { third: 3, quarter: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10 }
 const UP: Record<string, string> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' }
-/* Names such as iron-56 are not numbers. */
-export interface Found { value: number; digits: number; text: string; at: number; /** Written with digits or with a word such as million. Plain small numbers are not. */ big: boolean }
-const RE = /(?!10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹])(\d(?:[\d,\u2009\u202f]*\d)?(?:\.\d+)?)(?:\s?×\s?10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))?((?:[\s-]+(?:hundred|thousand|million|billion|trillion)(?:ths?|s)?\b)*)|\b10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)|\b(?:(half a|tens of|hundreds of|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-]+)?((?:hundred|thousand|million|billion|trillion)(?:ths?|s)?(?:[\s-]+(?:hundred|thousand|million|billion|trillion)\b)*)\b/gi
-const power = (s: string) => 10 ** +[...s].map(c => UP[c] ?? '').join('')
-const words = (s: string) => (s.toLowerCase().match(/hundred|thousand|million|billion|trillion/g) ?? []).reduce((a, w) => a * BIG[w], 1)
+const WORD = `(?:${TENS})[\\s-](?:${ONES})|${TEENS}|${TENS}|${ONES}`, SCALE = 'hundred|thousand|million|billion|trillion', UNIT = 'percent|(?:kilo|centi|milli|micro|nano|pico)?met(?:re|er)s?|kilograms?|grams?|tonnes?|light-years?|seconds?|minutes?|hours?|days?|weeks?|months?|years?|degrees|kelvin|watts?|volts?|(?:kilo|milli)?volts?|electronvolts|hertz|litres?|decimal places|times'
+export interface Found { value: number; digits: number; text: string; at: number; /** A share such as two thirds, which is always meant roughly. */ part?: boolean }
+const RE = new RegExp([
+  /* 0 digits, with a power of ten or a word such as million behind them */ '(?!10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹])(?<num>\\d(?:[\\d,\\u2009\\u202f]*\\d)?(?:\\.\\d+)?)(?:\\s?×\\s?10(?<pow>[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))?(?<scale>(?:[\\s-]+(?:' + SCALE + ')(?:ths?|s)?\\b)*)',
+  '\\b10(?<bare>[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)',
+  /* words: two and a half million, forty-five thousand, a quarter of a million, hundreds of thousands */ `\\b(?:(?<word>a quarter of a|three quarters of a|two thirds of a|half a|tens of|hundreds of|${WORD}|an|a)(?<half> and a half)?[\\s-]+)?(?<big>(?:${SCALE})(?:ths?|s)?(?:[\\s-]+(?:${SCALE})\\b)*)\\b`,
+  /* shares: two thirds, nine tenths */ `\\b(?<top>${ONES})[\\s-](?<low>third|quarter|fifth|sixth|seventh|eighth|ninth|tenth)s\\b`,
+  `\\b(?:(?<dozens>${ONES}|a) )?(?<dozen>dozen)\\b`,
+  /* twenty-one octaves, ninety percent */ `\\b(?<plain>${WORD})(?<phalf> and a half)?\\b(?=(?<unit>[\\s-]percent\\b)?)`,
+].join('|'), 'gi')
+const power = (s: string) => 10 ** +[...s].map(c => UP[c] ?? '').join(''), words = (s: string) => (s.toLowerCase().match(new RegExp(SCALE, 'g')) ?? []).reduce((a, w) => a * BIG[w], 1), ths = (s: string) => /ths?$/i.test(s)
 export function numbersIn(text: string): Found[] {
-  return [...text.matchAll(RE)].map(m => {
-    if (m[1]) { const raw = m[1].replace(/[,\u2009\u202f]/g, ''), sig = raw.replace('.', '').replace(/^0+/, ''), dig = raw.includes('.') ? sig.length : sig.replace(/0+$/, '').length || 1; return { value: +raw * (m[2] ? power(m[2]) : 1) * (/ths?$/i.test(m[3] ?? '') ? 1 / words(m[3]) : words(m[3] ?? '')), digits: Math.max(1, dig), text: m[0], at: m.index!, big: true } }
-    if (m[4]) return { value: power(m[4]), digits: 1, text: m[0], at: m.index!, big: true }
-    const w = (m[5] ?? 'a').toLowerCase(), th = /ths?$/i.exec(m[6]); if (th) return { value: th[0].length > 2 ? SMALL[w] / words(m[6]) : 1 / (SMALL[w] * words(m[6])), digits: 1, text: m[0], at: m.index!, big: true }
-    return { value: SMALL[w] * words(m[6]), digits: 1, text: m[0], at: m.index!, big: true }
-  }).filter(f => !/[a-zA-Zα-ω]-?$/.test(text.slice(0, f.at)) && !(Number.isInteger(f.value) && f.value <= 12 && /^\d+$/.test(f.text)))
+  return [...text.matchAll(RE)].flatMap((m): Found[] => {
+    const g = m.groups!, at = m.index!, one = (value: number, digits = 1, part = false): Found[] => [{ value, digits, text: m[0], at, ...(part && { part }) }], small = (w?: string) => SMALL[(w ?? 'a').toLowerCase().replace(/\s+/g, ' ')]
+    if (g.num) {
+      const raw = g.num.replace(/[,\u2009\u202f]/g, ''), sig = raw.replace('.', '').replace(/^0+/, ''), digits = Math.max(1, raw.includes('.') ? sig.length : sig.replace(/0+$/, '').length || 1), value = +raw * (g.pow ? power(g.pow) : 1) * (ths(g.scale ?? '') ? 1 / words(g.scale) : words(g.scale ?? ''))
+      if (/[a-zA-Zα-ω]-?$/.test(text.slice(0, at))) return [] /* iron-56 is a name */
+      if (/^\d+$/.test(m[0]) && value <= 12 && !new RegExp(`^\\s*(?:${UNIT})\\b`, 'i').test(text.slice(at + m[0].length))) return [] /* small counts can be seen in the picture */
+      return one(value, digits)
+    }
+    if (g.bare) return one(power(g.bare))
+    if (g.big) { const w = small(g.word) + (g.half ? 0.5 : 0), d = g.half ? 2 : 1; return ths(g.big) ? one(g.big.toLowerCase().endsWith('ths') ? w / words(g.big) : 1 / (w * words(g.big)), d) : one(w * words(g.big), Math.max(d, w % 10 && w > 10 ? 2 : 1)) }
+    if (g.top) return one(small(g.top) / PARTS[g.low.toLowerCase()], 1, true)
+    if (g.dozen) return one(12 * small(g.dozens), 1, true)
+    const v = small(g.plain); return v > 12 || g.unit ? one(v + (g.phalf ? 0.5 : 0), g.phalf || (v > 10 && v % 10) ? 2 : 1) : []
+  })
 }
+const LAST = /\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|a third|a quarter)\b( and a half)?( tenths)?/i
 /** Whether a phrase says the truth about a value. “About” leaves room, “more than”, “almost” and their like lean to one side. */
 export function agrees(phrase: string, value: number): boolean {
-  const f = numbersIn(phrase)[0] ?? (() => { const m = /\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|half|a third|a quarter)( tenths)?\b/i.exec(phrase); if (!m) return null; const w = m[1].toLowerCase(), v = /^\d+$/.test(w) ? +w : w === 'a third' ? 1 / 3 : w === 'a quarter' ? 0.25 : SMALL[w] / (m[2] ? 10 : 1); return { value: v, digits: 1, text: m[0], at: m.index, big: false } })()
-  if (!f || !Number.isFinite(value) || value === 0) return false
-  const q = value / f.value, e = Math.floor(Math.log10(Math.abs(f.value))), step = 10 ** (e - f.digits + 1), near = Math.abs(value - f.value) <= step / 2 + 1e-9 * Math.abs(f.value), pre = phrase.slice(0, f.at).toLowerCase(), word = !/\d/.test(f.text)
-  if (/(several|many)\W*$/.test(pre)) return q >= 1.5 && q < 1000
-  if (/(more than|over|above|at least)\W*$/.test(pre)) return q >= 0.999 && q <= 1.5
-  if (/(almost|nearly|close to|not quite)\W*$/.test(pre)) return q <= 1.001 && q >= 0.8
-  if (/(less than|under|below|at most|up to)\W*$/.test(pre)) return q <= 1.001 && q >= 0.5
+  const all = numbersIn(phrase), f: Found | null = all[0] ?? (() => { const m = LAST.exec(phrase); if (!m) return null; const w = m[1].toLowerCase(), v = /^\d+$/.test(w) ? +w : w === 'half' ? 0.5 : w === 'a third' ? 1 / 3 : w === 'a quarter' ? 0.25 : SMALL[w]; return { value: v + (m[2] ? 0.5 : 0), digits: m[2] ? 2 : 1, text: m[0], at: m.index, part: /half|third|quarter/.test(w) } })()
+  if (!f || all.length > 1 || !Number.isFinite(value) || value === 0) return false
+  const q = value / f.value, e = Math.floor(Math.log10(Math.abs(f.value))), step = 10 ** (e - f.digits + 1), pre = phrase.slice(0, f.at).toLowerCase(), word = !/\d/.test(f.text)
+  const near = f.part ? Math.abs(q - 1) <= 0.05 : Math.abs(value - f.value) <= step / 2 + 1e-9 * Math.abs(f.value) && (f.digits > 1 || Math.abs(q - 1) <= 0.15)
+  if (/several\W*$/.test(pre)) return q >= 1.5 && q <= 10
+  if (/many\W*$/.test(pre)) return q >= 1.5 && q < 1000
+  if (/(more than|over|above|at least)( an?)?\W*$/.test(pre)) return q >= 0.999 && q <= 1.5
+  if (/(almost|nearly|close to|not quite)( an?)?\W*$/.test(pre)) return q <= 1.001 && q >= 0.8
+  if (/(less than|under|below|at most|up to)( an?)?\W*$/.test(pre)) return q <= 1.001 && q >= 0.5
   if (/(about|around|roughly|some|perhaps)\W*$/.test(pre)) return near || Math.abs(Math.log10(q)) < (word || f.digits === 1 ? 0.12 : 0.03)
-  if (/^tens of|^hundreds of/i.test(f.text)) return q >= 0.95 && q < 10
-  if (/\bhundreds|thousands|millions|billions|trillions/i.test(f.text)) return q >= 1 && q < 1000
+  if (/^tens of|^hundreds of|^hundreds/i.test(f.text)) return q >= 0.95 && q < 10
+  if (/\bthousands|millions|billions|trillions/i.test(f.text)) return q >= 1 && q < 1000
   return near
 }
-const LIFT = '⁰¹²³⁴⁵⁶⁷⁸⁹'
-/** A text with formulas as it is read aloud: powers of ten stay as numbers, other formulas are left out. */
-export const read = (t: string) => t.replace(/\\times\s*10\^\{?(-?\d+)\}?/g, (_, e: string) => ` × 10${[...e].map(c => (c === '-' ? '⁻' : LIFT[+c])).join('')}`).replace(/(?<![\d×]\s?)10\^\{?(-?\d+)\}?/g, (_, e: string) => `10${[...e].map(c => (c === '-' ? '⁻' : LIFT[+c])).join('')}`).replace(/\$\$[\s\S]+?\$\$/g, ' ').replace(/\$([^$\n]+)\$/g, (_, m: string) => (/^[\d.,\s×⁰¹²³⁴⁵⁶⁷⁸⁹⁻%]+(\\text\{[^}]*\})?$/.test(m) ? m : ' '))
+const LIFT = '⁰¹²³⁴⁵⁶⁷⁸⁹', up = (e: string) => [...e].map(c => (c === '-' ? '⁻' : LIFT[+c])).join('')
+/** A text with formulas as it is read aloud: powers of ten stay as numbers. Of a formula with letters only the values remain that it gives. */
+export const read = (t: string) => t.replace(/\\(?:times|cdot)\s*10\^\{?(-?\d+)\}?/g, (_, e: string) => ` × 10${up(e)}`).replace(/(?<![\d×]\s?)10\^\{?(-?\d+)\}?/g, (_, e: string) => `10${up(e)}`).replace(/\$\$[\s\S]+?\$\$/g, ' ').replace(/\$([^$\n]+)\$/g, (_, m: string) => (/^[\d.,/\s×⁰¹²³⁴⁵⁶⁷⁸⁹⁻%]+(\\text\{[^}]*\})?$/.test(m) ? m : ` ${[...m.matchAll(/(?:=|\\approx|\\sim)\s*(\d[\d.,]*(?:\s*×\s*10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?)/g)].map(x => x[1]).join('; ')} `)).replace(/ {2,}/g, ' ')
