@@ -8,6 +8,7 @@
 | 2 Visual exploration | Done: all five showcases, and [143 films](TOPICS.md) | |
 | 2b Atlas | Done: 15,574 real objects, each with a page and a flight | More kinds, see below |
 | 2c Theory | Done: 72 chapters in three depths, 16 laboratories and 43 films for them | A physicist should read it |
+| 2d Courses | Done: five levels in each of the 84 laboratories, with exercises that check the answer | Teachers should try them with a class |
 | 3 Scientific laboratories | Done for a first version: 84 laboratories | Listed gaps below |
 | 4 Computational science | Done in the browser | Heavier jobs need hosted computing |
 | 5 Research workspace | Done on one device | Accounts, online storage, working together |
@@ -26,7 +27,7 @@
 ## Four stages of growth
 
 1. **Atlas: wide.** Done. Every real object the open tables hold gets a page. Next candidates, each with an open licence: earthquakes and volcanoes (USGS), minerals, living species, Moon and Mars places with a name (IAU gazetteer), comets without a permanent number.
-2. **Depth.** Begun with the theory of physics: 72 chapters, each with the idea, an example in numbers and the mathematics. Next, the same for chemistry, biology and astronomy. After that: five levels in every laboratory: see, measure, calculate, derive, research. Exercises that check the answer.
+2. **Depth.** Done for physics and for the laboratories: 72 chapters, each with the idea, an example in numbers and the mathematics, and a course in every laboratory with five levels: see, measure, calculate, derive, research. Still to come: chapters for chemistry, biology and astronomy like those for physics.
 3. **Great journeys.** One hundred new films written by hand that connect subjects, each checked twice.
 4. **Together.** Accounts, classes, shared projects, hosted computing and an assistant. This needs a server with running costs and a separate decision.
 
