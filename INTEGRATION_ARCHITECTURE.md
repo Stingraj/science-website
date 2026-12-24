@@ -74,7 +74,7 @@ A run stores its laboratory, all settings, the random seed, the camera and the m
 </script>
 ```
 
-A working page is at `embed-demo.html`. The 57 laboratories with a 3D view can be embedded, and so can each of the 100 films.
+A working page is at `embed-demo.html`. The 73 laboratories with a stage of their own can be embedded, and so can each of the 143 topics and the 100 connections.
 
 `target` is an element or a selector. `embed(target, options)` takes `lab` or `film`, `preset`, `state` (the `s` value of a link), `caption` (default true), `play` (default true), `timeout` in milliseconds and `base`.
 
@@ -97,7 +97,7 @@ A working page is at `embed-demo.html`. The 57 laboratories with a 3D view can b
 
 ### Films
 
-A film is a laboratory with a camera script, a narrator and a list of claims. Name one instead of a laboratory; the names are the last part of a film's address, and all of them are in `src/topics/library.json`.
+A film is a laboratory with a camera script, a narrator and a list of claims. Name one instead of a laboratory; the names are the last part of a film's address, and all of them are in `src/topics/library.json` and `src/connections/library.json`. A connection changes its laboratory on the way; the commands stay the same.
 
 ```html
 <div id="stage" style="height: 560px"></div>

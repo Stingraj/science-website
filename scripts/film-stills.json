@@ -133,5 +133,7 @@
  "free-to-turn": 3,
  "why-mass": 1,
  "weight-of-a-proton": 3,
- "three-forces": 2
+ "three-forces": 2,
+ "weather-not-climate": [0, 0, 1],
+ "siren-and-universe": [1, 0, 0]
 }

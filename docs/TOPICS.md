@@ -1,6 +1,6 @@
 # 143 topics, shown by a moving camera
 
-The second milestone brought 100 topics and 12 laboratories. The theory section added 43 topics and 16 laboratories, so there are 84 laboratories now. What was tested is in [STATUS.md](STATUS.md).
+The second milestone brought 100 topics and 12 laboratories. The theory section added 43 topics and 16 laboratories, so there are 84 laboratories now. What was tested is in [STATUS.md](STATUS.md). The 100 films that lead through several laboratories are listed in [CONNECTIONS.md](CONNECTIONS.md).
 
 ## What a topic is
 

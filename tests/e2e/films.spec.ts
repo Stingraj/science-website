@@ -44,10 +44,11 @@ test('captions and the shot list can be saved', async ({ page }) => {
 test('with reduced motion nothing starts by itself and the camera only cuts', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('/#/topic/orbits-are-ellipses'); await opened(page); await expect(page.locator('.film-bar').getByRole('button', { name: 'Play' })).toBeVisible(); const cam = () => page.evaluate(() => (window as any).__lab.engine.camera.position.toArray().map((v: number) => +v.toFixed(3)).join()); await page.waitForTimeout(500); const a = await cam(); await page.waitForTimeout(700); expect(await cam()).toBe(a)
 })
+const ties = JSON.parse(readFileSync('src/connections/library.json', 'utf8')) as { labs: string[] }[]
 test('films are found by search, in their department and in their laboratory', async ({ page }) => {
   test.slow(); await page.goto('/#/learn'); await expect(page.locator('main h1')).toBeVisible(); await page.keyboard.press('Control+k'); await page.keyboard.type('hydrogen why atoms glow'); await page.keyboard.press('Escape'); await page.keyboard.press('Control+k'); await page.keyboard.type('atoms glow'); await page.keyboard.press('Enter'); await expect(page).toHaveURL(/topic\/atoms-glow/)
   await page.goto('/#/dept/physics'); await expect(page.locator('.dept-films .t-card')).toHaveCount(4); const n = topics.filter(t => t.dept === 'physics').length; await page.getByRole('link', { name: `All ${n} films` }).click(); await expect(page.locator('.t-card')).toHaveCount(n)
-  await page.goto('/#/lab/rainbow?guide=1'); await ready(page); await expect(page.getByRole('heading', { name: 'Films shot here' })).toBeVisible(); await expect(page.locator('.guide-films a')).toHaveCount(2)
+  await page.goto('/#/lab/rainbow?guide=1'); await ready(page); await expect(page.getByRole('heading', { name: 'Films shot here' })).toBeVisible(); await expect(page.locator('.guide-films a[href*="topic/"]')).toHaveCount(2); await expect(page.locator('.guide-films a[href*="connections/"]')).toHaveCount(ties.filter(c => c.labs.includes('rainbow')).length)
 })
 test('another page can hold and drive a film', async ({ page }) => {
   test.slow(); await page.goto('/embed-demo.html'); const r = await page.evaluate(async () => {

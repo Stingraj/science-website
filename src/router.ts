@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from 'react'
 export interface Route { path: string[]; query: URLSearchParams; key: string }
-/** The folder this site is served from. The pages of the atlas and of the theory lie in folders of their own and say so with a base element. */
+/** The folder this site is served from. The pages of the atlas, the theory and the connections lie in folders of their own and say so with a base element. */
 export const ROOT = new URL('.', document.querySelector('base')?.href ?? location.href.split(/[?#]/)[0]).href
-/** Built sites have a file for every page of the atlas and every chapter of the theory, so those have addresses without a hash. The development server has not. */
-const REAL = import.meta.env.PROD, filed = (p: string) => /^\/?(atlas|theory)(?=[/?]|$)/.test(p), file = () => location.href.split(/[?#]/)[0].slice(ROOT.length)
+/** Built sites have a file for every page of the atlas, every chapter of the theory and every connection, so those have addresses without a hash. The development server has not. */
+const REAL = import.meta.env.PROD, filed = (p: string) => /^\/?(atlas|theory|connections)(?=[/?]|$)/.test(p), file = () => location.href.split(/[?#]/)[0].slice(ROOT.length)
 const parse = (): Route => {
   const h = location.hash.replace(/^#\/?/, ''), f = file().replace(/(^|\/)index\.html$|\.html$/, ''), real = !h && filed(f), [p, q] = real ? [f, location.search.slice(1)] : h.split('?'), safe = (s: string) => { try { return decodeURIComponent(s) } catch { return s } }
   return { path: p.split('/').filter(Boolean).map(safe), query: new URLSearchParams(q ?? ''), key: real ? `${p}?${q}` : h }

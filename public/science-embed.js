@@ -7,7 +7,7 @@
  *   const { readouts } = await lab.get()
  *   const glb = await lab.animation({ frames: 120, fps: 30 })   // a Blob: animated glTF
  *
- * One of the hundred films instead of a laboratory:
+ * A film instead of a laboratory, one of the topics or of the connections:
  *
  *   const film = await embed(target, { film: 'why-seasons' })
  *   film.on('shot', ({ number }) => …)

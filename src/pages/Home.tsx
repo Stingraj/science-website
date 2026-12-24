@@ -2,7 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { DEPARTMENTS, lab, LABS } from '@/catalog'
 import { JOURNEYS, trailLink } from '@/content'
 import { fmt } from '@/core/units'
+import { CONNECTIONS, connection } from '@/connections'
 import { topic, TOPICS } from '@/topics'
+import { ConnectionCard } from '@/ui/ConnectionCard'
+import '@/styles/connections.css'
 import { useWorkspace } from '@/workspace/store'
 import { Page } from '@/ui/Site'
 import { TOTAL } from '@/atlas/names'
@@ -30,6 +33,7 @@ const WALL: [string, string, string, string][] = [
   ['magnet', 'inner-belt-protons', 'Protons trapped by Earth', ''], ['turing', '', 'Spots from two chemicals', ''], ['ml', 'untangle-two-spirals', 'What a neural network thinks', 'wide'], ['pendulum', 'a-ribbon-tears-itself-apart', 'Order tearing into chaos', ''],
 ]
 /** One film from each corner of the library, with something for every taste. */
+const TIES = ['atom-to-star', 'apple-and-moon', 'round-things', 'heartbeat']
 const FILMS = ['black-hole-looks', 'nerve-fires', 'rainbow-at-42', 'butterfly', 'falling-to-the-sun', 'heart-loses-rhythm', 'wingnut-flips', 'dot-by-dot']
 
 function Now() {
@@ -55,6 +59,7 @@ export default function Home() {
   return <Page over className="home">
     <Hero />
     <section className="gates" aria-label="Departments">{DEPARTMENTS.map(d => <a key={d.id} href={`#/dept/${d.id}`} style={{ '--accent': d.accent } as React.CSSProperties}><Shot id={GATE[d.id]} eager /><div><h2>{d.name}</h2><p>{d.line}</p><small>{LABS.filter(l => l.dept === d.id).length} laboratories</small></div></a>)}</section>
+    <section className="band home-films home-links"><header><h2>Everything is connected</h2><p>{CONNECTIONS.length} films that walk from one laboratory into the next: from an atom to a star, from a guitar string to the size of all things. One idea, seen in several places. <a href={address('/connections')}>All connections</a></p></header><ul className="sheet">{TIES.map(connection).map(c => c && <li key={c.id}><ConnectionCard c={c} done={done.has(`link.${c.id}`)} /></li>)}</ul></section>
     <section className="band home-films"><header><h2>{TOPICS.length} things worth seeing</h2><p>Short films shot live inside the laboratories. The camera moves, a voice explains if you like, and the numbers are read from the running experiment. Stop at any moment and take the controls. <a href="#/topics">All {TOPICS.length} topics</a></p></header><ul className="sheet">{FILMS.map(topic).map(t => t && <li key={t.id}><TopicCard t={t} done={done.has(`topic.${t.id}`)} /></li>)}</ul></section>
     <section className="band home-atlas home-theory"><header><h2>Physics, understood from the ground up</h2><p>{CHAPTERS.length} short chapters lead from a sliding book to quantum theory, curved spacetime and the questions nobody can answer yet. Each builds only on earlier ones, with a film, an example in numbers and the mathematics for those who want it.</p></header><a href={address('/theory')} className="frame"><img src="./shots/theory.webp" alt="Map of the chapters: threads lead from simple motion through waves and light to Bell’s proof about entangled particles" width="2400" height="1128" loading="lazy" /></a><p className="links"><a href={address(`/theory/${CHAPTERS[0].id}`)}>Start at the beginning</a><a href={address('/theory/coins')}>Go straight to quantum theory</a><a href={address('/theory/open')}>What we do not know</a></p></section>
     <section className="band home-atlas"><header><h2>{whole(TOTAL)} real things, from nuclei to giant stars</h2><p>Planets of other suns, comets, moons, elements. Each has a page, a flight around it and its measured values, and what nobody knows is left open. Every dot is one of them, placed by size.</p></header><a href={address('/atlas')} className="frame"><img src="./shots/atlas.webp" alt="Map of sizes: clouds of dots for atomic nuclei, elements, asteroids, planets and stars" width="2400" height="900" loading="lazy" /></a><p className="links"><a href={address('/atlas')}>Open the atlas</a><a href={address('/atlas/exoplanet')}>Planets of other stars</a><a href={address('/atlas/comet/1p-halley')}>Halley’s comet</a><a href={address('/atlas/star/betelgeuse')}>Betelgeuse</a><a href={address('/atlas/element/gold')}>Gold</a></p></section>

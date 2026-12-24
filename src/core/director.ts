@@ -33,7 +33,7 @@ export class Director {
   private e: UniverseEngine; private spot: (n: string) => { at: THREE.Vector3; r?: number } | null
   home: Pose; private from: Pose; private now: Pose; private cam: Cam = {}; private secs = 8; private t = 0; private way = 0; private aim: THREE.Vector3 | null = null; private seen = 0
   private lt = new THREE.Vector3(); private lp = new THREE.Vector3(); private tags: { l: ReturnType<UniverseEngine['label']>; at: Cam['at'] }[] = []; rate = 1
-  constructor(e: UniverseEngine, spot?: (n: string) => { at: THREE.Vector3; r?: number } | null) { this.e = e; this.spot = spot ?? (() => null); this.home = poseOf(e.camera.position, e.controls.target); this.from = this.now = { ...this.home, t: this.home.t.clone() }; this.seen = e.goal.n }
+  constructor(e: UniverseEngine, spot?: (n: string) => { at: THREE.Vector3; r?: number } | null) { this.e = e; this.spot = spot ?? (() => null); this.home = e.flying ? poseOf(e.goal.position, e.goal.target) : poseOf(e.camera.position, e.controls.target); /* a model that has just been loaded is still being approached */ this.from = this.now = { ...this.home, t: this.home.t.clone() }; this.seen = e.goal.n }
   get on() { return this.e.director !== null }
   /** Where a name or a point is at this moment. Null when the laboratory does not show it. */
   where(at: Cam['at']) { if (at === undefined) return null; if (Array.isArray(at)) return { at: new THREE.Vector3(...at) as THREE.Vector3, r: undefined as number | undefined }; const s = this.spot(at); if (s) return { at: s.at.clone(), r: s.r }; const f = this.e.find(at); return f ? { at: f, r: undefined } : null }
@@ -51,7 +51,7 @@ export class Director {
     if (cam.cut || still()) this.from = this.want()
   }
   /** Take the camera. It starts from wherever the visitor left it. */
-  take() { this.relearn(); this.now = poseOf(this.e.camera.position, this.e.controls.target); this.from = { ...this.now, t: this.now.t.clone() }; this.lt.copy(this.e.controls.target); this.lp.copy(this.e.camera.position); this.e.director = dt => this.step(dt); this.e.canvas.style.touchAction = 'pan-y'; this.e.wake() }
+  take() { this.relearn(); this.e.halt(); this.now = poseOf(this.e.camera.position, this.e.controls.target); this.from = { ...this.now, t: this.now.t.clone() }; this.lt.copy(this.e.controls.target); this.lp.copy(this.e.camera.position); this.e.director = dt => this.step(dt); this.e.canvas.style.touchAction = 'pan-y'; this.e.wake() }
   /** Give the camera back. */
   release() { this.e.director = null; this.e.canvas.style.touchAction = 'none'; this.e.controls.update() }
   /** Carry on with the present shot from where the camera is now. */

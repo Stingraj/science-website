@@ -15,7 +15,7 @@ import { Still, TopicCard, mins } from '@/ui/TopicCard'
 /** What to watch next: the author’s suggestions, then others from the same laboratory and department. */
 export function after(t: Entry, also: string[] = []) { const L = [...also.map(entryOf), ...TOPICS.filter(q => q.lab === t.lab), ...TOPICS.slice(TOPICS.indexOf(t) + 1), ...TOPICS].filter((q): q is Entry => !!q && q.id !== t.id && (also.includes(q.id) || q.dept === t.dept)); return [...new Set(L)].slice(0, 3) }
 
-function Ask({ t }: { t: T }) {
+export function Ask({ t }: { t: Pick<T, 'id' | 'ask'> }) {
   const [pick, set] = useState<number | null>(null), right = pick === t.ask.right
   return <section className="ask"><h2>Check yourself</h2><p id="ask-q">{t.ask.q}</p><div role="group" aria-labelledby="ask-q">{t.ask.a.map((a, i) => <button key={i} type="button" className={pick === null ? '' : i === t.ask.right ? 'right' : i === pick ? 'wrong' : ''} aria-pressed={pick === i} onClick={() => { set(i); if (i === t.ask.right) markLearned(`ask.${t.id}`) }}>{a}</button>)}</div><p role="status" className="ask-why">{pick !== null && <><b>{right ? 'Yes.' : 'Not quite.'}</b> {t.ask.why}</>}</p></section>
 }
