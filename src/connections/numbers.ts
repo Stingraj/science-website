@@ -17,7 +17,7 @@ export function numbersIn(text: string): Found[] {
 }
 /** Whether a phrase says the truth about a value. “About” leaves room, “more than”, “almost” and their like lean to one side. */
 export function agrees(phrase: string, value: number): boolean {
-  const f = numbersIn(phrase)[0] ?? (() => { const m = /\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|a third|a quarter)\b/i.exec(phrase); if (!m) return null; const w = m[1].toLowerCase(), v = /^\d+$/.test(w) ? +w : w === 'a third' ? 1 / 3 : w === 'a quarter' ? 0.25 : SMALL[w]; return { value: v, digits: 1, text: m[0], at: m.index, big: false } })()
+  const f = numbersIn(phrase)[0] ?? (() => { const m = /\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|a third|a quarter)( tenths)?\b/i.exec(phrase); if (!m) return null; const w = m[1].toLowerCase(), v = /^\d+$/.test(w) ? +w : w === 'a third' ? 1 / 3 : w === 'a quarter' ? 0.25 : SMALL[w] / (m[2] ? 10 : 1); return { value: v, digits: 1, text: m[0], at: m.index, big: false } })()
   if (!f || !Number.isFinite(value) || value === 0) return false
   const q = value / f.value, e = Math.floor(Math.log10(Math.abs(f.value))), step = 10 ** (e - f.digits + 1), near = Math.abs(value - f.value) <= step / 2 + 1e-9 * Math.abs(f.value), pre = phrase.slice(0, f.at).toLowerCase(), word = !/\d/.test(f.text)
   if (/(several|many)\W*$/.test(pre)) return q >= 1.5 && q < 1000

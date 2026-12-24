@@ -280,7 +280,7 @@ $$d = \\ell\\sqrt{N}$$
 
 A hundred steps bring you ten steps away, a million steps a thousand. This square root is behind a great number of things: the spreading of smells and of heat, the trembling of pollen under a microscope, the way of oxygen inside a cell, even the wandering of prices.
 
-In air a molecule flies on average about 70 millionths of a millimetre between two hits. To move by one metre through chance alone it would need more than half a day. That coffee can be smelled sooner is due to draughts, which carry the air along.
+In air a molecule flies on average about 70 millionths of a millimetre between two hits. To move by one metre through chance alone it would need several hours. That coffee can be smelled sooner is due to draughts, which carry the air along.
 
 Inside the Sun it is not one single ray that goes the whole way. Light is swallowed and sent out again in many weaker portions, and in the outer third hot gas rises and carries the energy. The estimates for the time go from about a hundred thousand to a million years, depending on how you count.`,
     ask: { q: 'A random walker is ten steps away after a hundred steps. How far after ten thousand?', a: ['A hundred steps', 'A thousand steps', 'Ten thousand steps'], right: 0, why: 'The distance grows with the square root of the number of steps, and the square root of ten thousand is a hundred.' },
