@@ -13,7 +13,7 @@ State on 24 December 2026. Three words are used strictly: **works** means a test
 
 Every browser test also fails if the page logs an error, throws, or asks for a file that is not there.
 
-In the complete run the film “Learning by heart” failed in one shot. The test gave each shot seven seconds, and on the busy test machine the network had not learned long enough by then to get “nearly every point right”. With too little time the claim is false, with more than two seconds of learning it is true; this was measured. The test now gives a shot more time before it judges, and passed four times out of four under load. The site itself was not changed after the run.
+In the complete run the film “Learning by heart” failed in one shot. The test gave each shot seven seconds, and on the busy test machine the network had not learned long enough by then to get “nearly every point right”. With too little time the claim is false, with more than two seconds of learning it is true; this was measured. The test now gives a shot more time before it judges, and passed four times out of four under load. After the complete run one line of the style sheet was changed: the tab that puts the side panel away no longer covers the text of the panel. The 221 tests of the laboratories, the courses' panel, the layout, phones and accessibility were repeated on that version and pass.
 
 ### What these results do not cover
 
