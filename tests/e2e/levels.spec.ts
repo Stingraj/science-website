@@ -10,7 +10,9 @@ const sweep = async (page: Page) => { await now(page).getByRole('button', { name
 
 test('all five levels of a laboratory can be done, and the progress stays', async ({ page }) => {
   test.setTimeout(150_000); await open(page, 'pendulum')
-  for (let i = 0; i < 12; i++) { const setUp = now(page).getByRole('button', { name: 'Set this up' }); if (await setUp.count()) await setUp.click(); const next = now(page).getByRole('button', { name: 'Next step' }); if (await next.isDisabled()) break; await next.click() }
+  const next = now(page).getByRole('button', { name: 'Next step' }), won = now(page).locator('.check.done')
+  await now(page).getByRole('button', { name: 'Set this up' }).click(); await next.click(); await page.evaluate(() => (window as any).__bench.forward(14)); await expect(won).toBeVisible(); await next.click(); await now(page).getByRole('button', { name: 'Set this up' }).click(); await next.click(); await expect(next).toBeDisabled()
+  await now(page).getByRole('button', { name: 'Set this up' }).click(); await expect(won).toHaveCount(0); expect(await done(page)).toEqual([]); await page.getByRole('textbox', { name: 'First angle, exact value' }).fill('160'); await page.keyboard.press('Enter'); await expect(won).toBeVisible(); await expect.poll(() => done(page)).toEqual(['course.pendulum.1'])
   await level(page, 'Measure').click(); await expect(now(page).getByText('Take at least 3 readings')).toBeVisible()
   const set = now(page).getByRole('button', { name: 'Set this up' }); if (await set.count()) await set.click()
   await now(page).getByRole('button', { name: '1', exact: true }).click(); await now(page).getByRole('button', { name: 'Note this reading' }).click(); await expect(now(page).locator('tbody tr')).toHaveCount(1)
