@@ -4,7 +4,7 @@ const v = (s: string) => numbersIn(s).map(f => f.value)
 describe('numbers in a text', () => {
   it('are found as digits, with words, and as powers of ten', () => {
     expect(v('About 150 million kilometres in 8.3 minutes.')).toEqual([150e6, 8.3]); expect(v('300,000 kilometres')).toEqual([3e5]); expect(v('a hundred thousand times')).toEqual([1e5]); expect(v('a hundred million')).toEqual([1e8]); expect(v('thousands of stars')).toEqual([1e3])
-    expect(v('10²⁰ times larger')).toEqual([1e20]); expect(v('6.6 × 10⁻³⁴')[0]).toBeCloseTo(6.6e-34, 40); expect(v('half a million')).toEqual([5e5]); expect(v('six thousandths')[0]).toBeCloseTo(0.006, 12); expect(v('a ten-thousandth')[0]).toBeCloseTo(1e-4, 12); expect(v('a millionth')[0]).toBeCloseTo(1e-6, 12); expect(v('In 1969 people walked there')).toEqual([1969])
+    expect(v('10²⁰ times larger')).toEqual([1e20]); expect(v('6.6 × 10⁻³⁴')[0]).toBeCloseTo(6.6e-34, 40); expect(v('half a million')).toEqual([5e5]); expect(v('six thousandths')[0]).toBeCloseTo(0.006, 12); expect(v('a ten-thousandth')[0]).toBeCloseTo(1e-4, 12); expect(v('a millionth')[0]).toBeCloseTo(1e-6, 12); expect(v('70 millionths')[0]).toBeCloseTo(7e-5, 12); expect(v('shells of 20, 80, 180 and more')).toEqual([20, 80, 180]); expect(v('In 1969 people walked there')).toEqual([1969])
   })
   it('are read out of formulas', () => { expect(read('The Sun shines with $3.83\\times10^{26}$ watts and $E = 2 x$ here')).toBe('The Sun shines with 3.83 × 10²⁶ watts and   here'); expect(v(read('$10^{-15}$ metres'))).toEqual([1e-15]) })
   it('leave small plain numbers alone', () => { expect(v('seven crystals, 3 dimensions and 12 quarks')).toEqual([]); expect(v('13 of them')).toEqual([13]); expect(v('2.5 times')).toEqual([2.5]) })

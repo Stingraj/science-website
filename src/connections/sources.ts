@@ -14,5 +14,13 @@ export const SOURCES = {
   nubase: d('Kondev and others 2021, The NUBASE2020 evaluation of nuclear physics properties, Chinese Physics C 45, 030001', '10.1088/1674-1137/abddae'),
   luger: d('Luger and others 1997, Crystal structure of the nucleosome core particle at 2.8 Å resolution, Nature 389, 251', '10.1038/38444'),
   fermi: d('Fermi and others 1984, The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution, Journal of Molecular Biology 175, 159', '10.1016/0022-2836(84)90472-8'),
+  young: d('Young 1804, Experiments and calculations relative to physical optics, Philosophical Transactions 94, 1', '10.1098/rstl.1804.0001'),
+  bragg: d('Bragg and Bragg 1913, The reflection of X-rays by crystals, Proceedings of the Royal Society A 88, 428', '10.1098/rspa.1913.0040'),
+  pulsar: d('Hewish, Bell and others 1968, Observation of a rapidly pulsating radio source, Nature 217, 709', '10.1038/217709a0'),
+  fastpulsar: d('Hessels and others 2006, A radio pulsar spinning at 716 Hz, Science 311, 1901', '10.1126/science.1123430'),
+  stm: d('Binnig, Rohrer, Gerber and Weibel 1982, Surface studies by scanning tunneling microscopy, Physical Review Letters 49, 57', '10.1103/PhysRevLett.49.57'),
+  chandra: d('Chandrasekhar 1931, The maximum mass of ideal white dwarfs, Astrophysical Journal 74, 81', '10.1086/143324'),
+  berg: d('Berg and Brown 1972, Chemotaxis in Escherichia coli analysed by three-dimensional tracking, Nature 239, 500', '10.1038/239500a0'),
+  onsager: d('Onsager 1944, Crystal statistics I: a two-dimensional model with an order-disorder transition, Physical Review 65, 117', '10.1103/PhysRev.65.117'),
 }
 export type SourceKey = keyof typeof SOURCES
