@@ -53,6 +53,10 @@ test('a setting changed while the laboratory measures stops it', async ({ page }
   await slowly(page); await open(page, 'reactions', 2); await now(page).getByRole('button', { name: 'Let the laboratory take them' }).click(); await expect(now(page).locator('tbody tr')).toHaveCount(1, { timeout: 30_000 }); await page.getByLabel('Grams of CH4').fill('9'); await expect(now(page).getByRole('status').filter({ hasText: 'so it stopped' })).toBeVisible({ timeout: 30_000 }); const n = await now(page).locator('tbody tr').count(); expect(n).toBeGreaterThan(0); expect(n).toBeLessThan(6)
   await sweep(page); await expect(now(page).locator('tbody tr')).toHaveCount(6); await expect(now(page).getByText('so it stopped')).toHaveCount(0)
 })
+test('putting the course away does not lose the readings', async ({ page }) => {
+  await open(page, 'reactions', 2); await sweep(page); const button = page.getByRole('button', { name: 'Course', exact: true }); await button.click(); await expect(page.locator('.c5')).toBeHidden(); await button.click(); await expect(now(page).locator('tbody tr')).toHaveCount(6)
+  await open(page, 'matrix', 2); await sweep(page); const n = await now(page).locator('tbody tr').count(); expect(n).toBeGreaterThan(2); await page.getByRole('button', { name: 'Hide readings' }).click(); await expect(page.locator('.c5')).toBeHidden(); await page.getByRole('button', { name: 'Show readings' }).click(); await expect(now(page).locator('tbody tr')).toHaveCount(n)
+})
 test('a comparison is not shown beside other numbers', async ({ page }) => {
   await open(page, 'reactions', 3); const box = now(page).getByLabel('Your answer').first(); await box.fill('1'); await box.press('Enter'); await now(page).getByRole('button', { name: 'Compare in the laboratory' }).first().click(); await now(page).getByRole('button', { name: 'New numbers' }).first().click(); await page.waitForTimeout(1500); await expect(now(page).locator('.c5-now')).toHaveCount(0)
 })

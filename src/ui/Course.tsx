@@ -21,6 +21,8 @@ export interface Bench {
   now(): Record<string, number | string>
   /** The settings of this moment, also between two redraws. */
   live(): Params
+  /** These settings, together with the usual value of everything else that somebody has changed. */
+  clean(p: Params): Params
   about(k: string): { label: string; unit?: string } | null
   def(k: string): ParamDef | null
   /** Changes settings; with fresh the experiment also starts anew. */
@@ -58,10 +60,10 @@ function Readings({ b, t, pts, put }: { b: Desk; t: Table; pts: Pt[]; put: (f: (
   const live = b.reads[t.y], label = (x: number | string) => t.say?.[x] ?? (typeof x === 'string' ? dx?.options?.find(o => o[0] === x)?.[1] ?? x : fmt(x, 4))
   const ready = Object.entries(t.set ?? {}).every(([k, v]) => k === knob || same(b.params[k], v))
   const note = () => { const p = read(); if (p) put(L => [...L.filter(q => id(q) !== id(p)), p]) }
-  const sweep = () => b.alone(async () => { const out: Pt[] = []; put(() => []); setStop(false); const N = t.at?.length ?? t.n ?? 5; try { if (t.set) b.set(t.set, false); for (let i = 0; i < N; i++) { setBusy(`Reading ${i + 1} of ${N}`); if (t.at) { turn(t.at[i], false) } const want: Params = { ...t.set, ...(!t.at ? {} : t.put ? t.put(t.at[i]) : { [knob]: t.at[i] }) }; await b.forward(t.run ?? 0); if (!still(b, want)) { setStop(true); return } const r = b.now(), y = number(r[t.y]), x = t.at && !t.by ? t.at[i] : number(r[t.x]); if (Number.isFinite(y) && (typeof x === 'string' || Number.isFinite(x))) { out.push({ x, y, ...(t.by ? { of: t.at![i] } : {}) }); put(() => [...out]) } } } finally { setBusy('') } })
+  const sweep = () => b.alone(async () => { const out: Pt[] = []; put(() => []); setStop(false); const N = t.at?.length ?? t.n ?? 5; try { b.set(b.clean(t.set ?? {}), false); for (let i = 0; i < N; i++) { setBusy(`Reading ${i + 1} of ${N}`); if (t.at) { turn(t.at[i], false) } const want: Params = { ...t.set, ...(!t.at ? {} : t.put ? t.put(t.at[i]) : { [knob]: t.at[i] }) }; await b.forward(t.run ?? 0); if (!still(b, want)) { setStop(true); return } const r = b.now(), y = number(r[t.y]), x = t.at && !t.by ? t.at[i] : number(r[t.x]); if (Number.isFinite(y) && (typeof x === 'string' || Number.isFinite(x))) { out.push({ x, y, ...(t.by ? { of: t.at![i] } : {}) }); put(() => [...out]) } } } finally { setBusy('') } })
   const S = [...pts].sort((p, q) => (typeof p.x === 'number' && typeof q.x === 'number' ? p.x - q.x : 0)), plain = S.every(p => typeof p.x === 'number'), u = (q: { label: string; unit: string }) => `${q.label}${q.unit ? ` (${q.unit})` : ''}`
   return <section className="c5-table" aria-label="Your readings">
-    {!ready && <><p className="hint">{pts.length ? 'Something else has changed as well. Only readings under equal conditions can be compared.' : 'Set the experiment up first. Then change one thing at a time.'}</p><Btn small disabled={b.busy} tone={pts.length ? undefined : 'primary'} onClick={() => b.set(t.set!, !!t.run)}>Set this up</Btn></>}
+    {!ready && <><p className="hint">{pts.length ? 'Something else has changed as well. Only readings under equal conditions can be compared.' : 'Set the experiment up first. Then change one thing at a time.'}</p><Btn small disabled={b.busy} tone={pts.length ? undefined : 'primary'} onClick={() => b.set(b.clean(t.set!), !!t.run)}>Set this up</Btn></>}
     {ready && (setting || t.by) && dx && <div className="c5-knob"><Field d={dx} value={b.params[knob]} onChange={v => turn(v as number | string)} /></div>}
     {ready && t.at && <div className="c5-chips" role="group" aria-label={`Settings to try: ${dx?.label ?? X.label}`}>{t.at.map(v => <button key={v} type="button" className={pts.some(p => id(p) === v) ? 'had' : ''} aria-pressed={t.put ? cur === v : b.params[knob] === v} disabled={b.busy} onClick={() => turn(v)}>{label(v)}</button>)}</div>}
     {ready && <p className="c5-now"><span>{Y.label}</span><b>{live === undefined ? 'no reading yet' : typeof live === 'number' ? fmt(live, 4) : live} <Sub>{Y.unit}</Sub></b></p>}
@@ -80,7 +82,7 @@ function Problem({ b, c, onSolved, tell }: { b: Desk; c: Calc; onSolved: () => v
   useEffect(() => tell(v, a), [v])
   const fresh = () => { let w = draw(c.v); for (let i = 0; i < 6 && JSON.stringify(w) === JSON.stringify(v); i++) w = draw(c.v); setV(w); setText(''); setR(null); setTries(0); setOpen(false); setSeen(null) }
   const check = (e: FormEvent) => { e.preventDefault(); const q = judge(text, a, { unit: c.u, tol: c.tol, traps: c.traps, v, hint: 'Not yet. Look at the hint, or try the numbers once more.' }); setR(q); if (q.ok) { if (!open) onSolved() } else setTries(tries + 1) }
-  const compare = () => b.alone(async () => { const L = c.lab!, p = L.set(v); setSeen(null); b.set(p, false); await b.forward(L.run ?? 0); if (!still(b, p) || latest.current !== v) return; const x = number(b.now()[L.read]); setSeen(L.as ? L.as(x, v) : x) })
+  const compare = () => b.alone(async () => { const L = c.lab!, p = L.set(v); setSeen(null); b.set(b.clean(p), false); await b.forward(L.run ?? 0); if (!still(b, p) || latest.current !== v) return; const x = number(b.now()[L.read]); setSeen(L.as ? L.as(x, v) : x) })
   return <div className="c5-calc"><div className="c5-q"><Md>{fill(c.q, all)}</Md></div>
     <form onSubmit={check}><label htmlFor={id}>Your answer</label><div className="c5-in"><input id={id} type="text" inputMode="text" autoComplete="off" spellCheck={false} value={text} onChange={e => setText(e.target.value)} aria-describedby={`${id}-say`} />{c.u && <span><Sub>{c.u}</Sub></span>}<Btn small tone="primary" type="submit" disabled={!text.trim()}>Check</Btn></div></form>
     <div id={`${id}-say`}><Say tone={r ? (r.ok ? 'ok' : 'no') : undefined}>{r && <><b>{r.ok ? 'Right.' : ''}</b> {r.ok ? (open ? 'Now try it with new numbers, without the solution.' : 'You can compare it with the laboratory, or go on.') : r.say}</>}</Say></div>
