@@ -32,6 +32,9 @@ export class UniverseEngine {
   /** Takes the camera over from the visitor and the laboratory while a film plays. Called after the laboratory has moved, with the real time passed in seconds. */
   director: ((dt: number) => void) | null = null
   /** Where the laboratory last asked the camera to go. */
+  get flying() { return !!this.flight }
+  /** Ends a flight where it is. Two cannot steer one camera. */
+  halt() { this.flight = null }
   goal: { position: THREE.Vector3; target: THREE.Vector3; n: number } = { position: new THREE.Vector3(0, 2, 8), target: new THREE.Vector3(), n: 0 }
 
   constructor(container: HTMLElement, quality: Quality = 'auto') {
