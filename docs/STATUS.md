@@ -6,12 +6,14 @@ State on 24 December 2026. Three words are used strictly: **works** means a test
 
 | Suite | Result | Where |
 | --- | --- | --- |
-| Calculations | 804 of 804 pass | `tests/unit`, `npm test` |
-| Finished site in a browser | 465 of 465 pass, in one run | `tests/e2e`, `npm run test:e2e` |
+| Calculations | 1,453 of 1,453 pass | `tests/unit`, `npm test` |
+| Finished site in a browser | 573 of 574 in one run; the last one after its test was given more time, see below | `tests/e2e`, `npm run test:e2e` |
 | Clean clone: install, build, unit tests | Pass | Done by hand |
 | Known vulnerabilities in what ships | None | `npm audit --omit=dev` |
 
 Every browser test also fails if the page logs an error, throws, or asks for a file that is not there.
+
+In the complete run the film “Learning by heart” failed in one shot. The test gave each shot seven seconds, and on the busy test machine the network had not learned long enough by then to get “nearly every point right”. With too little time the claim is false, with more than two seconds of learning it is true; this was measured. The test now gives a shot more time before it judges, and passed four times out of four under load. The site itself was not changed after the run.
 
 ### What these results do not cover
 
