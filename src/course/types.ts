@@ -12,10 +12,16 @@ export interface Table {
   by?: string
   /** Settings worth trying, of by or of x. The laboratory can take these readings by itself. */
   at?: (number | string)[]
+  /** For page laboratories, where one step may change several settings at once: all settings that belong to one value of at. x is then only a name. */
+  put?: (v: number | string) => Params
+  /** Names for the values of at. */
+  say?: Record<string, string>
   /** How many readings to take when x is an instrument, such as a clock. */
   n?: number
   /** Seconds the model has to run before a reading means something. */
   run?: number
+  /** Start the experiment anew for each reading, in laboratories that otherwise carry on when a setting changes. */
+  fresh?: boolean
   set?: Params
   /** Said beside the table: when to read. */
   wait?: string

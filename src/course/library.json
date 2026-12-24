@@ -95,10 +95,106 @@
   "q": "Do we know what planets are usually like?",
   "calcs": 2
  },
+ "molecule": {
+  "part": "life",
+  "aim": "Weigh molecules, understand their angles, and find the ring that is most at ease.",
+  "q": "In which ring of carbon atoms are the bonds most at ease?",
+  "calcs": 2
+ },
+ "protein": {
+  "part": "life",
+  "aim": "Read the shape of a protein from measured atoms, and find out why its folding is a riddle.",
+  "q": "Is there a standard mixture for a protein?",
+  "calcs": 2
+ },
  "atom": {
   "part": "quantum",
   "aim": "Calculate the levels and the light of an atom with one electron, and know what the clouds mean.",
   "q": "How firmly does a nucleus with more protons hold a single electron?",
+  "calcs": 2
+ },
+ "elements": {
+  "part": "pages",
+  "aim": "Read the periodic table as a map, and calculate why its rows are as long as they are.",
+  "q": "Is it harder to tear an electron from a heavier atom?",
+  "calcs": 2
+ },
+ "reactions": {
+  "part": "pages",
+  "aim": "Balance reactions and calculate how much comes out.",
+  "q": "You burn 100 g of a fuel. Which one makes the most carbon dioxide?",
+  "calcs": 2
+ },
+ "kinetics": {
+  "part": "life",
+  "aim": "Calculate how fast molecules react and where the reaction comes to rest.",
+  "q": "A reaction gives off heat. Do you get more of the product if you heat it?",
+  "calcs": 2
+ },
+ "cell": {
+  "part": "life",
+  "aim": "Work out why cells are small and why a living cell is a battery.",
+  "q": "How long does oxygen need to reach the middle of a larger cell?",
+  "calcs": 2
+ },
+ "dna": {
+  "part": "life",
+  "aim": "Calculate the length and the melting point of DNA, and find out what holds it together.",
+  "q": "Does a strand twice as long melt at a temperature twice as far up?",
+  "calcs": 2
+ },
+ "genes": {
+  "part": "pages",
+  "aim": "Compare recipes for proteins letter by letter, and read the history of life from them.",
+  "q": "Can you tell a distant relative from a stranger?",
+  "calcs": 2
+ },
+ "genetics": {
+  "part": "pages",
+  "aim": "Calculate inheritance, chance and epidemics.",
+  "q": "Each case infects 2.5 others. Must everybody be immune to stop it?",
+  "calcs": 2
+ },
+ "microbe": {
+  "part": "life",
+  "aim": "Understand how bacteria find food without a map, and why their world is like honey.",
+  "q": "A bacterium that swims twice as fast: how much faster does it get to the food?",
+  "calcs": 2
+ },
+ "nerve": {
+  "part": "life",
+  "aim": "Calculate how fast a nerve is, and why yours can be thin.",
+  "q": "A bee sting is cooled with ice. What does cold do to an impulse?",
+  "calcs": 2
+ },
+ "heartwave": {
+  "part": "life",
+  "aim": "Understand the rhythm of the heart as a wave that must not meet itself.",
+  "q": "If the pacemaker gets faster and faster, does the muscle always follow?",
+  "calcs": 2
+ },
+ "evolve": {
+  "part": "life",
+  "aim": "Calculate chance and selection, and find out how much change is good for life.",
+  "q": "The world keeps changing. How many mistakes should life make when it copies itself?",
+  "calcs": 2
+ },
+ "crystal": {
+  "part": "life",
+  "aim": "Measure distances between atoms with X-rays and weigh a crystal by counting.",
+  "q": "Does every set of planes in copper reflect?",
+  "calcs": 2
+ },
+ "turing": {
+  "part": "life",
+  "aim": "Understand how spots and stripes arise by themselves, and why spreading is needed for it.",
+  "q": "Does it need the two substances to spread at different speeds?",
+  "calcs": 2
+ },
+ "anatomy": {
+  "part": "life",
+  "aim": "Measure a real body, and learn what its size decides.",
+  "q": "Which organ takes up the most space in this man: the liver, the stomach or one lung?",
   "calcs": 2
  },
  "gravity": {
@@ -153,6 +249,12 @@
   "part": "fields",
   "aim": "Predict stripes, shadows and the point where a lens brings light together, from the wavelength alone.",
   "q": "What does a beam of light do when you squeeze it through a narrower slit?",
+  "calcs": 2
+ },
+ "circuits": {
+  "part": "pages",
+  "aim": "Calculate currents, and find out when a source gives the most.",
+  "q": "A tired battery has an inner resistance of 10 Ω. Which load gets the most power from it?",
   "calcs": 2
  },
  "rainbow": {
@@ -323,10 +425,82 @@
   "q": "The strong force becomes weaker at high energy. What does the electromagnetic one do?",
   "calcs": 2
  },
+ "attractors": {
+  "part": "computing",
+  "aim": "Understand why weather can be forecast for days, but not for months.",
+  "q": "More drive, more chaos: is that always so?",
+  "calcs": 2
+ },
  "ising": {
   "part": "heat",
   "aim": "Watch order appear out of nothing but neighbours, and calculate where it ends.",
   "q": "Too hot for order: how does the magnet follow a field from outside?",
+  "calcs": 2
+ },
+ "maths": {
+  "part": "pages",
+  "aim": "Understand what an integral is, and what infinity can do.",
+  "q": "A strip has no end. Can its area still be finite?",
+  "calcs": 2
+ },
+ "geometry": {
+  "part": "pages",
+  "aim": "Calculate triangles, and understand why three given parts are not always enough.",
+  "q": "Two sides and an angle are given. Is the triangle fixed?",
+  "calcs": 2
+ },
+ "matrix": {
+  "part": "computing",
+  "aim": "Calculate what a matrix does to space: volume, directions, and what gets lost.",
+  "q": "Push a stack of cards sideways. Does its volume change?",
+  "calcs": 2
+ },
+ "complex": {
+  "part": "computing",
+  "aim": "Calculate with numbers that have a direction, and count zeros by walking around them.",
+  "q": "How many zeros does the sine have?",
+  "calcs": 2
+ },
+ "graph": {
+  "part": "pages",
+  "aim": "Draw functions, measure areas, and discover the logarithm.",
+  "q": "The curve 1/x sinks lower and lower. What does the area under it do?",
+  "calcs": 2
+ },
+ "surface": {
+  "part": "computing",
+  "aim": "Read slopes on a landscape and find its steepest place by calculation.",
+  "q": "Where on this hill would you have to climb hardest?",
+  "calcs": 2
+ },
+ "data": {
+  "part": "pages",
+  "aim": "Read real data, and learn how one and the same table can seem to say opposite things.",
+  "q": "Do penguins with longer bills have flatter bills?",
+  "calcs": 2
+ },
+ "climate": {
+  "part": "computing",
+  "aim": "Read the climate from measurements and calculate the temperature of a planet.",
+  "q": "Does carbon dioxide rise evenly, or faster and faster?",
+  "calcs": 2
+ },
+ "notebook": {
+  "part": "pages",
+  "aim": "Let a program throw dice for you, and find out how far you can trust chance.",
+  "q": "You throw four times as many points. How much better does the result get?",
+  "calcs": 2
+ },
+ "statistics": {
+  "part": "pages",
+  "aim": "Calculate with chance, and see through a test result.",
+  "q": "You average more and more lopsided values. How does the scatter of the average fall?",
+  "calcs": 2
+ },
+ "ml": {
+  "part": "computing",
+  "aim": "Look inside a learning machine: how it learns, and when it only learns by heart.",
+  "q": "This network has 1297 numbers to adjust and learns by heart. What helps against it?",
   "calcs": 2
  }
 }
