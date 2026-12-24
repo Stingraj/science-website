@@ -44,4 +44,4 @@ export function script(c: Connection): Script {
 }
 export const length = (c: Connection) => minutes({ shots: c.acts.flatMap(a => a.shots) }) + c.acts.reduce((a, q) => a + crossing({ from: 0, lab: q.lab, over: q.over }), 0) / 60
 /** Every sentence a reader or listener meets, with the live numbers taken out. */
-export const wording = (c: Connection) => [c.title, c.line, c.thread, ...c.acts.flatMap(a => [a.over ?? '', a.here, ...a.shots.flatMap(s => [s.title, s.say])]), c.yours.text, read(c.deep), c.ask.q, ...c.ask.a, c.ask.why].map(s => s.replace(/\{[^}]*\}/g, ' '))
+export const wording = (c: Connection) => [c.title, c.line, c.thread, ...c.acts.flatMap(a => [a.over ?? '', a.here, ...a.shots.flatMap(s => [s.title, s.say])]), c.yours.text, read(c.deep), c.ask.q, ...c.ask.a, c.ask.why].map(s => s.replace(/\{[^}]*\}(\s+(hundred|thousand|million|billion|trillion)\b)*/g, ' '))

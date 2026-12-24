@@ -21,7 +21,7 @@ const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-un
 await Promise.all(Array.from({ length: +(process.env.JOBS ?? 4) }, async () => { while (queue.length) {
   const id = queue.shift(), p = await b.newPage({ viewport: { width: stills ? 1080 : W, height: (stills ? 675 : H) + 56 } }), errs = [], t0 = Date.now(), lines = []; p.on('pageerror', e => { errs.push(e.message); if (/export|import/.test(e.message)) void p.close() }); p.on('console', m => { if (m.type() === 'error' && !/GPU|WebGL|GL Driver/i.test(m.text())) errs.push(m.text()) })
   try {
-    await p.goto(`${base}?quality=${stills ? 'medium' : 'low'}#/${ties ? 'connections' : 'topic'}/${id}?play=0`); await p.waitForFunction(() => window.__film && window.__lab?.state.busy === false, null, { timeout: 40000 }); await p.addStyleTag({ content: '.site,.film-say,.film-side,.film-bar,.film-shade,.film-free,.film-ahead,.xing{display:none!important}.film{height:100dvh!important;min-height:0!important}.film>.stage{height:100dvh!important;position:absolute!important}' })
+    await p.goto(`${base}?quality=${stills ? 'medium' : 'low'}#/${ties ? 'connections' : 'topic'}/${id}?play=0`); await p.waitForFunction(() => window.__film && window.__lab?.state.busy === false, null, { timeout: 40000 }); await p.addStyleTag({ content: '.site,.film-say,.film-side,.film-bar,.film-shade,.film-free,.film-ahead,.xing{display:none!important}.film{height:100dvh!important;min-height:0!important}.film>.stage{height:100dvh!important;width:100%!important;position:absolute!important}' })
     const n = await p.evaluate(() => window.__film.shots), pics = [], key = keys(id)
     for (let k = 0; k < n; k++) {
       if (stills && k > key.at(-1)) break

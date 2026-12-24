@@ -4,14 +4,15 @@ const BIG: Record<string, number> = { hundred: 1e2, thousand: 1e3, million: 1e6,
 const UP: Record<string, string> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' }
 /* Names such as iron-56 are not numbers. */
 export interface Found { value: number; digits: number; text: string; at: number; /** Written with digits or with a word such as million. Plain small numbers are not. */ big: boolean }
-const RE = /(?!10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹])(\d[\d,\u2009\u202f]*(?:\.\d+)?)(?:\s?×\s?10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))?((?:[\s-]+(?:hundred|thousand|million|billion|trillion)s?\b)*)|\b10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)|\b(?:(half a|tens of|hundreds of|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-]+)?((?:hundred|thousand|million|billion|trillion)s?(?:[\s-]+(?:hundred|thousand|million|billion|trillion)\b)*)\b/gi
+const RE = /(?!10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹])(\d[\d,\u2009\u202f]*(?:\.\d+)?)(?:\s?×\s?10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))?((?:[\s-]+(?:hundred|thousand|million|billion|trillion)s?\b)*)|\b10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)|\b(?:(half a|tens of|hundreds of|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-]+)?((?:hundred|thousand|million|billion|trillion)(?:ths?|s)?(?:[\s-]+(?:hundred|thousand|million|billion|trillion)\b)*)\b/gi
 const power = (s: string) => 10 ** +[...s].map(c => UP[c] ?? '').join('')
 const words = (s: string) => (s.toLowerCase().match(/hundred|thousand|million|billion|trillion/g) ?? []).reduce((a, w) => a * BIG[w], 1)
 export function numbersIn(text: string): Found[] {
   return [...text.matchAll(RE)].map(m => {
     if (m[1]) { const raw = m[1].replace(/[,\u2009\u202f]/g, ''), sig = raw.replace('.', '').replace(/^0+/, ''), dig = raw.includes('.') ? sig.length : sig.replace(/0+$/, '').length || 1; return { value: +raw * (m[2] ? power(m[2]) : 1) * words(m[3] ?? ''), digits: Math.max(1, dig), text: m[0], at: m.index!, big: true } }
     if (m[4]) return { value: power(m[4]), digits: 1, text: m[0], at: m.index!, big: true }
-    const w = (m[5] ?? 'a').toLowerCase(); return { value: SMALL[w] * words(m[6]), digits: 1, text: m[0], at: m.index!, big: true }
+    const w = (m[5] ?? 'a').toLowerCase(), th = /ths?$/i.exec(m[6]); if (th) return { value: th[0].length > 2 ? SMALL[w] / words(m[6]) : 1 / (SMALL[w] * words(m[6])), digits: 1, text: m[0], at: m.index!, big: true }
+    return { value: SMALL[w] * words(m[6]), digits: 1, text: m[0], at: m.index!, big: true }
   }).filter(f => !/[a-zA-Zα-ω]-$/.test(text.slice(0, f.at)) && !(Number.isInteger(f.value) && f.value <= 12 && /^\d+$/.test(f.text)))
 }
 /** Whether a phrase says the truth about a value. “About” leaves room, “more than”, “almost” and their like lean to one side. */
@@ -19,6 +20,7 @@ export function agrees(phrase: string, value: number): boolean {
   const f = numbersIn(phrase)[0] ?? (() => { const m = /\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|a third|a quarter)\b/i.exec(phrase); if (!m) return null; const w = m[1].toLowerCase(), v = /^\d+$/.test(w) ? +w : w === 'a third' ? 1 / 3 : w === 'a quarter' ? 0.25 : SMALL[w]; return { value: v, digits: 1, text: m[0], at: m.index, big: false } })()
   if (!f || !Number.isFinite(value) || value === 0) return false
   const q = value / f.value, e = Math.floor(Math.log10(Math.abs(f.value))), step = 10 ** (e - f.digits + 1), near = Math.abs(value - f.value) <= step / 2 + 1e-9 * Math.abs(f.value), pre = phrase.slice(0, f.at).toLowerCase(), word = !/\d/.test(f.text)
+  if (/(several|many)\W*$/.test(pre)) return q >= 1.5 && q < 1000
   if (/(more than|over|above|at least)\W*$/.test(pre)) return q >= 0.999 && q <= 1.5
   if (/(almost|nearly|close to|not quite)\W*$/.test(pre)) return q <= 1.001 && q >= 0.8
   if (/(less than|under|below|at most|up to)\W*$/.test(pre)) return q <= 1.001 && q >= 0.5

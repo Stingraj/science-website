@@ -12,5 +12,7 @@ export const SOURCES = {
   planets: w('NASA, Planetary fact sheets', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/'),
   ame: d('Wang and others 2021, The AME 2020 atomic mass evaluation, Chinese Physics C 45, 030003', '10.1088/1674-1137/abddaf'),
   nubase: d('Kondev and others 2021, The NUBASE2020 evaluation of nuclear physics properties, Chinese Physics C 45, 030001', '10.1088/1674-1137/abddae'),
+  luger: d('Luger and others 1997, Crystal structure of the nucleosome core particle at 2.8 Å resolution, Nature 389, 251', '10.1038/38444'),
+  fermi: d('Fermi and others 1984, The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution, Journal of Molecular Biology 175, 159', '10.1016/0022-2836(84)90472-8'),
 }
 export type SourceKey = keyof typeof SOURCES
