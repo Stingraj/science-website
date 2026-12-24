@@ -4,12 +4,12 @@ const bare = { skeletal: false, muscular: false, cardiovascular: false, nervous:
 export default [
   {
     id: 'where-a-breath-goes', theme: 'body', title: 'Where a breath goes', level: 1,
-    line: 'Follow the air from the room into a single cell. Most of the way it is not pulled. It just wanders.',
+    line: 'Follow the air from the room into a single cell. Most of the way it is carried. Only the last bit it wanders by itself.',
     thread: 'Gas spreads from where there is much of it to where there is little. Your whole body is built around this.',
     acts: [
       { lab: 'gas', set: { gas: 'ar', n: 500, T: 300, x: 1, iso: false, start: 'corner' }, here: 'Atoms spread out by themselves, without being pulled.', shots: [
-        { title: 'Let go', say: 'A gas is let out of a corner. Nothing pulls the atoms, they only fly on and bump into each other. Wait a moment, and they fill the whole box.', reset: true, speed: 0.25, cam: { az: 14, el: 20, dist: 1, turn: 2 }, show: ['v', 'c'], holds: r => +r.v > 300 && +r.c < 3000 },
-        { title: 'Evenly spread', say: 'This is called diffusion. It costs no strength and never gets tired. Over tiny distances it is very fast, over long ones hopelessly slow. Your body has to live with both.', skip: 6, cam: { az: 40, el: 16, dist: 0.95, turn: 2 }, show: ['c'], holds: r => +r.c > 300 },
+        { title: 'Let go', say: 'A gas is let out of one half of a box. Nothing pulls the atoms, they only fly on and bump into each other. Wait a moment, and they fill the whole box.', reset: true, speed: 0.25, cam: { az: 14, el: 20, dist: 1, turn: 2 }, show: ['v', 'c'], holds: r => +r.v > 300 && +r.c < 3000 },
+        { title: 'Evenly spread', say: 'When a gas spreads like this among other molecules, it is called diffusion. It costs no strength and never gets tired. Over tiny distances it is very fast, over long ones hopelessly slow. Your body has to live with both.', skip: 6, cam: { az: 40, el: 16, dist: 0.95, turn: 2 }, show: ['c'], holds: r => +r.c > 300 },
       ] },
       { lab: 'anatomy', set: { ...bare, respiratory: true, cardiovascular: true }, here: 'Lungs and heart shorten the long way.', over: 'Through the water in your body, wandering over a metre would take years. So you have a pump and pipes.', shots: [
         { title: 'Half a litre', say: 'You draw in about half a litre of air. It runs down the windpipe and through some twenty branchings into hundreds of millions of tiny bubbles. Only the last bit, a thousandth of a millimetre, is left to diffusion.', cam: { at: 'trachea', az: 15, el: 6, dist: 3, turn: 5 }, tags: [['Windpipe', 'trachea']], holds: (r, p) => p.respiratory === true && +r.n > 60 },
@@ -19,7 +19,7 @@ export default [
         { title: 'The carrier', say: 'Haemoglobin, {ch} chains folded together. Each holds one iron atom in a flat ring, and each iron atom can carry one oxygen molecule. In the lungs there is plenty, so all places fill up.', cam: { at: 'HEM', az: 20, el: 10, dist: 2.2, turn: 5 }, show: ['ch', 'aa'], tags: [['Iron in its ring', 'HEM']], holds: r => +r.ch === 4 },
       ] },
       { lab: 'cell', set: { view: 'cell', focus: 'mitochondria', cut: true, skeleton: false, names: true, size: 20 }, here: 'The last stretch is diffusion again, and very quick.', over: 'In your muscles oxygen is scarce. There the carrier lets go, and the wandering begins again.', shots: [
-        { title: 'Arrived', say: 'The oxygen slips through the cell wall and reaches the centre in {to2}. In these small bodies it takes up electrons from your food and becomes water. That is what you breathe for.', cam: { at: 'Mitochondria', az: 70, el: 20, dist: 0.5, turn: 5 }, show: ['to2'], holds: r => +r.to2raw < 0.02 },
+        { title: 'Arrived', say: 'The oxygen slips through the skin of the cell and reaches the centre in {to2}. In these small bodies it takes up electrons from your food and becomes water. That is what you breathe for.', cam: { at: 'Mitochondria', az: 70, el: 20, dist: 0.5, turn: 5 }, show: ['to2'], holds: r => +r.to2raw < 0.02 },
       ] },
     ],
     yours: { text: 'Make the cell larger. From what size does oxygen need more than a second to reach the centre?', keys: ['size'] },
@@ -29,7 +29,7 @@ $$t \\approx \\frac{x^2}{6D}$$
 
 with $D$ about 2 thousandths of a square millimetre per second. For the radius of a cell this gives about 8 thousandths of a second. For a metre it gives years. This is the reason why small animals can live without blood, and why nothing the size of a hand can.
 
-So the body is built in turns. Where the way is long, something flows: air in the windpipe, blood in the vessels. Where the way is short, everything is left to chance. No cell of your body is much more than a tenth of a millimetre away from the next fine blood vessel.
+So the body is built in turns. Where the way is long, something flows: air in the windpipe, blood in the vessels. Where the way is short, everything is left to chance. Hardly any cell of your body is much more than a tenth of a millimetre away from the next fine blood vessel.
 
 Haemoglobin is cleverer than a simple bag. If one of its four places is taken, the other three hold oxygen more firmly, and if one lets go, the others let go more easily. So it loads almost completely in the lungs and still gives off a good part in the muscles.
 
@@ -48,7 +48,7 @@ In our gas laboratory you see argon, a simple noble gas. Oxygen moves in much th
         { title: 'A plucked string', say: 'A string is plucked. It swings to and fro {f:3} times each second and pushes the air. What you hear as one note is really {num} swings on top of each other.', reset: true, cam: { az: 10, el: 12, dist: 0.95, turn: 1.5 }, show: ['f', 'num'], holds: r => Math.abs(+r.f - 110) < 0.5 && +r.num > 5 },
         { title: 'A skin in your head', say: 'The air meets your eardrum, a thin skin of almost one centimetre. It swings along like this one, only far less: at the faintest sounds you can hear, by less than the width of an atom.', set: { kind: 'drum', how: 'one' }, reset: true, cam: { az: 24, el: 24, dist: 1, turn: 2 }, holds: (r, p) => p.kind === 'drum' && +r.ratio === 1 },
       ] },
-      { lab: 'anatomy', set: { ...bare, skeletal: true }, here: 'The hardest bone protects the finest sense.', over: 'Behind this skin lies the smallest machine of your body, well packed in bone.', shots: [
+      { lab: 'anatomy', set: { ...bare, skeletal: true }, here: 'The hardest bone protects the finest sense.', over: 'Behind this skin lies the smallest bones of your body, well packed in bone.', shots: [
         { title: 'Inside the hardest bone', say: 'It sits deep inside the temporal bone. Three tiny bones there pass the trembling on to a tube filled with liquid, rolled up like a snail.', cam: { at: 'left temporal bone', az: 75, el: 6, dist: 2.6, turn: 5 }, tags: [['Temporal bone', 'left temporal bone']], holds: r => +r.skeletal === 279 },
         { title: 'A keyboard of hairs', say: 'In the snail every place answers to its own pitch: high notes at the entrance, low ones at the end. Some fifteen thousand cells with fine hairs feel which place is shaking.', cam: { at: 'left temporal bone', az: 110, el: 20, dist: 1.5, turn: 5 }, holds: r => +r.skeletal === 279 },
       ] },
@@ -58,7 +58,7 @@ In our gas laboratory you see argon, a simple noble gas. Oxygen moves in much th
       ] },
     ],
     yours: { text: 'Push the nerve more weakly. From what strength on does it stop answering, and is there anything in between?', keys: ['push', 'every'] },
-    deep: `Any sound can be written as a sum of pure tones. Joseph Fourier showed this for curves of every kind, and the ear does it with a strip of tissue in the snail, the basilar membrane. It is stiff and narrow at one end, soft and wide at the other. Each place swings best at one frequency, like the strings of a harp. Georg von Békésy saw this under the microscope and received the Nobel Prize in 1961.
+    deep: `Any sound can be written as a sum of pure tones. Joseph Fourier had this idea for curves of every kind, and the ear does it with a strip of tissue in the snail, the basilar membrane. It is stiff and narrow at one end, soft and wide at the other. Each place swings best at one frequency, like the strings of a harp. Georg von Békésy saw this under the microscope and received the Nobel Prize in 1961.
 
 The range is astonishing. A healthy young ear hears from about 20 to 20,000 swings per second. Between the faintest sound and one that hurts, the energy differs by a factor of a million million.
 
@@ -84,7 +84,7 @@ Hair cells do not grow back in humans. Those which are destroyed by loud noise a
       ] },
       { lab: 'anatomy', set: { ...bare, nervous: true }, here: 'The picture forms at the back of the head.', over: 'The protein around it changes shape too, gates close, a nerve cell notices. Then the way leads right through your head.', shots: [
         { title: 'The long way back', say: 'From each eye a million fibres run along the optic nerve. Here they meet and half of them change sides. So the left half of your brain sees the right half of the world.', cam: { at: 'optic chiasm', az: 15, el: -50, dist: 2.6, turn: 5 }, tags: [['Optic nerve', 'left optic nerve'], ['Crossing', 'optic chiasm']], holds: r => +r.nervous === 97 },
-        { title: 'Seen', say: 'They end at the very back of the head. Only here do dots of light become edges, movement and at last a face. You see with this place. The eyes just deliver.', cam: { at: 'left occipital lobe', az: 130, el: 12, dist: 2.4, turn: 5 }, tags: [['Here you see', 'left occipital lobe']], holds: r => +r.nervous === 97 },
+        { title: 'Seen', say: 'They end at a relay in the middle of the brain, and new fibres lead to the very back of the head. Here dots of light become edges and movement. Areas further forward make a face of them.', cam: { at: 'left occipital lobe', az: 130, el: 12, dist: 2.4, turn: 5 }, tags: [['Here you see', 'left occipital lobe']], holds: r => +r.nervous === 97 },
       ] },
     ],
     yours: { text: 'Look at the brain from all sides and pull it apart. Can you follow the way from the optic nerve to the back?', keys: ['explode', 'slice'] },
@@ -97,7 +97,7 @@ Then an avalanche begins. One straightened molecule sets free hundreds of helper
 Curiously, the cells of the eye are switched on in the dark and off in the light. What they report to the brain is a silence.
 
 Our model of the molecule shows the free molecule in its relaxed form. Inside the protein it is slightly twisted.`,
-    ask: { q: 'What does light change in retinal?', a: ['Its atoms', 'Its colour', 'Its shape'], right: 2, why: 'Both forms consist of exactly the same atoms. One bond turns, and the bent chain becomes straight.' },
+    ask: { q: 'What does light change in retinal?', a: ['Its atoms', 'Its weight', 'Its shape'], right: 2, why: 'Both forms consist of exactly the same atoms. One bond turns, and the bent chain becomes straight.' },
     src: ['body', 'bio', 'schoenlein', 'hecht', 'baylor', 'chem'],
     sums: [['centuries', 'baylor'], ['a million fibres', 'body'], ['about 500 nanometres', 'bio'], ['1991', 'schoenlein'], ['200 femtoseconds', 'schoenlein'], ['hundreds of helpers', 'bio'], ['more than a million', 'bio']],
     also: ['light-two-fields', 'carrots-orange', 'brain-taken-apart'],
@@ -109,7 +109,7 @@ Our model of the molecule shows the free molecule in its relaxed form. Inside th
     acts: [
       { lab: 'cell', set: { view: 'membrane', cin: 140, cout: 5, temp: 37, open: 60 }, here: 'A skin of fat with doors for salt becomes a battery.', shots: [
         { title: 'Salt inside and out', say: 'The skin of a cell. Inside there is {ratio:2} times more potassium than outside. A few doors are open, some of it leaks out, and charge is left behind.', cam: { az: 25, el: 14, dist: 0.95, turn: 3 }, show: ['ratio'], tags: [['Outside', 'Outside the cell'], ['Inside', 'Inside the cell']], holds: r => Math.abs(+r.ratio - 28) < 0.5 },
-        { title: 'A battery', say: 'It comes to a stop at about {nernst:2} millivolts. That sounds little. But the skin is so thin that this is a field as strong as in a thundercloud about to strike.', cam: { at: 'Potassium channel', az: 80, el: 6, dist: 0.6, turn: 3 }, show: ['nernst'], chart: 'nernst', holds: r => +r.nernst < -85 && +r.nernst > -93 },
+        { title: 'A battery', say: 'It comes to a stop at about {nernst:2} millivolts. That sounds little. But the skin is so thin that the field in it is several times stronger than the one that makes a spark jump through air.', cam: { at: 'Potassium channel', az: 80, el: 6, dist: 0.6, turn: 3 }, show: ['nernst'], chart: 'nernst', holds: r => +r.nernst < -85 && +r.nernst > -93 },
       ] },
       { lab: 'heartwave', set: { start: 'beat', rate: 75, a: 0.15, height: 0.35, cores: true }, here: 'One cell sets off its neighbours, and a wave runs through the muscle.', over: 'Some heart cells are leaky. Their voltage creeps up by itself until the doors fly open.', shots: [
         { title: 'A wave through muscle', say: 'A sheet of heart muscle. At the edge a cell fires, and each cell sets off the next. The wave runs across, and everything it touches pulls together. {bpm} times a minute.', reset: true, skip: 6, cam: { az: 19, el: 44, dist: 1, turn: 2 }, show: ['bpm', 'tips'], chart: 'ecg', holds: r => +r.tips === 0 && +r.bpm > 60 && +r.bpm < 90 },
@@ -125,7 +125,7 @@ Our model of the molecule shows the free molecule in its relaxed form. Inside th
 
 $$V = \\frac{RT}{zF}\\,\\ln\\frac{c_\\text{outside}}{c_\\text{inside}}$$
 
-For the concentrations in your body it gives about minus 89 millivolts. Pumps in the cell wall keep the difference going. They use up a good part of the energy you eat.
+For the concentrations in your body it gives about minus 89 millivolts. Pumps in the skin of the cell keep the difference going. They use up a good part of the energy you eat.
 
 The beat starts in a small spot in the wall of the right atrium, the sinus node. Its cells have no stable resting voltage. Nerves can make them faster or slower, but they are not needed: a transplanted heart beats although its nerves have been cut.
 
@@ -134,7 +134,7 @@ The wave can go wrong. If it meets a scar or cells that are not ready, it may cu
 The sheet here is a simplified model with two equations. It shows waves, rest and spirals correctly in kind, but it is not a model of any real patient’s heart.`,
     ask: { q: 'Why does the wave in the heart not run back at once?', a: ['Because blood pushes it forward', 'Because the cells behind it cannot fire again for a moment', 'Because the brain stops it'], right: 1, why: 'After firing a cell needs a short rest. During this time it cannot be set off again, so the wave can only go forward.' },
     src: ['body', 'bio', 'phys2', 'davidenko'],
-    sums: [['as strong as in a thundercloud', 'phys2'], ['about seventy millilitres', 'body'], ['about a hundred thousand', 72 * 1440], ['about minus 89', 89]],
+    sums: [['about seventy millilitres', 'body'], ['about a hundred thousand', 72 * 1440], ['about minus 89', ((8.314462618 * 310) / 96485.33) * Math.log(140 / 5) * 1e3]],
     also: ['heart-loses-rhythm', 'cell-battery', 'round-the-circulation'],
   },
   {
@@ -146,26 +146,26 @@ The sheet here is a simplified model with two equations. It shows waves, rest an
         { title: 'Mostly air', say: 'A bridge for a lorry of forty tonnes. It weighs {mass:2} tonnes and is mostly air. The triangles make sure that every bar is only pulled or only pressed, never bent.', cam: { az: 27, el: 15, dist: 0.68, turn: 2 }, show: ['mass', 'sag'], holds: r => +r.broken === 0 && +r.mass > 20 && +r.mass < 45 },
         { title: 'Where the force runs', say: 'The colours show pull and push. There are lines along which the force travels to the ground. Steel anywhere else would be dead weight.', cam: { az: 10, el: 6, dist: 0.52, turn: 2 }, show: ['who', 'F'], holds: r => +r.broken === 0 },
       ] },
-      { lab: 'anatomy', set: { ...bare, skeletal: true }, here: 'The thigh bone is a tube with a lattice at its ends.', over: 'In 1866 a bridge engineer looked at a sawn thigh bone and recognised his own drawings.', shots: [
+      { lab: 'anatomy', set: { ...bare, skeletal: true }, here: 'The thigh bone is a tube with a lattice at its ends.', over: 'In 1866 a bridge engineer and an anatomist noticed that a sawn thigh bone looks like the drawing of a crane.', shots: [
         { title: 'The strongest one', say: 'Your thigh bone. Its shaft is a hollow tube, because in bending only the outside carries. At the top the load comes in from the side, like on the arm of a crane.', cam: { at: 'left femur', az: 30, el: 3, dist: 1.2, turn: 5 }, tags: [['Thigh bone', 'left femur']], holds: r => +r.skeletal === 279 },
         { title: 'A lattice in the bone', say: 'Its round head sits in the hip. Inside there is a sponge of fine struts. They are not random: most of them run along the lines of pull and push. With each step they carry several times your weight.', cam: { at: 'left hip bone', az: 20, el: 4, dist: 1.3, turn: 5 }, holds: r => +r.skeletal === 279 },
       ] },
       { lab: 'cell', set: { view: 'cell', focus: 'rer', cut: true, skeleton: true, names: true, size: 20 }, here: 'Living cells take away what is idle and add where it bends.', over: 'But who drew the plan? Nobody. Bone is alive.', shots: [
-        { title: 'Builders and removers', say: 'Some cells dissolve old bone, others lay down new protein and lime. They respond to small bendings. Where bone is used it grows, where it is idle it goes. Each year some 5 to 10 percent is replaced.', cam: { at: 'Rough endoplasmic reticulum', az: 55, el: 22, dist: 0.5, turn: 4 }, show: ['vol'], holds: (r, p) => p.focus === 'rer' },
+        { title: 'Builders and removers', say: 'Some cells dissolve old bone, others lay down new protein and mineral. They respond to small bendings. Where bone is used it grows, where it is idle it goes. Each year some 5 to 10 percent is replaced.', cam: { at: 'Rough endoplasmic reticulum', az: 55, el: 22, dist: 0.5, turn: 4 }, show: ['vol'], holds: (r, p) => p.focus === 'rer' },
         { title: 'Why astronauts train', say: 'Without weight the signal is missing. In space people lose about one percent of the bone in their hips every month if they do not train hard. A bridge would not notice. You do.', set: { focus: 'all' }, cam: { az: 35, el: 28, dist: 1, turn: 4 }, holds: (r, p) => p.focus === 'all' },
       ] },
     ],
     yours: { text: 'Fly through the cell. Can you find where proteins are made and where they are packed?', keys: ['focus', 'cut', 'skeleton'] },
     deep: `A beam that is bent is pulled on one side and pressed on the other. In the middle there is a layer that feels nothing. A solid beam therefore wastes much of its material. Two ways out: move the material to the outside, as in a tube, or replace the inside with bars, as in a truss. Bones use both.
 
-The story of the engineer is true. Karl Culmann taught in Zurich how to draw the lines of force in a crane. In 1866 he saw preparations by the anatomist Hermann von Meyer, and the pattern in the top of the thigh bone looked just like his drawings. In 1892 the surgeon Julius Wolff wrote down the rule that bone adapts to its load.
+The two men did meet, in Zurich in 1866. Who saw the likeness first is told in different ways. Karl Culmann taught in Zurich how to draw the lines of force in a crane. In 1866 he saw preparations by the anatomist Hermann von Meyer, and the pattern in the top of the thigh bone looked just like his drawings. In 1892 the surgeon Julius Wolff wrote down the rule that bone adapts to its load.
 
 Today we know the picture is a little too simple. The struts do not follow the lines exactly, and genes, hormones and age play a part as well. But the main idea holds: a tennis player’s racket arm has clearly thicker bones than the other one.
 
-Bone is a clever mixture. The mineral alone would be as brittle as a plate, the protein alone as soft as a tendon. Together they are, for their weight, as strong as good steel.`,
+Bone is a clever mixture. The mineral alone would be as brittle as a plate, the protein alone as soft as a tendon. Together they are, for their weight, as strong as ordinary steel.`,
     ask: { q: 'Why is the shaft of a thigh bone hollow?', a: ['To save calcium in childhood', 'Because in bending the material near the middle carries hardly anything', 'So that it can float'], right: 1, why: 'When a rod bends, the outside is stretched and pressed. The middle is hardly loaded, so it can be left out almost without loss.' },
     src: ['body', 'skedros', 'phys1', 'iss'],
-    sums: [['In 1866 a bridge', 'skedros'], ['several times', 'body'], ['5 to 10 percent', 'body'], ['10 percent', 'body'], ['about one percent', 'iss'], ['In 1866 he', 'skedros'], ['1892', 'skedros']],
+    sums: [['In 1866 a bridge', 'skedros'], ['several times', 'body'], ['5 to 10 percent', 'body'], ['10 percent', 'body'], ['about one percent', 'iss'], ['Zurich in 1866', 'skedros'], ['In 1866 he', 'skedros'], ['1892', 'skedros']],
     also: ['bridges-of-triangles', 'frame-that-carries-you'],
   },
   {
@@ -183,7 +183,7 @@ Bone is a clever mixture. The mineral alone would be as brittle as a plate, the 
       ] },
       { lab: 'robot', set: { mode: 'wave', speed: 0.4, l1: 1.1, l2: 0.95, load: 80, damp: 0.08 }, here: 'A robot chooses strength and pays with speed.', over: 'A robot arm has the same problem. Its builders decided differently.', shots: [
         { title: 'Motors and gears', say: 'An electric motor turns fast but weakly. So in every joint of this arm there is a gear that makes it slower and stronger. The shoulder holds {tq:2} newton metres to carry {p.load} kilograms.', reset: true, skip: 1, cam: { az: 80, el: 14, dist: 0.9, turn: 2 }, show: ['tq'], chart: 'tq', holds: r => +r.tq > 700 },
-        { title: 'Two answers', say: 'It lifts what no human lifts, all day long, and never throws a ball. Your arm is weaker, but it can hammer, wave and play the piano. Neither is better. It depends on what you need.', cam: { az: 37, el: 19, dist: 1, turn: 2 }, show: ['x'], holds: (r, p) => +p.load === 80 },
+        { title: 'Two answers', say: 'It holds 80 kilograms at arm’s length all day long, and never throws a ball. Your arm is weaker, but it can hammer, wave and play the piano. Neither is better. It depends on what you need.', cam: { az: 37, el: 19, dist: 1, turn: 2 }, show: ['x'], holds: (r, p) => +p.load === 80 },
       ] },
     ],
     yours: { text: 'Make the arm of the robot longer and watch the torque at the shoulder. What happens with twice the load?', keys: ['l1', 'l2', 'load'] },
@@ -200,7 +200,7 @@ Most muscles in animals are built like this. Muscle fibres can shorten only by a
 In gears the ratio of the teeth does the same as the ratio of the lever arms. In this sense every gear is a lever that never comes to an end.`,
     ask: { q: 'A gear makes a shaft turn three times slower. What happens to its strength, without friction?', a: ['It becomes three times larger', 'It stays the same', 'It becomes three times smaller'], right: 0, why: 'Power is strength times speed and stays the same. A third of the speed gives three times the strength.' },
     src: ['phys1', 'body'],
-    sums: [['the force of almost nine', 35 / 4], ['four centimetres', 'phys1'], ['some thirty-five', 'phys1'], ['almost nine times as hard as', 35 / 4], ['almost nine. That', 35 / 4], ['about 8.8 times', 35 / 4], ['nearly nine times as hard', 35 / 4], ['nearly nine times shorter', 35 / 4], ['about a third', 'body']],
+    sums: [['80 kilograms', 80], ['the force of almost nine', 35 / 4], ['four centimetres', 'phys1'], ['some thirty-five', 'phys1'], ['almost nine times as hard as', 35 / 4], ['almost nine. That', 35 / 4], ['about 8.8 times', 35 / 4], ['nearly nine times as hard', 35 / 4], ['nearly nine times shorter', 35 / 4], ['about a third', 'body']],
     also: ['speed-for-strength', 'robot-finds-elbow'],
   },
   {
@@ -240,7 +240,7 @@ Some snakes can sense this light. Pits in their heads feel the warmth of a mouse
   },
   {
     id: 'slightly-radioactive', theme: 'body', title: 'You are slightly radioactive', level: 2,
-    line: 'Thousands of atoms fall apart inside you every second. They are older than the Earth, and quite normal.',
+    line: 'Thousands of atoms fall apart inside you every second. Most of them are older than the Earth, and it is quite normal.',
     thread: 'A single atom gives no warning. But many together keep time better than any clock maker would think.',
     acts: [
       { lab: 'anatomy', set: { ...bare, muscular: true }, here: 'Your muscles hold potassium, and a little of it is radioactive.', shots: [
@@ -250,7 +250,7 @@ Some snakes can sense this light. Pits in their heads feel the warmth of a mouse
         { title: 'Which one is next?', say: 'Each dot is a nucleus of potassium-40. Now and then one falls apart. Nobody can say which one is next, not even in principle. An old one is not more tired than a young one.', reset: true, cam: { dist: 1, turn: 2 }, show: ['time', 'left'], chart: 'n', holds: (r, p) => p.kind === 'k40' && +r.left > 0 },
         { title: 'Many are reliable', say: 'And yet the crowd follows a clean curve. After 1.25 billion years half of them are left. In your body this makes about 4,400 decays every second, and carbon adds some 3,000 more.', skip: 6, cam: { dist: 0.95, turn: 2 }, show: ['time', 'left', 'law'], chart: 'n', holds: r => +r.left > 0 && Math.abs(+r.left - +r.law) < 0.15 * Math.max(+r.law, 100) },
       ] },
-      { lab: 'starlife', set: { view: 'life', m: 20, f: 0.7, orb: false }, here: 'These atoms were made in heavy stars.', over: 'But who made these atoms? Nothing on Earth can. They have been waiting since before there was an Earth.', shots: [
+      { lab: 'starlife', set: { view: 'life', m: 20, f: 0.7, orb: false }, here: 'These atoms were made in heavy stars.', over: 'But who made these atoms? Nothing in nature on Earth can. They have been waiting since before there was an Earth.', shots: [
         { title: 'Made in a star', say: 'A star of {p.m} Suns, close to its end: {st}. In such stars and in their explosions potassium was made, together with most of the heavier atoms in you.', play: false, cam: { az: 30, el: 14, dist: 0.8, turn: 3 }, show: ['st'], holds: r => /supergiant/.test(String(r.st)) && +r.R > 50 },
         { title: 'A gift with a clock', say: 'It was thrown into space, and our Earth formed from such dust. Since then more than nine tenths of the potassium-40 has decayed. It still helps to keep the inside of the Earth warm.', set: { f: 0.79 }, play: false, cam: { az: 50, el: 16, dist: 1, turn: 4 }, show: ['st'], holds: r => /upernova/.test(String(r.st)) },
       ] },
@@ -275,15 +275,15 @@ Most potassium-40 becomes calcium. About one in ten becomes argon, a gas. When l
   {
     id: 'sunlight-harms-dna', theme: 'body', title: 'How sunlight harms DNA', level: 2,
     line: 'Not the warmth of the Sun burns you, but single portions of light that hit too hard.',
-    thread: 'What counts is not how much light arrives, but how much energy each single portion has.',
+    thread: 'First it counts how much energy each single portion has. Only then does it count how many arrive.',
     acts: [
       { lab: 'photo', set: { nm: 650, I: 100, metal: 'Zn', U: 0 }, here: 'Much weak light does nothing, a little hard light does.', shots: [
         { title: 'Bright, but harmless', say: 'Bright red light falls on zinc. {sent} portions so far, and not a single electron is knocked out. Each portion has {E:3} electronvolts. {W:2} would be needed, and they do not add up.', reset: true, skip: 4, cam: { turn: 1 }, show: ['E', 'W', 'freed'], holds: r => +r.freed === 0 && +r.sent > 10 },
-        { title: 'Dim, but it works', say: 'Now much weaker light, but ultraviolet. At once electrons come flying. Each portion carries {E:3} electronvolts. This is the difference between a warm lamp and the midday Sun.', set: { nm: 254, I: 20 }, reset: true, skip: 5, cam: { az: 20, el: 16, dist: 0.9 }, show: ['E', 'W', 'freed'], holds: r => +r.freed > 0 && +r.E > 4.8 },
+        { title: 'Dim, but it works', say: 'Now much weaker light, but ultraviolet. At once electrons come flying. Each portion carries {E:3} electronvolts. Light as hard as this comes from lamps that kill germs. The air holds it back, but a slightly softer part of sunlight gets through.', set: { nm: 254, I: 20 }, reset: true, skip: 5, cam: { az: 20, el: 16, dist: 0.9 }, show: ['E', 'W', 'freed'], holds: r => +r.freed > 0 && +r.E > 4.8 },
       ] },
       { lab: 'dna', set: { seq: 'GCATTGCATTAGCATTGCCATTAGCTTACG', twist: 1, T: 37, read: false, letters: true, back: true }, here: 'Two neighbours of the letter T can be welded together.', over: 'Some ultraviolet light gets through the air. In your skin it meets this.', shots: [
         { title: 'Two T side by side', say: 'Your DNA, {n} pairs of it. Where two letters T stand side by side, a portion of ultraviolet light can weld them together. The ladder gets a kink, and there it can no longer be read properly.', cam: { az: 15, el: 12, dist: 0.7, turn: 3 }, show: ['n'], holds: r => /^30/.test(String(r.n)) },
-        { title: 'Cut out and mended', say: 'Your cells know this. Proteins feel the kink, cut out the piece and copy the missing letters from the other strand. That is why there are two. Usually it goes well.', cam: { az: 0, el: 8, dist: 0.4, turn: 3 }, show: ['gc'], holds: r => /^30/.test(String(r.n)) },
+        { title: 'Cut out and mended', say: 'Your cells know this. Proteins feel the kink, cut out the piece and copy the missing letters from the other strand. That is one advantage of having two. Usually it goes well.', cam: { az: 0, el: 8, dist: 0.4, turn: 3 }, show: ['gc'], holds: r => /^30/.test(String(r.n)) },
       ] },
       { lab: 'cell', set: { view: 'cell', focus: 'nucleus', cut: true, skeleton: false, names: true, size: 20 }, here: 'A cell can mend itself, give up, or go wrong.', over: 'And if too much is broken at once?', shots: [
         { title: 'Better dead than wrong', say: 'Then the cell stops, and if repair fails it ends its own life. Sunburn is partly just that: countless cells that give up so that no wrong one is left. The skin later peels.', cam: { at: 'Nucleus', az: 25, el: 20, dist: 0.6, turn: 4 }, tags: [['Here lies the DNA', 'Nucleus']], holds: (r, p) => p.focus === 'nucleus' },
@@ -293,7 +293,7 @@ Most potassium-40 becomes calcium. About one in ten becomes argon, a gas. When l
     yours: { text: 'Look around in the cell. How large is the nucleus compared with the rest?', keys: ['focus', 'cut', 'size'] },
     deep: `The energy of one portion of light is $E = hc/\\lambda$. Red light at 650 nanometres has 1.9 electronvolts, ultraviolet at 300 nanometres 4.1. To set off a chemical reaction in one of the letters of DNA, a portion must be taken up by it, and the letters take up practically nothing above about 320 nanometres. So there is a threshold, just as for the metal.
 
-The ozone in the air swallows almost everything below about 290 nanometres. The narrow strip in between is called UV-B. It makes up only a small part of the sunlight, but it causes most sunburns. The longer waves of UV-A go deeper. They harm DNA mostly in a roundabout way, through aggressive oxygen compounds.
+The ozone in the air swallows almost everything below about 290 nanometres. The narrow strip in between is called UV-B. It makes up only a small part of the sunlight, but it causes most sunburns. The longer waves of UV-A go deeper. They weld letters together too, only far more rarely, and they make aggressive oxygen compounds.
 
 People with a rare inherited illness, xeroderma pigmentosum, lack one of the tools that cut out welded letters. Without strict protection they get skin cancer already as children. It shows how much this repair does for everyone else day by day. The Nobel Prize in chemistry in 2015 went to three researchers who discovered such repair tools.
 
@@ -305,7 +305,7 @@ Your body also needs a little UV-B, to make vitamin D. For that, short times are
   },
   {
     id: 'numbing-shot', theme: 'body', title: 'How a numbing shot works', level: 1,
-    line: 'At the dentist nothing in your tooth is healed or killed. Only a message is not delivered.',
+    line: 'A numbing shot heals nothing and kills nothing. It only keeps a message from being delivered.',
     thread: 'Pain is a report. If the doors in the wire stay shut, the report never leaves.',
     acts: [
       { lab: 'anatomy', set: { ...bare, skeletal: true }, here: 'The nerve of the lower teeth runs through the bone.', shots: [
@@ -317,7 +317,7 @@ Your body also needs a little UV-B, to make vitamin D. For that, short times are
       ] },
       { lab: 'molecule', set: { smiles: 'CCN(CC)CC(=O)NC1=C(C=CC=C1C)C', style: 'ball', h: true, labels: false, spin: false }, here: 'Lidocaine likes fat on one side and water on the other.', over: 'And what keeps these doors shut? A small molecule that fits exactly.', shots: [
         { title: 'Lidocaine', say: 'Lidocaine, {n} atoms. The ring on one side likes fat, so it slips through the skin of the nerve. The nitrogen on the other side can take up a charge.', cam: { az: 0, el: 25, dist: 1, turn: 6 }, show: ['formula', 'n', 'mw'], holds: r => r.formula === 'C₁₄H₂₂N₂O' && +r.n === 39 },
-        { title: 'A plug from inside', say: 'Once inside it goes into the open door and stays there, like a cork. After an hour or two the blood has carried it away. The doors open again, and your lip starts to tingle.', set: { style: 'space' }, cam: { az: 30, el: 35, dist: 0.95, turn: 6 }, holds: r => r.formula === 'C₁₄H₂₂N₂O' },
+        { title: 'A plug from inside', say: 'Once inside it goes into the open door and stays there, like a cork. After a while the blood has carried it away. The doors open again, and your lip starts to tingle.', set: { style: 'space' }, cam: { az: 30, el: 35, dist: 0.95, turn: 6 }, holds: r => r.formula === 'C₁₄H₂₂N₂O' },
       ] },
     ],
     yours: { text: 'Look at the molecule from all sides. Which part likes water, and which part likes fat?', keys: ['style', 'h', 'labels'] },
@@ -330,7 +330,7 @@ Lidocaine acts best on doors that open often. A nerve that is just sending out a
 The pufferfish poison tetrodotoxin blocks the same doors, but from outside and extremely firmly. It has no use at the dentist. Our model reduces the number of working doors. It does not compute doses, and it is no medical advice.`,
     ask: { q: 'What does a local anaesthetic do?', a: ['It heals the wound', 'It puts the brain to sleep', 'It keeps the nerve from passing on its report'], right: 2, why: 'The brain is awake and the wound is unchanged. Only the doors in the nerve are blocked, so no impulse can run.' },
     src: ['hh', 'body', 'bio', 'lido'],
-    sums: [['an hour or two', 'lido'], ['1952', 'hh'], ['thousands of doors', 'bio'], ['about 480 thousandths of a millimetre', 0.476]],
+    sums: [['1952', 'hh'], ['thousands of doors', 'bio'], ['about 480 thousandths of a millimetre', 0.476]],
     also: ['nerve-fires', 'cell-battery'],
   },
 ] satisfies Connection[] as Connection[]

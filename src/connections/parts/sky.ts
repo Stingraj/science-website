@@ -4,7 +4,7 @@ const fall = Math.sqrt((3 * Math.PI) / (32 * K.G * (K.sun.M / ((4 / 3) * Math.PI
 export default [
   {
     id: 'what-stars-are-made-of', theme: 'sky', title: 'How we know what stars are made of', level: 1,
-    line: 'Nobody has ever fetched a piece of a star. And yet we know its ingredients better than those of many a soup.',
+    line: 'Nobody has ever been to a star. And yet we know its ingredients better than those of many a soup.',
     thread: 'Every kind of atom takes only its own colours out of the light. Read the gaps, and you know the atoms.',
     acts: [
       { lab: 'rainbow', set: { view: 'drop', light: 'white', b: 0.86, k: 1, liq: 'water', nm: 650, sun: 15, cone: true }, here: 'White light is a mixture that can be taken apart.', shots: [
@@ -15,7 +15,7 @@ export default [
         { title: 'A code of steps', say: 'Hydrogen. Its electron can only sit on certain steps. If it drops from the third to the second, light of {w} comes out, a deep red. It swallows exactly the same light when it climbs up.', cam: { az: 50, el: 20, dist: 1, turn: 3 }, show: ['w', 'E'], chart: 'lev', holds: r => /656/.test(String(r.w)) },
         { title: 'Another atom, another code', say: 'Put twice the charge into the nucleus, and all the steps lie elsewhere. The same drop now makes {w}. So every kind of atom has its own pattern of lines, like a fingerprint.', set: { Z: 2, l: 2 }, cam: { az: 10, el: 14, dist: 0.9, turn: 3 }, show: ['w', 'E'], chart: 'lev', holds: r => /164/.test(String(r.w)) },
       ] },
-      { lab: 'stars', set: { dist: 3260, naked: false, mass: 1, radii: true, names: true, real: true }, here: 'Thousands of stars, sorted by light alone.', over: 'With this key one can go out and read all the stars.', shots: [
+      { lab: 'stars', set: { dist: 3260, naked: false, mass: 1, radii: true, names: true, real: true }, here: 'Thousands of stars, sorted by colour and brightness.', over: 'With this key one can go out and read all the stars.', shots: [
         { title: 'All of them, sorted', say: 'Here are {n} stars, sorted by colour and brightness. Their light alone tells us how hot they are, how fast they move and what they consist of.', cam: { az: 9, el: 7, dist: 1, turn: 1.5 }, show: ['n'], chart: 'cl', holds: r => +r.n > 2e4 },
         { title: 'Mostly hydrogen', say: 'In 1925 Cecilia Payne found out that stars are almost entirely hydrogen and helium. An older colleague thought this impossible, and she had to weaken the sentence. A few years later he agreed with her.', cam: { at: 'The Sun', az: 16, el: 8, dist: 0.6, turn: 2 }, tags: [['The Sun', 'The Sun']], holds: r => +r.n > 2e4 },
       ] },
@@ -31,10 +31,10 @@ With $n = 3$ this gives 656 nanometres. The Swiss teacher Johann Balmer found th
 
 The strength of a line does not simply tell how much of an element there is. It also depends on the temperature, because the electrons first have to sit on the right step. In the light of the Sun the lines of iron and calcium stand out, while those of hydrogen look rather modest. This misled everybody. Payne calculated the influence of heat, and only then did hydrogen turn out to be by far the most common.
 
-By weight the outer Sun is about 74 percent hydrogen and 25 percent helium. All the rest together makes little more than one percent.`,
+By weight the outer Sun is about 74 percent hydrogen and 24 percent helium. All the rest together makes little more than one percent.`,
     ask: { q: 'Why are there dark lines in sunlight?', a: ['Dust on the telescope', 'Atoms in the outer layers swallow exactly their own colours', 'The Sun does not make these colours at all'], right: 1, why: 'The hot depth of the Sun gives off all colours. On the way out the atoms take away those that fit their steps.' },
     src: ['payne', 'fraunhofer', 'asplund', 'astro', 'hyg'],
-    sums: [['Thousands of stars', 'hyg'], ['1814', 'fraunhofer'], ['hundreds, always', 'fraunhofer'], ['1925', 'payne'], ['1835', 'astro'], ['1859', 'astro'], ['656 nanometres', 1e9 / (1.0967758e7 * (1 / 4 - 1 / 9))], ['1885', 'astro'], ['about 74 percent', 'asplund'], ['25 percent', 'asplund'], ['one percent', 'asplund']],
+    sums: [['Thousands of stars', 'hyg'], ['1814', 'fraunhofer'], ['hundreds, always', 'fraunhofer'], ['1925', 'payne'], ['1835', 'astro'], ['1859', 'astro'], ['656 nanometres', 1e9 / (1.0967758e7 * (1 / 4 - 1 / 9))], ['1885', 'astro'], ['about 74 percent', 'asplund'], ['24 percent', 'asplund'], ['one percent', 'asplund']],
     also: ['atoms-glow', 'sorting-the-stars', 'rainbow-at-42'],
   },
   {
@@ -43,7 +43,7 @@ By weight the outer Sun is about 74 percent hydrogen and 25 percent helium. All 
     thread: 'A yellow line, the ash of the Sun and the gas in a balloon: it is always the same small, stubborn atom.',
     acts: [
       { lab: 'emwave', set: { view: 'wave', lam: 5.8756e-7, pol: 0, mag: true }, here: 'A yellow line that fitted no known element.', shots: [
-        { title: 'A line too many', say: 'Yellow light of {len}. In 1868 astronomers saw it at the edge of the Sun during an eclipse. No element known on Earth gives off this colour. So they named a new one after the Sun: helium.', cam: { turn: 1.5 }, show: ['band', 'len'], holds: r => /visible/i.test(String(r.band)) && /58[78]/.test(String(r.len)) },
+        { title: 'A line too many', say: 'Yellow light of {len}. In 1868 astronomers saw it at the edge of the Sun during an eclipse. No element known at that time gave off this colour. So they named a new one after the Sun: helium.', cam: { turn: 1.5 }, show: ['band', 'len'], holds: r => /visible/i.test(String(r.band)) && /58[78]/.test(String(r.len)) },
       ] },
       { lab: 'starlife', set: { view: 'life', m: 1, f: 0.3, orb: false }, here: 'The Sun makes helium out of hydrogen.', over: 'What is this gas doing in the Sun? It is being made there.', shots: [
         { title: 'The ash of the Sun', say: 'Deep inside, four hydrogen nuclei become one of helium, and a little mass turns into light. Every second the Sun burns about 600 million tonnes of hydrogen this way. Helium is its ash.', play: false, cam: { az: 14, el: 20, dist: 0.75, turn: 3 }, show: ['st', 'now'], holds: r => r.st === 'Main sequence' && /helium/i.test(String(r.now)) },
@@ -54,7 +54,7 @@ By weight the outer Sun is about 74 percent hydrogen and 25 percent helium. All 
       ] },
       { lab: 'gas', set: { gas: 'he', n: 500, T: 300, x: 1, iso: true, start: 'equil' }, here: 'Light atoms are fast, and some escape into space.', over: 'And why is there hardly any of it in our air?', shots: [
         { title: 'Too fast to stay', say: 'Helium at room temperature. Its atoms are light, so they fly at {v:3} metres per second, more than twice as fast as those of air. High up the fastest ones leave the Earth and never come back.', reset: true, speed: 0.4, cam: { az: 14, el: 17, dist: 0.95, turn: 3 }, show: ['v', 'T'], holds: r => +r.v > 1250 && +r.v < 1480 },
-        { title: 'A gas we lose', say: 'What gets out of a balloon rises and is lost for good. New helium is made in the rock, but terribly slowly. So hospitals catch it again after use. It is the only gas nobody can make more of at a sensible price.', cam: { az: 60, el: 14, dist: 0.75, turn: 3 }, show: ['v'], holds: r => +r.v > 1250 && +r.v < 1480 },
+        { title: 'A gas we lose', say: 'What gets out of a balloon rises and is lost for good. New helium is made in the rock, but terribly slowly. So hospitals catch it again after use. Other noble gases can be taken from the air. For helium that would be far too expensive.', cam: { az: 60, el: 14, dist: 0.75, turn: 3 }, show: ['v'], holds: r => +r.v > 1250 && +r.v < 1480 },
       ] },
     ],
     yours: { text: 'Fill the box with neon, argon or xenon. Which gas is the slowest at the same temperature?', keys: ['gas', 'T'] },
@@ -78,16 +78,16 @@ Even so, most helium in the universe is older than all stars. It was made in the
     thread: 'Light needs time. The further you look, the older is what you see, right to the edge of what can be seen.',
     acts: [
       { lab: 'solar', set: { focus: 'earth', scale: 'readable', date: '2027-03-01', rate: 0.0417, orbits: true, labels: true, small: false, craft: false, belt: false, stars: true }, here: 'Even sunlight is more than eight minutes old.', shots: [
-        { title: 'Eight minutes', say: 'The light of the Sun needs more than eight minutes to reach us. If it went out now, you would read on calmly to the end of this page, and beyond.', cam: { az: -20, el: 14, dist: 1.1, turn: 4 }, show: ['where'], holds: r => r.where === 'Earth' },
+        { title: 'Eight minutes', say: 'The light of the Sun needs more than eight minutes to reach us. If it went out now, you would notice nothing until this film is long over.', cam: { az: -20, el: 14, dist: 1.1, turn: 4 }, show: ['where'], holds: r => r.where === 'Earth' },
         { title: 'Four hours', say: 'Neptune. From here light takes {lt:3} minutes to us, about four hours. A question to a space probe and its answer: that is a whole working day.', set: { focus: 'neptune' }, cam: { az: 150, el: 12, dist: 1, turn: 4 }, show: ['lt', 'dE'], holds: r => +r.lt > 235 && +r.lt < 262 },
       ] },
       { lab: 'sky', set: { con: 'Ori', away: 0, lim: 6, lines: true, names: true, rods: true, mw: true }, here: 'One picture in the sky, many different times.', over: 'Go on to the stars. There the hours turn into centuries.', shots: [
         { title: 'Orion never was', say: 'The nearest star of this figure is {near:2} light-years away, the furthest {far:3}. So its light set out at quite different times. You see all of it at once, but it never was like this at one moment.', cam: { dist: 1, turn: 0.3 }, show: ['near', 'far'], chart: 'dist', holds: r => +r.far > 20 * +r.near },
-        { title: 'From the side', say: 'Leave the Earth, and the picture falls apart. Light from the furthest of these stars started when the Romans still ruled half of Europe.', ramp: { away: [0, 0.9] }, cam: { dist: 1, turn: 0 }, show: ['d', 'far'], secs: 12, holds: r => +r.d > 50 && +r.far > 1500 && +r.far < 2300 },
+        { title: 'From the side', say: 'Leave the Earth, and the picture falls apart. Light from the furthest of these stars started long before the Middle Ages ended.', ramp: { away: [0, 0.9] }, cam: { dist: 1, turn: 0 }, show: ['d', 'far'], secs: 12, holds: r => +r.d > 50 && +r.far > 1500 && +r.far < 2300 },
       ] },
       { lab: 'cosmos', set: { age: 13.8, grow: true, mix: 'real', box: '100', slab: false, turn: 1 }, here: 'The most distant light is over thirteen billion years old.', over: 'And now as far as any telescope can see.', shots: [
         { title: 'Back in time', say: 'We only have to look further out to look further back. The universe becomes smaller and more even. Its web of galaxies is undone, thread by thread.', ramp: { age: [13.8, 1.5] }, play: false, cam: { az: 45, el: 16, dist: 1, turn: 2 }, show: ['age', 'size'], chart: 'size', secs: 13, holds: r => +r.size < 30 },
-        { title: 'The oldest galaxy', say: 'The most distant galaxy that has been confirmed so far shines from a time when the universe was 280 million years old. All lengths have since become about fifteen times larger, and with them the waves of its light.', set: { age: 0.28, grow: false }, play: false, cam: { az: 90, el: 18, dist: 0.9, turn: 2 }, show: ['age', 'z', 'size'], holds: r => +r.z > 13.5 && +r.z < 15.5 },
+        { title: 'The oldest galaxy', say: 'The most distant galaxy confirmed up to 2026 shines from a time when the universe was 280 million years old. All lengths have since become about fifteen times larger, and with them the waves of its light.', set: { age: 0.28, grow: false }, play: false, cam: { az: 90, el: 18, dist: 0.9, turn: 2 }, show: ['age', 'z', 'size'], holds: r => +r.z > 13.5 && +r.z < 15.5 },
       ] },
     ],
     yours: { text: 'Choose your own star picture. Which one consists of stars that really belong together?', keys: ['con', 'away'] },
@@ -104,7 +104,7 @@ For the galaxy MoM-z14 the James Webb telescope measured $z = 14.44$. Its light 
 Even further back there is a wall of light: the afterglow of the time when the universe became transparent, about 380,000 years after the beginning. Behind it nothing can be seen with light. Perhaps one day with gravitational waves.`,
     ask: { q: 'A star is 500 light-years away. It explodes tonight. When will it be seen on Earth?', a: ['Tonight', 'In 500 years', 'Never'], right: 1, why: 'The light still has to travel the whole way. If we see an explosion tonight, it happened 500 years ago.' },
     src: ['momz14', 'plancksat', 'hyg', 'planets', 'romer', 'astro'],
-    sums: [['more than eight minutes old', K.AU / K.c / 60], ['more than eight minutes to', K.AU / K.c / 60], ['about four hours', (30 * K.AU) / K.c / 3600], ['centuries', 'hyg'], ['half of Europe', 'hyg'], ['over thirteen billion', 'momz14'], ['280 million', 'momz14'], ['about fifteen times', 15.44], ['1676', 'romer'], ['about 9.5 trillion', K.ly / 1e3], ['4.2 light-years', 4.2465], ['2.5 million', 'astro'], ['about 13.5 billion', 'momz14'], ['380,000 years', 'plancksat'], ['500 light-years', 500], ['In 500 years', 500], ['500 years ago', 500]],
+    sums: [['more than eight minutes old', K.AU / K.c / 60], ['more than eight minutes to', K.AU / K.c / 60], ['about four hours', (30 * K.AU) / K.c / 3600], ['centuries', 'hyg'], ['over thirteen billion', 'momz14'], ['2026', 'momz14'], ['280 million', 'momz14'], ['about fifteen times', 15.44], ['1676', 'romer'], ['about 9.5 trillion', K.ly / 1e3], ['4.2 light-years', 4.2465], ['2.5 million', 'astro'], ['about 13.5 billion', 'momz14'], ['380,000 years', 'plancksat'], ['500 light-years', 500], ['In 500 years', 500], ['500 years ago', 500]],
     also: ['solar-system-is-empty', 'orion-is-not-a-picture', 'everything-moves-away'],
   },
   {
@@ -136,8 +136,8 @@ There is something strange about stars: when they lose energy, they become hotte
 
 At very high density another kind of pressure takes over, one that needs no heat. No two electrons can be in the same state. Squeezed together they have to move faster and faster. That holds up white dwarfs, up to about 1.4 times the mass of the Sun. For neutrons it is similar, up to a little more than twice the mass of the Sun. Beyond that nothing is known that could stop the fall.`,
     ask: { q: 'What holds the Sun up against its own weight?', a: ['A solid core', 'The pressure of its hot gas', 'Its rotation'], right: 1, why: 'The Sun is gas right to the centre. Only the hot, dense gas inside pushes against the weight of the layers above.' },
-    src: ['astro', 'chandra', 'fonseca', 'phys1'],
-    sums: [['less than half an hour', fall / 3600], ['For billions of years', 'astro'], ['three times as hot', 900 / 300], ['three times as hard', 900 / 300], ['15 million degrees', 'astro'], ['more than four billion', 'astro'], ['less than a second', 'astro'], ['about 60 kilometres', (4 * K.G * 10 * K.sun.M) / K.c ** 2 / 1e3], ['about 30 minutes', fall / 60], ['about 1.4 times', 'chandra'], ['twice the mass', 'fonseca']],
+    src: ['astro', 'chandra35', 'fonseca', 'phys1'],
+    sums: [['less than half an hour', fall / 3600], ['For billions of years', 'astro'], ['three times as hot', 900 / 300], ['three times as hard', 900 / 300], ['15 million degrees', 'astro'], ['more than four billion', 'astro'], ['less than a second', 'astro'], ['about 60 kilometres', (4 * K.G * 10 * K.sun.M) / K.c ** 2 / 1e3], ['about 30 minutes', fall / 60], ['about 1.4 times', 'chandra35'], ['twice the mass', 'fonseca']],
     also: ['what-is-pressure', 'life-of-the-sun', 'how-a-star-explodes'],
   },
   {
@@ -147,13 +147,13 @@ At very high density another kind of pressure takes over, one that needs no heat
     acts: [
       { lab: 'relativity', set: { scene: 'stars', b: 0, dop: true, beam: true, dist: '4.2465' }, here: 'Ahead the light turns blue, behind it turns red.', shots: [
         { title: 'You know the sound', say: 'An ambulance comes closer and its siren sounds high. It passes, and the tone drops. In front the waves are pushed together, behind they are drawn apart. Here you are standing still, and nothing happens.', cam: { dist: 1, turn: 0 }, show: ['dop', 'back'], holds: r => Math.abs(+r.dop - 1) < 0.01 },
-        { title: 'Light does it too', say: 'Now fly, up to half the speed of light. Light from ahead arrives {dop:3} times as fast in its beat and looks bluer. Light from behind has only {back:2} times its beat and looks redder.', ramp: { b: [0, 0.5] }, cam: { dist: 1, turn: 0 }, show: ['dop', 'back'], secs: 13, holds: r => Math.abs(+r.dop - 1.732) < 0.01 && Math.abs(+r.back - 0.577) < 0.01 },
+        { title: 'Light does it too', say: 'Now fly, up to half the speed of light. Light from ahead beats {dop:3} times as fast and looks bluer. Light from behind has only {back:2} times its beat and looks redder.', ramp: { b: [0, 0.5] }, cam: { dist: 1, turn: 0 }, show: ['dop', 'back'], secs: 13, holds: r => Math.abs(+r.dop - 1.732) < 0.01 && Math.abs(+r.back - 0.577) < 0.01 },
       ] },
-      { lab: 'exoplanets', set: { x: 'period_days', y: 'radius_rjup', z: 'star_temperature_k', year: 2030, method: 'RV', solar: true, size: 5 }, here: 'A star that sways gives away its planet.', over: 'With this trick you can measure how a star moves, even at walking pace.', shots: [
+      { lab: 'exoplanets', set: { x: 'period_days', y: 'radius_rjup', z: 'star_temperature_k', year: 2030, method: 'RV', solar: true, size: 5 }, here: 'A star that sways gives away its planet.', over: 'With this trick you can measure how a star moves, even very slowly.', shots: [
         { title: 'Swaying stars', say: 'A planet pulls its star a little to and fro. So the starlight becomes a trace bluer, then redder, then bluer again. In 1995 the first planet of a star like our Sun was found this way.', cam: { az: 20, el: 20, dist: 0.95, turn: 2 }, show: ['n'], holds: (r, p) => p.method === 'RV' && +r.n > 100 },
-        { title: 'At walking pace', say: 'Jupiter makes our Sun sway at only 12 metres per second. The Earth manages 9 centimetres per second. The best instruments are now coming close to that, over a distance of many light-years.', cam: { at: 'Jupiter', az: 25, el: 14, dist: 0.7, turn: 2 }, tags: [['Jupiter', 'Jupiter']], holds: (r, p) => p.method === 'RV' },
+        { title: 'Slower than walking', say: 'Jupiter makes our Sun sway at only 12 metres per second. The Earth manages 9 centimetres per second. The best instruments are now coming close to that, over a distance of many light-years.', cam: { at: 'Jupiter', az: 25, el: 14, dist: 0.7, turn: 2 }, tags: [['Jupiter', 'Jupiter']], holds: (r, p) => p.method === 'RV' },
       ] },
-      { lab: 'cosmos', set: { age: 5.9, grow: true, mix: 'real', box: '100', slab: false, turn: 1 }, here: 'The light of all distant galaxies is stretched.', over: 'Then people pointed the same instrument at the galaxies. Nearly all were redder.', shots: [
+      { lab: 'cosmos', set: { age: 5.9, grow: true, mix: 'real', box: '100', slab: false, turn: 1 }, here: 'The light of all distant galaxies is stretched.', over: 'Long before that, people had pointed such instruments at the galaxies. Nearly all were redder.', shots: [
         { title: 'Everything redder', say: 'The further away a galaxy is, the redder its light. In 1929 Edwin Hubble drew the line through the points. But we are not the centre. Space itself grows between the galaxies, everywhere.', ramp: { age: [5.9, 13.8] }, play: false, cam: { az: 60, el: 20, dist: 1.1, turn: 2 }, show: ['age', 'size'], chart: 'size', secs: 13, holds: r => +r.age > 13.5 },
         { title: 'Stretched on the way', say: 'So this is not quite the siren. The galaxies hardly move through space. The wave is stretched while it is on its way. Light that left at this moment, {age:2} billion years after the beginning, has doubled its length.', set: { age: 5.9 }, play: false, cam: { az: 90, el: 18, dist: 0.9, turn: 2 }, show: ['z', 'size'], holds: r => Math.abs(+r.z - 1) < 0.1 },
       ] },
@@ -165,7 +165,7 @@ For light and speeds that are small compared with that of light, the shift is si
 
 $$\\frac{\\Delta\\lambda}{\\lambda} \\approx \\frac{v}{c}$$
 
-An ambulance at 50 kilometres an hour shifts its tone by about 4 percent, almost a semitone up and then down. For light the same speed changes the wave by only 46 parts in a billion.
+An ambulance at 50 kilometres an hour shifts its tone by about 4 percent, more than half a semitone up and then down. For light the same speed changes the wave by only 46 parts in a billion.
 
 For distant galaxies the redshift means something different. The expansion of space stretches the wave during the whole flight. Observers inside our galaxy see that some neighbours, such as Andromeda, even come closer. There gravity is stronger than the expansion.
 
@@ -214,7 +214,7 @@ There are also attempts to change the law of gravity instead. For single galaxie
   },
   {
     id: 'telescope-must-freeze', theme: 'sky', title: 'The telescope that must freeze', level: 1,
-    line: 'To see the first galaxies you need a mirror far colder than any winter on Earth. The reason is your own warmth.',
+    line: 'To see the first galaxies you need a mirror far colder than any winter on Earth. The reason is the glow of the mirror itself.',
     thread: 'Everything warm shines. So whoever wants to see faint warmth must be cold.',
     acts: [
       { lab: 'glow', set: { view: 'body', T: 310, old: false }, here: 'You too shine, only not visibly.', shots: [
@@ -223,9 +223,9 @@ There are also attempts to change the law of gravity instead. For single galaxie
       ] },
       { lab: 'missions', set: { craft: 'jwst', explode: 0, person: true, sun: 40, spin: false }, here: 'A mirror of gold in the shade of a sail.', over: 'Now build a telescope for exactly this kind of light. It must not glow itself.', shots: [
         { title: 'A golden eye', say: 'The James Webb telescope. Its mirror is 6.5 metres wide, made of eighteen pieces. It is coated with gold, because gold reflects infrared light almost perfectly.', cam: { az: 10, el: 30, dist: 0.6, turn: 4 }, show: ['w', 'parts'], holds: (r, p) => p.craft === 'jwst' },
-        { title: 'Always in the shade', say: 'Below it is a sunshield as big as a tennis court, with five layers thinner than a hair. On the sunny side one could boil water, on the other side it is 230 degrees below zero.', set: { sun: 150 }, cam: { az: 150, el: 8, dist: 0.85, turn: 4 }, show: ['light', 'au'], holds: r => +r.light > 1250 && +r.light < 1420 },
+        { title: 'Always in the shade', say: 'Below it is a sunshield as big as a tennis court, with five layers thinner than a hair. On the sunny side one could almost boil water, on the other side it is 230 degrees below zero.', set: { sun: 150 }, cam: { az: 150, el: 8, dist: 0.85, turn: 4 }, show: ['light', 'au'], holds: r => +r.light > 1250 && +r.light < 1420 },
       ] },
-      { lab: 'cosmos', set: { age: 0.28, grow: false, mix: 'real', box: '100', slab: false, turn: 1 }, here: 'The first light is stretched into the infrared.', over: 'And why go to all this trouble? Because the oldest light has become heat radiation.', shots: [
+      { lab: 'cosmos', set: { age: 0.28, grow: false, mix: 'real', box: '100', slab: false, turn: 1 }, here: 'The first light is stretched into the infrared.', over: 'And why go to all this trouble? Because the light of the first galaxies has become heat radiation.', shots: [
         { title: 'Stretched light', say: 'The first stars shone blue and ultraviolet. But since then space has become about fifteen times as large. Out of ultraviolet light has come infrared. For our eyes the first galaxies are dark.', play: false, cam: { az: 60, el: 18, dist: 1, turn: 2 }, show: ['age', 'z', 'size'], holds: r => +r.z > 13.5 && +r.z < 15.5 },
         { title: 'What it found', say: 'And the cold mirror found more than expected: bright galaxies when the universe was not even three hundred million years old. How they could grow so fast is an open question.', ramp: { age: [0.28, 2] }, play: false, cam: { az: 90, el: 14, dist: 0.8, turn: 2 }, show: ['age', 'dense'], secs: 12, holds: r => +r.age > 1.9 },
       ] },
@@ -239,7 +239,7 @@ A mirror at room temperature would shine at about 10 micrometres and drown every
 
 The telescope keeps 1.5 million kilometres from the Earth, at a place where Sun and Earth always stand on the same side. So one single shield keeps out both.
 
-The most important light of hydrogen has a wavelength of 121.6 nanometres. For a galaxy with the redshift 14.44 it arrives at 1.88 micrometres, far in the infrared. The Hubble telescope, warm and with a smaller mirror, could not see that far. It was a brilliant success, but the first few hundred million years remained hidden from it.`,
+The most important light of hydrogen has a wavelength of 121.6 nanometres. For a galaxy with the redshift 14.44 it arrives at 1.88 micrometres, in the infrared, where our eyes see nothing. The Hubble telescope, warm and with a smaller mirror, could not see that far. It was a brilliant success, but the first few hundred million years remained hidden from it.`,
     ask: { q: 'Why must an infrared telescope be cold?', a: ['So that it lasts longer', 'Because it would otherwise outshine the faint light with its own glow', 'Because mirrors shrink in the cold'], right: 1, why: 'Everything warm gives off infrared light. A warm telescope would be like a camera with a glowing housing.' },
     src: ['webb', 'momz14', 'planets', 'si'],
     sums: [['ten times colder', 10], ['ten thousand times', 10 ** 4], ['6.5 metres', 'webb'], ['eighteen pieces', 'webb'], ['five layers', 'webb'], ['230 degrees below', 'webb'], ['about fifteen times', 15.44], ['three hundred million', 'momz14'], ['about 10 micrometres', (K.wien / 293) * 1e6], ['around 40 kelvin', 'webb'], ['under 7 kelvin', 'webb'], ['1.5 million', 'webb'], ['121.6 nanometres', 121.6], ['redshift 14.44', 'momz14'], ['1.88 micrometres', 121.6e-3 * 15.44], ['few hundred million', 'momz14']],
@@ -279,7 +279,7 @@ The same trick weighs almost everything in the sky: the Sun by the Earth, Jupite
   },
   {
     id: 'gold-ring', theme: 'sky', title: 'Where a gold ring comes from', level: 2,
-    line: 'No normal star can make gold. The gold on your finger was made when the wrecks of stars tore each other apart.',
+    line: 'Normal stars make hardly any gold. Much of the gold on your finger was probably made when the wrecks of stars tore each other apart.',
     thread: 'Up to iron building nuclei gives energy, beyond it costs energy. For gold it takes a catastrophe.',
     acts: [
       { lab: 'atom', set: { mode: 'element', el: 79, cut: true, count: 60000, axes: false }, here: 'Gold: 79 protons in one nucleus.', shots: [
@@ -290,7 +290,7 @@ The same trick weighs almost everything in the sky: the Sun by the Earth, Jupite
         { title: 'Beyond the summit', say: 'Gold lies far behind the summit. To get there a nucleus must swallow neutrons, one after another, faster than it can fall apart. That needs more neutrons than any living star has.', cam: { at: 'Lead-208', az: 50, el: 34, dist: 0.6, turn: 3 }, show: ['u'], chart: 'be', holds: r => +r.fe > +r.u },
       ] },
       { lab: 'starlife', set: { view: 'life', m: 15, f: 0.76, orb: false }, here: 'What remains is a ball of neutrons.', over: 'Where are there that many neutrons? In the wreck of an exploded star.', shots: [
-        { title: 'A ball of neutrons', say: 'A heavy star explodes. In its centre a ball remains, heavier than our Sun and only some 20 kilometres across, almost entirely neutrons. If two such balls circle each other, things become interesting.', ramp: { f: [0.76, 0.84] }, play: false, cam: { az: 20, el: 20, dist: 2, turn: 2 }, show: ['st', 'now'], secs: 13, holds: r => /upernova|emnant|eutron/i.test(String(r.st)) },
+        { title: 'A ball of neutrons', say: 'A heavy star explodes. In its centre a ball remains, heavier than our Sun and only some 25 kilometres across, almost entirely neutrons. If two such balls circle each other, things become interesting.', ramp: { f: [0.76, 0.84] }, play: false, cam: { az: 20, el: 20, dist: 2, turn: 2 }, show: ['st', 'now'], secs: 13, holds: r => /upernova|emnant|eutron/i.test(String(r.st)) },
       ] },
       { lab: 'curved', set: { view: 'wave', left: 2 }, here: 'A tremor of space announced the gold.', over: 'For ages they come closer to each other, because they shake space itself.', shots: [
         { title: 'The last seconds', say: 'Two dead stars circle each other faster and faster, and waves run out through space. In 2017 detectors felt such a tremor for the first time from two neutron stars. Here you see the same dance with black holes.', ramp: { left: [2, 0.02] }, cam: { az: 35, el: 24, dist: 1.05, turn: 1 }, show: ['f'], chart: 'chirp', secs: 13, holds: r => +r.f > 60 },
@@ -307,21 +307,21 @@ On 17 August 2017 gravitational wave detectors in the USA and Italy registered t
 Whether such mergers are the only source is still open. They may be too rare in the early universe. Special supernovae and giant flares of highly magnetic neutron stars are also being discussed.`,
     ask: { q: 'Why does a star not simply go on after iron?', a: ['It has no more room', 'Because building heavier nuclei costs energy', 'Because iron is magnetic'], right: 1, why: 'Up to iron each step sets energy free and holds the star up. After that it would swallow energy, and the star collapses.' },
     src: ['gw170817', 'kasen', 'b2fh', 'ame', 'magnetar', 'nicer'],
-    sums: [['Gold: 79 protons', 79], ['some 20 kilometres', 'nicer'], ['2017 detectors', 'gw170817'], ['Less than two seconds', 'gw170817'], ['centuries a nucleus', 'b2fh'], ['about half of all heavy', 'b2fh'], ['about a second', 'b2fh'], ['17 August 2017', 'gw170817'], ['about 130 million', 'gw170817'], ['dozens of telescopes', 'gw170817'], ['several hundredths', 'kasen']],
+    sums: [['Gold: 79 protons', 79], ['some 25 kilometres', 'nicer'], ['2017 detectors', 'gw170817'], ['Less than two seconds', 'gw170817'], ['centuries a nucleus', 'b2fh'], ['about half of all heavy', 'b2fh'], ['about a second', 'b2fh'], ['17 August 2017', 'gw170817'], ['about 130 million', 'gw170817'], ['dozens of telescopes', 'gw170817'], ['several hundredths', 'kasen']],
     also: ['why-stars-shine', 'how-a-star-explodes', 'ripples-of-space'],
   },
   {
     id: 'meeting-the-neighbour', theme: 'sky', title: 'The day our galaxy meets its neighbour', level: 1,
-    line: 'For a long time a collision with Andromeda seemed certain. In 2025 it became a toss of a coin.',
+    line: 'For a long time a collision with Andromeda seemed certain. In 2025 it looked like a toss of a coin, and the argument goes on.',
     thread: 'Gravity steers galaxies as it steers stones. But the further ahead, the more small errors matter.',
     acts: [
-      { lab: 'galaxy', set: { type: 'barred', arms: 2, pitch: 15, kind: 'wave', dark: true, sun: true, neb: true, n: '60000' }, here: 'Our galaxy turns once in 220 million years.', shots: [
+      { lab: 'galaxy', set: { type: 'barred', arms: 2, pitch: 15, kind: 'wave', dark: true, sun: true, neb: true, n: '60000' }, here: 'The Sun goes round once in 220 million years.', shots: [
         { title: 'Our galaxy', say: 'Our galaxy, seen from outside. More than a hundred billion stars turn around the centre. The Sun travels at {v:3} kilometres per second and needs {P:3} million years for one lap.', cam: { az: 14, el: 35, dist: 1, turn: 2 }, show: ['v', 'P'], holds: r => Math.abs(+r.v - 229) < 4 && +r.P > 210 && +r.P < 230 },
         { title: 'Not alone', say: 'Two and a half million light-years away there is a second one, even larger: Andromeda. You can see it with the naked eye as a faint patch. It is coming towards us at 110 kilometres per second.', cam: { az: 60, el: 14, dist: 1.2, turn: 2 }, show: ['M'], holds: r => Math.abs(+r.v - 229) < 4 },
       ] },
       { lab: 'collision', set: { ratio: 1, inc1: 15, inc2: 60, ecc: 1, n: '9000', color: 'galaxy', paths: true }, here: 'Galaxies pass through each other, their shape does not survive.', over: 'Let two such galaxies fall towards each other and speed up time.', shots: [
         { title: 'If it happens', say: 'They pass through each other. Stars practically never collide: if the Sun were a cherry stone, the next one would lie hundreds of kilometres away. But the common pull tears both discs apart.', reset: true, skip: 2, speed: 0.3, cam: { az: 30, el: 28, dist: 0.7, turn: 3 }, show: ['sep', 'v'], holds: r => +r.vm > 0 },
-        { title: 'Two become one', say: 'Tails of stars fly out into space. The two centres swing back and at last become one. What is left is a quiet ball of old stars, an elliptical galaxy. {lost:2} percent of the stars are thrown out here.', skip: 3.5, speed: 0.3, cam: { az: 40, el: 40, dist: 1.2, turn: 2 }, show: ['lost', 'sep'], holds: r => +r.lost > 5 },
+        { title: 'Two become one', say: 'Tails of stars fly out into space. The two centres swing back and at last become one. What is left is a quiet ball of old stars, an elliptical galaxy. {lost:2} percent of the stars are pulled out of their discs here.', skip: 3.5, speed: 0.3, cam: { az: 40, el: 40, dist: 1.2, turn: 2 }, show: ['lost', 'sep'], holds: r => +r.lost > 5 },
       ] },
       { lab: 'gravity', set: { setup: 'lagrange', third: true, m1: 1, m2: 1, m3: 1, g: 1, vec: true, well: true, scheme: 'yoshida4', dt: 0.0005 }, here: 'With three bodies small errors become large.', over: 'But how certain is it that they meet? There are others pulling, too.', shots: [
         { title: 'A third one joins in', say: 'Two bodies are easy to calculate. With three it becomes tricky. Around our galaxy there are companions, and the largest of them, the Large Magellanic Cloud, pulls us a little off the line.', reset: true, cam: { az: 40, el: 50, dist: 1.1, turn: 2 }, show: ['r'], chart: 'sep', holds: r => Math.abs(+r.dE) < 1e-4 },
@@ -331,14 +331,14 @@ Whether such mergers are the only source is still open. They may be too rare in 
     yours: { text: 'Send the second galaxy past at a different angle. Do both still find each other in the end?', keys: ['ecc', 'inc1', 'inc2', 'ratio'] },
     deep: `That Andromeda comes closer has been known since 1912: its lines are shifted to blue. How it moves sideways could only be measured much later, with Hubble and the space probe Gaia, because the shift in the sky is tiny. For a time everything pointed to a nearly head-on meeting in about four and a half billion years.
 
-In 2025 a group led by Till Sawala recalculated it. They also took in the two largest companions: the Large Magellanic Cloud and the Triangulum galaxy. The one pulls us out of the line, the other pushes back. If you vary all the masses and speeds within their uncertainties, there is a merger within ten billion years in only about half of all cases. The Large Magellanic Cloud, on the other hand, will almost certainly be swallowed by our galaxy, within about two billion years.
+In 2025 a group led by Till Sawala recalculated it. They also took in the two largest companions: the Large Magellanic Cloud and the Triangulum galaxy. The one makes a meeting less likely, the other more likely. If you vary all the masses and speeds within their uncertainties, there is a merger within ten billion years in only about half of all cases. In 2026 another group used newer measurements and came back to about 90 percent, with a wide margin. It is not settled. The Large Magellanic Cloud, on the other hand, will almost certainly be swallowed by our galaxy, within about two billion years.
 
 This is a good example of how science works. The earlier forecast was not careless, it was the best estimate from fewer data. Now the uncertainty is stated honestly.
 
 For the Earth it makes little difference. In about one billion years the Sun will have become so bright that the oceans evaporate.`,
     ask: { q: 'Two galaxies pass through each other. How many stars collide?', a: ['Nearly all', 'About half', 'Practically none'], right: 2, why: 'The distances between stars are millions of times larger than the stars themselves. What meets and is squeezed is the gas.' },
-    src: ['sawala', 'vdmarel', 'reid', 'astro', 'toomre'],
-    sums: [['2025 it', 'sawala'], ['a hundred billion stars', 'astro'], ['220 million', 'reid'], ['Two and a half million', 'astro'], ['110 kilometres', 'vdmarel'], ['hundreds of kilometres', ((4.2465 * K.ly) / (2 * K.sun.R)) * 0.01 / 1e3], ['2025 researchers', 'sawala'], ['many thousands of times', 'sawala'], ['about half of all cases the', 'sawala'], ['ten billion years', 'sawala'], ['1912', 'vdmarel'], ['about four and a half billion', 'vdmarel'], ['four and a half', 'vdmarel'], ['2025 a group', 'sawala'], ['ten billion years in only', 'sawala'], ['about half of all cases. The', 'sawala'], ['about two billion', 'sawala'], ['about one billion', 'astro'], ['millions of times larger', (4.2465 * K.ly) / (2 * K.sun.R)]],
+    src: ['sawala', 'wu26', 'vdmarel', 'vdmarel19', 'reid', 'astro', 'toomre'],
+    sums: [['2025 it', 'sawala'], ['a hundred billion stars', 'astro'], ['220 million', 'reid'], ['Two and a half million', 'astro'], ['110 kilometres', 'vdmarel'], ['hundreds of kilometres', ((4.2465 * K.ly) / (2 * K.sun.R)) * 0.01 / 1e3], ['2025 researchers', 'sawala'], ['many thousands of times', 'sawala'], ['about half of all cases the', 'sawala'], ['ten billion years', 'sawala'], ['1912', 'vdmarel'], ['about four and a half billion', 'vdmarel19'], ['four and a half', 'vdmarel19'], ['2025 a group', 'sawala'], ['ten billion years in only', 'sawala'], ['about half of all cases. In', 'sawala'], ['2026 another', 'wu26'], ['about 90 percent', 'wu26'], ['about two billion', 'sawala'], ['about one billion', 'astro'], ['millions of times larger', (4.2465 * K.ly) / (2 * K.sun.R)]],
     also: ['when-galaxies-meet', 'spiral-arms'],
   },
 ] satisfies Connection[] as Connection[]

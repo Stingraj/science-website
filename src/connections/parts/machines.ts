@@ -5,7 +5,7 @@ const electron = (V: number) => K.h / Math.sqrt(2 * K.me * K.e * V * (1 + (K.e *
 export default [
   {
     id: 'throw-to-move', theme: 'machines', title: 'Throw something to move', level: 1,
-    line: 'Nobody can pull themselves out of a swamp by their own hair. Everything that moves throws something away.',
+    line: 'Nobody can pull themselves out of a swamp by their own hair. Whoever wants to get going must push something away.',
     thread: 'A child on ice, a wing and a rocket follow one rule: what you throw back carries you forward.',
     acts: [
       { lab: 'rink', set: { view: 'pair', m1: 40, m2: 80, J: 60 }, here: 'Push somebody away, and you move as well.', shots: [
@@ -16,25 +16,25 @@ export default [
         { title: 'Throw air down', say: 'Look at the smoke behind the wing: it goes downwards. The wing throws air down, second after second, and the air pushes it up in return. A propeller does the same, only backwards.', reset: true, skip: 14, cam: { at: [1.6, 0, 0.2], az: -10, el: 6, dist: 0.6, turn: 1 }, show: ['cl'], holds: r => +r.cl > 0.1 },
       ] },
       { lab: 'transfer', set: { from: 'earth', to: 'mars', launch: 7516, days: 203, orbits: true }, here: 'A rocket brings along what it throws.', over: 'And where there is no air either? Then you must bring along what you throw.', shots: [
-        { title: 'Throwing gas', say: 'A rocket burns fuel and throws the gas out behind, at three to four and a half kilometres per second. It does not push against the air or the ground. In empty space it works best of all.', reset: true, cam: { az: 0, el: 40, dist: 1, turn: 1.5 }, show: ['dv'], holds: r => +r.dv > 3.7 && +r.dv < 4 },
+        { title: 'Throwing gas', say: 'A rocket burns fuel and throws the gas out behind, at up to four and a half kilometres per second. It does not push against the air or the ground. In empty space it works best of all.', reset: true, cam: { az: 0, el: 40, dist: 1, turn: 1.5 }, show: ['dv'], holds: r => +r.dv > 3.7 && +r.dv < 4 },
         { title: 'The price', say: 'To Mars it takes {dv:3} kilometres per second more, once you are in orbit. Everything for that must be carried along, and the fuel for the fuel too. That is why rockets are almost nothing but tank.', skip: 4, cam: { at: 'Spacecraft', az: 20, el: 34, dist: 0.6, turn: 2 }, show: ['dv', 'v'], chart: 'v', holds: r => +r.dv > 3.7 && +r.dv < 4 },
       ] },
     ],
     yours: { text: 'Choose a later launch day. How much more must the rocket throw out then?', keys: ['launch', 'days', 'to'] },
     deep: `The rule is called conservation of momentum. If nothing pushes from outside, the sum of mass times velocity does not change.
 
-For a rocket that throws out gas at the speed $u$, Konstantin Tsiolkovsky published the result in 1903:
+For a rocket that throws out gas at the speed $u$, Konstantin Tsiolkovsky published the result at the beginning of the twentieth century:
 
 $$\\Delta v = u \\,\\ln\\frac{m_\\text{full}}{m_\\text{empty}}$$
 
-The logarithm is cruel. To get into orbit takes about 9.4 kilometres per second, counting the losses. With the best chemical fuel, hydrogen and oxygen, the gas comes out at 4.4 kilometres per second. So a rocket must weigh more than eight times as much at launch as it does empty. That is why stages that have done their work are dropped.
+The logarithm is cruel. To stay in a low orbit you need 7.7 kilometres per second. With the best common fuel, hydrogen and oxygen, the gas comes out at 4.4 kilometres per second. So a rocket would have to weigh almost six times as much at launch as it does empty. And that does not yet count the climb and the air. That is why stages that have done their work are dropped.
 
 When you walk, you push the Earth back. It moves by an amount nobody could ever measure, because it is so heavy. A squid throws water, a fish pushes it aside with its fin. Even light has momentum: solar sails are pushed by nothing but sunlight.
 
 In 1920 a newspaper made fun of the rocket pioneer Robert Goddard. In space, it wrote, there is nothing to push against. In July 1969, with three people on their way to the Moon, it printed a correction.`,
     ask: { q: 'Why does a rocket work in empty space?', a: ['It pushes against its own exhaust gas', 'It pushes against the launch pad', 'It does not, it only coasts there'], right: 0, why: 'It throws gas backwards and is itself pushed forwards. Air would only be in the way.' },
     src: ['phys1', 'goddard', 'rocket'],
-    sums: [['three to', 'rocket'], ['four and a half kilometres', 'rocket'], ['1903', 'rocket'], ['about 9.4 kilometres', 'rocket'], ['4.4 kilometres', 450 * K.g / 1e3], ['more than eight times', Math.exp(9.4 / (0.45 * K.g))], ['1920', 'goddard'], ['1969', 'goddard']],
+    sums: [['4.4 kilometres', (452 * K.g) / 1e3], ['7.7 kilometres', Math.sqrt((K.G * K.earth.M) / (K.earth.R + 4e5)) / 1e3], ['almost six times', Math.exp(Math.sqrt((K.G * K.earth.M) / (K.earth.R + 4e5)) / (452 * K.g))], ['1920', 'goddard'], ['1969', 'goddard']],
     also: ['two-sledges', 'how-a-wing-lifts', 'why-mars-has-to-wait'],
   },
   {
@@ -57,28 +57,28 @@ In 1920 a newspaper made fun of the rocket pioneer Robert Goddard. In space, it 
     yours: { text: 'Choose other spacecraft and look for the kinks in their paths. Which planet did they borrow speed from?', keys: ['craft', 'view', 'fly'] },
     deep: `In the frame of the planet nothing is gained. The spacecraft falls in, speeds up, climbs out again and slows down by the same amount. Only the direction of its velocity has changed. But if you add the velocity of the planet around the Sun, 13 kilometres per second for Jupiter, then a changed direction means a changed speed. At best the gain is twice the planet’s speed, just as with the ball.
 
-The energy does not come from nowhere. Jupiter becomes slower. Voyager weighed about 720 kilograms, Jupiter weighs a little more than that. Even in a trillion years its place in the orbit would shift by only some ten centimetres because of this.
+The energy does not come from nowhere. Jupiter loses a tiny bit of energy. Voyager weighed about 720 kilograms, Jupiter weighs a little more than that. Even in a trillion years its place in the orbit would shift by less than half a metre because of this.
 
 It also works the other way round. Whoever passes in front of a planet is slowed down. This is how the Parker probe got so close to the Sun, with seven visits to Venus.
 
 The young mathematician Michael Minovitch calculated in 1961 how useful such encounters can be. In 1965 Gary Flandro noticed that the four giant planets would soon stand favourably. Such an arrangement returns after about 175 years. The last time before that was around 1800, and nobody had a rocket.`,
     ask: { q: 'Where does the extra energy of the spacecraft come from?', a: ['From the heat inside Jupiter', 'From the motion of Jupiter around the Sun', 'From the engine, which works better there'], right: 1, why: 'Jupiter loses exactly the energy that the spacecraft gains. Because it is so heavy, nobody notices.' },
     src: ['voyager', 'flandro', 'planets', 'phys1', 'parker'],
-    sums: [['about thirty years', 0.5 * ((1 + 30.07) / 2) ** 1.5], ['in twelve', 'voyager'], ['thirty times', 30.07], ['three times as fast', 3], ['almost seven times', 2 * ((10 * 3 - 0.1) / 10.1) + 1], ['1979', 'voyager'], ['about every 175', 'flandro'], ['13 kilometres', Math.sqrt((K.G * K.sun.M) / (5.2044 * K.AU)) / 1e3], ['about 720 kilograms', 'voyager'], ['a trillion years', 1e12], ['some ten centimetres', ((720 * 1.1e4) / K.jupiter.M) * 1e12 * K.year * 100], ['1961', 'flandro'], ['1965', 'flandro'], ['about 175 years. The', 'flandro'], ['1800', 'flandro']],
+    sums: [['about thirty years', 0.5 * ((1 + 30.07) / 2) ** 1.5], ['in twelve', 'voyager'], ['thirty times', 30.07], ['three times as fast', 3], ['almost seven times', 2 * ((10 * 3 - 0.1) / 10.1) + 1], ['1979', 'voyager'], ['about every 175', 'flandro'], ['13 kilometres', Math.sqrt((K.G * K.sun.M) / (5.2044 * K.AU)) / 1e3], ['about 720 kilograms', 'voyager'], ['a trillion years', 1e12], ['less than half a metre', 3 * ((720 * 1.1e4) / K.jupiter.M) * 1e12 * K.year], ['1961', 'flandro'], ['1965', 'flandro'], ['about 175 years. The', 'flandro'], ['1800', 'flandro']],
     also: ['grand-tour', 'crash-cannot-change', 'falling-to-the-sun'],
   },
   {
     id: 'wind-that-plays', theme: 'machines', title: 'The wind that plays', level: 1,
     line: 'Wires sing in the wind, flags flutter, and in 1940 a whole bridge began to dance.',
-    thread: 'Even wind has a beat when it flows around something. If the thing likes this beat, it joins in.',
+    thread: 'Steady wind can make things swing. Sometimes the wind brings the beat, sometimes the thing makes its own.',
     acts: [
       { lab: 'windtunnel', set: { shape: 'cyl', c: 20, re: 160, alpha: 0, show: 'vort', smoke: true, force: true }, here: 'Behind a wire whirls come off, left and right in turn.', shots: [
         { title: 'Even wind has a beat', say: 'Wind flows past a wire. Behind it whirls come off, first above, then below, as regular as a metronome. The wind itself blows quite steadily. The beat arises at the wire.', reset: true, skip: 26, cam: { az: 0, el: 20, dist: 0.95, turn: 0.6 }, chart: 'c', holds: (r, p) => p.shape === 'cyl' && +r.cd > 0.8 },
-        { title: 'Shaken sideways', say: 'Each whirl gives the wire a small push, now up, now down. With a wire five millimetres thick and a fresh wind that is 400 times a second. This is a tone, about the G above the middle of the piano.', cam: { az: -20, el: 10, dist: 0.6, turn: 1.2 }, show: ['cl'], chart: 'c', holds: (r, p) => p.shape === 'cyl' && +r.cd > 0.8 },
+        { title: 'Shaken sideways', say: 'Each whirl gives the wire a small push, now up, now down. With a wire five millimetres thick and a wind of 10 metres per second that is 400 times a second. This is a tone, about the G above the middle of the piano.', cam: { az: -20, el: 10, dist: 0.6, turn: 1.2 }, show: ['cl'], chart: 'c', holds: (r, p) => p.shape === 'cyl' && +r.cd > 0.8 },
       ] },
       { lab: 'drum', set: { kind: 'string', how: 'one', m: 0, n: 1, at: 0.2, f0: 110, sand: false, slow: 100, fade: false }, here: 'A string has its own favourite beats.', over: 'What happens to a string that is pushed again and again in its own beat?', shots: [
         { title: 'Its own beats', say: 'A string can swing only in certain ways: as a whole, in halves, in thirds. Here as a whole, {f:3} times a second. Push it at just this beat, and each push adds to the last. The swing grows.', reset: true, cam: { az: 14, el: 14, dist: 1, turn: 1.5 }, show: ['f'], holds: r => Math.abs(+r.f - 110) < 0.5 },
-        { title: 'The wind chooses', say: 'In stronger wind the whirls come faster and fit a higher pattern, here the one in thirds. So a harp that nobody plays sings its overtones in the wind. The ancient Greeks already knew it as the harp of Aeolus.', set: { n: 3 }, reset: true, cam: { az: 0, el: 10, dist: 0.95, turn: 1.5 }, show: ['f'], holds: r => Math.abs(+r.f - 330) < 2 },
+        { title: 'The wind chooses', say: 'In stronger wind the whirls come faster and fit a higher pattern, here the one in thirds. So a harp that nobody plays sings its overtones in the wind. It is called an Aeolian harp, after Aeolus, the Greek god of the winds.', set: { n: 3 }, reset: true, cam: { az: 0, el: 10, dist: 0.95, turn: 1.5 }, show: ['f'], holds: r => Math.abs(+r.f - 330) < 2 },
       ] },
       { lab: 'bridge', set: { kind: 'pratt', span: 60, h: 6, panels: 8, mat: 'steel', A: 80, load: 40, pos: 0.5, ex: 60, break: true }, here: 'Triangles keep a bridge from twisting and swinging.', over: 'With a string it is music. With a bridge it can go wrong.', shots: [
         { title: 'Tacoma, 1940', say: 'The bridge at Tacoma was too slender and too soft. In a wind of 68 kilometres an hour it began to twist, more and more. The twisting itself steered the wind so that it kept pushing. After an hour it broke.', cam: { az: 24, el: 10, dist: 1, turn: 2 }, show: ['util', 'sag'], holds: r => +r.broken === 0 },
@@ -122,22 +122,22 @@ There is good fluttering as well. Your vocal cords open and close in the stream 
 
 $$\\mathrm{Re} = \\frac{\\rho\\,v\\,L}{\\eta}$$
 
-with density $\\rho$, speed $v$, size $L$ and viscosity $\\eta$. It compares inertia with friction. For an airliner it is about 40 million, for a swimmer some millions, for a goldfish some thousands, for a bacterium 0.00004.
+with density $\\rho$, speed $v$, size $L$ and viscosity $\\eta$. It compares inertia with friction. For an airliner it is about 40 million, for a swimmer about three million, for a goldfish about five thousand, for a bacterium 0.00004.
 
-If two flows have the same number, they look the same. This is why one may test a small model instead of a large aircraft.
+If two flows around the same shape have the same number, they look the same. This is why one may test a small model instead of a large aircraft.
 
-In 1976 the physicist Edward Purcell gave a famous talk about life at small Reynolds numbers. In the world of bacteria there is no gliding on. If you push something, it moves, and if you stop, it stops. A mussel that slowly opens and quickly closes would only wobble on the spot, no matter how quickly it does it. Purcell called this the scallop theorem.
+In 1976 the physicist Edward Purcell gave a famous talk about life at small Reynolds numbers. In the world of bacteria there is no gliding on. If you push something, it moves, and if you stop, it stops. A scallop that slowly opens and quickly closes would only wobble on the spot, no matter how quickly it does it. Purcell called this the scallop theorem.
 
-So life has invented screws, driven by the smallest electric motor in the world, and elastic hairs that bend differently on the way there and back. In our lungs billions of them carry away the slime.`,
+So life has invented screws, driven by one of the smallest electric motors in the world, and elastic hairs that bend differently on the way there and back. In our windpipe a whole carpet of them carries away the slime.`,
     ask: { q: 'Why do bacteria not swim like a fish with a stiff fin?', a: ['They have no muscles', 'Because in tough fluid each stroke back undoes the stroke forward', 'Because they are too light'], right: 1, why: 'Without inertia only the sequence of shapes counts, not the speed. A stiff fin runs through the same shapes there and back.' },
     src: ['purcell', 'reynolds', 'berg', 'phys1'],
-    sums: [['some forty million', (250 * 5.5) / 3.5e-5], ['two thousandths', 'berg'], ['one.', 'phys1'], ['1883', 'reynolds'], ['about 40 million', (250 * 5.5) / 3.5e-5], ['some millions', 'purcell'], ['some thousands', 'purcell'], ['0.00004', (20e-6 * 2e-6) / 1e-6], ['1976', 'purcell'], ['billions of them', 'purcell']],
+    sums: [['some forty million', (250 * 5.5) / 3.5e-5], ['two thousandths', 'berg'], ['one.', 'phys1'], ['1883', 'reynolds'], ['about 40 million', (250 * 5.5) / 3.5e-5], ['about three million', (1.5 * 1.8) / 1e-6], ['about five thousand', (0.05 * 0.1) / 1e-6], ['0.00004', (20e-6 * 2e-6) / 1e-6], ['1976', 'purcell']],
     also: ['how-a-wing-lifts', 'breaking-a-dam', 'blind-cell-finds-food'],
   },
   {
     id: 'wheels-that-counted-the-sky', theme: 'machines', title: 'Wheels that counted the sky', level: 2,
-    line: 'More than two thousand years ago a box of bronze wheels foretold eclipses. For over a thousand years nobody built anything like it.',
-    thread: 'The sky repeats itself in whole numbers. And whole numbers can be cut into brass as teeth.',
+    line: 'More than two thousand years ago a box of bronze wheels foretold eclipses. As far as we know, nobody built anything like it for over a thousand years.',
+    thread: 'The sky repeats itself in whole numbers. And whole numbers can be cut into metal as teeth.',
     acts: [
       { lab: 'gears', set: { z1: 38, z2: 64, m: 2, pa: 20, w: 12, bore: 10, rpm: 10, tq: 10, lines: false }, here: 'The number of teeth is a fraction made of metal.', shots: [
         { title: 'Teeth are numbers', say: 'Two wheels, with {p.z1} and {p.z2} teeth. For each turn of the large one the small one makes {i:4}. It cannot be any other number, however long it runs. A gear is a fraction made of metal.', reset: true, cam: { az: 19, el: 15, dist: 1, turn: 1.5 }, show: ['i'], holds: r => Math.abs(+r.i - 64 / 38) < 0.001 },
@@ -145,7 +145,7 @@ So life has invented screws, driven by the smallest electric motor in the world,
       ] },
       { lab: 'daylight', set: { view: 'shadow', year: 2009, day: 203, hour: 2.6, flow: 'slow', lat: 24, lon: 144 }, here: 'After 18 years and 11 days an eclipse returns.', over: 'What can one count in the sky with wheels? Eclipses, for example.', shots: [
         { title: 'July 2009', say: 'The shadow of the Moon falls on the Pacific. It is the {date}. Remember this day. After 223 moons Sun, Moon and Earth stand almost exactly like this again.', play: false, cam: { at: 'Deepest shadow', az: 30, el: 20, dist: 1.5, turn: 0.4 }, show: ['date', 'cov'], holds: r => /^2009-07-22/.test(String(r.date)) && +r.cov > 99 },
-        { title: 'August 2027', say: 'Eighteen years, eleven days and eight hours later: again a total eclipse, just as long and wide. Only the Earth has turned on by a third, so now the shadow falls on Egypt. The box had a dial with 223 fields for this.', set: { year: 2027, day: 214, hour: 10.1, lat: 25.5, lon: 33 }, play: false, cam: { at: 'Deepest shadow', az: 100, el: 24, dist: 1.5, turn: 0.4, cut: true }, show: ['date', 'cov'], holds: r => /^2027-08-02/.test(String(r.date)) && +r.cov > 99 },
+        { title: 'August 2027', say: 'Eighteen years, eleven days and eight hours later: again a total eclipse, almost as long and just as wide. Only the Earth has turned on by a third, so now the shadow falls on Egypt. The box had a dial with 223 fields for this.', set: { year: 2027, day: 214, hour: 10.1, lat: 25.5, lon: 33 }, play: false, cam: { at: 'Deepest shadow', az: 100, el: 24, dist: 1.5, turn: 0.4, cut: true }, show: ['date', 'cov'], holds: r => /^2027-08-02/.test(String(r.date)) && +r.cov > 99 },
       ] },
       { lab: 'gravity', set: { setup: 'orbit', third: false, m1: 1, m2: 0.01, d: 1, v: 0.9725, g: 1, vec: true, well: true, scheme: 'yoshida4', dt: 0.0005 }, here: 'The Moon is faster when it is near.', over: 'The most beautiful wheel in the box does something odd: it runs unevenly.', shots: [
         { title: 'An uneven Moon', say: 'The Moon does not move evenly. When it is near, it is faster. Here is an orbit as slightly drawn out as that of the Moon, with {e:2}. The builders of the box imitated this with a pin in a slot.', reset: true, cam: { az: 0, el: 62, dist: 0.95, turn: 0.6 }, show: ['r', 'v', 'e'], chart: 'sep', holds: r => Math.abs(+r.e - 0.055) < 0.004 },
@@ -157,7 +157,7 @@ So life has invented screws, driven by the smallest electric motor in the world,
 
 $$\\frac{64}{38}\\cdot\\frac{48}{24}\\cdot\\frac{127}{32} = \\frac{254}{19} = 13.368$$
 
-So one turn of the year wheel makes the Moon pointer go round 13.368 times. The value for the real Moon is 13.369.
+So one turn of the year wheel makes the Moon pointer go round 13.368 times. For the real Moon it is the same, down to this digit.
 
 The 223 months are called the Saros cycle. The Babylonians had found it in their lists of eclipses. It comes to 6,585.3 days. Because of the third of a day the Earth has turned on by about 120 degrees the next time, and the eclipse is seen elsewhere. After three cycles it returns to nearly the same region.
 
@@ -166,7 +166,7 @@ Thirty wheels are preserved, in 82 fragments. Computer tomography made it possib
 Similar clockworks with so many wheels appeared again only with the astronomical clocks of the fourteenth century.`,
     ask: { q: 'Why is the eclipse of 2027 not seen at the same place as that of 2009?', a: ['Because the Moon has moved further away', 'Because the cycle does not last a whole number of days', 'Because the continents drift'], right: 1, why: 'A third of a day is left over. During this time the Earth turns on by a third, about 120 degrees.' },
     src: ['freeth', 'freeth21', 'nasasaros', 'planets', 'astro'],
-    sums: [['July 2009', 'nasasaros'], ['August 2027', 'nasasaros'], ['More than two thousand', 'freeth'], ['over a thousand years', 'freeth'], ['18 years', (223 * 29.530589) / 365.2425], ['11 days', 'nasasaros'], ['1901', 'freeth'], ['223 moons', 'nasasaros'], ['Eighteen years', (223 * 29.530589) / 365.2425], ['eleven days', 'nasasaros'], ['a third, so', 0.32], ['223 fields', 'freeth'], ['1609', 'astro'], ['1687', 'astro'], ['12.37', 365.2422 / 29.530589], ['254 times', 'freeth'], ['19 years', 'freeth'], ['13.368 times', 254 / 19], ['13.369', 365.2422 / 27.321662 + 0.0005], ['223 months', 'nasasaros'], ['6,585.3', 223 * 29.530589], ['third of a day', 'nasasaros'], ['about 120 degrees', ((223 * 29.530589) % 1) * 360], ['Thirty wheels', 'freeth'], ['82 fragments', 'freeth'], ['2005', 'freeth'], ['fourteenth', 'freeth'], ['of 2027', 'nasasaros'], ['of 2009', 'nasasaros'], ['A third of', 0.32], ['by a third', 0.32], ['about 120 degrees.', ((223 * 29.530589) % 1) * 360]],
+    sums: [['July 2009', 'nasasaros'], ['August 2027', 'nasasaros'], ['More than two thousand', 'freeth'], ['over a thousand years', 'freeth'], ['18 years', (223 * 29.530589) / 365.2425], ['11 days', 'nasasaros'], ['1901', 'freeth'], ['223 moons', 'nasasaros'], ['Eighteen years', (223 * 29.530589) / 365.2425], ['eleven days', 'nasasaros'], ['a third, so', 0.32], ['223 fields', 'freeth'], ['1609', 'astro'], ['1687', 'astro'], ['12.37', 365.2422 / 29.530589], ['254 times', 'freeth'], ['19 years', 'freeth'], ['13.368 times', 254 / 19], ['223 months', 'nasasaros'], ['6,585.3', 223 * 29.530589], ['third of a day', 'nasasaros'], ['about 120 degrees', ((223 * 29.530589) % 1) * 360], ['Thirty wheels', 'freeth'], ['82 fragments', 'freeth'], ['2005', 'freeth'], ['fourteenth', 'freeth'], ['of 2027', 'nasasaros'], ['of 2009', 'nasasaros'], ['A third of', 0.32], ['by a third', 0.32], ['about 120 degrees.', ((223 * 29.530589) % 1) * 360]],
     also: ['speed-for-strength', 'how-eclipses-happen', 'orbits-are-ellipses'],
   },
   {
@@ -195,9 +195,9 @@ At room temperature hardly any electron makes it across the gap of 1.1 electronv
 The first transistor was built at the end of 1947 by John Bardeen, Walter Brattain and William Shockley’s group at Bell Laboratories, still of germanium. In 1958 and 1959 Jack Kilby and Robert Noyce put several parts onto one piece. Since then the number per chip has doubled about every two years, for half a century.
 
 Today the smallest layers are only a few atoms thick. There electrons simply tunnel through. What lets nuclei fuse in the Sun is a nuisance here: a switch that never quite closes. That is why the next steps go upwards, layer on layer.`,
-    ask: { q: 'Why is a little foreign matter added to pure silicon?', a: ['To make it harder', 'So that there are free electrons or free places and current can flow', 'To give it a colour'], right: 1, why: 'In pure silicon nearly all electrons are tied up in bonds. A few foreign atoms are enough to increase the conductivity thousands of times.' },
+    ask: { q: 'Why is a little foreign matter added to pure silicon?', a: ['To make it harder', 'So that there are free electrons or free places and current can flow', 'To give it a colour'], right: 1, why: 'In pure silicon nearly all electrons are tied up in bonds. A few foreign atoms are enough to increase the conductivity millions of times.' },
     src: ['chm', 'usgssi', 'blackwell', 'chem', 'phys3'],
-    sums: [['A quarter of', 'usgssi'], ['a billion', 'chm'], ['one foreign atom in a million', 'chm'], ['more than a hundred billion', 'blackwell'], ['a few dozen', 'chm'], ['about 28 percent', 'usgssi'], ['1.1 electronvolts', 'phys3'], ['1947', 'chm'], ['1958', 'chm'], ['1959', 'chm'], ['doubled about every two years', 'chm'], ['half a century', 'chm'], ['thousands of times', 'phys3']],
+    sums: [['A quarter of', 'usgssi'], ['a billion', 'chm'], ['one foreign atom in a million', 'chm'], ['more than a hundred billion', 'blackwell'], ['a few dozen', 'chm'], ['about 28 percent', 'usgssi'], ['1.1 electronvolts', 'phys3'], ['1947', 'chm'], ['1958', 'chm'], ['1959', 'chm'], ['doubled about every two years', 'chm'], ['half a century', 'chm'], ['millions of times', 5e22 / 1e6 / 1e10]],
     also: ['levels-become-bands', 'network-learns', 'diamond-and-graphite'],
   },
   {
@@ -227,7 +227,7 @@ Here $w$ are the numbers of the network, $L$ is the error and $\\eta$ the length
 
 Modern networks have hundreds of billions of numbers. That the slope can be calculated in all directions almost as quickly as the error itself is the actual miracle behind them. The trick is called backpropagation and became famous in 1986.
 
-Blind trying does not get far with so many directions: nearly every random step leads the wrong way. Evolution manages because it had billions of years and huge numbers of living things working at the same time. Besides, it does not climb one fixed hill. The landscape changes with every other living being on it.
+Blind trying does not get far with so many directions: nearly every random step leads almost sideways and gains next to nothing. Evolution manages because it had billions of years and huge numbers of living things working at the same time. Besides, it does not climb one fixed hill. The landscape changes with every other living being on it.
 
 Computers use both. Where no slope can be calculated, for example in the shape of an antenna, engineers let designs mutate and compete.`,
     ask: { q: 'What can both ways not do?', a: ['Improve step by step', 'Be sure to find the highest of several mountains', 'Work without a plan'], right: 1, why: 'Both go up from where they stand. If the nearest hill is a low one, they can get stuck on it.' },
@@ -241,7 +241,7 @@ Computers use both. Where no slope can be calculated, for example in the shape o
     thread: 'One idea was taken over: many simple parts, connected with different strengths. The rest is different.',
     acts: [
       { lab: 'anatomy', set: { ...bare, nervous: true }, here: '86 billion nerve cells on 20 watts.', shots: [
-        { title: 'The original', say: 'A brain. Not quite one and a half kilograms, 86 billion nerve cells, each connected to thousands of others. It runs on about 20 watts, less than an old light bulb.', cam: { at: 'corpus callosum', az: 60, el: 10, dist: 2, turn: 6 }, show: ['nervous'], holds: r => +r.nervous === 97 },
+        { title: 'The original', say: 'A brain. Not quite one and a half kilograms, 86 billion nerve cells, many of them connected to thousands of others. It runs on about 20 watts, less than an old light bulb.', cam: { at: 'corpus callosum', az: 60, el: 10, dist: 2, turn: 6 }, show: ['nervous'], holds: r => +r.nervous === 97 },
         { title: 'Folded', say: 'What thinks is mainly the outer layer, two to four millimetres thick. It is folded so that it fits into the skull. Spread out it would be as large as a small tablecloth.', cam: { at: 'left superior frontal gyrus', az: 30, el: 40, dist: 1.6, turn: 6 }, holds: r => +r.nervous === 97 },
       ] },
       { lab: 'nerve', set: { fibre: 'bare', d: 476, T: 18.5, na: 100, k: 100, push: 6, every: 14 }, here: 'A nerve cell says yes or nothing at all.', over: 'What does one of these cells do? Listen at a nerve fibre.', shots: [
@@ -250,7 +250,7 @@ Computers use both. Where no slope can be calculated, for example in the shape o
       ] },
       { lab: 'ml', set: { data: 'rings', noise: 0.08, n: 260, layers: 2, units: 12, act: 'tanh', lr: 0.01, l2: 0, relief: 1 }, here: 'Learning means: changing the strength of connections.', over: 'Reduce that to one line: add up the inputs, each with its own weight, and decide.', shots: [
         { title: 'The copy', say: 'Two dozen artificial cells. Each adds up what it gets and passes on a number. To learn means to change the strength of the {par} connections and thresholds. This idea does come from the brain.', reset: true, cam: { az: 40, el: 34, dist: 0.9, turn: 2 }, show: ['par', 'tr'], chart: 'loss', holds: r => +r.par === 205 },
-        { title: 'And the differences', say: 'It has now found the ring, {te:2} percent right. But it needed hundreds of rounds with all the examples. A child sees a giraffe once. How the brain learns from so little is still largely unknown.', skip: 14, cam: { az: 80, el: 30, dist: 0.85, turn: 2 }, show: ['te', 'tr'], chart: 'loss', holds: r => +r.te > 90 },
+        { title: 'And the differences', say: 'It has now found the ring, {te:2} percent right. But it had to see all the examples again and again. A child sees a giraffe once. How the brain learns from so little is still largely unknown.', skip: 14, cam: { az: 80, el: 30, dist: 0.85, turn: 2 }, show: ['te', 'tr'], chart: 'loss', holds: r => +r.te > 90 },
       ] },
     ],
     yours: { text: 'Take away cells and layers. How small may the network be and still find the ring?', keys: ['units', 'layers', 'data'] },
@@ -262,22 +262,22 @@ That is all. Real cells do far more. They have a tree of branches that already c
 
 The training is different as well. Networks learn by sending the error backwards through all layers. Whether the brain does something similar is being argued about, so far nobody has clearly found it there.
 
-And the energy: training the largest language models takes tens of gigawatt hours. A brain needs about 20 watts, which makes some 3.5 megawatt hours in twenty years.
+And the energy: training the largest language models takes hundreds of gigawatt hours. A brain needs about 20 watts, which makes some 3.5 megawatt hours in twenty years.
 
 The inspiration also went back. Networks for images developed layers that react to edges, much like cells in the visual cortex. This was not built in, it arose by learning. So the copies have become a tool for asking questions about the original.`,
     ask: { q: 'What do artificial and real networks have in common?', a: ['They work with chemical messengers', 'They learn by changing the strength of connections', 'They need equally much energy'], right: 1, why: 'The basic idea was taken over: knowledge sits in the strength of the connections. Structure, energy and learning are very different.' },
     src: ['azevedo', 'mcculloch', 'rosenblatt', 'body', 'bio', 'epoch'],
-    sums: [['86 billion nerve cells on', 'azevedo'], ['one and a half kilograms', 'azevedo'], ['86 billion nerve cells, each', 'azevedo'], ['thousands of others', 'bio'], ['about 20 watts, less', 'body'], ['20 watts.', 'body'], ['two to', 'body'], ['four millimetres', 'body'], ['1943', 'mcculloch'], ['hundreds of rounds', 'rosenblatt'], ['1943 a', 'mcculloch'], ['1958', 'rosenblatt'], ['dozens of messenger', 'bio'], ['tens of gigawatt', 'epoch'], ['about 20 watts, which', 'body'], ['some 3.5 megawatt', (20 * 20 * 8766) / 1e6], ['twenty years', 20]],
+    sums: [['86 billion nerve cells on', 'azevedo'], ['one and a half kilograms', 'azevedo'], ['86 billion nerve cells, many', 'azevedo'], ['thousands of others', 'bio'], ['about 20 watts, less', 'body'], ['20 watts.', 'body'], ['two to', 'body'], ['four millimetres', 'body'], ['1943', 'mcculloch'], ['1943 a', 'mcculloch'], ['1958', 'rosenblatt'], ['dozens of messenger', 'bio'], ['hundreds of gigawatt', 'epoch'], ['about 20 watts, which', 'body'], ['some 3.5 megawatt', (20 * 20 * 8766) / 1e6], ['twenty years', 20]],
     also: ['nerve-fires', 'network-learns', 'brain-taken-apart'],
   },
   {
     id: 'seeing-with-electrons', theme: 'machines', title: 'Seeing with electrons', level: 2,
-    line: 'No microscope for light will ever show an atom, however good its lenses. So people took something else.',
+    line: 'No ordinary light microscope can tell two neighbouring atoms apart, however good its lenses. So people took something else.',
     thread: 'You cannot feel something fine with thick fingers. The wavelength is the thickness of the finger.',
     acts: [
       { lab: 'emwave', set: { view: 'wave', lam: 5.5e-7, pol: 0, mag: true }, here: 'Light is thousands of times coarser than an atom.', shots: [
         { title: 'Too coarse', say: 'Green light. From crest to crest it is {len}. An atom is only about 0.1 nanometres wide. The wave simply runs past it, like a sea swell past a blade of grass.', cam: { turn: 1.5 }, show: ['band', 'len'], holds: r => /visible/.test(String(r.band)) },
-        { title: 'The limit', say: 'Ernst Abbe showed in 1873 that nothing much finer than half a wave can be seen. So you need shorter waves. X-rays would be short enough, but nobody can grind a good lens for them.', ramp: { lam: [5.5e-7, 1e-10] }, cam: { az: 20, el: 14, dist: 0.95 }, show: ['band', 'len'], secs: 13, holds: r => /X-ray/i.test(String(r.band)) },
+        { title: 'The limit', say: 'Ernst Abbe showed in 1873 that an ordinary microscope shows nothing much finer than half a wave. So you need shorter waves. X-rays would be short enough, but nobody can grind a good lens for them.', ramp: { lam: [5.5e-7, 1e-10] }, cam: { az: 20, el: 14, dist: 0.95 }, show: ['band', 'len'], secs: 13, holds: r => /X-ray/i.test(String(r.band)) },
       ] },
       { lab: 'dots', set: { what: 'electron', rate: 900, slits: 'both', know: 0, d: 1 }, here: 'Electrons are waves too, and very short ones.', over: 'In 1924 a student claimed that electrons are waves as well. Was he right?', shots: [
         { title: 'Electrons are waves', say: 'Electrons fly through two slits, one at a time. On the screen stripes appear, as only waves can make them. From their distance follows the wavelength: {lam:3} picometres, ten thousand times shorter than light.', reset: true, skip: 5, cam: { az: 62, el: 14, dist: 0.95 }, show: ['lam', 'n'], chart: 'hist', holds: r => /^50\.1/.test(String(r.lam)) || Math.abs(+r.lam - 50.1) < 0.5 },
@@ -295,7 +295,7 @@ $$\\lambda = \\frac{h}{p}$$
 
 The faster, the shorter. In a microscope electrons are driven with 100,000 volts and more. Their wavelength is then 3.7 picometres, much finer than an atom. That one still cannot see atoms at once is due to the lenses: magnetic lenses have errors that can only be corrected since the 1990s.
 
-There is a second kind that works without lenses. A needle with a tip of a single atom is moved over a surface, and a current of tunnelling electrons tells the height. In 1981 this made atoms visible one by one.
+There is a second kind that works without lenses. A needle with a tip of a single atom is moved over a surface, and a current of tunnelling electrons tells the height. It was invented in 1981 and soon made atoms visible one by one.
 
 Living things are difficult: in the vacuum water would evaporate, and electrons destroy what they hit. Jacques Dubochet froze samples so quickly that the water had no time to form crystals. Joachim Frank showed how to combine many poor pictures into one good one, and Richard Henderson reached atomic detail. They received the Nobel Prize in Chemistry in 2017.
 
@@ -307,7 +307,7 @@ One thing remains: these are not photographs in the usual sense. The colours are
   },
   {
     id: 'no-perfect-engine', theme: 'machines', title: 'Why no engine is perfect', level: 2,
-    line: 'Even the best power station throws away a third of its heat. This is not the engineers’ fault.',
+    line: 'Even the best power station throws away a third of its heat. Part of this loss no engineer can ever avoid.',
     thread: 'Heat only does work on its way from hot to cold. And part of it has to arrive in the cold.',
     acts: [
       { lab: 'gas', set: { gas: 'ar', n: 500, T: 600, x: 0.5, iso: false, start: 'equil' }, here: 'Hot gas pushes the piston and cools down doing so.', shots: [
@@ -316,11 +316,11 @@ One thing remains: these are not photographs in the usual sense. The colours are
       ] },
       { lab: 'heat', set: { mat: 'copper', mat2: 'same', init: 'cold', hot: 400, left: 'hot', right: 'cool', power: 0 }, here: 'Without a difference in temperature nothing goes.', over: 'But an engine has to go on. The piston must come back, and for that the gas has to get rid of heat.', shots: [
         { title: 'From hot to cold', say: 'Left hot, right cool. The heat flows, and it flows only this way. On its way one can branch off part of it as work, like a mill on a stream. Without a slope there is no mill.', reset: true, skip: 1, cam: { az: 24, el: 29, dist: 1, turn: 2 }, show: ['max', 'mean'], chart: 'cut', holds: (r, p) => p.left === 'hot' && p.right === 'cool' && +r.max > 150 },
-        { title: 'The toll', say: 'And the mill cannot use up all the water. Part of the heat has to reach the cold side. How much was calculated by the young engineer Sadi Carnot in 1824. Only the two temperatures count, not the machine.', cam: { az: 50, el: 24, dist: 0.85, turn: 2 }, show: ['max', 'mean'], chart: 'cut', holds: (r, p) => p.left === 'hot' && +r.max > 150 },
+        { title: 'The toll', say: 'And the mill cannot use up all the water. Part of the heat has to reach the cold side. That there is such a limit was shown by the young engineer Sadi Carnot in 1824. Only the two temperatures count, not the machine.', cam: { az: 50, el: 24, dist: 0.85, turn: 2 }, show: ['max', 'mean'], chart: 'cut', holds: (r, p) => p.left === 'hot' && +r.max > 150 },
       ] },
       { lab: 'glow', set: { view: 'body', T: 5772, old: false }, here: 'The hotter the source, the more of it can be used.', over: 'So look for the hottest source and the coldest place you can find.', shots: [
-        { title: 'The best stove', say: 'The best stove we know is the Sun, with a surface of {T:4} kelvin. Of its light up to 95 percent could be turned into work on Earth, in theory. The best solar cells today reach about half of that.', cam: { az: -12, el: 8, dist: 1 }, show: ['T', 'P'], holds: r => Math.abs(+r.peak - 502) < 2 },
-        { title: 'The coldest place', say: 'In the end everything becomes heat at about 288 kelvin, and the Earth sends it out into cold space, invisibly. All life, all weather and all engines are mills on this stream from the hot Sun to the cold night.', ramp: { T: [5772, 300] }, cam: { az: 5, el: 10, dist: 1 }, show: ['T', 'peak'], secs: 12, holds: r => +r.T < 310 },
+        { title: 'The best stove', say: 'The best stove we know is the Sun, with a surface of {T:4} kelvin. Of its light about 93 percent could be turned into work on Earth, in theory. The best solar cells today reach about half of that.', cam: { az: -12, el: 8, dist: 1 }, show: ['T', 'P'], holds: r => Math.abs(+r.peak - 502) < 2 },
+        { title: 'The coldest place', say: 'In the end everything becomes heat at about 288 kelvin, and the Earth sends it out into cold space, invisibly. All life, all weather and almost all engines are mills on this stream from the hot Sun to the cold night.', ramp: { T: [5772, 300] }, cam: { az: 5, el: 10, dist: 1 }, show: ['T', 'peak'], secs: 12, holds: r => +r.T < 310 },
       ] },
     ],
     yours: { text: 'Let the gas expand from different temperatures. How much does it cool down each time?', keys: ['T', 'x', 'iso'] },
@@ -335,9 +335,9 @@ Why must there be a loss? Behind it is counting. In heat the atoms move about at
 This is not a gap in our technology. It is the second law of thermodynamics, and nobody has ever found an exception. But waste heat need not be wasted: it can heat houses.
 
 Muscles, by the way, are not heat engines. They turn chemical energy into motion directly.`,
-    ask: { q: 'How can a heat engine be improved in principle?', a: ['By better oil in the bearings alone', 'By a larger difference between hot and cold', 'By building it larger'], right: 1, why: 'The upper limit depends only on the two temperatures. Hotter steam or colder cooling water raises it.' },
+    ask: { q: 'What raises the upper limit of a heat engine?', a: ['Better oil in the bearings', 'A larger difference between hot and cold', 'A larger engine'], right: 1, why: 'The upper limit depends only on the two temperatures. Hotter steam or colder cooling water raises it.' },
     src: ['carnot', 'phys2', 'iea', 'nrel', 'landsberg'],
-    sums: [['a third of its heat', 'iea'], ['1824', 'carnot'], ['up to 95 percent', (1 - 288 / 5772) * 100], ['about half of that', 'nrel'], ['about 288 kelvin', 288], ['600 degrees', 600], ['20 degrees', 20], ['some 66 percent', (1 - 293.15 / 873.15) * 100], ['about 45', 'iea'], ['around 1,600', 'iea'], ['about 64 percent', 'iea'], ['25 to', 'phys2'], ['to 40', 'phys2']],
+    sums: [['a third of its heat', 'iea'], ['1824', 'carnot'], ['about 93 percent', (1 - (4 / 3) * (288 / 5772) + (1 / 3) * (288 / 5772) ** 4) * 100], ['about half of that', 'nrel'], ['about 288 kelvin', 288], ['600 degrees', 600], ['20 degrees', 20], ['some 66 percent', (1 - 293.15 / 873.15) * 100], ['about 45', 'iea'], ['around 1,600', 'iea'], ['about 64 percent', 'iea'], ['25 to', 'phys2'], ['to 40', 'phys2']],
     also: ['what-is-pressure', 'metal-feels-cold', 'past-looks-different', 'colour-of-heat'],
   },
 ] satisfies Connection[] as Connection[]
