@@ -3,8 +3,8 @@ import { say } from '@/theory/say'
 export type Trap = [(v: Record<string, number>) => number, string]
 export interface Verdict { ok: boolean; say: string }
 const SUP: Record<string, string> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' }
-/** A unit reduced to what a keyboard can write: m/s², m/s^2 and m/s2 are the same, and so are µm and um. */
-const bare = (q: string) => q.replace(/[⁰¹²³⁴-⁹⁻]/g, c => SUP[c]).toLowerCase().replace(/[µμ]/g, 'u').replace(/ω/g, 'ohm').replace(/per\s?cent/g, '%').replace(/°|degrees?\b/g, 'deg').replace(/−/g, '-').replace(/[\s^()·⋅×*_{}]/g, '').replace(/([a-z]{3})s$/, '$1')
+/** A unit reduced to what a keyboard can write: m/s², m/s^2, m/s2 and m s^-2 are the same, and so are µm and um. Small and capital letters only count where they mean different things, as in meV and MeV or nm and N m. */
+const bare = (q: string) => q.replace(/[⁰¹²³⁴-⁹⁻]/g, c => SUP[c]).replace(/−/g, '-').replace(/\s*([A-Za-z]+)\^?\(?-(\d)\)?/g, (_, w: string, n: string) => `/${w}${n === '1' ? '' : n}`).replace(/[A-Za-z]{4,}/g, w => w.toLowerCase()).replace(/\bhours?\b/g, 'h').replace(/\bminutes?\b/g, 'min').replace(/\bseconds?\b/g, 's').replace(/\b(kilo)?met(?:er|re)s?\b/g, (_, k) => (k ? 'km' : 'm')).replace(/[^mMnNpPgGtT]/g, c => c.toLowerCase()).replace(/[µμ]/g, 'u').replace(/[ωΩ]/g, 'ohm').replace(/per\s?cent/g, '%').replace(/°|degrees?\b/g, 'deg').replace(/[\s^()·⋅×*_{}]/g, '').replace(/([a-z]{3})s$/, '$1')
 /** What somebody may have meant by what they typed: 1.5, 1,5, 1 500, 3e8, 3×10⁸, 3/4, 2 pi, 12 %, with or without the unit. */
 export function numbers(text: string, unit = ''): number[] {
   let s = text.trim().replace(/[−–—]/g, '-').replace(/[×·⋅]/g, '*').replace(/[⁰¹²³⁴-⁹⁻]+/g, m => `^(${[...m].map(c => SUP[c]).join('')})`).replace(/π/g, 'pi').replace(/√\s*([\d.]+)/g, 'sqrt($1)').replace(/√/g, 'sqrt').replace(/^[=≈~+]\s*/, '').replace(/^[A-Za-z]\w*\s*[=≈]\s*/, '').replace(/\u00a0|\u202f/g, ' ')

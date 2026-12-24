@@ -103,14 +103,15 @@ Three AI reviewers who had not written the courses read all of them and calculat
 - Two great problems of mathematics were called open although computer-checked or published solutions were announced in the autumn of 2026. The texts now say what has been announced, on which date, and that no prize has been awarded.
 - “The rarer a disease, the more false alarms”: it is their share among all alarms that grows.
 
-A fourth AI reviewer read the code and drove the site to break it. What it found is repaired, and `tests/e2e/levels.spec.ts` keeps it from coming back:
+A fourth AI reviewer read the code and drove the site to break it. It reported 14 faults and reproduced all of them. All are repaired, and `tests/e2e/levels.spec.ts` and the unit tests keep most of them from coming back. The ones that mattered most:
 
 - Two levels could let the same laboratory measure at once, and both tables got wrong values.
 - A setting changed while a series was being measured mixed two conditions in one table. The laboratory stops now and says so.
-- Bones could not be measured, because their size arrived after the last look at the instruments. A series over molecules showed the values of the molecule before, because the new one was still being built.
+- Bones could not be measured, because their size arrived after the last look at the instruments. A series over molecules showed the values of the molecule before, because the new one was still being built, and a protein could be noted with the numbers of the protein before.
 - A double click kept the same study twice, and putting the side panel away lost all readings of a course.
-- 9.81 m/s^2 was not understood where 9.81 m/s² was.
-- After an example such as Jupiter's moons had been loaded, a series could come out empty. Every series now starts from the usual settings.
+- When a download failed, the values of the structure before were recorded as a reading. The laboratory now says that a reading could not be taken.
+- 9.81 m/s^2 was not understood where 9.81 m/s² was. While this was being repaired, 5 meV was taken for 5 MeV; that is repaired as well.
+- After an example such as Jupiter's moons had been loaded, a series could come out empty. Every series now starts from the usual settings of its laboratory.
 
 The tests also found a fault in an older laboratory: a sudden change of density in “Solid, Liquid, Gas” made the calculation fail. The box is now squeezed gradually.
 
