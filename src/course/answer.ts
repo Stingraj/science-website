@@ -3,10 +3,12 @@ import { say } from '@/theory/say'
 export type Trap = [(v: Record<string, number>) => number, string]
 export interface Verdict { ok: boolean; say: string }
 const SUP: Record<string, string> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' }
+/** A unit reduced to what a keyboard can write: m/s², m/s^2 and m/s2 are the same, and so are µm and um. */
+const bare = (q: string) => q.replace(/[⁰¹²³⁴-⁹⁻]/g, c => SUP[c]).toLowerCase().replace(/[µμ]/g, 'u').replace(/ω/g, 'ohm').replace(/per\s?cent/g, '%').replace(/°|degrees?\b/g, 'deg').replace(/−/g, '-').replace(/[\s^()·⋅×*_{}]/g, '').replace(/([a-z]{3})s$/, '$1')
 /** What somebody may have meant by what they typed: 1.5, 1,5, 1 500, 3e8, 3×10⁸, 3/4, 2 pi, 12 %, with or without the unit. */
 export function numbers(text: string, unit = ''): number[] {
-  let s = text.trim().replace(/[−–—]/g, '-').replace(/[×·⋅]/g, '*').replace(/[⁰¹²³⁴-⁹⁻]+/g, m => `^(${[...m].map(c => SUP[c]).join('')})`).replace(/π/g, 'pi').replace(/√\s*([\d.]+)/g, 'sqrt($1)').replace(/√/g, 'sqrt').replace(/^[=≈~]\s*/, '').replace(/^[A-Za-z]\w*\s*[=≈]\s*/, '').replace(/\u00a0|\u202f/g, ' ')
-  const flat = (q: string) => q.replace(/[⁰¹²³⁴-⁹⁻]+/g, m => `^(${[...m].map(c => SUP[c]).join('')})`).replace(/[−]/g, '-').replace(/[·×]/g, '*'), u = flat(unit.replace(/[_{}]/g, '')); if (u && s.endsWith(u)) s = s.slice(0, -u.length)
+  let s = text.trim().replace(/[−–—]/g, '-').replace(/[×·⋅]/g, '*').replace(/[⁰¹²³⁴-⁹⁻]+/g, m => `^(${[...m].map(c => SUP[c]).join('')})`).replace(/π/g, 'pi').replace(/√\s*([\d.]+)/g, 'sqrt($1)').replace(/√/g, 'sqrt').replace(/^[=≈~+]\s*/, '').replace(/^[A-Za-z]\w*\s*[=≈]\s*/, '').replace(/\u00a0|\u202f/g, ' ')
+  const u = bare(unit); if (u) for (let i = 1; i < s.length; i++) if (!/[a-zµμω]/i.test(s[i - 1]) && bare(s.slice(i)) === u) { s = s.slice(0, i); break }
   s = s.replace(/%$/, '').trim(); if (!s || s.length > 80) return []
   s = s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1').replace(/(\d)\s*[xX]\s*(?=10)/g, '$1*').replace(/(\d)E(?=[+-]?\d)/g, '$1e')
   const out: number[] = [], add = (q: string) => { if (!/^[\d.()+\-*/^\seE]*$/.test(q.replace(/pi|sqrt/g, ''))) return; try { const v = evaluate(q); if (Number.isFinite(v)) out.push(v) } catch { /* not a number */ } }

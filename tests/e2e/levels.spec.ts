@@ -43,6 +43,26 @@ test('a page laboratory notices when somebody changes a setting by hand', async 
   await open(page, 'reactions', 2); const note = now(page).getByRole('button', { name: 'Note this reading' }); await expect(note).toBeDisabled(); const chip = now(page).getByRole('button', { name: '8', exact: true }); await chip.click(); await expect(chip).toHaveAttribute('aria-pressed', 'true'); await note.click(); await expect(now(page).locator('tbody tr')).toContainText('21.95')
   await page.getByLabel('Grams of CH4').fill('9'); await expect(chip).toHaveAttribute('aria-pressed', 'false'); await expect(note).toBeDisabled()
 })
+/** Page laboratories wait a little for each reading. Here they wait longer, so that somebody can do something meanwhile. */
+const slowly = (page: Page) => page.addInitScript(() => { const T = window.setTimeout; window.setTimeout = ((f: TimerHandler, ms = 0, ...a: unknown[]) => T(f, ms >= 300 && ms <= 400 ? ms * 6 : ms, ...a)) as typeof window.setTimeout })
+test('only one level lets the laboratory measure at a time', async ({ page }) => {
+  await slowly(page); await open(page, 'reactions', 2); await now(page).getByRole('button', { name: 'Let the laboratory take them' }).click(); await level(page, 'Research').click(); await now(page).getByRole('radio').first().check(); const take = now(page).getByRole('button', { name: 'Let the laboratory take them' }); await expect(take).toBeDisabled(); await expect(now(page).getByText('busy with another level')).toBeVisible(); await expect(take).toBeEnabled({ timeout: 60_000 }); await expect(now(page).locator('tbody tr')).toHaveCount(0)
+  await level(page, 'Measure').click(); await expect(now(page).locator('tbody tr')).toHaveCount(6)
+})
+test('a setting changed while the laboratory measures stops it', async ({ page }) => {
+  await slowly(page); await open(page, 'reactions', 2); await now(page).getByRole('button', { name: 'Let the laboratory take them' }).click(); await expect(now(page).locator('tbody tr')).toHaveCount(1, { timeout: 30_000 }); await page.getByLabel('Grams of CH4').fill('9'); await expect(now(page).getByRole('status').filter({ hasText: 'so it stopped' })).toBeVisible({ timeout: 30_000 }); const n = await now(page).locator('tbody tr').count(); expect(n).toBeGreaterThan(0); expect(n).toBeLessThan(6)
+  await sweep(page); await expect(now(page).locator('tbody tr')).toHaveCount(6); await expect(now(page).getByText('so it stopped')).toHaveCount(0)
+})
+test('a comparison is not shown beside other numbers', async ({ page }) => {
+  await open(page, 'reactions', 3); const box = now(page).getByLabel('Your answer').first(); await box.fill('1'); await box.press('Enter'); await now(page).getByRole('button', { name: 'Compare in the laboratory' }).first().click(); await now(page).getByRole('button', { name: 'New numbers' }).first().click(); await page.waitForTimeout(1500); await expect(now(page).locator('.c5-now')).toHaveCount(0)
+})
+test('a double click keeps one project', async ({ page }) => {
+  await open(page, 'elements', 5); await now(page).getByRole('radio').first().check(); await sweep(page); await now(page).getByRole('button', { name: 'Compare with my expectation' }).click(); await now(page).getByRole('button', { name: 'Keep this as a project' }).dblclick(); await expect(now(page).getByRole('link', { name: 'Open the project' })).toBeVisible({ timeout: 30_000 })
+  await page.waitForTimeout(500); expect(await page.evaluate(() => new Promise<number>((ok, no) => { indexedDB.databases().then(async D => { let n = 0; for (const d of D) await new Promise<void>(next => { const q = indexedDB.open(d.name!); q.onsuccess = () => { const db = q.result; if (!db.objectStoreNames.contains('projects')) { db.close(); return next() } const r = db.transaction('projects').objectStore('projects').count(); r.onsuccess = () => { n += r.result; db.close(); next() }; r.onerror = () => next() } }); ok(n) }, no) }))).toBe(1)
+})
+test('a bone chosen by hand can be measured', async ({ page }) => {
+  await open(page, 'anatomy', 2); const set = now(page).getByRole('button', { name: 'Set this up' }); if (await set.count()) await set.click(); await now(page).locator('.c5-chips button').first().click(); const note = now(page).getByRole('button', { name: 'Note this reading' }); await expect(note).toBeEnabled({ timeout: 60_000 }); await note.click(); await expect(now(page).locator('tbody tr')).toHaveCount(1)
+})
 test('Python takes the readings of the notebook and of the symbolic studio', async ({ page }) => {
   test.setTimeout(150_000); await open(page, 'notebook', 2); await sweep(page); await expect(now(page).locator('tbody tr')).toHaveCount(4); expect(Math.abs(parseFloat(await now(page).locator('tbody tr').last().locator('td').nth(1).innerText()) - Math.PI)).toBeLessThan(0.01)
   await open(page, 'maths', 2); await now(page).getByRole('button', { name: '3', exact: true }).click(); await expect(now(page).getByText('no reading yet')).toBeVisible(); await page.getByRole('button', { name: 'Work it out' }).click(); await expect(now(page).locator('.c5-now b')).toContainText('0.25', { timeout: 60_000 }); await now(page).getByRole('button', { name: 'Note this reading' }).click(); await expect(now(page).locator('tbody tr')).toHaveCount(1)
