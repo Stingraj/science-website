@@ -6,14 +6,14 @@ State on 24 December 2026. Three words are used strictly: **works** means a test
 
 | Suite | Result | Where |
 | --- | --- | --- |
-| Calculations | 1,453 of 1,453 pass | `tests/unit`, `npm test` |
-| Finished site in a browser | 573 of 574 in one run; the last one after its test was given more time, see below | `tests/e2e`, `npm run test:e2e` |
+| Calculations | 1,745 of 1,745 pass | `tests/unit`, `npm test` |
+| Finished site in a browser | 700 of 701 in one run; the last one after its test was brought up to date, see below | `tests/e2e`, `npm run test:e2e` |
 | Clean clone: install, build, unit tests | Pass | Done by hand |
 | Known vulnerabilities in what ships | None | `npm audit --omit=dev` |
 
 Every browser test also fails if the page logs an error, throws, or asks for a file that is not there.
 
-In the complete run the film “Learning by heart” failed in one shot. The test gave each shot seven seconds, and on the busy test machine the network had not learned long enough by then to get “nearly every point right”. With too little time the claim is false, with more than two seconds of learning it is true; this was measured. The test now gives a shot more time before it judges, and passed four times out of four under load. After the complete run one line of the style sheet was changed: the tab that puts the side panel away no longer covers the text of the panel. The 221 tests of the laboratories, the courses' panel, the layout, phones and accessibility were repeated on that version and pass.
+In the complete run one test failed. It expected two links to films beside the rainbow laboratory; there are three now, because a film of the new section passes through it. The test counts both kinds separately now and passes. After the complete run only this test, a comment in the embed client and documents were changed; the four tests of films, links and embedding were run again on the new build and pass.
 
 ### What these results do not cover
 
@@ -274,6 +274,8 @@ Measured on the build machine without network delay, so read the kilobytes, not 
 | --- | --- | --- |
 | Home, with the 3D scene, planet and film pictures | 5.1 MB | 0.4 s |
 | Topics, 143 films | 1.2 MB | 0.4 s |
+| Connections, the map and 100 films | 1.2 MB | 0.5 s |
+| A film through several laboratories: from an atom to a star; from you to the edge of everything | 1.0; 4.4 MB | 0.1 to 1.2 s |
 | Theory, the map of all chapters | 0.34 MB | 0.4 s |
 | A chapter with its film | 0.8 MB | 0.4 to 1.6 s |
 | A film, orbits | 0.8 MB | 1.9 s |
@@ -286,7 +288,7 @@ Measured on the build machine without network delay, so read the kilobytes, not 
 | Molecules, with RDKit | 3.7 MB | 1.6 s |
 | Solar System, with fifteen spacecraft | 4.3 MB | 0.6 s |
 
-The layout does not jump while loading (shift at most 0.006).
+The layout does not jump while loading (shift at most 0.006). The one exception is the overview of the connections, where a line of text wraps differently until the font has arrived (0.045; below 0.1 is regarded as good).
 
 ## Partly done
 
