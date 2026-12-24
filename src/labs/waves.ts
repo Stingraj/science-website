@@ -1,0 +1,58 @@
+import * as THREE from 'three'
+import type { Experiment } from '@/core/experiment'
+import { FDTD } from '@/science/fdtd'
+import { Field } from '@/core/viz'
+
+const N = 260
+export default {
+  params: [
+    { key: 'scene', label: 'Obstacle', type: 'select', value: 'double', group: 'Scene', options: [['double', 'Double slit'], ['single', 'Single slit'], ['lens', 'Glass lens'], ['prism', 'Glass block, tilted'], ['crystal', 'Photonic crystal waveguide'], ['corner', 'Corner reflector'], ['none', 'Empty space']] },
+    { key: 'lambda', label: 'Wavelength', symbol: 'λ', type: 'range', value: 14, min: 8, max: 40, step: 0.5, unit: 'cells', group: 'Wave' },
+    { key: 'src', label: 'Source', type: 'select', value: 'plane', group: 'Wave', options: [['plane', 'Plane wave, continuous'], ['point', 'Point antenna'], ['pulse', 'Short pulse']] },
+    { key: 'w', label: 'Slit width', symbol: 'a', type: 'range', value: 12, min: 4, max: 60, step: 1, unit: 'cells', group: 'Geometry', when: p => p.scene === 'double' || p.scene === 'single' },
+    { key: 'd', label: 'Slit separation', symbol: 'd', type: 'range', value: 46, min: 16, max: 110, step: 1, unit: 'cells', group: 'Geometry', when: p => p.scene === 'double' },
+    { key: 'n', label: 'Refractive index', symbol: 'n', type: 'range', value: 1.5, min: 1, max: 3, step: 0.05, group: 'Geometry', when: p => p.scene === 'lens' || p.scene === 'prism' },
+    { key: 'show', label: 'Show', type: 'select', value: 'field', group: 'Display', options: [['field', 'Electric field now'], ['mean', 'Brightness, averaged']] },
+    { key: 'relief', label: 'Relief', type: 'range', value: 0.35, min: 0, max: 1.2, step: 0.05, group: 'Display' },
+  ],
+  presets: [{ name: 'Young’s double slit', set: { scene: 'double', lambda: 14, w: 12, d: 46, src: 'plane' } }, { name: 'Light through a lens', set: { scene: 'lens', lambda: 12, n: 1.5, src: 'plane' } }, { name: 'Refraction in glass', set: { scene: 'prism', lambda: 14, n: 1.6, src: 'plane' } }, { name: 'Light turns a corner in a crystal', set: { scene: 'crystal', lambda: 23.5, src: 'point' } }, { name: 'Pulse meets a corner reflector', set: { scene: 'corner', lambda: 16, src: 'pulse' } }],
+  autoplay: true, speeds: [0.25, 0.5, 1, 2],
+  method: { version: '1.0', engine: 'SCIENCE FDTD', numerics: 'Finite-difference time-domain solution of Maxwell’s equations on a Yee grid (TM polarisation), with absorbing layers at the edges.', resolution: `${N} × ${N} cells`, timestep: '0.5 cell / c', evidence: ['simulated'], evidenceNote: 'Maxwell’s equations solved directly in two dimensions.', uncertainty: 'Numerical dispersion grows as the wavelength approaches the cell size; it is about half a percent at 14 cells.', assumptions: ['Two-dimensional world: slits are infinitely long', 'Metal walls are perfect conductors; glass has no loss or dispersion'], limitations: ['The screen is close, so the pattern is near-field; the dashed far-field formula is approached only at large distance'], references: [{ text: 'Yee 1966, IEEE Trans. Antennas Propag. 14, 302', url: 'https://doi.org/10.1109/TAP.1966.1138693' }, { text: 'Joannopoulos et al., Photonic Crystals (free book)', url: 'http://ab-initio.mit.edu/book/' }] },
+  guide: [{ title: 'Two slits, many stripes', text: 'Each slit sends out circular waves. Where crests meet crests the light is bright; where crests meet troughs it is dark.', set: { scene: 'double', src: 'plane', show: 'field' }, play: true }, { title: 'Read the screen', text: 'The graph shows the brightness on the right edge. Bring the slits closer together and the stripes move apart.', set: { show: 'mean' }, check: { ask: 'Reduce the slit separation to 28 cells or less.', test: p => p.scene === 'double' && Number(p.d) <= 28 } }, { title: 'Why glass bends light', text: 'Inside glass the wave travels slower and its crests bunch up. A curved surface turns flat crests into converging ones.', set: { scene: 'lens', src: 'plane', show: 'field', n: 1.6 }, play: true }],
+  create({ engine: e, params: p }) {
+    e.background('#0a1430', '#03060f'); e.studio(0.4, 1); let F: FDTD, t = 0, acc = 0, avg = new Float32Array(N * N), na = 0
+    const f = new Field(N, N, 6, 6, { ramp: 'diverge', height: 0.3, min: -1, max: 1, interleaved: 2, mask: true }), base = new THREE.Mesh(new THREE.BoxGeometry(6.04, 0.12, 6.04), new THREE.MeshStandardMaterial({ color: 0x0b1530, roughness: 0.8 })), blocks = new THREE.Group(); base.position.y = -0.55; e.root.add(f.mesh, base, blocks); const wallX = Math.round(N * 0.36), c = N / 2, W = (x: number) => (x / (N - 1) - 0.5) * 6
+    const solid = () => {
+      blocks.traverse(o => (o as THREE.Mesh).geometry?.dispose()); blocks.clear(); const wm = new THREE.MeshPhysicalMaterial({ color: 0xaab6d6, metalness: 0.85, roughness: 0.35 }), gm = new THREE.MeshPhysicalMaterial({ color: 0x9fe4ff, transparent: true, opacity: 0.2, roughness: 0.05, clearcoat: 1, depthWrite: false })
+      const box = (x0: number, x1: number, y0: number, y1: number) => { if (y1 <= y0) return; const m = new THREE.Mesh(new THREE.BoxGeometry(W(x1) - W(x0), 0.5, W(y1) - W(y0)), wm); m.position.set(W((x0 + x1) / 2), 0.02, W((y0 + y1) / 2)); blocks.add(m) }
+      if (p.scene === 'double') { box(wallX - 2, wallX + 2, 0, c - p.d / 2 - p.w / 2); box(wallX - 2, wallX + 2, c - p.d / 2 + p.w / 2, c + p.d / 2 - p.w / 2); box(wallX - 2, wallX + 2, c + p.d / 2 + p.w / 2, N - 1) }
+      if (p.scene === 'single') { box(wallX - 2, wallX + 2, 0, c - p.w / 2); box(wallX - 2, wallX + 2, c + p.w / 2, N - 1) } if (p.scene === 'corner') { box(200, 204, c - 86, c + 4); box(114, 204, c, c + 4) }
+      if (p.scene === 'lens') { const s = new THREE.Shape(), R = 95, h = 72, o = Math.sqrt(R * R - h * h), q = (i: number) => Math.sqrt(R * R - i * i) - o; for (let i = -h; i <= h; i += 2) if (i === -h) s.moveTo(W(wallX + 12 + q(i)), -W(c + i)); else s.lineTo(W(wallX + 12 + q(i)), -W(c + i)); for (let i = h; i >= -h; i -= 2) s.lineTo(W(wallX + 12 - q(i)), -W(c + i)); const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.42, bevelEnabled: false }).rotateX(-Math.PI / 2), gm); m.position.y = -0.2; blocks.add(m) }
+      if (p.scene === 'prism') { const m = new THREE.Mesh(new THREE.BoxGeometry((68 / N) * 6, 0.42, 6.6), gm); m.position.set(W(c + 6), 0, 0); m.rotation.y = -0.6; blocks.add(m) }
+      if (p.scene === 'crystal') { const a = 9.4, L: [number, number][] = []; for (let i = -11; i < 12; i++) for (let j = -11; j < 12; j++) if (!((j === 0 && i <= 0) || (i === 0 && j >= 0))) L.push([c + i * a, c + j * a]); const r = new THREE.InstancedMesh(new THREE.CylinderGeometry((a * 0.2 * 6) / N, (a * 0.2 * 6) / N, 0.4, 16), new THREE.MeshPhysicalMaterial({ color: 0xc7b8ff, roughness: 0.2, clearcoat: 1 }), L.length); L.forEach(([x, y], i) => r.setMatrixAt(i, new THREE.Matrix4().makeTranslation(W(x), 0, W(y)))); blocks.add(r) }
+    }
+    const setup = () => {
+      F = new FDTD(N, 16); t = 0; acc = 0; avg = new Float32Array(N * N); na = 0; const eps = p.n ** 2
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const k = y * N + x, dy = y - c
+        if (p.scene === 'double' && Math.abs(x - wallX) < 2) F.wall[k] = Math.abs(Math.abs(dy) - p.d / 2) > p.w / 2 ? 1 : 0
+        if (p.scene === 'single' && Math.abs(x - wallX) < 2) F.wall[k] = Math.abs(dy) > p.w / 2 ? 1 : 0
+        if (p.scene === 'lens' && Math.abs(dy) < 72 && Math.abs(x - wallX - 12) < Math.sqrt(95 * 95 - dy * dy) - Math.sqrt(95 * 95 - 72 * 72)) F.eps[k] = eps
+        if (p.scene === 'prism' && Math.abs((x - c - 6) * Math.cos(0.6) + dy * Math.sin(0.6)) < 34) F.eps[k] = eps
+        if (p.scene === 'crystal') { const a = 9.4, i = Math.round((x - c) / a), j = Math.round(dy / a), path = (j === 0 && i <= 0) || (i === 0 && j >= 0); if (!path && Math.abs(i) < 12 && Math.abs(j) < 12 && Math.hypot(x - c - i * a, dy - j * a) < a * 0.2) F.eps[k] = 11.56 }
+        if (p.scene === 'corner') { const X = x - 200; if ((X > 0 && X < 4 && dy < 4 && dy > -86) || (dy > 0 && dy < 4 && X < 4 && X > -86)) F.wall[k] = 1 }
+      }
+      solid(); f.setRamp(p.show === 'mean' ? 'inferno' : 'diverge'); f.mat.uniforms.uH.value = p.relief; draw()
+    }
+    const source = (T: number, add: (x: number, y: number, v: number) => void) => { const pulse = Math.exp(-(((T - 3 * p.lambda) / (1.1 * p.lambda)) ** 2)), a = Math.sin((2 * Math.PI * T) / p.lambda) * (p.src === 'pulse' ? pulse * 1.6 : Math.min(1, T / 60)); if (p.scene === 'crystal') add(Math.round(c - 9.4 * 9), c, a * 5); else if (p.src === 'point' || p.scene === 'corner') add(p.scene === 'corner' ? 90 : 60, p.scene === 'corner' ? 60 : c, a * 6); else for (let y = 18; y < N - 18; y++) add(20, y, a * Math.min(1, Math.min(y - 17, N - 18 - y) / 24)) }
+    const draw = () => { const d = f.data, m = p.show === 'mean'; let q = 1; if (m) { const s: number[] = []; for (let k = 0; k < avg.length; k += 37) s.push(avg[k]); s.sort((a, b) => a - b); q = (s[Math.floor(s.length * 0.985)] || 1) / Math.max(1, na) } for (let k = 0; k < N * N; k++) { d[k * 2] = m ? avg[k] / Math.max(1, na) / q : F.ez[k]; d[k * 2 + 1] = F.wall[k] } f.upload(m ? 0 : -1, 1) }
+    setup(); e.fit(3.9, new THREE.Vector3(0, -0.25, 0), new THREE.Vector3(-0.35, 0.95, 1))
+    const scr = () => { const x = N - 22, y: number[] = []; let m = 1e-12; for (let j = 18; j < N - 18; j++) { const v = avg[j * N + x] / Math.max(1, na); y.push(v); m = Math.max(m, v) } return { x: y.map((_, j) => j + 18 - c), y: y.map(v => v / m) } }
+    return {
+      update(dt) { acc += dt * 170; let n = 0; while (acc >= 1 && n++ < 9) { F.step(source); acc--; t++; if (t > 420) { for (let k = 0; k < avg.length; k++) avg[k] += F.ez[k] ** 2; na++ } } if (n >= 9) acc = 0; draw() },
+      param(k) { if (k === 'show') { f.setRamp(p.show === 'mean' ? 'inferno' : 'diverge'); draw(); return } if (k === 'relief') { f.mat.uniforms.uH.value = p.relief; return } return 'reset' }, reset: setup, time: () => `${(F.t / p.lambda).toFixed(1)} periods`,
+      readouts() { const L = N - 22 - wallX; return [{ key: 'lam', label: 'Wavelength', symbol: 'λ', value: p.lambda, unit: 'cells' }, ...(p.scene === 'double' ? [{ key: 'dy', label: 'Predicted stripe spacing', symbol: 'λL/d', value: (p.lambda * L) / p.d, unit: 'cells' }, { key: 'th', label: 'First bright angle', value: p.lambda <= p.d ? (Math.asin(p.lambda / p.d) * 180) / Math.PI : 'none', unit: '°', digits: 3 }] : []), ...(p.scene === 'single' ? [{ key: 'th', label: 'First dark angle', value: p.lambda <= p.w ? (Math.asin(p.lambda / p.w) * 180) / Math.PI : 'none: slit narrower than λ', unit: p.lambda <= p.w ? '°' : '', digits: 3 }] : []), ...(p.scene === 'lens' ? [{ key: 'f', label: 'Thin-lens focal length', symbol: 'f', value: p.n > 1 ? 95 / (2 * (p.n - 1)) : 'infinite', unit: 'cells' }] : []), { key: 'en', label: 'Field energy in view', value: F.energy(), digits: 3 }, { key: 'ste', label: 'Averaging over', value: na, unit: 'steps' }] },
+      charts: [{ id: 'screen', title: 'Brightness on the right edge', x: 'distance from the axis (cells)', y: 'relative intensity', yMin: 0, yMax: 1.05, note: 'Collection starts once the wave has filled the view.', series: () => { if (na < 30) return []; const s = scr(), L = N - 22 - wallX, sinc = (u: number) => (Math.abs(u) < 1e-9 ? 1 : Math.sin(u) / u); return [{ name: 'Simulated', ...s }, ...(p.scene === 'double' || p.scene === 'single' ? [{ name: 'Far-field formula', x: s.x, dash: true, y: s.x.map(y => { const sn = y / Math.hypot(y, L), a = sinc((Math.PI * p.w * sn) / p.lambda) ** 2; return p.scene === 'single' ? a : a * Math.cos((Math.PI * p.d * sn) / p.lambda) ** 2 }) }] : [])] } }],
+    }
+  },
+} satisfies Experiment

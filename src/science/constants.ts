@@ -1,0 +1,26 @@
+/** CODATA 2022 and IAU nominal values, SI units. */
+export const G = 6.6743e-11
+export const C = 299792458
+export const H = 6.62607015e-34
+export const HBAR = 1.054571817e-34
+export const KB = 1.380649e-23
+export const NA = 6.02214076e23
+export const QE = 1.602176634e-19
+export const ME = 9.1093837139e-31
+export const MP = 1.67262192595e-27
+export const EPS0 = 8.8541878188e-12
+export const KE = 8.9875517862e9
+export const A0 = 5.29177210544e-11
+export const R_GAS = 8.31446261815324
+export const SIGMA_SB = 5.670374419e-8
+export const RYDBERG_EV = 13.605693122990
+export const AU = 1.495978707e11
+export const PC = 3.0856775814913673e16
+export const LY = 9.4607304725808e15
+export const DAY = 86400
+export const YEAR = 365.25 * 86400
+export const M_SUN = 1.98841e30
+export const R_SUN = 6.957e8
+export const L_SUN = 3.828e26
+export const M_EARTH = 5.9722e24
+export const R_EARTH = 6.3781e6

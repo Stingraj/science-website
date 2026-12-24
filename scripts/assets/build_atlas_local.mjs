@@ -1,0 +1,21 @@
+// Two small tables for the atlas, worked out from data that the project already holds: protein structures and spacecraft paths.
+// Run: node scripts/assets/build_atlas_local.mjs
+import fs from 'node:fs'
+const dir = new URL('../../public/', import.meta.url).pathname, read = f => fs.readFileSync(dir + f, 'utf8')
+const M3 = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')
+const proteins = fs.readdirSync(dir + 'pdb').filter(f => f.endsWith('.pdb')).sort().map(f => {
+  const L = read('pdb/' + f).split('\n'), get = k => L.filter(l => l.startsWith(k)).map(l => l.slice(10, 79).trim()).join(' '), [, d, m, y] = /(\d\d)-([A-Z]{3})-(\d\d)/.exec(L[0]), year = +y > 50 ? 1900 + +y : 2000 + +y
+  const atoms = [], res = new Set(), nt = new Set(), aa = new Set(), chains = new Set(), het = {}, seen = new Set(), models = L.findIndex(l => l.startsWith('ENDMDL'))
+  for (const l of models < 0 ? L : L.slice(0, models)) { const at = l.startsWith('ATOM'), he = l.startsWith('HETATM'); if (!at && !he) continue; const alt = l[16]; if (alt !== ' ' && alt !== 'A') continue; const r = l.slice(17, 20).trim(), c = l[21], id = c + l.slice(22, 27); if (he && r !== 'MSE' && r !== 'CRO') { if (r !== 'HOH' && !seen.has(id + r)) { seen.add(id + r); het[r] = (het[r] ?? 0) + 1 } continue } atoms.push([+l.slice(30, 38), +l.slice(38, 46), +l.slice(46, 54)]); chains.add(c); res.add(id); (r.length < 3 || /^D[ACGTU]$/.test(r) ? nt : aa).add(id) }
+  let wide = 0; for (let i = 0; i < atoms.length; i++) for (let j = i + 1; j < atoms.length; j++) { const a = atoms[i], b = atoms[j], q = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2; if (q > wide) wide = q }
+  const span = (l, c1, a, b) => [l[c1], +l.slice(...a), +l.slice(...b)], n = (k, c1, a, b) => { const s = new Set(); for (const l of L) if (l.startsWith(k)) { const [c, x, y] = span(l, c1, a, b); for (let i = x; i <= y; i++) s.add(c + i) } return s.size }
+  return [f.slice(0, 4), year, /^REMARK   2 RESOLUTION\.\s+([\d.]+)/m.exec(L.join('\n'))?.[1] * 1 || null, get('EXPDTA').toLowerCase(), chains.size, aa.size, nt.size, atoms.length, +(Math.sqrt(wide) / 10).toFixed(2), n('HELIX', 19, [21, 25], [33, 37]), n('SHEET', 21, [22, 26], [33, 37]), het, [...new Set([...get('SOURCE').matchAll(/ORGANISM_SCIENTIFIC: ([^;]*?)\s*(;|$)/g)].map(q => q[1].toLowerCase()).filter(q => !/synthetic/.test(q)))]]
+})
+fs.writeFileSync(dir + 'data/atlas/protein.json', JSON.stringify({ about: 'Counted from the files under pdb: first model, first of two positions, without water. Width in nanometres is the largest distance between two atoms. Helix and strand are the residues the entry names.', fields: ['id', 'year', 'res', 'how', 'chains', 'aa', 'nt', 'atoms', 'wide', 'helix', 'strand', 'het', 'from'], rows: proteins }))
+const AU = 149597870.7, KMS = AU / 86400, J = JSON.parse(read('data/missions.json')), D = J.missions
+const missions = Object.entries(D).map(([id, m]) => {
+  let top = [0, 0, 0], far = [0, 0], near = [99, 0]; const now = Date.parse(J.made) / 864e5 + 2440587.5; for (let i = 0; i < m.path.length; i += 7) { const [t, x, y, z, u, v, w] = m.path.slice(i, i + 7), r = Math.hypot(x, y, z), s = Math.hypot(u, v, w) * KMS; if (s > top[0] && t <= now) top = [+s.toFixed(2), t, +r.toFixed(4)]; if (r > far[0]) far = [+r.toFixed(4), t]; if (r < near[0] && t <= now) near = [+r.toFixed(5), t] }
+  return [id, m.from, m.to, ...top, ...near, ...far, m.close.map(c => [c.body, +c.t.toFixed(3), Math.round(c.km), Math.round(c.km - c.R), +c.v.toFixed(1), c.ends ? 1 : 0])]
+})
+fs.writeFileSync(dir + 'data/atlas/mission.json', JSON.stringify({ about: 'From missions.json: first and last date of the path, highest speed around the Sun so far (km/s) with its date and distance (au), nearest point so far and farthest point from the Sun, and every encounter as body, date, km from the middle, km above the average surface, speed past the body, and whether the path ends there. Dates after the day the paths were fetched are JPL’s forecast', made: J.made, fields: ['id', 'from', 'to', 'top', 'topAt', 'topR', 'near', 'nearAt', 'far', 'farAt', 'close'], rows: missions }))
+console.log(proteins.map(p => JSON.stringify(p)).join('\n')); console.log(missions.map(p => JSON.stringify(p).slice(0, 420)).join('\n'))

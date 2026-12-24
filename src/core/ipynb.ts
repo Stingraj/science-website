@@ -1,0 +1,13 @@
+import type { CellOut } from './python'
+/** Reads and writes Jupyter notebooks (nbformat 4). Outputs from imported files are kept as data and never executed. */
+export interface Cell { id: string; type: 'code' | 'markdown'; src: string; out?: CellOut[]; stdout?: string; error?: string; count?: number; ms?: number }
+const lines = (s: string) => s.split(/(?<=\n)/), join = (v: unknown) => (Array.isArray(v) ? v.join('') : typeof v === 'string' ? v : '')
+export const newId = () => Math.random().toString(36).slice(2, 10)
+export function toIpynb(cells: Cell[], title: string) {
+  return JSON.stringify({ nbformat: 4, nbformat_minor: 5, metadata: { title, kernelspec: { name: 'python3', display_name: 'Python 3', language: 'python' }, language_info: { name: 'python' } }, cells: cells.map(c => (c.type === 'markdown' ? { id: c.id, cell_type: 'markdown', metadata: {}, source: lines(c.src) } : { id: c.id, cell_type: 'code', metadata: {}, execution_count: c.count ?? null, source: lines(c.src), outputs: [...(c.stdout ? [{ output_type: 'stream', name: 'stdout', text: lines(c.stdout) }] : []), ...(c.out ?? []).map(o => ({ output_type: 'display_data', metadata: {}, data: { ...(o.png ? { 'image/png': o.png } : {}), ...(o.html ? { 'text/html': lines(o.html) } : {}), ...(o.latex ? { 'text/latex': lines(o.latex) } : {}), ...(o.text ? { 'text/plain': lines(o.text) } : {}) } })), ...(c.error ? [{ output_type: 'error', ename: 'Error', evalue: c.error.trim().split('\n').at(-1) ?? '', traceback: c.error.split('\n') }] : [])] })) }, null, 1)
+}
+export function fromIpynb(text: string): Cell[] {
+  let j: any; try { j = JSON.parse(text) } catch { throw new Error('This file is not a notebook: it could not be read as JSON') }
+  if (!Array.isArray(j?.cells)) throw new Error('This file is not a Jupyter notebook of version 4 or later')
+  return j.cells.slice(0, 500).filter((c: any) => ['code', 'markdown', 'raw'].includes(c?.cell_type)).map((c: any): Cell => { const o: any[] = Array.isArray(c.outputs) ? c.outputs : []; return { id: newId(), type: c.cell_type === 'code' ? 'code' : 'markdown', src: join(c.source).slice(0, 2e5), ...(c.cell_type === 'code' ? { count: Number.isInteger(c.execution_count) ? c.execution_count : undefined, stdout: o.filter(x => x.output_type === 'stream').map(x => join(x.text)).join('').slice(0, 2e5) || undefined, error: o.filter(x => x.output_type === 'error').map(x => join(x.evalue) || 'Error').join('\n') || undefined, out: o.filter(x => x.data).map(x => ({ png: /^[A-Za-z0-9+/=\s]+$/.test(join(x.data['image/png'])) ? join(x.data['image/png']).replace(/\s/g, '') : undefined, html: join(x.data['text/html']) || undefined, latex: join(x.data['text/latex']) || undefined, text: join(x.data['text/plain']) || undefined })) } : {}) } })
+}
