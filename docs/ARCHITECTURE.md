@@ -10,6 +10,7 @@ SCIENCE is a static web application. There is no server to run, and nothing a vi
 | `src/core` | Universe Engine (three.js scene, camera, labels, picking, quality), exports, Python client, units | `science` |
 | `src/labs` | One file per laboratory | `core`, `science`, `ui` |
 | `src/topics` | The scripts of the films. `library.json` is the generated list the pages read | `core` types |
+| `src/connections` | The films that lead through several laboratories (`parts`), their sources, and the check of the numbers in their texts (`numbers`). `library.json` is the generated list for the map and the cards | `topics` types, `core` types |
 | `src/atlas` | The kinds of objects: how rows of a table become text, values, neighbours and a film (`kinds`), their 3D scenes (`scenes`), the map and the search (`ui`) | `core`, `science`, `topics` types |
 | `src/theory` | The chapters (`parts`), which are data: texts, one worked example with its calculation, a film and sources. `library.json` is the generated list for the map, the search and the links | `science`, `core` types |
 | `src/course` | The courses in five levels (`parts`), which are data: readings, problems, derivations and a question to settle. Also the formula language (`lines`), the check of typed answers (`answer`) and simple fits (`fit`) | `core` units, `science` data |
@@ -54,6 +55,24 @@ A film is a laboratory plus a script. A script is data, not code that draws:
 - `scripts/film-check.mjs` does the same without the test runner, makes contact sheets, and with `--stills` takes the library pictures.
 
 To add a film, append it to a file in `src/topics`, run `UPDATE=1 npx vitest run tests/unit/topics.test.ts` to refresh the list, and take its picture with `film-check.mjs --stills <id>`.
+
+## How a connection is made
+
+A connection is a film in acts. Each act names its laboratory, its settings and its shots:
+
+```ts
+{ id: 'atom-to-star', theme: 'sizes', title, line, level, thread: 'the common idea in one sentence',
+  acts: [{ lab: 'atom', set, here: 'what the idea looks like in this place', shots },
+         { lab: 'nuclei', set, over: 'what the narrator says on the way here', here, shots }],
+  yours, deep, ask, src: ['codata', 'astro'], sums: [['half a million times', 7.074e6 / K.Ry], ['About three quarters', 'astro']] }
+```
+
+- `script()` flattens the acts into the list of shots that the player of all films reads, with the places where a new laboratory begins (`legs`). The player builds one laboratory at a time and frees the last one before the next is built. Its program is fetched while the act before is still playing.
+- The crossing (`src/ui/Crossing.tsx`) keeps the last picture, moves a ruler of sizes and lasts until the next laboratory is ready, at least as long as its sentence.
+- `holds` is compulsory. A shot without it does not compile.
+- `sums` lists every number that stands in a text, with a calculation or a source. `src/connections/numbers.ts` finds numbers in sentences and formulas, in digits and in words, and judges whether the wording fits the value: “more than ten thousand” may stand for 13,500, not for 9,000. It cannot tell whether a source really says what it is named for; that is a reader's work.
+- `print.ts` writes each connection as a plain page at build time.
+- `node scripts/connections-doc.mjs` writes the list in [CONNECTIONS.md](CONNECTIONS.md), which also says how to add one.
 
 ## How a course is made
 
@@ -115,7 +134,7 @@ One file in `src/atlas/kinds` describes a kind of object:
 - `page` is a pure function of the data, so the browser, the tests and the build all produce the same page. `tests/unit/atlas.test.ts` builds all of them and checks links, units, broken values, ranks and comparisons.
 - `film` is a script like that of any other film. `scene` names one of four small stages (orbits, stars, nuclei, elements) or a laboratory of the platform. The film player does not know the difference.
 - `scripts/atlas-pages.mjs` runs after the build and writes one HTML file per object with its text, so that it can be read without JavaScript and found by search engines. It stops the build if a link leads nowhere. Each file names the root of the site in a `<base>` element, so the site still works from any folder.
-- `src/router.ts` joins two kinds of address: real ones for the atlas and the theory, and the older ones after `#` for everything else. The development server has no such files and uses `#/atlas/…` and `#/theory/…`.
+- `src/router.ts` joins two kinds of address: real ones for the atlas, the theory and the connections, and the older ones after `#` for everything else. The development server has no such files and uses `#/atlas/…`, `#/theory/…` and `#/connections/…`.
 
 To add a kind, write its file, add it to `src/atlas/index.ts`, and run `UPDATE=1 npx vitest run tests/unit/atlas.test.ts` to refresh the lists for search and menus. Data come from `scripts/assets/build_atlas.mjs` (NASA/JPL), `build_nubase.mjs` (the nuclear table NUBASE2020) and `build_atlas_local.mjs` (files already in the project).
 

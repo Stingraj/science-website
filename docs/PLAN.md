@@ -28,12 +28,11 @@
 
 1. **Atlas: wide.** Done. Every real object the open tables hold gets a page. Next candidates, each with an open licence: earthquakes and volcanoes (USGS), minerals, living species, Moon and Mars places with a name (IAU gazetteer), comets without a permanent number.
 2. **Depth.** Done for physics and for the laboratories: 72 chapters, each with the idea, an example in numbers and the mathematics, and a course in every laboratory with five levels: see, measure, calculate, derive, research. Still to come: chapters for chemistry, biology and astronomy like those for physics.
-3. **Great journeys.** One hundred new films written by hand that connect subjects, each checked twice.
+3. **Great journeys.** Done. One hundred films that each lead one idea through two to five laboratories, every shot with a claim that a browser tests, every number with an origin, and read by reviewers who had not written them. They are listed in [CONNECTIONS.md](CONNECTIONS.md). In the interface they are called Connections.
 4. **Together.** Accounts, classes, shared projects, hosted computing and an assistant. This needs a server with running costs and a separate decision.
 
 ## Ideas for more films
 
-- Films across laboratories: one story from an atom to a cell to a body, or from a falling ball to a galaxy.
 - Other languages. The narration is text, so a translation needs no new pictures, only a reader who knows the science.
 - A film editor, so that teachers can write their own shots over any laboratory. The shot list that every film exports is the format it would read.
 

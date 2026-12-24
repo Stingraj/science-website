@@ -2,7 +2,7 @@
 
 Explore everything. Understand anything. Discover more.
 
-SCIENCE is a scientific observatory that runs in a web browser: 84 laboratories where you can change an experiment, measure what happens, record it and compare, a course in five levels beside each of them, 143 short films in which a moving camera explains what you see, 72 chapters that lead from a sliding book to quantum theory and the open questions of physics, and an atlas of 15,574 real objects with a page and a flight for each. There is nothing to install and no server. Projects stay on your device until you export or share them.
+SCIENCE is a scientific observatory that runs in a web browser: 84 laboratories where you can change an experiment, measure what happens, record it and compare, a course in five levels beside each of them, 143 short films in which a moving camera explains what you see, 100 longer ones that follow one idea through several laboratories, 72 chapters that lead from a sliding book to quantum theory and the open questions of physics, and an atlas of 15,574 real objects with a page and a flight for each. There is nothing to install and no server. Projects stay on your device until you export or share them.
 
 | Department | Laboratories | A few of them |
 | --- | --- | --- |
@@ -26,6 +26,12 @@ Every laboratory has a course with five levels. No level is locked.
 A film is not a recording. The laboratory runs live while a camera is flown through it and a narrator says what to look at. The numbers in the narration are read from the running experiment. You can stop anywhere, turn the scene, open the laboratory at that moment, or read the whole film as text. Each one ends by handing you the controls and asking a question. [docs/TOPICS.md](docs/TOPICS.md) lists them all.
 
 Every shot of every film is played by a test. In 352 of the 718 shots the test also checks what the narrator claims against the instruments. The other 366 state facts that no instrument in the scene can show; those were read against sources in a separate review.
+
+## The connections
+
+Science is one building, and 100 films walk through it. Each follows one idea through two to five laboratories: from an atom to a star, from a guitar string to an electron, from your breath to the oldest light. On the way a ruler of sizes shows how far the jump goes, and the narrator says what the two places have in common. A map shows all laboratories by size, with the films as arcs between them. Each film has an address such as `/connections/atom-to-star.html`. [docs/CONNECTIONS.md](docs/CONNECTIONS.md) lists them all.
+
+Here every one of the 585 shots makes a claim that a test compares with the running experiment, and every number written into a text has an entry that says where it comes from.
 
 ## The theory
 

@@ -21,7 +21,7 @@ In the complete run the film “Learning by heart” failed in one shot. The tes
 - **No real graphics card.** Tests draw in software. Looks were judged from screenshots; smoothness on real devices is unmeasured.
 - **Phones are emulated**, not real.
 - **Accessibility was checked by machine** (axe-core, WCAG 2.2 A and AA rules, 37 pages) and with the keyboard. Nobody has used it with a screen reader.
-- **No specialist has reviewed the science.** It was checked against published numbers and other software, as listed below. The films' texts were written with the help of an AI assistant. The 138 papers cited for the first hundred films and 68 laboratories were looked up in the Crossref register, and author, year and title or journal match. Of the 91 cited for the theory, 35 were looked up; see [the theory](#the-theory). Twelve of the hundred web links were opened. The papers themselves were not reread against each sentence. AI reviewers read the first hundred films and all chapters a second time, see [the review of the films](#review-of-the-films) and [of the theory](#review-of-the-theory). The narration of the 43 films made for the theory was reread only by the assistant that wrote it.
+- **No specialist has reviewed the science.** It was checked against published numbers and other software, as listed below. The films' texts were written with the help of an AI assistant. The 138 papers cited for the first hundred films and 68 laboratories were looked up in the Crossref register, and author, year and title or journal match. The papers of [the theory](#the-theory) and of [the connections](#the-connections) were looked up in the same way. Twelve of the hundred web links were opened. The papers themselves were not reread against each sentence. AI reviewers read the first hundred films and all chapters a second time, see [the review of the films](#review-of-the-films) and [of the theory](#review-of-the-theory). The narration of the 43 films made for the theory was reread only by the assistant that wrote it.
 
 ## Acceptance criteria
 
@@ -31,6 +31,7 @@ In the complete run the film “Learning by heart” failed in one shot. The tes
 | Eighty-four laboratories | Works | `labs`: each one opens, draws, and records a run |
 | Five levels in every laboratory | Works | `course`: every number is compared with the running laboratory. `levels`, `phone`: a course done from the first step to a saved project, with mouse, keyboard and on a phone. See [the courses](#the-courses) |
 | The theory in 72 chapters | Works | `theory`: the map, the way to a chosen chapter, the three depths, film, question, real addresses. Next section |
+| 100 films that connect laboratories | Works | `connections`: every one of the 585 shots is played and its claim checked. `connections-faults`: what happens when something goes wrong on the way. See [the connections](#the-connections) |
 | Four department entrances | Works | `features`: every link leads somewhere. `access`, `phone` |
 | Unified workspace | Works | `workspace`: record, describe, reproduce, compare, report, export, delete, import |
 | Five showcase experiences | Works | Solar System, molecules, cell, gravity and graphs, in `labs`, `exports`, `access`, `phone` |
@@ -55,7 +56,7 @@ In the complete run the film “Learning by heart” failed in one shot. The tes
 
 **What the new laboratories are compared with.** Energies of an electron in a box and in a spring; Planck's law against Wien's and Stefan's; Bell's bet, 2.83 for quantum pairs and never above 2 for prepared answers; Grover's search; the clocks of navigation satellites, 38.5 microseconds a day; Mercury, 43 seconds of arc a century; starlight at the Sun, 1.75 seconds of arc; the first black holes heard in 2015; the reach of the nuclear and the weak force; the strong force at 1,000 GeV; charges, masses and allowed decays of the particles.
 
-**What is not checked.** No physicist has read the chapters. Of the 91 papers cited for them, the entries of 35 were compared with the Crossref register, and all of these are right; the other 56 were cited from memory and could not be looked up here.
+**What is not checked.** No physicist has read the chapters. The 79 papers with a DOI cited for them were looked up in the registers (78 in Crossref, one in the Japanese register), and all exist as cited. That does not show that each supports the sentence it stands behind.
 
 ### Review of the theory
 
@@ -116,6 +117,36 @@ A fourth AI reviewer read the code and drove the site to break it. It reported 1
 - After an example such as Jupiter's moons had been loaded, a series could come out empty. Every series now starts from the usual settings of its laboratory.
 
 The tests also found a fault in an older laboratory: a sudden change of density in “Solid, Liquid, Gas” made the calculation fail. The box is now squeezed gradually.
+
+## The connections
+
+100 films that each lead one idea through two to five laboratories: 585 shots, 207 crossings, 72 of the 73 laboratories that can be filmed. The list is in [CONNECTIONS.md](CONNECTIONS.md).
+
+**What is checked for every film.** Each of the 585 shots makes a claim, and a browser compares it with the instruments of the running experiment. Every number written into a text needs an entry that says where it comes from: there are 1,068, of which 420 are worked out from constants or given as an assumption, such as a person of 70 kilograms, and 648 name one of 303 sources. A test finds numbers without an entry and refuses a wording that does not fit the value. The player is tested on the way between laboratories: stopping, jumping, turning back, leaving, recording, slow and lost files, keyboard, reduced motion, phone, embedding.
+
+**What is not checked.** No scientist has read the films. A claim shows that a sentence fits the model on the screen, not that the model fits the world. The papers with a DOI or an arXiv number were looked up and exist as cited; whether each supports its sentence was checked only where a reviewer doubted it. Links to other web pages were opened only in part. Nobody has listened to the films with a real voice.
+
+### Review of the connections
+
+Four AI reviewers who had not written the films read all of them, calculated again and looked things up. They reported about 190 points on the texts, and nearly all were adopted. The worst were:
+
+- **Numbers that had been made to fit.** In some entries the AI assistant that wrote the films had put in a factor so that the test passed. The test looked green and proved nothing. All these factors are gone: the number is now calculated from known values, carries a source, or the sentence was changed.
+- Training one of the largest AI models was said to take tens of gigawatt hours. For Grok 4 the published estimate is about 310.
+- The universe was called even at 300 million light-years. The measured scale is about 660 million across.
+- The best a solar cell can ever do was given as 95 percent. The limit for sunlight is 93.
+- Missing neutrinos from the Sun were dated to the 1990s. They were noticed in the late 1960s.
+- The meeting with the Andromeda galaxy was called a toss of a coin, as if that were settled. A preprint of 2026 disagrees with the paper of 2025; the text now says that the argument goes on.
+- Seeing was placed at the end of the optic nerve. There is a relay in the middle of the brain before the fibres reach the back of the head.
+
+A fifth AI reviewer read the code and drove the finished site to break it. It confirmed 13 faults and suspected two more. All 15 are repaired. Twelve new tests in `tests/e2e/connections-faults.spec.ts` cover the player and the map; each of them was seen to fail with the old fault. The ones that mattered most:
+
+- Switching the voice on during a crossing destroyed the page.
+- When the program of a later laboratory could not be fetched, the page loaded itself again without end.
+- After a lost data file, “Go on to the next laboratory” waited for ever, “Try again” did nothing in the first laboratory, and a recording could be neither stopped nor saved.
+- From the second laboratory on, the instruments covered the subject.
+- The check of the numbers was too kind: “several hundred” could stand for 99,000. It is strict now, has 50 tests of its own, and rejected 35 places in 24 films, which were corrected.
+
+While the films were written, three older faults came to light and were repaired: ions vanished in the nerve, string and drum were mixed up for one picture, and a film could start with the camera inside a protein that was still loading.
 
 ## The atlas
 
@@ -227,7 +258,9 @@ Not checked: real voices, real phones, Safari and Firefox.
 
 A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. It serves the main branch and is updated by itself with every change there. On 23 December 2026, 62 files of the version with the theory, picked at random and including 25 chapters and 10 pages of the atlas, were compared with the build made here from the same commit and were identical. Two chapters and the Bell test laboratory ran there in Chromium without errors. The map of the theory, two more chapters and the page of TRAPPIST-1 e started and no request was refused; script errors were not recorded for these.
 
-**One open question.** Within about half a minute of that version going live, the address refused its main script twice (status 403) to the test browser. Those two pages showed their text, but no film and no menu. All later visits, more than ten, went through. The cause is not known: the records that would show it are not part of the present Vercel plan.
+Since 24 December 2026 it serves commit `c473045`, the version with the courses. The courses could not be clicked through there by the test browser, because Vercel's check for robots stopped it.
+
+**Refused files explained.** Twice the address refused its main script to the test browser (status 403). The reply names the cause: `x-vercel-mitigated: challenge`, the same check for robots. It is not a fault of the site, and it was not worked around.
 
 Vercel protects the address against robots. When an automated browser opened many pages in quick succession, Vercel put a security check in front of the site for that browser for some minutes. It happened again after a hundred file requests and two pages, and was over ten minutes later. Whether many people behind one connection, such as a school, could meet the same check has not been tested.
 
@@ -260,7 +293,7 @@ The layout does not jump while loading (shift at most 0.006).
 | Feature | Works | Missing |
 | --- | --- | --- |
 | Collaboration | Project files, read-only copies, merging, share links to a run | Accounts, working together live, real access control |
-| Classroom use | Courses in five levels for 84 laboratories, 143 films and 72 chapters with a question each, eight guided journeys, thirteen challenges that check themselves. Progress stays in the browser of the learner | Classes, assignments, progress for a teacher |
+| Classroom use | Courses in five levels for 84 laboratories, 243 films and 72 chapters with a question each, eight guided journeys, thirteen challenges that check themselves. Progress stays in the browser of the learner | Classes, assignments, progress for a teacher |
 | CAD exchange | STL, DXF, GLB | STEP |
 | Astronomy images | Cassiopeia A in 3D | A viewer for telescope files |
 | Ecosystem | Open formats, live embedding with a tested protocol | Direct links to the sibling products, which could not be reached |
