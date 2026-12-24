@@ -1,0 +1,506 @@
+{
+ "solar": {
+  "part": "space",
+  "aim": "Use Kepler’s laws to calculate years, speeds and the time light needs.",
+  "q": "Halley’s comet comes back about every 76 years. Is it always equally fast?",
+  "calcs": 3
+ },
+ "daylight": {
+  "part": "space",
+  "aim": "Calculate the height of the Sun and the length of the day for any place and date.",
+  "q": "When is the Earth closest to the Sun?",
+  "calcs": 2
+ },
+ "planets": {
+  "part": "space",
+  "aim": "Weigh a planet, find out what it is made of, and say how hard it is to leave.",
+  "q": "Is the planet nearest to the Sun the hottest?",
+  "calcs": 3
+ },
+ "sky": {
+  "part": "space",
+  "aim": "Turn brightness and tiny shifts into distances, and see the sky as a space instead of a ceiling.",
+  "q": "Do the stars of a constellation belong together?",
+  "calcs": 2
+ },
+ "quake": {
+  "part": "space",
+  "aim": "Find an earthquake from two times, and see how waves reveal the inside of the Earth.",
+  "q": "Do the waves run along the surface or through the Earth?",
+  "calcs": 2
+ },
+ "galaxy": {
+  "part": "space",
+  "aim": "Weigh a galaxy by the speed of its stars, and find out that most of it cannot be seen.",
+  "q": "Where does a galaxy end?",
+  "calcs": 2
+ },
+ "collision": {
+  "part": "space",
+  "aim": "Work out how galaxies fall together, and why tides pull stars out into long tails.",
+  "q": "Does it matter in which direction the galaxies turn?",
+  "calcs": 2
+ },
+ "cosmos": {
+  "part": "space",
+  "aim": "Calculate how space grows, and find out what dark energy has to do with the age of the universe.",
+  "q": "What does dark energy do to the age of the universe?",
+  "calcs": 2
+ },
+ "blackhole": {
+  "part": "space",
+  "aim": "Calculate the size, the tides and the time of a black hole.",
+  "q": "Which black hole tears you apart at its edge: a small or a large one?",
+  "calcs": 2
+ },
+ "starlife": {
+  "part": "space",
+  "aim": "Calculate how long a star lives, and know what becomes of it.",
+  "q": "How large does the Sun become at the end of its life?",
+  "calcs": 2
+ },
+ "stars": {
+  "part": "space",
+  "aim": "Read the size, mass and distance of a star from its light alone.",
+  "q": "Is the star catalogue complete?",
+  "calcs": 2
+ },
+ "orbits": {
+  "part": "space",
+  "aim": "Calculate speeds and times of satellites, and know what it takes to leave the Earth.",
+  "q": "By how much must you exceed the speed of a circle to escape?",
+  "calcs": 2
+ },
+ "transfer": {
+  "part": "space",
+  "aim": "Plan a flight to another planet: how long, how fast, and when to leave.",
+  "q": "Can you leave for Mars whenever you like?",
+  "calcs": 2
+ },
+ "voyages": {
+  "part": "space",
+  "aim": "Work out how probes get speed from planets, and when they are free of the Sun.",
+  "q": "Where did Voyager 2 get the speed to leave the solar system?",
+  "calcs": 2
+ },
+ "missions": {
+  "part": "space",
+  "aim": "Calculate how much fuel a journey costs and how much power a spacecraft can get from the Sun.",
+  "q": "Can every spacecraft live on sunlight?",
+  "calcs": 2
+ },
+ "exoplanets": {
+  "part": "space",
+  "aim": "Find planets that nobody can see, and learn to distrust a list that depends on how one looks.",
+  "q": "Do we know what planets are usually like?",
+  "calcs": 2
+ },
+ "molecule": {
+  "part": "life",
+  "aim": "Weigh molecules, understand their angles, and find the ring that is most at ease.",
+  "q": "In which ring of carbon atoms are the bonds most at ease?",
+  "calcs": 2
+ },
+ "protein": {
+  "part": "life",
+  "aim": "Read the shape of a protein from measured atoms, and find out why its folding is a riddle.",
+  "q": "Is there a standard mixture for a protein?",
+  "calcs": 2
+ },
+ "atom": {
+  "part": "quantum",
+  "aim": "Calculate the levels and the light of an atom with one electron, and know what the clouds mean.",
+  "q": "How firmly does a nucleus with more protons hold a single electron?",
+  "calcs": 2
+ },
+ "elements": {
+  "part": "pages",
+  "aim": "Read the periodic table as a map, and calculate why its rows are as long as they are.",
+  "q": "Is it harder to tear an electron from a heavier atom?",
+  "calcs": 2
+ },
+ "reactions": {
+  "part": "pages",
+  "aim": "Balance reactions and calculate how much comes out.",
+  "q": "You burn 100 g of a fuel. Which one makes the most carbon dioxide?",
+  "calcs": 2
+ },
+ "kinetics": {
+  "part": "life",
+  "aim": "Calculate how fast molecules react and where the reaction comes to rest.",
+  "q": "A reaction gives off heat. Do you get more of the product if you heat it?",
+  "calcs": 2
+ },
+ "cell": {
+  "part": "life",
+  "aim": "Work out why cells are small and why a living cell is a battery.",
+  "q": "How long does oxygen need to reach the middle of a larger cell?",
+  "calcs": 2
+ },
+ "dna": {
+  "part": "life",
+  "aim": "Calculate the length and the melting point of DNA, and find out what holds it together.",
+  "q": "Does a strand twice as long melt at a temperature twice as far up?",
+  "calcs": 2
+ },
+ "genes": {
+  "part": "pages",
+  "aim": "Compare recipes for proteins letter by letter, and read the history of life from them.",
+  "q": "Can you tell a distant relative from a stranger?",
+  "calcs": 2
+ },
+ "genetics": {
+  "part": "pages",
+  "aim": "Calculate inheritance, chance and epidemics.",
+  "q": "Each case infects 2.5 others. Must everybody be immune to stop it?",
+  "calcs": 2
+ },
+ "microbe": {
+  "part": "life",
+  "aim": "Understand how bacteria find food without a map, and why their world is like honey.",
+  "q": "A bacterium that swims twice as fast: how much faster does it get to the food?",
+  "calcs": 2
+ },
+ "nerve": {
+  "part": "life",
+  "aim": "Calculate how fast a nerve is, and why yours can be thin.",
+  "q": "A bee sting is cooled with ice. What does cold do to an impulse?",
+  "calcs": 2
+ },
+ "heartwave": {
+  "part": "life",
+  "aim": "Understand the rhythm of the heart as a wave that must not meet itself.",
+  "q": "If the pacemaker gets faster and faster, does the muscle always follow?",
+  "calcs": 2
+ },
+ "evolve": {
+  "part": "life",
+  "aim": "Calculate chance and selection, and find out how much change is good for life.",
+  "q": "The world keeps changing. How large should the mistakes be that life makes when it copies itself?",
+  "calcs": 2
+ },
+ "crystal": {
+  "part": "life",
+  "aim": "Measure distances between atoms with X-rays and weigh a crystal by counting.",
+  "q": "Does every set of planes in copper reflect?",
+  "calcs": 2
+ },
+ "turing": {
+  "part": "life",
+  "aim": "Understand how spots and stripes arise by themselves, and why spreading is needed for it.",
+  "q": "Does it need the two substances to spread at different speeds?",
+  "calcs": 2
+ },
+ "anatomy": {
+  "part": "life",
+  "aim": "Measure a real body, and learn what its size decides.",
+  "q": "Which organ takes up the most space in this man: the liver, the stomach or one lung?",
+  "calcs": 2
+ },
+ "gravity": {
+  "part": "mechanics",
+  "aim": "Use Kepler’s third law, know where it comes from, and find the speed at which a body never returns.",
+  "q": "How fast must a planet be launched to leave its star for ever?",
+  "calcs": 2
+ },
+ "pendulum": {
+  "part": "mechanics",
+  "aim": "Predict how long a pendulum swings, know why its mass does not matter, and find out when the simple formula fails.",
+  "q": "Does a wide swing take longer than a small one?",
+  "calcs": 2
+ },
+ "projectile": {
+  "part": "mechanics",
+  "aim": "Work out where a throw lands, know why 45 degrees is best, and see how air spoils it.",
+  "q": "You throw a baseball twice as fast through real air. Does it fly four times as far?",
+  "calcs": 2
+ },
+ "collisions": {
+  "part": "mechanics",
+  "aim": "Use momentum to predict a crash, and energy to say what kind of crash it was.",
+  "q": "To which partner can a ball hand over most of its energy?",
+  "calcs": 2
+ },
+ "spin": {
+  "part": "mechanics",
+  "aim": "Know why a skater speeds up, why a gyroscope circles instead of falling, and which axis is treacherous.",
+  "q": "About which of its three axes can a body not turn steadily?",
+  "calcs": 2
+ },
+ "drum": {
+  "part": "mechanics",
+  "aim": "Know which tones a string and a drum can make, and why a string has a clear note and a plain drum skin has not.",
+  "q": "Are the tones of a drum also whole multiples of the lowest one?",
+  "calcs": 2
+ },
+ "charges": {
+  "part": "fields",
+  "aim": "Work out forces and fields between charges, and see why most things around you do not pull on each other at all.",
+  "q": "How does the work to bring two charges together grow with their size?",
+  "calcs": 2
+ },
+ "magnet": {
+  "part": "fields",
+  "aim": "Know why charged particles spiral, and why the Earth’s field holds them back like a bottle.",
+  "q": "You give a proton ever more energy. How does its speed follow?",
+  "calcs": 2
+ },
+ "waves": {
+  "part": "fields",
+  "aim": "Predict stripes, shadows and the point where a lens brings light together, from the wavelength alone.",
+  "q": "What does a beam of light do when you squeeze it through a narrower slit?",
+  "calcs": 2
+ },
+ "circuits": {
+  "part": "pages",
+  "aim": "Calculate currents, and find out when a source gives the most.",
+  "q": "A tired battery has an inner resistance of 10 Ω. Which load gets the most power from it?",
+  "calcs": 2
+ },
+ "rainbow": {
+  "part": "fields",
+  "aim": "Explain why a rainbow stands at 42 degrees, why it has colours, and when you cannot see one.",
+  "q": "How high may the Sun stand if you want to see a rainbow from the ground?",
+  "calcs": 2
+ },
+ "gas": {
+  "part": "heat",
+  "aim": "Get from flying atoms to pressure and temperature, and calculate with the gas law.",
+  "q": "You heat a gas to four times its temperature. How much faster do the atoms fly?",
+  "calcs": 2
+ },
+ "heat": {
+  "part": "heat",
+  "aim": "Know how warmth spreads through a solid, what decides how fast, and why large things take so long.",
+  "q": "In which material does warmth spread fastest?",
+  "calcs": 2
+ },
+ "matter": {
+  "part": "heat",
+  "aim": "See solids, liquids and gases come out of one simple force between atoms.",
+  "q": "How many neighbours can an atom have?",
+  "calcs": 2
+ },
+ "fluid": {
+  "part": "heat",
+  "aim": "Know what makes water run, how fast it can get, and where its energy goes.",
+  "q": "How much of the energy of the falling water becomes motion?",
+  "calcs": 2
+ },
+ "windtunnel": {
+  "part": "heat",
+  "aim": "Know what lifts a wing, and calculate lift, drag and the power they cost.",
+  "q": "Does the drag coefficient of a cylinder stay the same when the wind gets stronger?",
+  "calcs": 2
+ },
+ "bridge": {
+  "part": "engineering",
+  "aim": "Follow a load through a truss, work out the forces in it, and know why height is worth more than steel.",
+  "q": "Is a higher truss always better?",
+  "calcs": 2
+ },
+ "robot": {
+  "part": "engineering",
+  "aim": "Get from the angles of an arm to the place of its hand and back, and know in which poses an arm is clumsy.",
+  "q": "In which pose is an arm most skilful?",
+  "calcs": 2
+ },
+ "gears": {
+  "part": "engineering",
+  "aim": "Trade speed for strength with gears, and know why teeth have the shape they have.",
+  "q": "Do more teeth bring more of them to bear at the same time?",
+  "calcs": 2
+ },
+ "relativity": {
+  "part": "engineering",
+  "aim": "Work out what a very fast traveller sees and measures, and why it is no illusion.",
+  "q": "You fly faster and faster. Where do the stars go?",
+  "calcs": 2
+ },
+ "nuclei": {
+  "part": "engineering",
+  "aim": "Calculate with half-lives and binding energy, and tell the age of old wood.",
+  "q": "Do atoms keep exactly to the rule?",
+  "calcs": 2
+ },
+ "quantum": {
+  "part": "quantum",
+  "aim": "Give an electron its wavelength, and calculate its chance to get through a wall it cannot climb.",
+  "q": "Is the top of the wall a sharp limit?",
+  "calcs": 2
+ },
+ "rink": {
+  "part": "mechanics",
+  "aim": "Tell what a force does to a body, foresee a push between two, and work out how far something slides.",
+  "q": "How does the sliding distance grow with the speed?",
+  "calcs": 2
+ },
+ "emwave": {
+  "part": "fields",
+  "aim": "Turn wavelength, frequency and energy of light into each other, and understand the riddle of the third filter.",
+  "q": "At which angle does the middle filter let the most light through?",
+  "calcs": 2
+ },
+ "glow": {
+  "part": "quantum",
+  "aim": "Read the temperature of a glowing body from its colour, and see why energy must come in portions.",
+  "q": "You heat a stove to twice its temperature, counted in kelvins. How much more does it shine?",
+  "calcs": 2
+ },
+ "photo": {
+  "part": "quantum",
+  "aim": "Understand why colour, not brightness, decides whether light sets electrons free.",
+  "q": "Which light can free electrons from zinc?",
+  "calcs": 2
+ },
+ "dots": {
+  "part": "quantum",
+  "aim": "See how single dots build up a wave pattern, and calculate the wavelength of anything.",
+  "q": "Must you know the way for certain to destroy the stripes?",
+  "calcs": 2
+ },
+ "well": {
+  "part": "quantum",
+  "aim": "Calculate the levels of a trapped particle, and know why it can never rest.",
+  "q": "You squeeze the trap to half its width. What happens to the lowest energy?",
+  "calcs": 2
+ },
+ "qubit": {
+  "part": "quantum",
+  "aim": "Work out the chances of a quantum arrow, and know why asking changes the answer.",
+  "q": "An atom was found up. Ask it something else, then ask again: is it still up?",
+  "calcs": 2
+ },
+ "bell": {
+  "part": "quantum",
+  "aim": "Follow the bet that shows that the world does not carry its answers with it.",
+  "q": "Who wins Bell’s bet: the list or quantum theory?",
+  "calcs": 2
+ },
+ "crowds": {
+  "part": "heat",
+  "aim": "Know why particles that are exactly alike either avoid each other or crowd together, and what that builds.",
+  "q": "What do bosons do when you cool them, step by step?",
+  "calcs": 2
+ },
+ "gates": {
+  "part": "quantum",
+  "aim": "Follow a quantum program step by step, and know what such a computer can and cannot do.",
+  "q": "How much disturbance can a quantum search bear?",
+  "calcs": 2
+ },
+ "clocks": {
+  "part": "engineering",
+  "aim": "Know why moving clocks and deep clocks go slowly, and calculate by how much.",
+  "q": "At which depth would a hanging clock come to a stop?",
+  "calcs": 2
+ },
+ "curved": {
+  "part": "engineering",
+  "aim": "Calculate how mass bends light and turns orbits, and see where Newton’s gravity gives out.",
+  "q": "Does “half the distance, twice the angle” hold right up to a black hole?",
+  "calcs": 2
+ },
+ "paths": {
+  "part": "quantum",
+  "aim": "See the laws of motion as a choice among all paths, and the reason for it in quantum physics.",
+  "q": "How far from the true path do other paths still matter?",
+  "calcs": 2
+ },
+ "field": {
+  "part": "fields",
+  "aim": "See particles as ripples of a field, and know why some forces reach far and others only across a nucleus.",
+  "q": "Which ripples run with the speed of light?",
+  "calcs": 2
+ },
+ "hat": {
+  "part": "quantum",
+  "aim": "Know where the masses of the particles come from, and what a Higgs particle is.",
+  "q": "When did the particles get their masses as the universe cooled?",
+  "calcs": 2
+ },
+ "particles": {
+  "part": "quantum",
+  "aim": "Know the building blocks and the rules, and calculate with mass and energy.",
+  "q": "The strong force becomes weaker at high energy. What does the electromagnetic one do?",
+  "calcs": 2
+ },
+ "attractors": {
+  "part": "computing",
+  "aim": "Understand why weather can be forecast for days, but not for months.",
+  "q": "More drive, more chaos: is that always so?",
+  "calcs": 2
+ },
+ "ising": {
+  "part": "heat",
+  "aim": "Watch order appear out of nothing but neighbours, and calculate where it ends.",
+  "q": "Too hot for order: how does the magnet follow a field from outside?",
+  "calcs": 2
+ },
+ "maths": {
+  "part": "pages",
+  "aim": "Understand what an integral is, and what infinity can do.",
+  "q": "A strip has no end. Can its area still be finite?",
+  "calcs": 2
+ },
+ "geometry": {
+  "part": "pages",
+  "aim": "Calculate triangles, and understand why three given parts are not always enough.",
+  "q": "Two sides and an angle are given. Is the triangle fixed?",
+  "calcs": 2
+ },
+ "matrix": {
+  "part": "computing",
+  "aim": "Calculate what a matrix does to space: volume, directions, and what gets lost.",
+  "q": "Push a stack of cards sideways. Does its volume change?",
+  "calcs": 2
+ },
+ "complex": {
+  "part": "computing",
+  "aim": "Calculate with numbers that have a direction, and count zeros by walking around them.",
+  "q": "How many zeros does the sine have?",
+  "calcs": 2
+ },
+ "graph": {
+  "part": "pages",
+  "aim": "Draw functions, measure areas, and discover the logarithm.",
+  "q": "The curve 1/x sinks lower and lower. What does the area under it do?",
+  "calcs": 2
+ },
+ "surface": {
+  "part": "computing",
+  "aim": "Read slopes on a landscape and find its steepest place by calculation.",
+  "q": "Where on this hill would you have to climb hardest?",
+  "calcs": 2
+ },
+ "data": {
+  "part": "pages",
+  "aim": "Read real data, and learn how one and the same table can seem to say opposite things.",
+  "q": "Do penguins with longer bills have flatter bills?",
+  "calcs": 2
+ },
+ "climate": {
+  "part": "computing",
+  "aim": "Read the climate from measurements and calculate the temperature of a planet.",
+  "q": "Does carbon dioxide rise evenly, or faster and faster?",
+  "calcs": 2
+ },
+ "notebook": {
+  "part": "pages",
+  "aim": "Let a program throw dice for you, and find out how far you can trust chance.",
+  "q": "You throw four times as many points. How much better does the result get?",
+  "calcs": 2
+ },
+ "statistics": {
+  "part": "pages",
+  "aim": "Calculate with chance, and see through a test result.",
+  "q": "You average more and more lopsided values. How does the scatter of the average fall?",
+  "calcs": 2
+ },
+ "ml": {
+  "part": "computing",
+  "aim": "Look inside a learning machine: how it learns, and when it only learns by heart.",
+  "q": "This network has 1297 numbers to adjust and learns by heart. What helps against it?",
+  "calcs": 2
+ }
+}

@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useId, useMemo, useRef, useState } from 'react'
 import { PALETTE } from '@/core/colors'
 import type { Series } from '@/core/experiment'
 import { fmt, sup } from '@/core/units'
@@ -15,6 +15,7 @@ const W = 640, pow = (v: number) => { const e = Math.log10(v); return Math.abs(e
 /** SVG chart used everywhere in the application: one y axis, legend for two or more series, crosshair, table view and vector export. */
 export function Plot(o: PlotProps) {
   const id = useId(), svg = useRef<SVGSVGElement>(null), [hover, setHover] = useState<number | null>(null), [table, setTable] = useState(false), [box, setBox] = useState(W)
+  const eye = useRef<ResizeObserver | null>(null), watch = useCallback((e: HTMLDivElement | null) => { eye.current?.disconnect(); if (!e) return; const f = () => { const q = e.clientWidth; if (q > 0) setBox(b => (Math.abs(q - b) > 1 ? q : b)) }; f(); (eye.current = new ResizeObserver(f)).observe(e) }, [])
   const H = o.height ?? 230, w = box, S = o.series.filter(s => s.x.length)
   const d = useMemo(() => {
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; const bars = S.some(s => s.kind === 'bars' || s.kind === 'area')
@@ -42,7 +43,7 @@ export function Plot(o: PlotProps) {
     <figcaption id={id} className={o.hideTitle ? 'bare' : ''}><strong>{o.title}</strong><span className="plot-tools"><button type="button" title={table ? 'Show chart' : 'Show values as a table'} aria-label={table ? 'Show chart' : 'Show values as a table'} onClick={() => setTable(!table)}><Icon name={table ? 'chart' : 'table'} size={15} /></button><button type="button" title="Save as SVG" aria-label="Save chart as SVG" disabled={!S.length || table} onClick={saveSVG}>SVG</button><button type="button" title="Save values as CSV" aria-label="Save values as CSV" disabled={!S.length} onClick={saveCSV}>CSV</button></span></figcaption>
     {S.length > 1 && !(S.length > 6 && S.every((s, i) => color(s, i) === color(S[0], 0))) && <ul className="legend">{S.map((s, i) => <li key={s.name + i}><i style={{ background: color(s, i) }} className={s.kind === 'dots' ? 'dot' : s.dash ? 'dash' : ''} /><span><Sub>{s.name}</Sub></span></li>)}</ul>}
     {table ? <div className="plot-table" style={{ maxHeight: H }} tabIndex={0}><table><thead><tr><th>{o.x}</th>{S.map((s, i) => <th key={i}>{s.name}</th>)}</tr></thead><tbody>{S[0] && Array.from({ length: Math.min(200, S[0].x.length) }, (_, i) => { const k = Math.floor((i * S[0].x.length) / Math.min(200, S[0].x.length)); return <tr key={i}><td>{lab(S[0].x[k])}</td>{S.map((s, j) => <td key={j}>{fmt(s.y[Math.min(k, s.y.length - 1)], 5)}</td>)}</tr> })}</tbody></table></div>
-    : <div className="plot-box" ref={e => { if (e && Math.abs(e.clientWidth - box) > 1 && e.clientWidth > 0) setBox(e.clientWidth) }}>
+    : <div className="plot-box" ref={watch}>
       <svg ref={svg} viewBox={`0 0 ${w} ${H}`} height={H} role="img" aria-label={`${o.title}. ${o.y} against ${o.x}.`} onPointerMove={at} onPointerLeave={() => setHover(null)} onClick={() => tip?.length && o.onPoint?.(tip[0].i, tip[0].j)}>
         <clipPath id={`${id}c`}><rect x={m.l} y={m.t - 3} width={Math.max(1, w - m.l - m.r)} height={H - m.t - m.b + 6} /></clipPath>
         {d.ty.map(t => <g key={t}><line className="grid" x1={m.l} x2={w - m.r} y1={Y(t)} y2={Y(t)} /><text x={m.l - 7} y={Y(t) + 3.5} textAnchor="end">{o.yLog ? pow(t) : fmt(t, digits(d.ty))}</text></g>)}

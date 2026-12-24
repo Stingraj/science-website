@@ -9,6 +9,7 @@ import { TOTAL } from '@/atlas/names'
 import { CHAPTERS } from '@/theory'
 import { whole } from '@/atlas/text'
 import { address } from '@/router'
+import { COURSES } from '@/course'
 import { useLearned } from '@/ui/Trail'
 import { Hero } from './Hero'
 import { OrbitToy } from './OrbitToy'
@@ -16,6 +17,7 @@ import { TopicCard } from '@/ui/TopicCard'
 
 export const Shot = ({ id, alt = '', eager }: { id: string; alt?: string; eager?: boolean }) => <img src={`./shots/${id}.webp`} alt={alt} width="1080" height="720" loading={eager ? 'eager' : 'lazy'} decoding="async" />
 const GATE: Record<string, string> = { research: 'cell', physics: 'waves', space: 'blackhole', computing: 'complex' }
+const ASK = ['blackhole', 'pendulum', 'reactions', 'solar', 'nerve', 'data', 'collisions', 'genetics']
 const TRY: [string, string, string, string][] = [
   ['bridge', 'load-it-until-it-breaks', 'Load a bridge until it breaks', 'See which member gives way first, and why.'],
   ['fluid', 'dam-break', 'Pull the wall out of a water tank', 'Two thousand particles and the real force of gravity.'],
@@ -58,6 +60,7 @@ export default function Home() {
     <section className="band home-atlas"><header><h2>{whole(TOTAL)} real things, from nuclei to giant stars</h2><p>Planets of other suns, comets, moons, elements. Each has a page, a flight around it and its measured values, and what nobody knows is left open. Every dot is one of them, placed by size.</p></header><a href={address('/atlas')} className="frame"><img src="./shots/atlas.webp" alt="Map of sizes: clouds of dots for atomic nuclei, elements, asteroids, planets and stars" width="2400" height="900" loading="lazy" /></a><p className="links"><a href={address('/atlas')}>Open the atlas</a><a href={address('/atlas/exoplanet')}>Planets of other stars</a><a href={address('/atlas/comet/1p-halley')}>Halley’s comet</a><a href={address('/atlas/star/betelgeuse')}>Betelgeuse</a><a href={address('/atlas/element/gold')}>Gold</a></p></section>
     <section className="band try"><header><h2>Give a planet a push</h2><p>Drag the white handle, or use the sliders. The dotted line is the forecast, and the planet is being computed as you watch.</p></header><OrbitToy />
       <ul className="tries-list">{TRY.map(([id, pre, t, s]) => <li key={id}><a href={`#/lab/${id}?preset=${pre}`}><Shot id={id} /><span><b>{t}</b><small>{s}</small></span></a></li>)}</ul></section>
+    <section className="band"><header><h2>Questions you can settle yourself</h2><p>Say what you expect, take the readings, and let them decide. This is the last of five levels that every laboratory has: see, measure, calculate, derive, research. <a href="#/learn">Begin with the first</a></p></header><ul className="dares">{ASK.map(id => <li key={id}><h3><a href={`#/lab/${id}?guide=1&level=5`}>{COURSES[id].q}</a></h3><small>{lab(id)!.title}</small></li>)}</ul></section>
     <section className="band sky-now"><header><h2>Above you at this moment</h2></header><Now /></section>
     <section className="band wide"><header><h2>Made visible</h2><p>Eight pictures taken inside the laboratories. Each one opens where it was taken, still running.</p></header><ul className="wall">{WALL.map(([id, pre, t, c]) => <li key={id} className={c}><a href={`#/lab/${id}${pre ? `?preset=${pre}` : ''}`}><Shot id={id} alt="" /><span>{t}</span></a></li>)}</ul></section>
     <section className="band bench-pair"><div><h2>Bring your own questions</h2><p>A notebook with real Python, NumPy, SciPy and pandas. A bench for your spreadsheets that never alters the original. Statistics that say how sure they are. All of it runs on your computer, so your data never leaves it.</p><p className="links"><a href="#/lab/notebook">Open the Python Notebook</a><a href="#/lab/data">Open the Data Bench</a><a href="#/lab/statistics">Open the Statistics Desk</a></p></div><a className="frame" href="#/lab/notebook"><img src="./shots/preview-notebook.webp" alt="The Python Notebook showing a pendulum calculation and its graph" width="1440" height="900" loading="lazy" /></a>

@@ -2,7 +2,7 @@
 
 Explore everything. Understand anything. Discover more.
 
-SCIENCE is a scientific observatory that runs in a web browser: 84 laboratories where you can change an experiment, measure what happens, record it and compare, 143 short films in which a moving camera explains what you see, 72 chapters that lead from a sliding book to quantum theory and the open questions of physics, and an atlas of 15,574 real objects with a page and a flight for each. There is nothing to install and no server. Projects stay on your device until you export or share them.
+SCIENCE is a scientific observatory that runs in a web browser: 84 laboratories where you can change an experiment, measure what happens, record it and compare, a course in five levels beside each of them, 143 short films in which a moving camera explains what you see, 72 chapters that lead from a sliding book to quantum theory and the open questions of physics, and an atlas of 15,574 real objects with a page and a flight for each. There is nothing to install and no server. Projects stay on your device until you export or share them.
 
 | Department | Laboratories | A few of them |
 | --- | --- | --- |
@@ -10,6 +10,16 @@ SCIENCE is a scientific observatory that runs in a web browser: 84 laboratories 
 | Physics & Engineering | 40 | Gravity, fluids, a wind tunnel, circuits, bridges, rainbows, curved space, Bell's test, a small quantum computer, the Higgs field |
 | Space & Astronomy | 16 | The Solar System on any date, black holes, galaxies, flights to Mars, eclipses, the cosmic web |
 | Scientific Computing | 11 | Python notebooks, data, statistics, symbolic maths, graphs, neural networks |
+
+## The courses
+
+Every laboratory has a course with five levels. No level is locked.
+
+1. **See.** The laboratory sets itself up and says what to look for.
+2. **Measure.** You take readings from the running experiment, fill a table and find the rule in it.
+3. **Calculate.** Problems with new numbers each time. The answer is checked, typical mistakes are explained, and you can compare it with the experiment.
+4. **Derive.** You build a formula line by line. Every line that does not hold comes with a reason.
+5. **Research.** You say what you expect, take readings, and they decide. At the end stands what nobody knows yet. The result can be kept as a project.
 
 ## The films
 

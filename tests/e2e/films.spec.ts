@@ -10,7 +10,7 @@ const shot = (page: Page) => page.evaluate(() => (window as any).__lab.state.i +
 for (const t of topics) test(`film: ${t.title}`, async ({ page }) => {
   test.setTimeout(240_000); await page.setViewportSize({ width: 640, height: 456 }); await page.goto(`/?quality=low#/topic/${t.id}?play=0`); await opened(page); expect(await page.evaluate(() => (window as any).__film.shots)).toBe(t.shots)
   for (let k = 0; k < t.shots; k++) {
-    const r = await page.evaluate(async k => { const f = (window as any).__film; if (k) await f.next(k); const { say, holds, lost, show, chart } = f.prove(k, 7000); return { say, holds, lost, show, chart } }, k), at = `shot ${k + 1}: ${r.say}`
+    const r = await page.evaluate(async k => { const f = (window as any).__film; if (k) await f.next(k); let q = f.prove(k, 7000); if (q.holds === false) { await f.next(k); q = f.prove(k, 40000) /* a busy computer does not get through the whole shot in 7 seconds */ } const { say, holds, lost, show, chart } = q; return { say, holds, lost, show, chart } }, k), at = `shot ${k + 1}: ${r.say}`
     expect.soft(r.holds, `${at} (is it true?)`).not.toBe(false); expect.soft(r.lost, `${at} (places the camera looks at)`).toEqual([]); expect.soft(r.show, `${at} (readings that do not exist)`).toEqual([]); expect.soft(r.chart, `${at} (its graph)`).toBe(true); expect.soft(r.say, 'a number is missing').not.toMatch(/[{…]/)
   }
 })

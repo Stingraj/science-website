@@ -33,10 +33,11 @@ export default {
     }
     draw(); e.fit(5.1, new THREE.Vector3(0.45, -0.1, 0), new THREE.Vector3(0.55, 0.32, 1))
     e.onPick = h => { if (!h || h.index === undefined) return select(null); const r = D[idx[h.index]], q = (k: string, d = 3) => (typeof r[k] === 'number' ? `${fmt((r[k] as number) * AX[k][3], d)} ${AX[k][1]}` : 'not measured'), m = METHOD.find(z => z[0] === key(r))!; select({ title: String(r.name), subtitle: `Found in ${r.discovery_year ?? 'an unknown year'}: ${m[1].toLowerCase()}`, rows: [['Year length', q('period_days')], ['Radius', q('radius_rjup')], ['Mass', q('mass_mjup')], ['Temperature', q('temperature_k')], ['Distance from us', q('distance_pc')], ['Its star', q('star_temperature_k')]], text: m[2] }) }
+    const middle = () => { const L = idx.map(i => (D[i][p.y] as number) * AX[p.y][3]).sort((a, b) => a - b); return L.length ? L[L.length >> 1] : NaN }
     const byYear = () => { const Y = Array.from({ length: 32 }, (_, i) => 1992 + i), c = Y.map(y => D.filter(r => r.discovery_year === y).length); return { Y, c } }, H = byYear()
     return {
       update(dt) { yr += dt * 2.2; if (yr >= 2023) { yr = 2023; setPlaying(false) } if (Math.floor(yr) !== p.year) setParam('year', Math.floor(yr)) }, param(k) { if (k === 'year' && Math.abs(yr - p.year) >= 1.01) yr = p.year; draw() }, reset() { yr = 1992; setParam('year', 1992) }, time: () => String(p.year),
-      readouts: () => [{ key: 'n', label: 'Planets shown', value: idx.length }, { key: 'skip', label: 'Left out: a value is missing', value: skipped }, ...METHOD.map(m => ({ key: m[0], label: m[1], value: D.filter(r => key(r) === m[0] && +(r.discovery_year ?? 9999) <= p.year).length }))],
+      readouts: () => [{ key: 'n', label: 'Planets shown', value: idx.length }, { key: 'skip', label: 'Left out: a value is missing', value: skipped }, { key: 'mid', label: `Middle value, ${AX[p.y][0].toLowerCase()}`, value: middle(), unit: AX[p.y][1], digits: 3 }, ...METHOD.map(m => ({ key: m[0], label: m[1], value: D.filter(r => key(r) === m[0] && +(r.discovery_year ?? 9999) <= p.year).length }))],
       charts: [{ id: 'yr', title: 'Planets found each year', x: 'year', y: 'planets', yMin: 0, mark: () => p.year, series: () => [{ name: 'Found', x: H.Y, y: H.c, kind: 'bars' as const }] }],
       downloads: [{ name: 'exoplanets.csv', label: 'Full catalogue (CSV)', make: () => txt }],
     }

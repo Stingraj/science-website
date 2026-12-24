@@ -12,7 +12,8 @@ SCIENCE is a static web application. There is no server to run, and nothing a vi
 | `src/topics` | The scripts of the films. `library.json` is the generated list the pages read | `core` types |
 | `src/atlas` | The kinds of objects: how rows of a table become text, values, neighbours and a film (`kinds`), their 3D scenes (`scenes`), the map and the search (`ui`) | `core`, `science`, `topics` types |
 | `src/theory` | The chapters (`parts`), which are data: texts, one worked example with its calculation, a film and sources. `library.json` is the generated list for the map, the search and the links | `science`, `core` types |
-| `src/ui` | The laboratory shell, the film player, plots, controls | `core`, `workspace`, `topics` |
+| `src/course` | The courses in five levels (`parts`), which are data: readings, problems, derivations and a question to settle. Also the formula language (`lines`), the check of typed answers (`answer`) and simple fits (`fit`) | `core` units, `science` data |
+| `src/ui` | The laboratory shell, the film player, the course panel, plots, controls | `core`, `workspace`, `topics` |
 | `src/workspace` | Projects, runs, comparison, reports, import checks | `core` |
 | `src/pages` | Home, departments, learning, workspace, about, embedding | Everything |
 
@@ -53,6 +54,32 @@ A film is a laboratory plus a script. A script is data, not code that draws:
 - `scripts/film-check.mjs` does the same without the test runner, makes contact sheets, and with `--stills` takes the library pictures.
 
 To add a film, append it to a file in `src/topics`, run `UPDATE=1 npx vitest run tests/unit/topics.test.ts` to refresh the list, and take its picture with `film-check.mjs --stills <id>`.
+
+## How a course is made
+
+Every laboratory has one entry in a file of `src/course/parts`, with five levels:
+
+```ts
+pendulum: {
+  aim: '…',                       // what somebody can do afterwards
+  see: [/* only if the laboratory has no guide of its own */],
+  measure: { text, t: { x: 'l1', y: 'T', at: [0.5, 1, 1.5, 2], set: {…} }, ask: { q, a, right, why }, holds },
+  calc: [{ q, v: { L: [0.2, 3, 0.1] }, a: v => …, u: 's', hint, sol, traps: [[v => …, 'why this is wrong']], lab }],
+  derive: { goal, given, start, steps: [{ ask, ok: [line, why], no: [[line, why], …] }], end },
+  research: { q, text, guess, right, t, find: points => ({ i, say }), why, open },
+}
+```
+
+The panel (`src/ui/Course.tsx`) knows nothing about any laboratory. It works through a `Bench` with five actions: read the instruments, change a setting, run the model forward, describe a setting, keep a run. The 3D shell and the page shell each provide one, so a table of readings is always taken from the experiment on the screen.
+
+A formula is one line of text, such as `c^2 = a^2 + b^2`. The same line is typeset, spoken to screen readers, and checked with numbers. It is read by a small parser; nothing a visitor types is ever run as a program.
+
+Two sets of tests hold the rules:
+
+- `tests/unit/course.test.ts` works out every line of every derivation. The right one must be true for the given numbers and each wrong one false. Every problem is tried with several sets of numbers: the solution must contain the answer, whoever types the answer as it is printed must be right, and every typical mistake must be recognised at least once.
+- `tests/e2e/course.spec.ts` opens every laboratory in a browser, takes the readings of levels 2 and 5 and compares problems with the instruments. The readings must support the answer that is marked right.
+
+To add a course, write it and run `UPDATE=1 npx vitest run tests/unit/course.test.ts`, which also renews `library.json`, the list that the pages read.
 
 ## How a chapter is made
 

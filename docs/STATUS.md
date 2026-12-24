@@ -1,17 +1,19 @@
 # Status and evidence
 
-State on 23 December 2026. Three words are used strictly: **works** means a test drives it and it passes; **partly** means a named piece is missing; **not built** means there is nothing there.
+State on 24 December 2026. Three words are used strictly: **works** means a test drives it and it passes; **partly** means a named piece is missing; **not built** means there is nothing there.
 
 ## Test results
 
 | Suite | Result | Where |
 | --- | --- | --- |
-| Calculations | 804 of 804 pass | `tests/unit`, `npm test` |
-| Finished site in a browser | 465 of 465 pass, in one run | `tests/e2e`, `npm run test:e2e` |
+| Calculations | 1,453 of 1,453 pass | `tests/unit`, `npm test` |
+| Finished site in a browser | 573 of 574 in one run; the last one after its test was given more time, see below | `tests/e2e`, `npm run test:e2e` |
 | Clean clone: install, build, unit tests | Pass | Done by hand |
 | Known vulnerabilities in what ships | None | `npm audit --omit=dev` |
 
 Every browser test also fails if the page logs an error, throws, or asks for a file that is not there.
+
+In the complete run the film “Learning by heart” failed in one shot. The test gave each shot seven seconds, and on the busy test machine the network had not learned long enough by then to get “nearly every point right”. With too little time the claim is false, with more than two seconds of learning it is true; this was measured. The test now gives a shot more time before it judges, and passed four times out of four under load. After the complete run one line of the style sheet was changed: the tab that puts the side panel away no longer covers the text of the panel. The 221 tests of the laboratories, the courses' panel, the layout, phones and accessibility were repeated on that version and pass.
 
 ### What these results do not cover
 
@@ -27,6 +29,7 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 | --- | --- | --- |
 | 143 films | Works | `films`: every one of the 718 shots is played. In 352 of them the narrator's claim is checked against the instruments; in the other 366 the test only confirms that the shot runs and that its readings, places and graph exist. Playing, stopping, jumping, taking the camera, captions, shot list, embedding, reduced motion |
 | Eighty-four laboratories | Works | `labs`: each one opens, draws, and records a run |
+| Five levels in every laboratory | Works | `course`: every number is compared with the running laboratory. `levels`, `phone`: a course done from the first step to a saved project, with mouse, keyboard and on a phone. See [the courses](#the-courses) |
 | The theory in 72 chapters | Works | `theory`: the map, the way to a chosen chapter, the three depths, film, question, real addresses. Next section |
 | Four department entrances | Works | `features`: every link leads somewhere. `access`, `phone` |
 | Unified workspace | Works | `workspace`: record, describe, reproduce, compare, report, export, delete, import |
@@ -52,7 +55,7 @@ Every browser test also fails if the page logs an error, throws, or asks for a f
 
 **What the new laboratories are compared with.** Energies of an electron in a box and in a spring; Planck's law against Wien's and Stefan's; Bell's bet, 2.83 for quantum pairs and never above 2 for prepared answers; Grover's search; the clocks of navigation satellites, 38.5 microseconds a day; Mercury, 43 seconds of arc a century; starlight at the Sun, 1.75 seconds of arc; the first black holes heard in 2015; the reach of the nuclear and the weak force; the strong force at 1,000 GeV; charges, masses and allowed decays of the particles.
 
-**What is not checked.** No physicist has read the chapters. The sixteen laboratories have films but no step-by-step guide like the older ones. Of the 91 papers cited for them, the entries of 35 were compared with the Crossref register, and all of these are right; the other 56 were cited from memory and could not be looked up here.
+**What is not checked.** No physicist has read the chapters. Of the 91 papers cited for them, the entries of 35 were compared with the Crossref register, and all of these are right; the other 56 were cited from memory and could not be looked up here.
 
 ### Review of the theory
 
@@ -78,6 +81,41 @@ A fourth AI reviewer read the code of the section and drove the finished site to
 - The bar for the mass of the quarks looked ten times too thick, because the camera saw it from above.
 
 Not checked: real phones, Safari and Firefox.
+
+## The courses
+
+Every one of the 84 laboratories has a course in five levels: see, measure, calculate, derive, research. Together they hold 170 problems with fresh numbers each time, 352 typical mistakes that are recognised and explained, 430 steps of derivations with 860 wrong lines, each with the reason why it is wrong, and tables for 872 readings in levels 2 and 5.
+
+**What is checked for every course.**
+
+- *Problems.* The answer that follows from the numbers as they are printed is accepted, for 300 draws of each problem. The solution shows the same number. Each typical mistake leads to an answer that can be told from the right one. For 77 problems the laboratory can show the answer, and for three draws of each it does.
+- *Derivations.* The right line of every step is true for the given numbers, and both wrong lines are false. This is worked out by a program, not by eye. It proves the line for these numbers, not in general.
+- *Readings.* The laboratory takes all readings of levels 2 and 5. The answer that level 2 calls right is supported by them, and level 5 comes to the result that the text explains. This is repeated after another experiment of the same laboratory has been loaded first.
+
+**What is not checked.** No teacher has tried the courses with a class, and no scientist has read them. The sentences about history and about what is still open were compared with sources only where the reviewers doubted them.
+
+### Review of the courses
+
+Three AI reviewers who had not written the courses read all of them and calculated with them. They reported about 160 points, and nearly all were adopted. The worst were:
+
+- In a third of all draws a correct answer about a lamp and its resistor was rejected, because the problem printed 11 volts and calculated with 10.5. The same happened in eight more problems. A test now covers this for every problem.
+- A problem gave numbers from which π came out as 1.33.
+- The first step on electric circuits asked for a switch that was not there.
+- Oxygen was said to need a thousandth of a second to cross a bacterium. It takes about 50 times less.
+- Two great problems of mathematics were called open although computer-checked or published solutions were announced in the autumn of 2026. The texts now say what has been announced, on which date, and that no prize has been awarded.
+- “The rarer a disease, the more false alarms”: it is their share among all alarms that grows.
+
+A fourth AI reviewer read the code and drove the site to break it. It reported 14 faults and reproduced all of them. All are repaired, and `tests/e2e/levels.spec.ts` and the unit tests keep most of them from coming back. The ones that mattered most:
+
+- Two levels could let the same laboratory measure at once, and both tables got wrong values.
+- A setting changed while a series was being measured mixed two conditions in one table. The laboratory stops now and says so.
+- Bones could not be measured, because their size arrived after the last look at the instruments. A series over molecules showed the values of the molecule before, because the new one was still being built, and a protein could be noted with the numbers of the protein before.
+- A double click kept the same study twice, and putting the side panel away lost all readings of a course.
+- When a download failed, the values of the structure before were recorded as a reading. The laboratory now says that a reading could not be taken.
+- 9.81 m/s^2 was not understood where 9.81 m/s² was. While this was being repaired, 5 meV was taken for 5 MeV; that is repaired as well.
+- After an example such as Jupiter's moons had been loaded, a series could come out empty. Every series now starts from the usual settings of its laboratory.
+
+The tests also found a fault in an older laboratory: a sudden change of density in “Solid, Liquid, Gas” made the calculation fail. The box is now squeezed gradually.
 
 ## The atlas
 
@@ -187,7 +225,7 @@ Not checked: real voices, real phones, Safari and Firefox.
 
 ## Test address
 
-A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. It serves commit `4a42faa`, the reviewed version with the theory. On 23 December 2026, 62 of its files, picked at random and including 25 chapters and 10 pages of the atlas, were compared with the build made here from the same commit and were identical. Two chapters and the Bell test laboratory ran there in Chromium without errors. The map of the theory, two more chapters and the page of TRAPPIST-1 e started and no request was refused; script errors were not recorded for these.
+A test version is on Vercel at https://science-website-beta.vercel.app. Anyone with the address can open it; no login is needed. It serves the main branch and is updated by itself with every change there. On 23 December 2026, 62 files of the version with the theory, picked at random and including 25 chapters and 10 pages of the atlas, were compared with the build made here from the same commit and were identical. Two chapters and the Bell test laboratory ran there in Chromium without errors. The map of the theory, two more chapters and the page of TRAPPIST-1 e started and no request was refused; script errors were not recorded for these.
 
 **One open question.** Within about half a minute of that version going live, the address refused its main script twice (status 403) to the test browser. Those two pages showed their text, but no film and no menu. All later visits, more than ten, went through. The cause is not known: the records that would show it are not part of the present Vercel plan.
 
@@ -222,7 +260,7 @@ The layout does not jump while loading (shift at most 0.006).
 | Feature | Works | Missing |
 | --- | --- | --- |
 | Collaboration | Project files, read-only copies, merging, share links to a run | Accounts, working together live, real access control |
-| Classroom use | 143 films and 72 chapters with a question each, eight guided journeys, thirteen challenges that check themselves | Classes, assignments, progress for a teacher |
+| Classroom use | Courses in five levels for 84 laboratories, 143 films and 72 chapters with a question each, eight guided journeys, thirteen challenges that check themselves. Progress stays in the browser of the learner | Classes, assignments, progress for a teacher |
 | CAD exchange | STL, DXF, GLB | STEP |
 | Astronomy images | Cassiopeia A in 3D | A viewer for telescope files |
 | Ecosystem | Open formats, live embedding with a tested protocol | Direct links to the sibling products, which could not be reached |

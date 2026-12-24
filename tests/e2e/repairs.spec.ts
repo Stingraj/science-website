@@ -38,9 +38,9 @@ test('nothing sticks out or covers the caption between phone and desktop', async
     await page.setViewportSize({ width: w, height: w < 1000 ? 1100 : 800 }); await page.waitForTimeout(200); const r = await page.evaluate(() => { const b = (s: string) => document.querySelector(s)!.getBoundingClientRect(), p = b('.film-play'), q = b('.film-say'); return { out: document.documentElement.scrollWidth - innerWidth, hit: p.left < q.right && p.right > q.left && p.top < q.bottom && p.bottom > q.top } }); expect(r, `at ${w} pixels`).toEqual({ out: 0, hit: false })
   }
 })
-test('larger text, asked for in the browser, fits on every page', async ({ playwright }) => {
+test('larger text, asked for in the browser, fits on every page', async ({ playwright, baseURL }) => {
   test.setTimeout(200_000); for (const z of [20, 24, 32]) {
-    const b = await playwright.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', `--blink-settings=defaultFontSize=${z}`] }), p = await b.newPage({ baseURL: 'http://127.0.0.1:4173/' })
+    const b = await playwright.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', `--blink-settings=defaultFontSize=${z}`] }), p = await b.newPage({ baseURL })
     for (const url of ['/theory/interference.html?quality=low', '/theory.html', '/atlas.html', '/?quality=low', '/?quality=low#/lab/rink', '/#/dept/physics']) for (const w of [1280, 820, 390]) {
       await p.setViewportSize({ width: w, height: 844 }); await p.goto(url); await expect(p.locator('h1').first()).toBeVisible(); await p.waitForTimeout(400); const r = await p.evaluate(() => { const b = (s: string) => document.querySelector(s)?.getBoundingClientRect(), p = b('.film-play'), q = b('.film-say'); return { text: parseFloat(getComputedStyle(document.documentElement).fontSize), out: document.documentElement.scrollWidth - innerWidth, hit: !!p && !!q && p.left < q.right && p.right > q.left && p.top < q.bottom && p.bottom > q.top } })
       expect(r, `${url} at ${w} pixels, text ${z}`).toEqual({ text: z * 0.9375, out: 0, hit: false })
