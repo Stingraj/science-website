@@ -176,7 +176,7 @@
  "evolve": {
   "part": "life",
   "aim": "Calculate chance and selection, and find out how much change is good for life.",
-  "q": "The world keeps changing. How many mistakes should life make when it copies itself?",
+  "q": "The world keeps changing. How large should the mistakes be that life makes when it copies itself?",
   "calcs": 2
  },
  "crystal": {
@@ -229,8 +229,8 @@
  },
  "drum": {
   "part": "mechanics",
-  "aim": "Know which tones a string and a drum can make, and why only one of them has a clear note.",
-  "q": "Do the tones of a drum also form a ladder of even steps?",
+  "aim": "Know which tones a string and a drum can make, and why a string has a clear note and a plain drum skin has not.",
+  "q": "Are the tones of a drum also whole multiples of the lowest one?",
   "calcs": 2
  },
  "charges": {
@@ -392,7 +392,7 @@
  "clocks": {
   "part": "engineering",
   "aim": "Know why moving clocks and deep clocks go slowly, and calculate by how much.",
-  "q": "How deep must a clock hang to stand still?",
+  "q": "At which depth would a hanging clock come to a stop?",
   "calcs": 2
  },
  "curved": {

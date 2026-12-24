@@ -23,10 +23,10 @@ export function LabStage({ entry }: { entry: LabEntry }) {
   const [exp, setExp] = useState<Experiment | null>(null), [params, setParams] = useState<Params>({}), [playing, setPlayingState] = useState(false), [speed, setSpeed] = useState(1), [info, setInfo] = useState<Info | null>(null)
   const [busy, setBusy] = useState<string | null>('Preparing the laboratory'), [fail, setFail] = useState<string | null>(null), [reads, setReads] = useState<Readout[]>([]), [beat, setBeat] = useState(0), [stats, setStats] = useState<Stats | null>(null)
   const [tab, setTab] = useState<Tab>('readings'), [left, setLeft] = useState(true), [right, setRight] = useState(true), [quality, setQuality] = useState<Quality>((recall('science.quality') as Quality) ?? 'auto'), [rec, setRec] = useState<{ stop: () => Promise<Blob> } | null>(null), [pins, setPins] = useState<Record<string, Series[]>>({}), [saving, setSaving] = useState(false), [taught, setTaught] = useState(false), [full, setFull] = useState(false)
-  const S = useRef<{ e?: UniverseEngine; lab?: LabInstance; p: Params; playing: boolean; speed: number; seed: number; exp?: Experiment }>({ p: {}, playing: false, speed: 1, seed: 1 })
+  const S = useRef<{ e?: UniverseEngine; lab?: LabInstance; p: Params; playing: boolean; speed: number; seed: number; exp?: Experiment; wait?: boolean }>({ p: {}, playing: false, speed: 1, seed: 1 })
   const dept = DEPARTMENTS.find(d => d.id === entry.dept)!
   const setPlaying = useCallback((v: boolean) => { S.current.playing = v; setPlayingState(v); if (S.current.e) { S.current.e.running = v || !!S.current.lab?.frame; S.current.e.wake() } }, [])
-  const poll = useCallback(() => { const l = S.current.lab; if (l) { try { setReads(l.readouts?.() ?? []) } catch { /* a readout may be undefined for one frame while a model rebuilds */ } setBeat(b => b + 1) } }, [])
+  const poll = useCallback(() => { const l = S.current.lab; if (l) { try { setReads(l.readouts?.() ?? []) } catch { /* a readout may be undefined for one frame while a model rebuilds */ } setBeat(b => b + 1); /* Some answers come later, such as the size of an organ that must be fetched first. */ S.current.wait = !!l.settled && !l.settled() } }, [])
   const reset = useCallback(() => { S.current.lab?.reset?.(); S.current.e?.wake(); poll() }, [poll])
   const change = useCallback((k: string, v: Value) => {
     const s = S.current; if (s.p[k] === v) return; s.p[k] = v; setParams({ ...s.p })
@@ -51,7 +51,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
         s.lab = lab; e.tick = dt => { if (s.playing) lab!.update?.(dt * s.speed); lab!.frame?.(dt) }
         if (cam?.length === 6 && cam.every(Number.isFinite)) { e.camera.position.fromArray(cam); e.controls.target.fromArray(cam, 3); e.controls.update() }
         setBusy(null); setPlaying(x.autoplay !== false && x.plays !== false && !!lab.update); poll()
-        if (route.query.get('guide')) setTab('guide'); timer = window.setInterval(() => { if ((s.playing || lab!.frame) && !document.hidden) poll() }, 220)
+        if (route.query.get('guide')) setTab('guide'); timer = window.setInterval(() => { if ((s.playing || lab!.frame || s.wait) && !document.hidden) poll() }, 220)
         ;(window as any).__lab = { engine: e, lab, state: s }
       } catch (err) { console.error(err); if (!lab) { e?.dispose(); s.e = undefined } if (!off) { setFail((err as Error).message || 'The laboratory could not start'); setBusy(null) } }
     })()
