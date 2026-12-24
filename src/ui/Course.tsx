@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { markLearned } from '@/content'
 import type { GuideStep, ParamDef, Params, Reference } from '@/core/experiment'
 import { fmt } from '@/core/units'
 import { course, LEVELS, levelKey } from '@/course'
 import { judge, three, type Verdict } from '@/course/answer'
-import { tex } from '@/course/lines'
+import { spoken, tex } from '@/course/lines'
 import type { Calc, Choice, Course as C, Derive, Pt, Research, Table, Vals } from '@/course/types'
 import { fill } from '@/theory/say'
 import { createProject, uid, useWorkspace } from '@/workspace/store'
@@ -29,6 +29,8 @@ export interface Bench {
 }
 const number = (v: number | string | undefined) => (typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v.replace(/,/g, '').replace('−', '-'))) ? Number(v.replace(/,/g, '').replace('−', '-')) : NaN)
 const mix = <T,>(L: T[], seed: string): { q: T; i: number }[] => { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return L.map((q, i) => { h = Math.imul(h ^ (i + 11), 16777619); h ^= h >>> 13; return { q, i, k: h >>> 0 } }).sort((a, b) => a.k - b.k) }
+/** Whether everything in q is also in p. Page laboratories add results to their settings, such as the output of a cell. */
+const within = (p: unknown, q: unknown): boolean => (q !== null && typeof q === 'object' ? p !== null && typeof p === 'object' && (!Array.isArray(q) || (p as unknown[]).length === q.length) && Object.entries(q).every(([k, v]) => within((p as Record<string, unknown>)[k], v)) : p === q)
 const Say = ({ tone, children }: { tone?: 'ok' | 'no'; children?: ReactNode }) => <div role="status" className={`c5-say ${tone ?? ''}`}>{children}</div>
 
 function See({ b, steps, onDone }: { b: Bench; steps: GuideStep[]; onDone: () => void }) {
@@ -44,7 +46,7 @@ function Pick({ c, onRight, seed }: { c: Choice; onRight: () => void; seed: stri
 
 /** A table that fills with readings of the laboratory, and draws them. */
 function Readings({ b, t, pts, put }: { b: Bench; t: Table; pts: Pt[]; put: (f: (p: Pt[]) => Pt[]) => void }) {
-  const [busy, setBusy] = useState(''), [cur, setCur] = useState<number | string | null>(null), knob = t.by ?? t.x, turn = (v: number | string, play?: boolean) => { setCur(v); b.set(t.put ? t.put(v) : { [knob]: v }, play, t.fresh) }, dx = b.def(knob), name = (k: string, o?: [string, string?]) => { const a = o ? { label: o[0], unit: o[1] } : b.about(k); return { label: a?.label ?? k, unit: a?.unit ?? '' } }, X = name(t.x, t.names?.x), Y = name(t.y, t.names?.y), setting = !t.put && t.x in b.params
+  const [busy, setBusy] = useState(''), cur = (t.put && t.at?.find(v => within(b.params, t.put!(v)))) ?? null, knob = t.by ?? t.x, turn = (v: number | string, play?: boolean) => { b.set(t.put ? t.put(v) : { [knob]: v }, play, t.fresh) }, dx = b.def(knob), name = (k: string, o?: [string, string?]) => { const a = o ? { label: o[0], unit: o[1] } : b.about(k); return { label: a?.label ?? k, unit: a?.unit ?? '' } }, X = name(t.x, t.names?.x), Y = name(t.y, t.names?.y), setting = !t.put && t.x in b.params
   const read = (): Pt | null => { const r = b.now(), y = number(r[t.y]); if (t.put) return cur !== null && Number.isFinite(y) ? { x: cur, y } : null; const raw = setting ? b.params[t.x] : r[t.x], x = typeof raw === 'number' ? raw : Number.isFinite(number(raw as string)) ? number(raw as string) : raw; return Number.isFinite(y) && x !== undefined && x !== '' ? { x: x as number | string, y, ...(t.by ? { of: b.params[knob] as number | string } : {}) } : null }, id = (p: Pt) => p.of ?? p.x
   const live = b.reads[t.y], label = (x: number | string) => t.say?.[x] ?? (typeof x === 'string' ? dx?.options?.find(o => o[0] === x)?.[1] ?? x : fmt(x, 4))
   const same = (a: unknown, c: unknown) => (typeof a === 'number' && typeof c === 'number' ? Math.abs(a - c) <= 1e-6 * Math.max(1, Math.abs(c)) : JSON.stringify(a) === JSON.stringify(c)), ready = Object.entries(t.set ?? {}).every(([k, v]) => k === knob || same(b.params[k], v))
@@ -59,13 +61,13 @@ function Readings({ b, t, pts, put }: { b: Bench; t: Table; pts: Pt[]; put: (f: 
     {ready && t.wait && <p className="hint">{t.wait}</p>}
     <div className="actions">{ready && <Btn small tone="primary" disabled={!!busy || !Number.isFinite(number(live)) || (!!t.put && cur === null)} onClick={note}>Note this reading</Btn>}<Btn small disabled={!!busy} onClick={() => void sweep()}>{busy || 'Let the laboratory take them'}</Btn></div>
     {S.length > 0 && <><div className="c5-rows" tabIndex={0} role="region" aria-label="Table of your readings"><table><thead><tr>{t.by && <th scope="col">{dx?.label ?? t.by}</th>}<th scope="col">{u(X)}</th><th scope="col">{u(Y)}</th>{t.also && plain && <th scope="col">{t.also[0]}</th>}<th><span className="sr">Remove</span></th></tr></thead><tbody>{S.map(p => <tr key={String(id(p))}>{t.by && <td>{label(id(p))}</td>}<td>{t.by ? fmt(p.x as number, 4) : label(p.x)}</td><td>{fmt(p.y, 4)}</td>{t.also && plain && <td>{fmt(t.also[1](p.x as number, p.y), 4)}</td>}<td><button type="button" aria-label={`Remove the reading at ${label(id(p))}`} onClick={() => put(L => L.filter(q => q !== p))}><Icon name="close" size={13} /></button></td></tr>)}</tbody></table></div>
-      {plain && S.length > 1 && <Plot compact title="Your readings" x={u(X)} y={u(Y)} height={150} xLog={t.log && S.every(p => (p.x as number) > 0)} yLog={t.log && S.every(p => p.y > 0)} series={[{ name: Y.label, x: S.map(p => p.x as number), y: S.map(p => p.y), kind: 'dots' }]} />}</>}
+      {plain && S.length > 1 && <Plot compact title={u(Y)} x={u(X)} y={Y.unit} height={150} xLog={t.log && S.every(p => (p.x as number) > 0)} yLog={t.log && S.every(p => p.y > 0)} series={[{ name: Y.label, x: S.map(p => p.x as number), y: S.map(p => p.y), kind: 'dots' }]} />}</>}
   </section>
 }
 
 export const draw = (v: Calc['v'], r: () => number = Math.random): Vals => Object.fromEntries(Object.entries(v).map(([k, [a, b, s]]) => [k, +(a + s * Math.floor(r() * (Math.floor((b - a) / s + 1e-9) + 1))).toPrecision(12)]))
 function Problem({ b, c, onSolved, tell }: { b: Bench; c: Calc; onSolved: () => void; tell: (v: Vals, a: number) => void }) {
-  const [v, setV] = useState(() => draw(c.v)), [text, setText] = useState(''), [r, setR] = useState<Verdict | null>(null), [tries, setTries] = useState(0), [hint, setHint] = useState(false), [open, setOpen] = useState(false), [seen, setSeen] = useState<number | null>(null), [busy, setBusy] = useState(false), all = useMemo(() => ({ ...v, ...c.more?.(v) }), [v, c]), a = c.a(v), id = `a-${b.id}`
+  const [v, setV] = useState(() => draw(c.v)), [text, setText] = useState(''), [r, setR] = useState<Verdict | null>(null), [tries, setTries] = useState(0), [hint, setHint] = useState(false), [open, setOpen] = useState(false), [seen, setSeen] = useState<number | null>(null), [busy, setBusy] = useState(false), all = useMemo(() => ({ ...v, ...c.more?.(v) }), [v, c]), a = c.a(v), id = useId()
   useEffect(() => tell(v, a), [v])
   const fresh = () => { let w = draw(c.v); for (let i = 0; i < 6 && JSON.stringify(w) === JSON.stringify(v); i++) w = draw(c.v); setV(w); setText(''); setR(null); setTries(0); setOpen(false); setSeen(null) }
   const check = (e: FormEvent) => { e.preventDefault(); const q = judge(text, a, { unit: c.u, tol: c.tol, traps: c.traps, v, hint: 'Not yet. Look at the hint, or try the numbers once more.' }); setR(q); if (q.ok) { if (!open) onSolved() } else setTries(tries + 1) }
@@ -88,7 +90,7 @@ function Steps({ d, seed, onDone }: { d: Derive; seed: string; onDone: () => voi
   const [n, setN] = useState(0), [bad, setBad] = useState<number[]>([]), s = d.steps[n], L = useMemo(() => (s ? mix([s.ok, ...s.no], `${seed}${n}`) : []), [s, seed, n]), last = bad[bad.length - 1], ask = useRef<HTMLParagraphElement>(null)
   return <><h3>{d.goal}</h3><Md>{d.start}</Md>
     {n > 0 && <ol className="c5-lines">{d.steps.slice(0, n).map((q, i) => <li key={i}><Tex>{tex(q.ok[0])}</Tex><small>{q.ok[1]}</small></li>)}</ol>}
-    {s ? <section className="ask c5-pick"><p id={`d-${seed}`} ref={ask} tabIndex={-1}><b>{s.ask}</b></p><div role="group" aria-labelledby={`d-${seed}`}>{L.map(({ q, i }) => <button key={`${n}-${i}`} type="button" className={bad.includes(i) ? 'wrong' : ''} disabled={bad.includes(i)} onClick={() => { if (i === 0) { setBad([]); setN(n + 1); if (n + 1 === d.steps.length) onDone(); setTimeout(() => ask.current?.focus({ preventScroll: true })) } else setBad([...bad, i]) }}><Tex>{tex(q[0])}</Tex></button>)}</div><Say tone={last ? 'no' : undefined}>{last !== undefined && <><b>Not this one.</b> {[s.ok, ...s.no][last][1]}</>}</Say></section>
+    {s ? <section className="ask c5-pick"><p id={`d-${seed}`} ref={ask} tabIndex={-1}><b>{s.ask}</b></p><div role="group" aria-labelledby={`d-${seed}`}>{L.map(({ q, i }) => <button key={`${n}-${i}`} type="button" className={bad.includes(i) ? 'wrong' : ''} disabled={bad.includes(i)} onClick={() => { if (i === 0) { setBad([]); setN(n + 1); if (n + 1 === d.steps.length) onDone(); setTimeout(() => ask.current?.focus({ preventScroll: true })) } else setBad([...bad, i]) }}><span aria-hidden="true"><Tex>{tex(q[0])}</Tex></span><span className="sr">{spoken(q[0])}</span></button>)}</div><Say tone={last ? 'no' : undefined}>{last !== undefined && <><b>Not this one.</b> {[s.ok, ...s.no][last][1]}</>}</Say></section>
       : <><Say tone="ok"><Md>{d.end}</Md></Say><div className="actions"><Btn small tone="ghost" onClick={() => { setN(0); setBad([]) }}>Start again</Btn></div></>}</>
 }
 

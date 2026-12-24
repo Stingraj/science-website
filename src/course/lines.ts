@@ -76,3 +76,27 @@ function draw(n: Node): string {
 const arg = (a: Node) => (a.t === 'v' || a.t === 'n' ? ` ${draw(a)}` : `\\left(${draw(a)}\\right)`)
 /** The line as TeX. */
 export const tex = (line: string) => line.split(REL).map((p, i) => (i % 2 ? SIGN[p] : draw(read(p)))).join(' ')
+
+const WORD: Record<string, string> = { '=': 'equals', '~': 'is about', '<': 'is less than', '>': 'is greater than', '<=': 'is at most', '>=': 'is at least', '+': 'plus', '-': 'minus', '*': 'times' }
+const CALL: Record<string, string> = { sin: 'the sine of', cos: 'the cosine of', tan: 'the tangent of', asin: 'the arc sine of', acos: 'the arc cosine of', atan: 'the arc tangent of', sinh: 'the hyperbolic sine of', cosh: 'the hyperbolic cosine of', tanh: 'the hyperbolic tangent of', ln: 'the natural logarithm of', log10: 'the logarithm to base 10 of', log2: 'the logarithm to base 2 of', sqrt: 'the root of', cbrt: 'the cube root of', abs: 'the size of', fact: 'the factorial of' }
+const letter = (w: string): string => (/^[A-Z]$/.test(w) ? `capital ${w}` : /^d[A-Za-z]$/.test(w) ? `d ${letter(w[1])}` : /^Delta[A-Za-z]$/.test(w) ? `capital delta ${letter(w[5])}` : GREEK.has(w) && /^[A-Z]/.test(w) ? `capital ${w.toLowerCase()}` : /^[A-Za-z]\d+$/.test(w) ? `${letter(w[0])} ${w.slice(1)}` : w === 'eps' ? 'epsilon' : w === 'hbar' ? 'h bar' : w)
+const small = (n: Node): boolean => n.t === 'n' || n.t === 'v' || (n.t === 'f' && !/^(D2?|Int|Sum)$/.test(n.n) && n.a.length === 1 && small(n.a[0])) || (n.t === 'b' && n.o === '^' && small(n.a) && small(n.b))
+const flat = (n: Node): boolean => small(n) || (n.t === 'b' && n.o === '*' && flat(n.a) && flat(n.b))
+const hold = (n: Node, ok: boolean) => (ok ? speak(n) : `open bracket, ${speak(n)}, close bracket`)
+function speak(n: Node): string {
+  switch (n.t) {
+    case 'n': { const m = /^([\d.]+)e([+-]?\d+)$/.exec(n.s), p = m && `10 to the power ${+m[2] < 0 ? 'minus ' : ''}${Math.abs(+m[2])}`; return !m ? n.s : Number(m[1]) === 1 ? p! : `${m[1]} times ${p}` }
+    case 'v': return n.n.split('_').map(letter).join(' ')
+    case 'm': return `minus ${hold(n.a, rank(n.a) >= 2)}`
+    case 'b': { if (n.o === '/') return flat(n.a) && flat(n.b) ? `${speak(n.a)} over ${speak(n.b)}` : `the fraction ${speak(n.a)}, over ${speak(n.b)}, end of fraction`
+      if (n.o === '^') { const e = n.b.t === 'n' ? n.b.v : 0; return `${hold(n.a, small(n.a))}${e === 2 ? ' squared' : e === 3 ? ' cubed' : ` to the power ${hold(n.b, flat(n.b) || (n.b.t === 'm' && flat(n.b.a)))}`}` }
+      return n.o === '*' ? `${hold(n.a, rank(n.a) >= 2)} times ${hold(n.b, rank(n.b) >= 2)}` : `${speak(n.a)} ${WORD[n.o]} ${n.o === '-' ? hold(n.b, rank(n.b) >= 2) : speak(n.b)}` }
+    case 'f': { const [a, x, lo, hi] = n.a
+      if (n.n === 'D' || n.n === 'D2') return `the ${n.n === 'D2' ? 'second ' : ''}derivative of ${hold(a, small(a))} by ${speak(x)}`
+      if (n.n === 'Int') return `the integral from ${speak(lo)} to ${speak(hi)} of ${hold(a, small(a))} d ${speak(x)}`; if (n.n === 'Sum') return `the sum, for ${speak(x)} from ${speak(lo)} to ${speak(hi)}, of ${hold(a, small(a))}`
+      if (n.n === 'exp') return `e to the power ${hold(a, flat(a) || (a.t === 'm' && flat(a.a)))}`; if (n.a.length > 1) return `the ${n.n === 'max' ? 'larger' : 'smaller'} of ${n.a.map(speak).join(' and ')}`
+      return `${CALL[n.n]} ${hold(a, small(a))}` }
+  }
+}
+/** The line in words, for people who listen to the page. */
+export const spoken = (line: string) => line.split(REL).map((p, i) => (i % 2 ? WORD[p] : speak(read(p)))).join(' ')

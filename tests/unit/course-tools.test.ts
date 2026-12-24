@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { evaluate, holds, tex } from '@/course/lines'
+import { evaluate, holds, spoken, tex } from '@/course/lines'
 import { judge, numbers } from '@/course/answer'
 describe('the formula language', () => {
   it('works out numbers, derivatives, integrals and sums', () => {
@@ -21,5 +21,11 @@ describe('reading an answer', () => {
   it('names the mistake', () => {
     const o = { unit: 's', v: { L: 2 }, traps: [[v => 2 * Math.PI * v.L, 'You left out the root.']] as [(v: Record<string, number>) => number, string][], hint: 'Try the formula.' }, w = 2.837
     expect(judge('2.84', w, o).ok).toBe(true); expect(judge('2,84 s', w, o).ok).toBe(true); expect(judge('12.57', w, o).say).toMatch(/root/); expect(judge('-2.84', w, o).say).toMatch(/sign/); expect(judge('28.4', w, o).say).toMatch(/too large by a power/); expect(judge('0.00284', w, o).say).toMatch(/too small/); expect(judge('3', w, o).say).toMatch(/Close/); expect(judge('50', w, o).say).toBe('Try the formula.'); expect(judge('abc', w, o).say).toMatch(/not a number/); expect(judge('0', 0).ok).toBe(true)
+  })
+})
+describe('spoken formulas', () => {
+  it('say brackets, fractions and powers', () => {
+    const S: [string, string][] = [['c^2 = a^2 + b^2 - 2*a*b*cos(C)', 'c squared equals a squared plus b squared minus 2 times a times b times the cosine of capital C'], ['m = (u/a + v/b)/2', 'm equals the fraction u over a plus v over b, over 2, end of fraction'], ['P = (U/(r + R))^2*R', 'capital P equals open bracket, the fraction capital U, over r plus capital R, end of fraction, close bracket squared times capital R'], ['D(x, t) = -k*x', 'the derivative of x by t equals minus k times x'], ['N ~ 2.7e6', 'capital N is about 2.7 times 10 to the power 6'], ['N_0*exp(-t/tau) < 1e-9', 'capital N 0 times e to the power open bracket, minus t over tau, close bracket is less than 10 to the power minus 9']]
+    for (const [a, b] of S) expect(spoken(a)).toBe(b)
   })
 })

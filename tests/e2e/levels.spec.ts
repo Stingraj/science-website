@@ -1,0 +1,59 @@
+import AxeBuilder from '@axe-core/playwright'
+import type { Page } from '@playwright/test'
+import { expect, ready, test } from './help'
+/* The course panel as a visitor uses it. That its answers agree with the laboratories is tested in course.spec.ts. */
+const open = async (page: Page, lab: string, level = 0) => { await page.goto('about:blank'); await page.goto(`/?quality=low#/lab/${lab}?guide=1${level ? `&level=${level}` : ''}`); await expect(page.locator('.c5-level:not([hidden])')).toBeVisible({ timeout: 60_000 }) }
+const done = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem('science.learned') ?? '[]') as string[]).filter(k => k.startsWith('course.')).sort())
+const calc = async (page: Page, i = 0) => (await page.waitForFunction(i => (window as any).__course?.[`calc${i}`], i), page.evaluate(i => (window as any).__course[`calc${i}`] as { v: Record<string, number>; a: number; u: string }, i))
+const level = (page: Page, name: string) => page.getByRole('navigation', { name: 'Levels of this course' }).getByRole('button', { name: new RegExp(`${name}(, done)?$`) }), now = (page: Page) => page.locator('.c5-level:not([hidden])')
+const sweep = async (page: Page) => { await now(page).getByRole('button', { name: 'Let the laboratory take them' }).click(); await expect(now(page).getByRole('button', { name: 'Let the laboratory take them' })).toBeEnabled({ timeout: 60_000 }) }
+
+test('all five levels of a laboratory can be done, and the progress stays', async ({ page }) => {
+  test.setTimeout(150_000); await open(page, 'pendulum')
+  for (let i = 0; i < 12; i++) { const setUp = now(page).getByRole('button', { name: 'Set this up' }); if (await setUp.count()) await setUp.click(); const next = now(page).getByRole('button', { name: 'Next step' }); if (await next.isDisabled()) break; await next.click() }
+  await level(page, 'Measure').click(); await expect(now(page).getByText('Take at least 3 readings')).toBeVisible()
+  const set = now(page).getByRole('button', { name: 'Set this up' }); if (await set.count()) await set.click()
+  await now(page).getByRole('button', { name: '1', exact: true }).click(); await now(page).getByRole('button', { name: 'Note this reading' }).click(); await expect(now(page).locator('tbody tr')).toHaveCount(1)
+  await now(page).getByRole('button', { name: /^Remove the reading/ }).click(); await expect(now(page).locator('tbody tr')).toHaveCount(0)
+  await sweep(page); await expect(now(page).locator('tbody tr')).toHaveCount(4)
+  await now(page).getByRole('button', { name: 'four times as long' }).click(); await expect(now(page).getByRole('status')).toContainText('Look at your readings again'); expect(await done(page)).not.toContain('course.pendulum.2')
+  await now(page).getByRole('button', { name: 'twice as long' }).click(); await expect(now(page).getByRole('status')).toContainText('Yes.'); expect(await done(page)).toContain('course.pendulum.2')
+  await page.getByRole('button', { name: 'Go on: Calculate' }).click()
+  await expect(now(page).getByLabel('Your answer').first()).toBeVisible(); const n = Math.max(1, await now(page).getByRole('button', { name: /^Problem \d$/ }).count())
+  for (let i = 0; i < n; i++) { if (n > 1) await now(page).getByRole('button', { name: `Problem ${i + 1}` }).click(); const box = now(page).getByLabel('Your answer').nth(i), q = await calc(page, i); await expect(box).toBeVisible(); await box.fill(String(q.a * 3.7 + 11)); await box.press('Enter'); await expect(now(page).getByRole('status').first()).toHaveClass(/no/); await box.fill(q.a.toPrecision(3)); await box.press('Enter'); await expect(now(page).getByRole('status').first()).toContainText('Right.') }
+  expect(await done(page)).toContain('course.pendulum.3'); await page.getByRole('button', { name: 'Go on: Derive' }).click()
+  for (let i = 0; i < 12 && !(await done(page)).includes('course.pendulum.4'); i++) { const lines = await now(page).locator('.c5-lines li').count(); for (const b of await now(page).locator('.c5-pick button').all()) { if (await b.isDisabled()) continue; await b.click(); if ((await now(page).locator('.c5-lines li').count()) > lines) break; await expect(now(page).getByRole('status')).toContainText('Not this one.') } }
+  expect(await done(page)).toContain('course.pendulum.4'); await page.getByRole('button', { name: 'Go on: Research' }).click()
+  await expect(now(page).getByRole('button', { name: 'Let the laboratory take them' })).toHaveCount(0); await now(page).getByRole('radio').first().check(); await expect(now(page).getByRole('button', { name: /^Take \d more readings$/ })).toBeDisabled(); await sweep(page)
+  await now(page).getByRole('button', { name: 'Compare with my expectation' }).click(); await expect(now(page).getByText('What is still open')).toBeVisible(); await expect(now(page).getByRole('radio').first()).toBeDisabled()
+  await now(page).getByRole('button', { name: 'Keep this as a project' }).click(); await now(page).getByRole('link', { name: 'Open the project' }).click({ timeout: 30_000 })
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('?'); await page.getByRole('tab', { name: /^Runs 1$/ }).click(); await expect(page.getByText('Pendulum', { exact: false }).first()).toBeVisible()
+  expect(await done(page)).toEqual(['course.pendulum.1', 'course.pendulum.2', 'course.pendulum.3', 'course.pendulum.4', 'course.pendulum.5'])
+  await page.goto('/#/learn'); await page.reload(); const row = page.locator('.guides li', { has: page.getByRole('link', { name: 'Pendulums and Chaos' }) }); await expect(row.getByRole('img', { name: '5 of 5 levels done' })).toBeVisible(); await expect(page.locator('.ladder')).toContainText('Done in 1 of 84')
+})
+test('a wrong answer is explained, and the laboratory shows the right one', async ({ page }) => {
+  await open(page, 'reactions', 3); const box = now(page).getByLabel('Your answer').first(), q = await calc(page); await box.fill(String(q.v.m)); await now(page).getByRole('button', { name: 'Check' }).first().click(); await expect(now(page).getByRole('status').first()).toContainText('Oxygen from the air joins in')
+  await box.fill(`${q.a.toFixed(1)} kg`); await box.press('Enter'); await expect(now(page).getByRole('status').first()).toHaveClass(/no/); await now(page).getByRole('button', { name: 'Compare in the laboratory' }).first().click(); const seen = now(page).locator('.c5-now b').first(); await expect(seen).toBeVisible(); expect(Math.abs(parseFloat((await seen.innerText()).replace(/\s/g, '')) / q.a - 1)).toBeLessThan(0.01)
+  await now(page).getByRole('button', { name: 'Show the solution' }).first().click(); await expect(now(page).getByRole('heading', { name: 'Solution' })).toBeVisible(); await box.fill(q.a.toFixed(1).replace('.', ',')); await box.press('Enter'); await expect(now(page).getByRole('status').first()).toContainText('try it with new numbers'); expect(await done(page)).toEqual([])
+  await now(page).getByRole('button', { name: 'New numbers' }).first().click(); await expect(box).toHaveValue(''); expect((await calc(page)).v).not.toEqual(q.v)
+})
+test('a page laboratory notices when somebody changes a setting by hand', async ({ page }) => {
+  await open(page, 'reactions', 2); const note = now(page).getByRole('button', { name: 'Note this reading' }); await expect(note).toBeDisabled(); const chip = now(page).getByRole('button', { name: '8', exact: true }); await chip.click(); await expect(chip).toHaveAttribute('aria-pressed', 'true'); await note.click(); await expect(now(page).locator('tbody tr')).toContainText('21.95')
+  await page.getByLabel('Grams of CH4').fill('9'); await expect(chip).toHaveAttribute('aria-pressed', 'false'); await expect(note).toBeDisabled()
+})
+test('Python takes the readings of the notebook and of the symbolic studio', async ({ page }) => {
+  test.setTimeout(150_000); await open(page, 'notebook', 2); await sweep(page); await expect(now(page).locator('tbody tr')).toHaveCount(4); expect(Math.abs(parseFloat(await now(page).locator('tbody tr').last().locator('td').nth(1).innerText()) - Math.PI)).toBeLessThan(0.01)
+  await open(page, 'maths', 2); await now(page).getByRole('button', { name: '3', exact: true }).click(); await expect(now(page).getByText('no reading yet')).toBeVisible(); await page.getByRole('button', { name: 'Work it out' }).click(); await expect(now(page).locator('.c5-now b')).toContainText('0.25', { timeout: 60_000 }); await now(page).getByRole('button', { name: 'Note this reading' }).click(); await expect(now(page).locator('tbody tr')).toHaveCount(1)
+})
+test('a derivation can be done with the keyboard alone', async ({ page }) => {
+  await open(page, 'geometry', 4); const first = now(page).locator('.c5-pick button').first(); await first.focus()
+  for (let i = 0; i < 40 && !(await done(page)).includes('course.geometry.4'); i++) { const lines = await now(page).locator('.c5-lines li').count(); await page.keyboard.press('Enter'); const after = await now(page).locator('.c5-lines li').count(); if (after > lines) { if ((await done(page)).includes('course.geometry.4')) break; await expect.poll(() => page.evaluate(() => document.activeElement?.closest('.c5-pick') !== null)).toBe(true) } await page.keyboard.press('Tab') }
+  expect(await done(page)).toContain('course.geometry.4')
+})
+for (const lab of ['pendulum', 'elements']) test(`the course can be read by everyone: ${lab}`, async ({ page }) => {
+  test.setTimeout(120_000); for (const l of [1, 2, 3, 4, 5]) { await open(page, lab, l); if (l === 5) await now(page).getByRole('radio').first().check(); if (l === 2 || l === 5) await sweep(page); await page.waitForTimeout(300); const r = await new AxeBuilder({ page }).include('.c5').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze(); expect(r.violations.map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => `${n.target.join(' ')} ${n.failureSummary?.split('\n')[1] ?? ''}`).join(' | ')}`), `level ${l}`).toEqual([]) }
+})
+test('every laboratory offers its course', async ({ page }) => {
+  await page.goto('/#/learn'); await expect(page.locator('.guides li a')).toHaveCount(84); await expect(page.locator('.ladder li')).toHaveCount(5); const L = await page.locator('.guides li a').evaluateAll(a => a.map(x => x.getAttribute('href')!)); expect(new Set(L).size).toBe(84)
+  await page.goto('/#/dept/computing'); await page.getByRole('link', { name: /^Course in five levels/ }).first().click(); await ready(page); await expect(page.locator('.c5-aim')).toBeVisible()
+})
