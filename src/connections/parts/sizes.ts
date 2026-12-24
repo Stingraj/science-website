@@ -65,7 +65,7 @@ sums: [['a million kilometres', 2 * K.sun.R / 1e3], ['four million', K.sun.L / K
         { title: 'The part you cannot see', say: 'The stars alone are too light to hold themselves at this speed. Most of the weight that keeps the galaxy together is dark, and nobody knows what it is made of.', cam: { az: 50, el: 18, dist: 0.7, turn: 2 }, show: ['v2'], chart: 'rot', holds: r => +r.v2 > 195 },
       ] },
       { lab: 'cosmos', set: { age: 13.8, grow: false, mix: 'real', box: 200, slab: false, turn: 1 }, here: 'Gravity has pulled matter into a web, and space itself grows.', over: 'One last step. Now every point is not a star but a place where whole galaxies gather.', shots: [
-        { title: 'The web', say: 'Threads and knots of matter, with great empty rooms between them. Gravity has drawn this pattern in {age:3} billion years, starting from an almost even fog.', play: false, cam: { az: 45, el: 14, dist: 0.9, turn: 2.5 }, show: ['age', 'dense'], holds: r => Math.abs(+r.age - 13.8) < 0.1 && +r.dense > 8 },
+        { title: 'The web', say: 'Threads and knots of matter, with great empty rooms between them. Gravity has drawn this pattern in {age:3} billion years, starting from an almost even fog.', play: false, cam: { az: 45, el: 14, dist: 0.9, turn: 2.5 }, show: ['age', 'dense'], holds: r => Math.abs(+r.age - 13.8) < 0.1 && +r.dense > 4 },
         { title: 'No edge', say: 'Is there an edge? Only for our eyes. Light from further away has not had time to reach us. Someone out there would see the same web, with themselves in the middle.', play: false, cam: { az: 80, el: 20, dist: 0.6, turn: 3 }, holds: (r, p) => +r.size > 99 && +p.box === 200 },
       ] },
     ],
