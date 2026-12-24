@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { UniverseEngine, webglAvailable, type Quality, type Stats } from '@/core/engine'
-import { EVIDENCE, defaults, sanitize, type Experiment, type Info, type LabInstance, type Params, type Readout, type Series, type Value } from '@/core/experiment'
+import { EVIDENCE, defaults, plain, sanitize, type Experiment, type Info, type LabInstance, type Params, type Readout, type Series, type Value } from '@/core/experiment'
 import { decodeState, save, seriesCSV, shareURL, slug, toAnimatedGLB, toFrames, toGLB, toSTL } from '@/core/export'
 import { fmt } from '@/core/units'
 import { filmsOf } from '@/topics'
@@ -13,13 +13,16 @@ import { Plot } from './Plot'
 import { MethodPanel } from './Method'
 import { Trail } from './Trail'
 import { recall, remember } from '@/core/memory'
+import { COURSES } from '@/course'
+import type { Bench } from './Course'
+const Course = lazy(() => import('./Course'))
 
 type Tab = 'controls' | 'readings' | 'method' | 'guide'
 export function LabStage({ entry }: { entry: LabEntry }) {
   const host = useRef<HTMLDivElement>(null), frame = useRef<HTMLDivElement>(null), route = useRoute(), toast = useWorkspace(s => s.toast), wide = useMedia('(min-width: 1080px)'), phone = useMedia('(max-width: 719px)')
   const [exp, setExp] = useState<Experiment | null>(null), [params, setParams] = useState<Params>({}), [playing, setPlayingState] = useState(false), [speed, setSpeed] = useState(1), [info, setInfo] = useState<Info | null>(null)
   const [busy, setBusy] = useState<string | null>('Preparing the laboratory'), [fail, setFail] = useState<string | null>(null), [reads, setReads] = useState<Readout[]>([]), [beat, setBeat] = useState(0), [stats, setStats] = useState<Stats | null>(null)
-  const [tab, setTab] = useState<Tab>('readings'), [left, setLeft] = useState(true), [right, setRight] = useState(true), [quality, setQuality] = useState<Quality>((recall('science.quality') as Quality) ?? 'auto'), [rec, setRec] = useState<{ stop: () => Promise<Blob> } | null>(null), [pins, setPins] = useState<Record<string, Series[]>>({}), [saving, setSaving] = useState(false), [step, setStep] = useState(0), [full, setFull] = useState(false)
+  const [tab, setTab] = useState<Tab>('readings'), [left, setLeft] = useState(true), [right, setRight] = useState(true), [quality, setQuality] = useState<Quality>((recall('science.quality') as Quality) ?? 'auto'), [rec, setRec] = useState<{ stop: () => Promise<Blob> } | null>(null), [pins, setPins] = useState<Record<string, Series[]>>({}), [saving, setSaving] = useState(false), [taught, setTaught] = useState(false), [full, setFull] = useState(false)
   const S = useRef<{ e?: UniverseEngine; lab?: LabInstance; p: Params; playing: boolean; speed: number; seed: number; exp?: Experiment }>({ p: {}, playing: false, speed: 1, seed: 1 })
   const dept = DEPARTMENTS.find(d => d.id === entry.dept)!
   const setPlaying = useCallback((v: boolean) => { S.current.playing = v; setPlayingState(v); if (S.current.e) { S.current.e.running = v || !!S.current.lab?.frame; S.current.e.wake() } }, [])
@@ -65,7 +68,8 @@ export function LabStage({ entry }: { entry: LabEntry }) {
   const camera = () => (eng ? [...eng.camera.position.toArray(), ...eng.controls.target.toArray()] : undefined)
   const caption = () => [`SCIENCE: ${entry.title}${lab?.time ? `, ${lab.time()}` : ''}`, `${exp!.method.evidence.map(k => EVIDENCE[k].name).join(' + ')}. ${exp!.method.engine}. ${exp!.method.evidenceNote}`]
   const attempt = async (f: () => unknown | Promise<unknown>) => { try { await f() } catch (e) { toast((e as Error).message || 'That did not work', 'error') } }
-  const record = () => attempt(async () => { setSaving(true); try { const r = await saveRun({ lab: entry.id, labTitle: entry.title, title: `${entry.title}, ${new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}`, params: { ...S.current.p }, readouts: lab!.readouts?.() ?? [], series: seriesNow(), thumb: eng!.thumbnail(), observation: '', annotations: [], seed: S.current.seed, engine: exp!.method.engine, method: { version: exp!.method.version, numerics: exp!.method.numerics, timestep: exp!.method.timestep, evidence: exp!.method.evidence }, time: lab!.time?.(), camera: camera() }); toast('Run recorded', 'info', { href: `#/workspace/${r.project}?run=${r.id}`, text: 'Add an observation' }) } finally { setSaving(false) } })
+  const keepRun = (more: { project?: string; title?: string; observation?: string; extra?: SavedSeries[] } = {}) => saveRun({ ...(more.project ? { project: more.project } : {}), lab: entry.id, labTitle: entry.title, title: more.title ?? `${entry.title}, ${new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}`, params: { ...S.current.p }, readouts: lab!.readouts?.() ?? [], series: [...(more.extra ?? []), ...seriesNow()], thumb: eng!.thumbnail(), observation: more.observation ?? '', annotations: [], seed: S.current.seed, engine: exp!.method.engine, method: { version: exp!.method.version, numerics: exp!.method.numerics, timestep: exp!.method.timestep, evidence: exp!.method.evidence }, time: lab!.time?.(), camera: camera() })
+  const record = () => attempt(async () => { setSaving(true); try { const r = await keepRun(); toast('Run recorded', 'info', { href: `#/workspace/${r.project}?run=${r.id}`, text: 'Add an observation' }) } finally { setSaving(false) } })
   const png = (width?: number) => attempt(async () => save(`${slug(entry.title)}${width ? '-4k' : ''}.png`, await eng!.screenshot({ width, caption: caption() })))
   const video = () => attempt(async () => { if (rec) { const b = await rec.stop(); setRec(null); save(`${slug(entry.title)}.${b.type.includes('mp4') ? 'mp4' : 'webm'}`, b) } else setRec(eng!.startRecording()) })
   const paused = (what: string, f: (tick: () => void) => Promise<Blob>, name: string) => attempt(async () => { const was = S.current.playing; setPlaying(false); setBusy(what); await new Promise(r => setTimeout(r, 60)); try { save(name, await f(() => { lab!.update?.(S.current.speed / 30); lab!.frame?.(1 / 30) })) } finally { setBusy(null); setPlaying(was); poll() } })
@@ -77,7 +81,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
   const open = (f?: File | null) => f && attempt(async () => { if (f.size > 25e6) throw new Error('Files up to 25 MB can be opened here'); await lab!.files!.load(f.name, await f.text()); eng?.wake(1000); poll(); toast(`Opened ${f.name}`) })
   const pin = () => { const p: Record<string, Series[]> = {}; for (const c of charts) p[c.id] = c.series().map(q => ({ ...q, x: Array.from(q.x), y: Array.from(q.y), name: `${q.name} (kept)`, dash: true, kind: q.kind === 'bars' ? 'line' : q.kind })); setPins(p); toast('Current graphs kept as dashed lines. Change something and compare.') }
 
-  const vals = useMemo(() => Object.fromEntries(reads.map(r => [r.key, r.value])), [reads])
+  const vals = useMemo(() => Object.fromEntries(reads.map(plain).map(r => [r.key, r.value])), [reads])
   const chartSeries = useMemo(() => charts.map(c => { try { return [...c.series(), ...(pins[c.id] ?? [])] } catch { return [] } }), [beat, pins, exp])
   const controls = exp && <div className="dock-body">
     {!!exp.presets?.length && <div className="presets"><h3>Start from</h3>{exp.presets.map(q => <button key={q.name} type="button" className={Object.entries(q.set).every(([k, v]) => params[k] === v) ? 'on' : ''} title={q.note} onClick={() => apply(q.set)}>{q.name}</button>)}</div>}
@@ -93,11 +97,18 @@ export function LabStage({ entry }: { entry: LabEntry }) {
     {charts.length > 0 && <div className="actions"><Btn small onClick={pin}>Keep these graphs to compare</Btn>{Object.keys(pins).length > 0 && <Btn small tone="ghost" onClick={() => setPins({})}>Clear kept graphs</Btn>}</div>}
     {!info && !reads.length && !charts.length && <p className="hint">Select something in the view to read about it.</p>}
   </div>
-  const G = exp?.guide, gs = G?.[step]
+  const now = () => Object.fromEntries((S.current.lab?.readouts?.() ?? []).map(plain).map(r => [r.key, r.value]))
+  /** Runs the model without waiting for the clock. The page stays responsive. */
+  const forward = async (sec: number) => { const l = S.current.lab, N = Math.round(sec * 60); if (!l) return; const was = S.current.playing; setPlaying(false); try { for (let i = 0; i < N && S.current.lab === l;) { const t = performance.now(); while (i < N && performance.now() - t < 14) { l.update?.(1 / 60); i++ } eng?.wake(); if (i < N) await new Promise(r => setTimeout(r)) } l.frame?.(1 / 60); for (let k = 0; k < 400 && l.settled && !l.settled(); k++) await new Promise(r => setTimeout(r, 50)) } finally { setPlaying(was); poll() } }
+  const bench: Bench = { id: entry.id, title: entry.title, refs: exp?.method.references ?? [], params, reads: vals, now, about: k => { const r = reads.find(q => q.key === k), d = exp?.params.find(q => q.key === k); return r ? plain(r) : d ?? null }, def: k => exp?.params.find(q => q.key === k) ?? null, set: (p, play) => { apply(p); if (play !== undefined) setPlaying(play) }, forward,
+    record: async o => (await keepRun({ project: o.project, title: o.title, observation: o.note, extra: o.table.pts.every(p => typeof p.x === 'number') ? [{ chart: 'course', title: 'Readings', x: o.table.x, y: o.table.y, name: o.table.y, kind: 'dots', xs: o.table.pts.map(p => p.x as number), ys: o.table.pts.map(p => p.y) }] : [] })).id }
+  ;(window as any).__bench = bench // for the tests
+  const G = exp?.guide
   const films = filmsOf(entry.id), theory = films.flatMap(t => taughtBy(t.id))
-  const guide = (gs || films.length > 0) && <div className="dock-body guide">{G && gs && <><p className="hint">Step {step + 1} of {G.length}</p><h3>{gs.title}</h3><p>{gs.text}</p>{gs.set && <Btn small onClick={() => { apply(gs.set!); if (gs.play !== undefined) setPlaying(gs.play) }}>Set this up</Btn>}{gs.check && <p className={`check ${gs.check.test(params, vals) ? 'done' : ''}`}><Icon name="check" size={16} />{gs.check.ask}{gs.check.test(params, vals) && <b>Done.</b>}</p>}<div className="actions"><Btn small tone="ghost" disabled={!step} onClick={() => setStep(step - 1)}>Previous</Btn><Btn small disabled={step === G.length - 1} onClick={() => setStep(step + 1)}>Next step</Btn></div></>}{films.length > 0 && <section className="guide-films"><h3>{films.length > 1 ? 'Films shot here' : 'A film shot here'}</h3><ul>{films.map(t => <li key={t.id}><a href={`#/topic/${t.id}`}>{t.title}</a><small>{t.line}</small></li>)}</ul></section>}{theory.length > 0 && <section className="guide-films"><h3>The theory behind it</h3><ul>{theory.map(c => <li key={c.id}><a href={address(`/theory/${c.id}`)}>{c.title}</a><small>{c.line}</small></li>)}</ul></section>}</div>
-  const cur: Tab = wide && tab === 'controls' ? 'readings' : tab, tabs: [Tab, string][] = [...(wide ? [] : [['controls', 'Controls']] as [Tab, string][]), ['readings', 'Readings'], ['method', 'Method'], ...(G || films.length ? [['guide', 'Guide']] as [Tab, string][] : [])]
+  const more = <>{films.length > 0 && <section className="guide-films"><h3>{films.length > 1 ? 'Films shot here' : 'A film shot here'}</h3><ul>{films.map(t => <li key={t.id}><a href={`#/topic/${t.id}`}>{t.title}</a><small>{t.line}</small></li>)}</ul></section>}{theory.length > 0 && <section className="guide-films"><h3>The theory behind it</h3><ul>{theory.map(c => <li key={c.id}><a href={address(`/theory/${c.id}`)}>{c.title}</a><small>{c.line}</small></li>)}</ul></section>}</>
+  const cur: Tab = wide && tab === 'controls' ? 'readings' : tab, tabs: [Tab, string][] = [...(wide ? [] : [['controls', 'Controls']] as [Tab, string][]), ['readings', 'Readings'], ['method', 'Method'], ...(COURSES[entry.id] ? [['guide', 'Course']] as [Tab, string][] : [])]
   useEffect(() => { if (!wide) setTab(route.query.get('guide') ? 'guide' : 'controls') }, [wide])
+  useEffect(() => { if (cur === 'guide') setTaught(true) }, [cur])
   const speeds = exp?.speeds ?? [0.25, 0.5, 1, 2, 4]
 
   return <div className={`lab ${wide ? 'wide' : ''} ${phone ? 'phone' : ''}`} ref={frame} style={{ '--accent': dept.accent } as React.CSSProperties}>
@@ -118,7 +129,7 @@ export function LabStage({ entry }: { entry: LabEntry }) {
       </div>
       {wide && <aside className={`dock left ${left ? '' : 'shut'}`} aria-label="Controls"><button type="button" className="dock-tab" aria-expanded={left} onClick={() => setLeft(!left)}><Icon name={left ? 'left' : 'sliders'} size={16} /><span className="sr">{left ? 'Hide controls' : 'Show controls'}</span></button>{left && controls}</aside>}
       <aside className={`dock right ${right || !wide ? '' : 'shut'}`} aria-label="Readings and method">{wide && <button type="button" className="dock-tab" aria-expanded={right} onClick={() => setRight(!right)}><Icon name={right ? 'right' : 'chart'} size={16} /><span className="sr">{right ? 'Hide readings' : 'Show readings'}</span></button>}
-        {(right || !wide) && exp && <><Tabs label="Laboratory panels" tabs={tabs} value={cur} onChange={setTab} /><div role="tabpanel" className="dock-scroll">{cur === 'controls' ? controls : cur === 'readings' ? readings : cur === 'method' ? <MethodPanel method={exp.method} /> : guide}</div></>}</aside>
+        {(right || !wide) && exp && <><Tabs label="Laboratory panels" tabs={tabs} value={cur} onChange={setTab} /><div role="tabpanel" className="dock-scroll">{cur === 'controls' ? controls : cur === 'readings' ? readings : cur === 'method' ? <MethodPanel method={exp.method} /> : null}{taught && (!busy || S.current.lab) && <div hidden={cur !== 'guide'}><Suspense fallback={<Loading>Opening the course</Loading>}><Course bench={bench} guide={G} start={+(route.query.get('level') ?? 0)} more={more} /></Suspense></div>}</div></>}</aside>
       <footer className="transport" style={wide ? { left: left ? 300 : 0, right: right ? 356 : 0 } : undefined}>
         {lab?.update && exp?.plays !== false && <><Btn icon={playing ? 'pause' : 'play'} className="play" aria-label={playing ? 'Pause' : 'Play'} onClick={() => setPlaying(!playing)} />{!playing && <Btn icon="step" aria-label="Advance one step" onClick={() => { for (let i = 0; i < 4; i++) lab.update!(1 / 60 * speed); eng?.wake(); poll() }} />}</>}
         {lab?.reset && <Btn icon="reset" aria-label="Reset" onClick={reset} />}

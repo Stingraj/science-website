@@ -23,7 +23,13 @@ export interface Method {
   evidence: Evidence[]; evidenceNote: string; assumptions: string[]; limitations: string[]; references: Reference[]
 }
 export interface GuideStep { title: string; text: string; set?: Params; play?: boolean; check?: { ask: string; test: (p: Params, r: Record<string, number | string>) => boolean } }
-export interface Readout { key: string; label: string; value: number | string; unit?: string; symbol?: string; digits?: number }
+export interface Readout {
+  key: string; label: string; value: number | string; unit?: string; symbol?: string; digits?: number
+  /** The number behind a value that is shown as text, such as "10 min 07 s", with its unit. Tables and charts use it. */
+  raw?: [value: number, unit: string]
+}
+/** The number that a table should note, and what it stands for. */
+export const plain = (r: Readout): Readout => (r.raw ? { ...r, value: r.raw[0], unit: r.raw[1] } : r)
 export interface Series { name: string; x: ArrayLike<number>; y: ArrayLike<number>; kind?: 'line' | 'dots' | 'bars' | 'area'; color?: string; dash?: boolean }
 export interface ChartDef { id: string; title: string; x: string; y: string; series: () => Series[]; xLog?: boolean; yLog?: boolean; yMin?: number; yMax?: number; xMin?: number; xMax?: number; mark?: () => number | null; note?: string; when?: () => boolean }
 export interface Info { title: string; subtitle?: string; rows?: [string, string][]; text?: string; link?: { text: string; url: string } }
