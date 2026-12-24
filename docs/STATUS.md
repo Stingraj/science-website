@@ -107,7 +107,7 @@ A fourth AI reviewer read the code and drove the site to break it. What it found
 
 - Two levels could let the same laboratory measure at once, and both tables got wrong values.
 - A setting changed while a series was being measured mixed two conditions in one table. The laboratory stops now and says so.
-- Bones could not be measured, because their size arrived after the last look at the instruments.
+- Bones could not be measured, because their size arrived after the last look at the instruments. A series over molecules showed the values of the molecule before, because the new one was still being built.
 - A double click kept the same study twice, and putting the side panel away lost all readings of a course.
 - 9.81 m/s^2 was not understood where 9.81 m/s² was.
 - After an example such as Jupiter's moons had been loaded, a series could come out empty. Every series now starts from the usual settings.
