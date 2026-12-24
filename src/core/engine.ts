@@ -68,7 +68,7 @@ export class UniverseEngine {
     if (!this.running && !this.flight && now > this.awakeUntil && !this.recording) { this.frames = 0; this.acc = 0; return }
     const t0 = performance.now()
     if (this.flight && this.flight(dt)) this.flight = null
-    this.tick?.(dt); if (this.director) this.director(Math.min(0.25, raw / 1000 || 0.016)); else this.controls.update(dt); this.render()
+    this.tick?.(dt); if (this.director) this.director(Math.min(0.25, raw / 1000 || 0.016)); else this.controls.update(dt); this.render(); this.after?.()
     const ms = performance.now() - t0; this.frames++; this.acc += raw
     if (this.acc > 500) {
       const s = this.stats, i = this.renderer.info.render
@@ -198,6 +198,10 @@ export class UniverseEngine {
     return new Promise((ok, no) => c.toBlob(b => (b ? ok(b) : no(new Error('The browser could not encode the image'))), 'image/png'))
   }
   thumbnail(w = 480) { this.render(); const c = document.createElement('canvas'), h = Math.round(w * 0.6); c.width = w; c.height = h; const { l, r, t, b } = this.insets, cw = this.canvas.width, ch = this.canvas.height, k = cw / this.width, vw = Math.max(80, this.width - l - r) * k, vh = Math.max(80, this.height - t - b) * k, sw = Math.min(vw, vh / 0.6), sh = sw * 0.6; c.getContext('2d')!.drawImage(this.canvas, l * k + (vw - sw) / 2, Math.min(ch - sh, t * k + (vh - sh) / 2), sw, sh, 0, 0, w, h); return c.toDataURL('image/jpeg', 0.82) }
+  /** The present picture as a canvas of its own, for the moment after this view is gone. */
+  still(most = 1600) { this.render(); const c = document.createElement('canvas'), k = Math.min(1, most / this.canvas.width); c.width = Math.max(1, Math.round(this.canvas.width * k)); c.height = Math.max(1, Math.round(this.canvas.height * k)); c.getContext('2d')!.drawImage(this.canvas, 0, 0, c.width, c.height); return c }
+  /** Called after each picture, while it can still be copied. */
+  after?: () => void
   startRecording() {
     const type = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'].find(t => window.MediaRecorder?.isTypeSupported(t)); if (!type) throw new Error('This browser cannot record video from the 3D view')
     const chunks: Blob[] = [], r = new MediaRecorder(this.canvas.captureStream(60), { mimeType: type, videoBitsPerSecond: 16e6 }); r.ondataavailable = e => e.data.size && chunks.push(e.data)

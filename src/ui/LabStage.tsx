@@ -3,6 +3,7 @@ import { UniverseEngine, webglAvailable, type Quality, type Stats } from '@/core
 import { EVIDENCE, defaults, plain, sanitize, type Experiment, type Info, type LabInstance, type Params, type Readout, type Series, type Value } from '@/core/experiment'
 import { decodeState, save, seriesCSV, shareURL, slug, toAnimatedGLB, toFrames, toGLB, toSTL } from '@/core/export'
 import { fmt } from '@/core/units'
+import { passing } from '@/connections'
 import { filmsOf } from '@/topics'
 import { taughtBy } from '@/theory'
 import { getRun, saveRun, useWorkspace, type SavedSeries } from '@/workspace/store'
@@ -104,8 +105,8 @@ export function LabStage({ entry }: { entry: LabEntry }) {
     record: async o => (await keepRun({ project: o.project, title: o.title, observation: o.note, extra: o.table.pts.every(p => typeof p.x === 'number') ? [{ chart: 'course', title: 'Readings', x: o.table.x, y: o.table.y, name: o.table.y, kind: 'dots', xs: o.table.pts.map(p => p.x as number), ys: o.table.pts.map(p => p.y) }] : [] })).id }
   ;(window as any).__bench = bench // for the tests
   const G = exp?.guide
-  const films = filmsOf(entry.id), theory = films.flatMap(t => taughtBy(t.id))
-  const more = <>{films.length > 0 && <section className="guide-films"><h3>{films.length > 1 ? 'Films shot here' : 'A film shot here'}</h3><ul>{films.map(t => <li key={t.id}><a href={`#/topic/${t.id}`}>{t.title}</a><small>{t.line}</small></li>)}</ul></section>}{theory.length > 0 && <section className="guide-films"><h3>The theory behind it</h3><ul>{theory.map(c => <li key={c.id}><a href={address(`/theory/${c.id}`)}>{c.title}</a><small>{c.line}</small></li>)}</ul></section>}</>
+  const films = filmsOf(entry.id), theory = films.flatMap(t => taughtBy(t.id)), ties = passing(entry.id)
+  const more = <>{films.length > 0 && <section className="guide-films"><h3>{films.length > 1 ? 'Films shot here' : 'A film shot here'}</h3><ul>{films.map(t => <li key={t.id}><a href={`#/topic/${t.id}`}>{t.title}</a><small>{t.line}</small></li>)}</ul></section>}{ties.length > 0 && <section className="guide-films"><h3>How it connects</h3><ul>{ties.map(t => <li key={t.id}><a href={address(`/connections/${t.id}`)}>{t.title}</a><small>{t.line}</small></li>)}</ul></section>}{theory.length > 0 && <section className="guide-films"><h3>The theory behind it</h3><ul>{theory.map(c => <li key={c.id}><a href={address(`/theory/${c.id}`)}>{c.title}</a><small>{c.line}</small></li>)}</ul></section>}</>
   const cur: Tab = wide && tab === 'controls' ? 'readings' : tab, tabs: [Tab, string][] = [...(wide ? [] : [['controls', 'Controls']] as [Tab, string][]), ['readings', 'Readings'], ['method', 'Method'], ...(COURSES[entry.id] ? [['guide', 'Course']] as [Tab, string][] : [])]
   useEffect(() => { if (!wide) setTab(route.query.get('guide') ? 'guide' : 'controls') }, [wide])
   useEffect(() => { if (cur === 'guide') setTaught(true) }, [cur])
